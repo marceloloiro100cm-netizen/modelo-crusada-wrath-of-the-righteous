@@ -5,9 +5,9 @@
   let pn = null, slot = null, id = null, patio, lado, rec;
   const centro = i => [(i % 3) * 100 / 3 + 100 / 6, Math.floor(i / 3) * 100 / 3 + 100 / 6];
   const pred = k => UI.arte('map/' + ED[k].arte);
-  const ajuda = e => e.tropas.map(t => [D.UNIDADES[t].nome, `${D.UNIDADES[t].cresc} por semana`]);
+  const ajuda = e => e.tropas.map(t => [D.UNIDADES[t].nome, `${D.UNIDADES[t].cresc} por leva`]);
   const textoAdj = k => (ED[k].adj || (Object.values(ED).find(x => x.adj && x.adj.com === k) || {}).adj || {}).texto;
-  function custos(k, c) { return h('span', { class: 'k-custos' }, UI.custo('ouro', k.ouro, c.ouro < k.ouro ? 'perda' : ''), UI.custo('materiais', k.material, c.material < k.material ? 'perda' : ''), UI.custo('calendario', plural(k.dias, 'dia', 'dias'))); }
+  function custos(k, c) { return h('span', { class: 'k-custos' }, UI.custo('ouro', k.ouro, c.ouro < k.ouro ? 'perda' : ''), UI.custo('materiais', k.material, c.material < k.material ? 'perda' : ''), UI.custo('calendario', C.meses(k.dias))); }
   const mudou = () => { JOGO.mudou(); pintar(); GUIA.atualizar(); };
 
   function pintar() {
@@ -21,19 +21,19 @@
       const ob = c.obra && c.obra.slot === i ? c.obra : null, e = p ? ED[p.id] : null, livre = id && !p && !c.obra, bom = livre && C.adjacenciaEm(c, id, i).length > 0;
       const b = h('button', { type: 'button', class: `lote ${p ? 'cheio' : 'vago'} ${slot === i ? 'sel' : ''} ${ob ? 'em-obra' : ''} ${bom ? 'bom' : ''} ${livre ? 'livre' : ''}`, 'data-slot': i, 'aria-label': e ? e.nome : ob ? `${ED[ob.id].nome} em obra` : 'Terreno livre', onclick: () => { SOM.tocar('selecionar', 0.5); slot = slot === i && !id ? null : i; if (p) id = null; pintar(); GUIA.atualizar(); } },
         h('span', { class: 'chao' }), p || ob ? h('img', { class: 'predio', src: pred(e ? p.id : ob.id), alt: '', draggable: 'false' }) : id && slot === i && !c.obra ? h('img', { class: 'predio fantasma', src: pred(id), alt: '' }) : h('span', { class: 'estaca' }, ic('oficina')),
-        ob ? h('span', { class: 'andaime' }) : null, h('span', { class: 'lote-n' }, e ? e.nome : ob ? ED[ob.id].nome : 'Terreno livre'), p && p.melhorado ? h('span', { class: 'estrela' }, ic('nivel')) : null, ob ? h('span', { class: 'prazo' }, ic('esperar'), plural(ob.dias, 'dia', 'dias')) : null);
-      return UI.dica(b, () => e ? dicaHTML(e.nome, e.texto, ajuda(e), textoAdj(p.id) ? `${textoAdj(p.id)}${linhas.some(l => l[2] === 'ativa' && (l[0] === i || l[1] === i)) ? ' <b>Ativo.</b>' : ''}` : null) : ob ? dicaHTML(ED[ob.id].nome, `Conclusão em ${plural(ob.dias, 'dia', 'dias')}.`) : dicaHTML('Terreno livre', 'Escolha um edifício e construa aqui.'));
+        ob ? h('span', { class: 'andaime' }) : null, h('span', { class: 'lote-n' }, e ? e.nome : ob ? ED[ob.id].nome : 'Terreno livre'), p && p.melhorado ? h('span', { class: 'estrela' }, ic('nivel')) : null, ob ? h('span', { class: 'prazo' }, ic('esperar'), C.meses(ob.dias)) : null);
+      return UI.dica(b, () => e ? dicaHTML(e.nome, e.texto, ajuda(e), textoAdj(p.id) ? `${textoAdj(p.id)}${linhas.some(l => l[2] === 'ativa' && (l[0] === i || l[1] === i)) ? ' <b>Ativo.</b>' : ''}` : null) : ob ? dicaHTML(ED[ob.id].nome, `Conclusão em ${C.meses(ob.dias)}.`) : dicaHTML('Terreno livre', 'Escolha um edifício e construa aqui.'));
     });
     patio.replaceChildren(...lotes); patio.insertAdjacentHTML('beforeend', sv); pintarLado(c, ad);
   }
   function pintarLado(c) {
     const rolagem = lado.querySelector('.obras') ? lado.querySelector('.obras').scrollTop : 0; lado.replaceChildren(); const p = slot !== null ? c.predios[slot] : null;
-    if (c.obra) lado.append(h('div', { class: 'obra-atual' }, h('img', { src: pred(c.obra.id), alt: '' }), h('div', {}, h('small', {}, 'Em obra'), ' ', h('b', {}, `${ED[c.obra.id].nome}${c.obra.melhoria ? ' (melhoria)' : ''}`), UI.barra(c.obra.total - c.obra.dias, c.obra.total, 'obra fina', false), h('small', {}, `Conclusão em ${plural(c.obra.dias, 'dia', 'dias')}`)), botao({ texto: 'Cancelar', cls: 'mini-t', dica: 'Devolve todo o custo.', acao: () => { C.cancelarObra(c); mudou(); } })));
+    if (c.obra) lado.append(h('div', { class: 'obra-atual' }, h('img', { src: pred(c.obra.id), alt: '' }), h('div', {}, h('small', {}, 'Em obra'), ' ', h('b', {}, `${ED[c.obra.id].nome}${c.obra.melhoria ? ' (melhoria)' : ''}`), UI.barra(c.obra.total - c.obra.dias, c.obra.total, 'obra fina', false), h('small', {}, `Conclusão em ${C.meses(c.obra.dias)}`)), botao({ texto: 'Cancelar', cls: 'mini-t', dica: 'Devolve todo o custo.', acao: () => { C.cancelarObra(c); mudou(); } })));
     if (p) {
       const e = ED[p.id], k = C.custoObra(c, 'melhoria'), adj = textoAdj(p.id), on = C.LADOS(slot).some(j => c.predios[j] && ((e.adj && e.adj.com === c.predios[j].id) || (ED[c.predios[j].id].adj && ED[c.predios[j].id].adj.com === p.id)));
-      lado.append(h('div', { class: 'det' }, h('h3', { class: 'k-titulo' }, e.nome), h('p', {}, e.texto), e.tropas.length ? h('ul', { class: 'lista-t' }, e.tropas.map(t => UI.dica(h('li', {}, UI.retrato(t), h('span', {}, D.UNIDADES[t].nome), h('b', {}, `${C.crescimento(c, t)}/semana`)), () => UI.fichaUnidade(t)))) : null, adj ? h('p', { class: `adj ${on ? 'ok' : ''}` }, ic(on ? 'confirmar' : 'informacao'), h('span', {}, adj)) : null,
+      lado.append(h('div', { class: 'det' }, h('h3', { class: 'k-titulo' }, e.nome), h('p', {}, e.texto), e.tropas.length ? h('ul', { class: 'lista-t' }, e.tropas.map(t => UI.dica(h('li', {}, UI.retrato(t), h('span', {}, D.UNIDADES[t].nome), h('b', {}, `${C.crescimento(c, t)}/leva`)), () => UI.fichaUnidade(t)))) : null, adj ? h('p', { class: `adj ${on ? 'ok' : ''}` }, ic(on ? 'confirmar' : 'informacao'), h('span', {}, adj)) : null,
         e.tropas.length && !p.melhorado ? custos(k, c) : null,
-        h('div', { class: 'det-pe' }, e.tropas.length ? botao({ icone: 'nivel', texto: p.melhorado ? 'Melhorado' : 'Melhorar', cls: 'forte', motivo: C.motivoMelhoria(c, slot), dica: '+50% de recrutas por semana.', som: 'machado', acao: () => { C.melhorar(c, slot); mudou(); } }) : null, e.inicial ? null : botao({ texto: 'Demolir', motivo: C.motivoDemolir(c, slot), dica: `Devolve ${Math.round(e.ouro / 2)} de Ouro e ${Math.round(e.material / 2)} de Material.`, acao: () => UI.confirmar(`Demolir ${e.nome}?`, 'A tropa já recrutada continua, e metade do custo volta.', 'Demolir', () => { C.demolir(c, slot); slot = null; mudou(); }) })),
+        h('div', { class: 'det-pe' }, e.tropas.length ? botao({ icone: 'nivel', texto: p.melhorado ? 'Melhorado' : 'Melhorar', cls: 'forte', motivo: C.motivoMelhoria(c, slot), dica: '+50% de recrutas por leva.', som: 'machado', acao: () => { C.melhorar(c, slot); mudou(); } }) : null, e.inicial ? null : botao({ texto: 'Demolir', motivo: C.motivoDemolir(c, slot), dica: `Devolve ${Math.round(e.ouro / 2)} de Ouro e ${Math.round(e.material / 2)} de Material.`, acao: () => UI.confirmar(`Demolir ${e.nome}?`, 'A tropa já recrutada continua, e metade do custo volta.', 'Demolir', () => { C.demolir(c, slot); slot = null; mudou(); }) })),
         botao({ texto: 'Ver obras disponíveis', cls: 'mini-t', acao: () => { slot = null; pintar(); } }))); return;
     }
     const lista = h('div', { class: 'obras' }); Object.keys(ED).filter(k => !ED[k].inicial).forEach(k => {

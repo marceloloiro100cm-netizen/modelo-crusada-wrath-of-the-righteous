@@ -2,14 +2,15 @@
 (function () {
   'use strict';
   const { h, botao } = UI, D = DADOS, M = D.MUNDO, NS = 'http://www.w3.org/2000/svg';
+  let viu = false; // o prólogo toca uma vez por visita
   TELAS.mundo = () => {
     const ids = Object.keys(M.regioes), aberta = ids.find(i => M.regioes[i].aberta), a = M.regioes[aberta]; let saindo = false;
     const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${M.largura} ${M.altura}`); svg.setAttribute('class', 'mundo-svg'); svg.setAttribute('aria-hidden', 'true');
     svg.innerHTML = ids.map(i => `<path class="${i === aberta ? 'reg-aberta' : 'reg-fechada'}" data-reg="${i}" d="${M.regioes[i].d}"/>`).join('');
     const palco = h('div', { class: 'mundo-palco', style: { aspectRatio: `${M.largura} / ${M.altura}`, transformOrigin: `${a.x}% ${a.y}%` } }, h('img', { class: 'mundo-img', src: UI.arte(M.arte.luz), alt: '', draggable: 'false' }), h('img', { class: 'mundo-img', src: UI.arte(M.arte.sombra), alt: '', draggable: 'false' }), svg);
-    const lupa = h('div', { class: 'mundo-info', role: 'status' }); const info = i => { const r = M.regioes[i]; lupa.replaceChildren(h('h2', { class: 'k-titulo' }, r.nome), h('p', { class: 'texto' }, r.texto)); if (!r.aberta) lupa.append(h('p', { class: 'k-sub' }, M.fechada)); palco.querySelectorAll('.foco').forEach(e => e.classList.remove('foco')); palco.querySelectorAll(`[data-reg="${i}"]`).forEach(e => e.classList.add('foco')); };
+    const lupa = h('div', { class: 'mundo-info', role: 'status' }); const info = i => { const r = M.regioes[i]; lupa.replaceChildren(h('h2', { class: 'k-titulo' }, r.nome), r.aberta ? h('p', { class: 'mundo-ano' }, D.txt('mundoAno')) : null, h('p', { class: 'texto' }, r.texto)); if (!r.aberta) lupa.append(h('p', { class: 'k-sub' }, M.fechada)); palco.querySelectorAll('.foco').forEach(e => e.classList.remove('foco')); palco.querySelectorAll(`[data-reg="${i}"]`).forEach(e => e.classList.add('foco')); };
     async function entrar() {
-      if (saindo) return; saindo = true; SOM.tocar('trompa-batalha', 0.5); el.classList.add('zoom-m'); await UI.espera(UI.reduzido() ? 0 : 900); if (!el.isConnected) return; TELAS.nova(() => { saindo = false; el.classList.remove('zoom-m'); });
+      if (saindo) return; saindo = true; SOM.tocar('trompa-batalha', 0.5); el.classList.add('zoom-m'); await UI.espera(UI.reduzido() ? 0 : 900); if (!el.isConnected) return; const nova = () => TELAS.nova(() => { saindo = false; el.classList.remove('zoom-m'); }); if (viu) nova(); else { viu = true; TELAS.prologo(nova); }
     }
     const escolher = i => { info(i); if (M.regioes[i].aberta) entrar(); else SOM.tocar('erro-golpe', 0.35); };
     // o nome já está pintado no mapa: aqui entra só o selo, logo abaixo dele

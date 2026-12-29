@@ -24,26 +24,26 @@ function lutar(cfg, pf, r) {
   while (b.fase === 'luta' && n++ < 6000) { const s = B.atual(b); if (!(s.lado === 0 && r() < pf.erro && B.agir(b, aoAcaso(b, r)))) B.autoTurno(b); }
   if (b.fase !== 'fim') throw new Error('batalha não terminou'); return b;
 }
-/* o: semente, general, dif, perfil, limite; so (um só tipo de tropa), recarregar (função por passo), retomar (estado salvo) */
+/* o: semente, general, dif, perfil, limite; decide (carta -> opção preferida); ver e depois (observadores: a cada passo, e a cada resultado), so (um só tipo de tropa), recarregar (função por passo), retomar (estado salvo) */
 function jogar(o) {
-  const nomePf = o.perfil || 'medio', pf = PERFIS[nomePf], ruim = nomePf === 'descuidado', bom = nomePf === 'bom', so = o.so, r = dado((o.semente || 1) * 7 + 3), reg = { batalhas: [], obras: [], valor: {} }, val = e => C.valorDe(e.esq), medo = {}; let trava = 0;
+  const nomePf = o.perfil || 'medio', pf = PERFIS[nomePf], ruim = nomePf === 'descuidado', bom = nomePf === 'bom', so = o.so, r = dado((o.semente || 1) * 7 + 3), reg = { batalhas: [], obras: [], valor: {}, cenas: [], cartas: [], valas: 0, sozinho: 0 }, val = e => C.valorDe(e.esq), medo = {}; let trava = 0;
   let c = o.retomar || C.novo({ semente: o.semente, general: o.general, dif: o.dif, guia: false });
   while (!c.fim && c.dia < (o.limite || 160) && trava++ < 5000) {
-    if (o.recarregar) c = o.recarregar(c); const p = C.pendencia(c);
-    if (p === 'casa') { C.verCasa(c); continue; }
+    if (o.recarregar) c = o.recarregar(c); const p = C.pendencia(c); if (o.ver) o.ver(c, p);
+    if (['telas', 'salto', 'pagina', 'vala'].includes(p) || (p === 'carta' && c.fila[0].zero)) { reg.cenas.push([c.dia, p === 'telas' ? c.fila[0].ref : p]); C.passarCena(c); continue; }
     if (p === 'batalha') {
       const q = c.batalhas[0], cfg = C.cfgBatalha(c);
       if (q.tipo === 'assalto' && B.simular(cfg, pf.sims).vitoria < pf.olha * 0.75 && r() > (ruim ? 0.4 : 0) && C.evitarBatalha(c)) { medo[q.ex] = c.dia; continue; }
       const b = lutar(cfg, pf, r), antes = b.esq.filter(s => !s.lado).reduce((t, s) => t + s.n0 * U[s.tipo].ouro, 0), inim = C.valorDe(cfg.lados[1].esq); b.esq.forEach(s => { if (!s.lado) reg.valor[s.tipo] = (reg.valor[s.tipo] || 0) + s.n0 * U[s.tipo].ouro; });
-      const rel = C.concluirBatalha(c, b); reg.batalhas.push({ dia: c.dia, no: q.no, tipo: q.tipo, venceu: rel.venceu, rodadas: rel.rodadas, valor: antes, inim, perda: Math.round(100 * rel.esq.reduce((t, e) => t + (e.antes - e.fica) * U[e.tipo].ouro, 0) / antes) }); continue;
+      const rel = C.concluirBatalha(c, b); if (o.depois) o.depois(c, rel, q); reg.batalhas.push({ dia: c.dia, no: q.no, tipo: q.tipo, venceu: rel.venceu, rodadas: rel.rodadas, valor: antes, inim, perda: Math.round(100 * rel.esq.reduce((t, e) => t + (e.antes - e.fica) * U[e.tipo].ouro, 0) / antes) }); continue;
     }
     if (p === 'nivel') { C.escolherMelhoria(c, o.escolha !== undefined ? o.escolha : r.i(0, 1)); continue; }
-    if (p === 'conselho') { C.escolherConselho(c, D.CONSELHOS[c.conselhoPendente].opcoes[r.i(0, 1)].id); continue; }
+    if (p === 'conselho') { C.escolherConselho(c, D.CONSELHOS[c.fila[0].n].opcoes[r.i(0, 1)].id); continue; }
     if (p === 'segundo') { C.escolherSegundo(c, r.de(Object.keys(D.GENERAIS).filter(g => !c.generais[g]))); continue; }
     if (p === 'carta') {
-      const ops = D.CARTAS[c.carta].opcoes, ok = ops.map((_, i) => i).filter(i => !C.motivoOpcao(c, i)); if (!ok.length) throw new Error('carta sem saída: ' + c.carta); let i = r.de(ok);
+      const id = c.fila[0].id, ops = D.CARTAS[id].opcoes, ok = ops.map((_, i) => i).filter(i => !C.motivoOpcao(c, i)); if (!ok.length) throw new Error('carta sem saída: ' + id); reg.cartas.push([c.dia, id]); let i = r.de(ok);
       const nota = e => (e.ouro || 0) / 40 + (e.material || 0) + (e.graca || 0) * 5 + (e.moral || 0) * (c.moral < 45 ? 1.6 : 0.7) + (e.tropas ? Object.entries(e.tropas).reduce((t, [k, n]) => t + n * U[k].ouro / 40, 0) : 0) + (e.def ? 7 : 0) + (e.atq ? 5 : 0) + (e.atqPerm ? 20 : 0) + (e.vigorMax ? 9 : 0) - (e.parar || 0) * 5 - (e.baixas ? 8 : 0) + (e.emboscada ? 4 : 0) + (e.obraMetade ? 3 : 0) + (e.moralFixa ? 90 : 0);
-      if (!ruim && (bom || r() >= 0.25)) i = ok.sort((a, b) => nota(ops[b].ef) - nota(ops[a].ef))[0]; C.decidirCarta(c, i); continue;
+      if (!ruim && (bom || r() >= 0.25)) i = ok.sort((a, b) => nota(ops[b].ef) - nota(ops[a].ef))[0]; if (o.decide && ok.includes(o.decide(id))) i = o.decide(id); C.decidirCarta(c, i); continue;
     }
     const e0 = c.exercitos[0], prox = pf.ordem && pf.ordem.find(id => !C.temPredio(c, id)), ergue = (id, s) => { if (s !== undefined && !C.motivoObra(c, id) && C.construir(c, id, s)) reg.obras.push([c.dia, id]); };
     // obras
@@ -63,15 +63,17 @@ function jogar(o) {
     if (C.temRecruta(c, e0.no) && !so && !ruim && e0.esq.length > 2) { const f0 = e0.esq.slice().sort((a, b) => a[1] * U[a[0]].ouro - b[1] * U[b[0]].ouro)[0], falta = ['sen', 'gri', 'cav', 'pir', 'gua', 'cur'].find(t => c.reserva[t] > 0 && !C.cabe(c, e0, t) && c.ouro >= U[t].ouro * 3); if (falta) { C.transferir(c, 0, 'guarnicao', f0[0], 9999); C.recrutar(c, falta, 9999, 0); } }
     if (so && C.temRecruta(c, e0.no)) for (const t of e0.esq.map(x => x[0])) if (t !== so && e0.esq.some(x => x[0] === so && x[1] * U[so].ouro > 1000)) C.transferir(c, 0, 'guarnicao', t, 9999);
     // marcha
-    const inc = c.incursoes.slice().sort((a, b) => C.etaIncursao(c, a) - C.etaIncursao(c, b))[0];
+    let cavou = false; const inc = c.incursoes.slice().sort((a, b) => C.etaIncursao(c, a) - C.etaIncursao(c, b))[0];
     for (const ex of c.exercitos) {
       if (ex.rota.length || c.generais[ex.general].ferido) continue; if (ex.id === 1) { if (ex.no !== 0) C.definirRota(c, 1, 0); continue; } // o segundo exército guarda a capital
       if (inc && r() < pf.incursao && C.valorDe(inc.esq) < val(ex) * 0.95) { if (inc.no !== inc.origem && C.definirRota(c, 0, inc.no)) continue; if (C.etaIncursao(c, inc) <= C.distNos(c, ex.no, 0) + 1 && ex.no !== 0 && !c.exercitos[1] && C.definirRota(c, 0, 0)) continue; }
       if (medo[ex.id] && c.dia - medo[ex.id] < 3) continue; const alvos = D.NOS.map((_, i) => i).filter(i => c.nos[i].dono === 1 && C.rotaAte(c, ex, i)).sort((a, b) => C.valorDe(c.nos[a].tropa) - C.valorDe(c.nos[b].tropa));
       if (ruim) { const a = alvos[0]; if (a !== undefined && val(ex) > C.valorDe(c.nos[a].tropa) * (0.75 + 0.5 * r())) C.definirRota(c, 0, a); continue; }
+      if (alvos.length === 1 && alvos[0] === D.FINAL && !C.motivoCavar(c) && (!c.cerco || c.cerco.valas < 6)) { const s = B.simular(C.cfgHipotetica(c, ex.id, D.FINAL), pf.sims); if (s.vitoria < pf.olha || s.perdaMed >= pf.perda) { cavou = true; break; } }
       let foi = false; for (const a of alvos) { const s = B.simular(C.cfgHipotetica(c, ex.id, a), pf.sims); if (s.vitoria >= pf.olha && s.perdaMed < pf.perda) { C.definirRota(c, ex.id, a); foi = true; break; } }
       if (!foi && !C.temRecruta(c, ex.no) && val(ex) < 1500) C.definirRota(c, 0, 0);
     }
+    if (cavou && C.cavar(c)) { reg.valas++; continue; }
     if (!C.avancarDia(c)) throw new Error('dia não passou: ' + C.pendencia(c));
   }
   return { c, reg, venceu: !!(c.fim && c.fim.venceu) };

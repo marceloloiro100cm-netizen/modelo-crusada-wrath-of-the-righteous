@@ -14,8 +14,8 @@ window.ASSETS = {
    "retrato": "u-arqueiro"
   },
   "gua": {
-   "sprite": "infantaria-pesada",
-   "retrato": "u-infantaria-pesada"
+   "sprite": "anao",
+   "retrato": "u-anao"
   },
   "cur": {
    "sprite": "clerigo",
@@ -30,8 +30,8 @@ window.ASSETS = {
    "retrato": "u-arquimago"
   },
   "sen": {
-   "sprite": "guarda-real",
-   "retrato": "u-guarda-real"
+   "sprite": "comandante-dama",
+   "retrato": "u-comandante-dama"
   },
   "ras": {
    "sprite": "goblin",
@@ -58,24 +58,36 @@ window.ASSETS = {
    "retrato": "u-zhent-mago"
   },
   "col": {
-   "sprite": "troll-guerreiro",
-   "retrato": "u-troll-guerreiro"
+   "sprite": "ogro-ancestral",
+   "retrato": "u-ogro-ancestral"
   },
   "ara": {
-   "sprite": "dragao-vermelho",
-   "retrato": "u-dragao-vermelho"
+   "sprite": "dragao-azul",
+   "retrato": "u-dragao-azul"
   },
   "gri": {
    "sprite": "grifo",
    "retrato": "u-grifo"
   },
   "mid": {
-   "sprite": "meia-noite",
-   "retrato": "u-meia-noite"
+   "sprite": "orc-veterano",
+   "retrato": "u-orc-veterano"
   },
   "sru": {
    "sprite": "orc-senhor",
    "retrato": "u-orc-senhor"
+  },
+  "ogr": {
+   "sprite": "ogro",
+   "retrato": "u-ogro"
+  },
+  "tro": {
+   "sprite": "troll",
+   "retrato": "u-troll"
+  },
+  "gar": {
+   "sprite": "gargula",
+   "retrato": null
   }
  },
  "sprites": {
@@ -241,27 +253,22 @@ window.ASSETS = {
     }
    }
   },
-  "infantaria-pesada": {
-   "src": "assets/units/infantaria-pesada.webp",
-   "w": 144,
+  "anao": {
+   "src": "assets/units/anao.webp",
+   "w": 116,
    "h": 126,
    "cols": 8,
    "corpo": [
-    12,
-    16,
-    118,
-    110
+    26,
+    36,
+    102,
+    104
    ],
    "esq": false,
    "anims": {
     "idle": {
      "frames": [
-      0
-     ],
-     "ms": 1000
-    },
-    "attack": {
-     "frames": [
+      0,
       1,
       2,
       3,
@@ -269,13 +276,55 @@ window.ASSETS = {
       5,
       6
      ],
+     "ms": 150
+    },
+    "move": {
+     "frames": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "ms": 65
+    },
+    "attack": {
+     "frames": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+     ],
+     "ms": 75,
+     "hit": 4
+    },
+    "hammer": {
+     "frames": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+     ],
      "ms": 85,
-     "hit": 2
+     "hit": 4
     },
     "defend": {
      "frames": [
-      7,
-      8
+      33,
+      34
      ],
      "ms": 100
     }
@@ -470,16 +519,16 @@ window.ASSETS = {
     }
    }
   },
-  "guarda-real": {
-   "src": "assets/units/guarda-real.webp",
-   "w": 144,
-   "h": 134,
+  "comandante-dama": {
+   "src": "assets/units/comandante-dama.webp",
+   "w": 168,
+   "h": 124,
    "cols": 8,
    "corpo": [
-    26,
-    20,
-    116,
-    122
+    48,
+    12,
+    132,
+    114
    ],
    "esq": false,
    "anims": {
@@ -495,15 +544,26 @@ window.ASSETS = {
       2,
       3,
       4,
-      5
+      5,
+      6,
+      7,
+      8,
+      9
      ],
-     "ms": 100,
-     "hit": 3
+     "ms": 75,
+     "hit": 5
+    },
+    "lead": {
+     "frames": [
+      10,
+      11
+     ],
+     "ms": 300
     },
     "defend": {
      "frames": [
-      6,
-      7
+      12,
+      13
      ],
      "ms": 100
     }
@@ -846,16 +906,16 @@ window.ASSETS = {
     }
    }
   },
-  "troll-guerreiro": {
-   "src": "assets/units/troll-guerreiro.webp",
-   "w": 208,
-   "h": 148,
-   "cols": 8,
+  "ogro-ancestral": {
+   "src": "assets/units/ogro-ancestral.webp",
+   "w": 240,
+   "h": 184,
+   "cols": 6,
    "corpo": [
-    40,
-    2,
-    156,
-    144
+    66,
+    48,
+    180,
+    174
    ],
    "esq": false,
    "anims": {
@@ -869,24 +929,22 @@ window.ASSETS = {
      "frames": [
       1,
       2,
-      3,
-      4,
-      5
+      3
      ],
-     "ms": 110,
-     "hit": 3
+     "ms": 150,
+     "hit": 2
     },
     "defend": {
      "frames": [
-      6,
-      7
+      4,
+      5
      ],
      "ms": 100
     }
    }
   },
-  "dragao-vermelho": {
-   "src": "assets/units/dragao-vermelho.webp",
+  "dragao-azul": {
+   "src": "assets/units/dragao-azul.webp",
    "w": 1038,
    "h": 480,
    "cols": 5,
@@ -1012,64 +1070,47 @@ window.ASSETS = {
     }
    }
   },
-  "meia-noite": {
-   "src": "assets/units/meia-noite.webp",
-   "w": 140,
-   "h": 126,
+  "orc-veterano": {
+   "src": "assets/units/orc-veterano.webp",
+   "w": 164,
+   "h": 150,
    "cols": 8,
    "corpo": [
-    18,
-    18,
-    110,
-    114
+    44,
+    16,
+    120,
+    122
    ],
    "esq": false,
    "anims": {
     "idle": {
      "frames": [
+      0,
       1,
       2,
       3,
       4,
-      5,
-      6,
-      7,
-      8
+      5
      ],
-     "ms": 140
+     "ms": 200
     },
     "attack": {
      "frames": [
+      6,
+      7,
+      8,
       9,
       10,
       11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18
+      12
      ],
-     "ms": 65,
-     "hit": 6
+     "ms": 85,
+     "hit": 5
     },
     "defend": {
      "frames": [
-      19,
-      20
-     ],
-     "ms": 100
-    },
-    "death": {
-     "frames": [
-      21,
-      22,
-      23,
-      24,
-      25,
-      26,
-      27
+      13,
+      14
      ],
      "ms": 100
     }
@@ -1127,6 +1168,126 @@ window.ASSETS = {
       12
      ],
      "ms": 100
+    }
+   }
+  },
+  "ogro": {
+   "src": "assets/units/ogro.webp",
+   "w": 116,
+   "h": 136,
+   "cols": 7,
+   "corpo": [
+    18,
+    24,
+    102,
+    122
+   ],
+   "esq": false,
+   "anims": {
+    "idle": {
+     "frames": [
+      0
+     ],
+     "ms": 1000
+    },
+    "attack": {
+     "frames": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "ms": 110,
+     "hit": 3
+    },
+    "defend": {
+     "frames": [
+      6
+     ],
+     "ms": 100
+    }
+   }
+  },
+  "troll": {
+   "src": "assets/units/troll.webp",
+   "w": 144,
+   "h": 142,
+   "cols": 6,
+   "corpo": [
+    22,
+    8,
+    122,
+    122
+   ],
+   "esq": false,
+   "anims": {
+    "idle": {
+     "frames": [
+      0
+     ],
+     "ms": 1000
+    },
+    "attack": {
+     "frames": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "ms": 120,
+     "hit": 2
+    },
+    "defend": {
+     "frames": [
+      5
+     ],
+     "ms": 100
+    }
+   }
+  },
+  "gargula": {
+   "src": "assets/units/gargula.webp",
+   "w": 96,
+   "h": 112,
+   "cols": 7,
+   "corpo": [
+    2,
+    4,
+    84,
+    108
+   ],
+   "esq": false,
+   "anims": {
+    "idle": {
+     "frames": [
+      0
+     ],
+     "ms": 1000
+    },
+    "attack": {
+     "frames": [
+      0,
+      1,
+      0
+     ],
+     "ms": 160,
+     "hit": 1
+    },
+    "defend": {
+     "frames": [
+      2
+     ],
+     "ms": 100
+    },
+    "death": {
+     "frames": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "ms": 130
     }
    }
   }
@@ -1371,9 +1532,12 @@ window.ASSETS = {
   "map/cormyr.webp",
   "map/covil-de-ossos.webp",
   "map/covil-orc.webp",
+  "map/covil-vidro.webp",
   "map/estandarte-cormyr.webp",
   "map/estandarte-horda.webp",
   "map/estandarte-inimigo.webp",
+  "map/estandarte-livre.webp",
+  "map/estandarte-phelles.webp",
   "map/exercito-aliado.webp",
   "map/exercito-inimigo.webp",
   "map/farol-torre.webp",
@@ -1402,6 +1566,7 @@ window.ASSETS = {
   "map/ouro-pilha.webp",
   "map/placa.webp",
   "map/ruinas.webp",
+  "map/stonelands-1455.webp",
   "map/stonelands-sombra.webp",
   "map/stonelands.webp",
   "map/templo-rachado.webp",
@@ -1432,6 +1597,18 @@ window.ASSETS = {
   "portraits/general-sacerdotisa.webp",
   "portraits/general-veterano.webp",
   "portraits/rei.webp",
+  "portraits/rosto-anao.webp",
+  "portraits/rosto-arqueiro.webp",
+  "portraits/rosto-arquimago.webp",
+  "portraits/rosto-capitao-deserto.webp",
+  "portraits/rosto-cavaleiro.webp",
+  "portraits/rosto-espadachim-deserto.webp",
+  "portraits/rosto-falcoeira.webp",
+  "portraits/rosto-lanceiro.webp",
+  "portraits/rosto-marechal.webp",
+  "portraits/rosto-rei-goblin.webp",
+  "portraits/rosto-veterano.webp",
+  "portraits/rosto-zhent.webp",
   "portraits/u-alabardeiro.webp",
   "portraits/u-anao.webp",
   "portraits/u-arqueiro.webp",

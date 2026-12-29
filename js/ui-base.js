@@ -83,7 +83,7 @@
     if (o.titulo) cx.append(h('header', { class: 'painel-topo' }, h('h2', { class: 'k-titulo' }, o.icone ? ic(o.icone) : null, o.titulo), o.topo || null, o.fixo ? null : botao({ icone: 'cancelar', cls: 'redondo fechar', rotulo: 'Fechar', dica: 'Atalho: Esc', acao: fechar })));
     const corpo = h('div', { class: 'painel-corpo' }); cx.append(corpo); if (o.pe) cx.append(h('footer', { class: /^(cartao|ginkgo)$/.test(o.moldura) ? 'painel-pe k-cartao-rodape' : 'painel-pe' }, o.pe)); corpo.append(...[].concat(o.corpo || []).filter(Boolean));
     const v = h('div', { class: `veu ${o.veu || ''}` }, cx); const nasceu = performance.now(); if (!o.fixo) v.addEventListener('pointerdown', e => { if (e.target === v && performance.now() - nasceu > 400) { e.preventDefault(); fechar(); } });
-    document.getElementById('avisos').replaceChildren(); document.getElementById('app').append(v); const p = { fechar, el: cx, corpo, veu: v, fixo: !!o.fixo, foco: () => cx.focus({ preventScroll: true }) }; pilha.push(p); prender(); calar();
+    document.getElementById('avisos').replaceChildren(); document.querySelectorAll('.falador').forEach(e => e.remove()); document.getElementById('app').append(v); const p = { fechar, el: cx, corpo, veu: v, fixo: !!o.fixo, foco: () => cx.focus({ preventScroll: true }) }; pilha.push(p); prender(); calar();
     requestAnimationFrame(() => { v.classList.add('ver'); p.foco(); }); return p;
   }
   const topo = () => pilha[pilha.length - 1] || null;
@@ -101,8 +101,9 @@
   const existe = {}; A.arquivos.forEach(f => { existe[f.replace(/\.\w+$/, '')] = 'assets/' + f; });
   /* Caminho da primeira candidata que existe em assets/ ('map/x', 'casas/y'), ou null */
   const arte = l => { for (const n of [].concat(l || [])) if (existe[n]) return existe[n]; return null; };
-  const casa = (id, parte) => arte(`casas/${id}-${parte}`), retratoGeneral = (id, parte) => casa(DADOS.GENERAIS[id].casa, parte || 'rosto');
-  const fundoDe = no => { const n = DADOS.NOS[no]; return arte((n.fundo || []).concat(DADOS.REGIOES[n.regiao].fundo).map(f => 'terrain/' + f)); };
+  const casa = (id, parte) => arte(`casas/${id}-${parte}`), retratoGeneral = (id, parte) => arte(parte === 'lorde' ? DADOS.GENERAIS[id].retrato : DADOS.GENERAIS[id].rosto);
+  /* Fundo da batalha; no inverno, ravina e campo ganham neve */
+  const fundoDe = (no, inverno) => { const n = DADOS.NOS[no]; return arte((n.fundo || []).concat(DADOS.REGIOES[n.regiao].fundo).map(f => 'terrain/' + (inverno && /ravinas|campo/.test(f) ? 'batalha-neve' : f))); };
   const folhaDe = t => A.unidades[t].sprite;
   const imgs = {}; const imagem = src => imgs[src] || (imgs[src] = (() => { const i = new Image(); i.src = src; return i; })());
   /* Baixa uma lista de imagens; nunca trava a tela por mais que o limite */

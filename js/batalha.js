@@ -37,7 +37,7 @@
     const b = {
       rng: (cfg.semente | 0) || 1, rodada: 0, fase: 'posicao', atacante: cfg.atacante || 0, regiao: cfg.regiao || 1,
       lados: [], esq: [], obst: [], armadilhas: [], atual: null, fura: null, emboscada: null, eclipse: null, rei: null,
-      vencedor: null, motivo: null, rufo: 0, chamadoEmboscada: !!cfg.emboscada, semRecuo: !!cfg.semRecuo
+      vencedor: null, motivo: null, rufo: 0, chamadoEmboscada: !!cfg.emboscada, semRecuo: !!cfg.semRecuo, eclipseUsos: cfg.eclipseUsos || R.eclipseUsos
     };
     cfg.lados.forEach((l, i) => {
       const g = l.general ? Object.assign({ mods: {} }, l.general) : null;
@@ -51,7 +51,7 @@
           def: u.def + nv + (l.def || 0) + somaMods(g, 'def') + modTipo(g, 'defTipo', e[0]) + ((l.defTipo && l.defTipo[e[0]]) || 0) + (ex.def || 0),
           vel: u.vel + modTipo(g, 'velTipo', e[0]), inic: u.inic + somaMods(g, 'inic') + modTipo(g, 'inicTipo', e[0]),
           origem: ex.origem || null, acido: 0, pavor: 0, ret: 0, atingido: false, usosCura: u.usosCura || 0, ef: {}, defende: false,
-          agiu: false, esperou: false, extra: false, avanco: false, desempate: 0
+          agiu: false, esperou: false, extra: false, queimado: -9, avanco: false, desempate: 0
         });
       });
     });
@@ -163,6 +163,8 @@
     if (b.emboscada === s.lado && b.rodada === 1) { const v = somaMods(b.lados[s.lado].general, 'emboscadaDano'); if (v) f(MEL.emboscadaDano, 1 + v / 100); }
     if (a.ef.muralha) f(D.PODERES.muralha.nome, 1 - a.ef.muralha.v / 100);
     if (a.ef.presa) f(D.PODERES.presa.nome, 1 + a.ef.presa.v / 100);
+    if (tem(a, 'escudoalheio') && inquilino(b, a)) f(D.TRACOS.escudoalheio.nome, 0.7);
+    if (dePedra(b, a)) f(D.TRACOS.pedra.nome, 0.5);
     if (o.area) f('Efeito em área', 0.5);
     if (b.rodada >= R.exaustaoRodada) f('Exaustão', 1 + R.exaustaoPct / 100 * (b.rodada - R.exaustaoRodada + 1));
     return { mult: m, itens };
@@ -172,7 +174,10 @@
     const d = Math.max(0, dano - (a.ef.veu ? a.ef.veu.pv : 0)), h = pvTotal(a) - d;
     return h <= 0 ? a.n : a.n - Math.ceil(h / U[a.tipo].pv);
   }
-  const revida = (s, a) => !tem(s, 'bote') && (tem(a, 'inabalavel') || !a.ret);
+  const revida = (b, s, a) => !tem(s, 'bote') && !dePedra(b, a) && (tem(a, 'inabalavel') || !a.ret);
+  /* Gárgulas: estátuas na 1ª rodada. Ogros: seguram o goblin mais próximo na frente do corpo. */
+  function dePedra(b, s) { return b.rodada === 1 && tem(s, 'pedra'); }
+  function inquilino(b, s) { return b.esq.some(e => e.tipo === 'ras' && e.lado === s.lado && e.n > 0 && distancia(e, s) === 1); }
 
   const meioDe = u => Math.floor(u.n0 / 2);
   /* Menor ou maior dano de u com x a y tropas de pé; a Fúria Orc pode ligar no meio desse intervalo */
@@ -192,10 +197,10 @@
     }
     const cn = n => conta(b, s, a, { tiro, passos, n }), c = cn(s.n), lo = nMin > 0 ? extremo('min', s, nMin, nMax, cn) : 0, hi = extremo('max', s, nMin, nMax, cn);
     p.min = lo; p.max = hi; p.bMin = baixas(a, lo); p.bMax = baixas(a, hi); p.itens = c.itens; p.mult = c.mult;
-    if (!tiro && !usouRet && revida(s, a)) {
+    if (!tiro && !usouRet && revida(b, s, a)) {
       const rn = n => conta(b, a, s, { reacao: true, n }), rc = rn(a.n - p.bMin), rMin = a.n - p.bMax > 0 ? extremo('min', a, a.n - p.bMax, a.n - p.bMin, rn) : 0, rMax = extremo('max', a, a.n - p.bMax, a.n - p.bMin, rn);
       p.ret = { min: rMin, max: rMax, bMin: rMin ? baixas(s, rMin) : 0, bMax: rMax ? baixas(s, rMax) : 0, itens: rc.itens };
-    } else p.semRet = tiro ? 'Tiro não sofre retaliação.' : usouRet ? `O alvo gastou a retaliação: ${D.TRACOS.parede.nome}.` : tem(s, 'bote') ? `${D.TRACOS.bote.nome}: sem retaliação.` : 'O alvo já revidou nesta rodada.';
+    } else p.semRet = tiro ? 'Tiro não sofre retaliação.' : usouRet ? `O alvo gastou a retaliação: ${D.TRACOS.parede.nome}.` : dePedra(b, a) ? `${D.TRACOS.pedra.nome}: não revida na 1ª rodada.` : tem(s, 'bote') ? `${D.TRACOS.bote.nome}: sem retaliação.` : 'O alvo já revidou nesta rodada.';
     s.x = pos.x; s.y = pos.y; return p;
   }
 
@@ -227,7 +232,7 @@
     ev.push({ t: 'atacar', id: s.id, alvo: a.id, passos });
     ferir(b, a, rolar(b, s, conta(b, s, a, { passos }).mult), ev, { de: s.id });
     perto.forEach(e => ferir(b, e, rolar(b, s, conta(b, s, e, { area: true }).mult), ev, { de: s.id, area: true }));
-    if (a.n > 0 && !usouRet && revida(s, a)) {
+    if (a.n > 0 && !usouRet && revida(b, s, a)) {
       a.ret++; ev.push({ t: 'atacar', id: a.id, alvo: s.id, reacao: true });
       ferir(b, s, rolar(b, a, conta(b, a, s, { reacao: true }).mult), ev, { de: a.id, reacao: true });
     }
@@ -236,6 +241,7 @@
     ev.push({ t: 'atirar', id: s.id, alvo: a.id });
     const perto = tem(s, 'labareda') ? vivos(b, a.lado).filter(e => e !== a && distancia(e, a) === 1) : [], longe = distancia(s, a) > R.tiroLongo;
     ferir(b, a, rolar(b, s, conta(b, s, a, { tiro: true }).mult), ev, { de: s.id, tiro: true });
+    if (tem(s, 'labareda')) [a].concat(perto).forEach(e => { e.queimado = b.rodada; });
     if (a.n > 0 && tem(s, 'acido') && a.acido < 3) { a.acido++; ev.push({ t: 'efeito', id: a.id, ef: 'acido', v: a.acido }); }
     if (a.n > 0 && tem(s, 'pavor') && !tem(a, 'vontade') && a.pavor < 3) { a.pavor++; ev.push({ t: 'efeito', id: a.id, ef: 'pavor', v: a.pavor }); }
     perto.forEach(e => { const c = conta(b, s, e, { tiro: true, area: true }); ferir(b, e, rolar(b, s, c.mult), ev, { de: s.id, area: true }); });
@@ -283,14 +289,18 @@
     if (b.rodada > R.rodadaMax) { const parado = l => b.lados[l].feriu < R.rodadaMax - 4, df = 1 - b.atacante; b.fase = 'fim'; b.vencedor = parado(0) ? 1 : parado(1) ? 0 : df; b.motivo = 'tempo'; /* quem só foge não vence */ b.atual = null; ev.push({ t: 'fim', vencedor: b.vencedor, motivo: 'tempo' }); return; }
     b.lados.forEach(l => { l.poderUsado = false; if (l.brado > 0) l.brado--; });
     for (const s of b.esq) {
-      s.agiu = s.esperou = s.extra = s.atingido = s.testou = false; s.ret = 0;
+      s.agiu = s.esperou = s.extra = s.atingido = s.testou = false; s.ret = 0; if (dePedra(b, s)) s.agiu = true;
       for (const k in s.ef) if (s.ef[k].r !== undefined && --s.ef[k].r <= 0) delete s.ef[k];
     }
     ev.push({ t: 'rodada', n: b.rodada, exaustao: b.rodada >= R.exaustaoRodada });
+    for (const s of vivos(b)) { // trolls: a ferida fecha, a menos que o fogo a tenha queimado
+      if (tem(s, 'pedra') && b.rodada === 2) ev.push({ t: 'desperta', id: s.id });
+      if (!tem(s, 'fecha') || s.topo >= U[s.tipo].pv) continue; if (s.queimado === b.rodada - 1) { ev.push({ t: 'cauteriza', id: s.id }); continue; } const c = U[s.tipo].pv - s.topo; s.topo = U[s.tipo].pv; ev.push({ t: 'fecha', id: s.id, cura: c, n: s.n, topo: s.topo });
+    }
     // Eclipse do Arauto: golpe avisado na rodada anterior
     const ch = b.esq.find(s => s.n > 0 && tem(s, 'eclipse'));
     if (!ch) { b.eclipse = null; return; }
-    if (!b.eclipse) b.eclipse = { usos: R.eclipseUsos, alvo: null };
+    if (!b.eclipse) b.eclipse = { usos: b.eclipseUsos, alvo: null };
     if (b.eclipse.alvo !== null) {
       const a = b.esq[b.eclipse.alvo];
       if (a.n > 0) { ev.push({ t: 'eclipse', id: ch.id, alvo: a.id }); let d = R.eclipseDano; if (a.defende) d = Math.round(d / 2); if (a.ef.muralha) d = Math.round(d * (1 - a.ef.muralha.v / 100)); ferir(b, a, d, ev, { eclipse: true }); }
@@ -453,7 +463,7 @@
     if (s.n > 0) {
       const d = mediaDano(s, conta(b, s, a, { passos: casa.d }).mult); nota += ganho(a, d);
       if (tem(s, 'varredura')) for (const e of vivos(b, a.lado)) if (e !== a && distancia(e, a) === 1) nota += ganho(e, mediaDano(s, conta(b, s, e, { area: true }).mult));
-      if (!usouRet && revida(s, a)) { const rest = a.n - baixas(a, d); if (rest > 0) nota -= 0.8 * ganho(s, rest * (U[a.tipo].min + U[a.tipo].max) / 2 * conta(b, a, s, { reacao: true }).mult); }
+      if (!usouRet && revida(b, s, a)) { const rest = a.n - baixas(a, d); if (rest > 0) nota -= 0.8 * ganho(s, rest * (U[a.tipo].min + U[a.tipo].max) / 2 * conta(b, a, s, { reacao: true }).mult); }
       if (U[a.tipo].tiro && !encostado2(b, a, s) && baixas(a, d) < a.n) nota += 0.35 * valor(a) * 0.3; // prende o atirador
     }
     if (ameacas) nota -= 0.22 * Math.min(valor(s), exposicao(b, s, ameacas, a));
