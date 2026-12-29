@@ -350,11 +350,13 @@
      "agenda" guarda o que toca mais adiante: { dia, porta }, { dia, ref } ou { dia, carta }. */
   const por = (c, ...l) => { c.fila.push(...l); };
   const ato = c => !c.nos[D.ATOS[1].chefe].jaTomado ? 1 : !c.nos[D.ATOS[2].chefe].jaTomado ? 2 : 3;
+  /* A pintura da tela: a primeira marca de "pinturaSe" que o jogador tem manda */
+  const pinturaDe = (c, t, padrao) => { const m = t.pinturaSe && Object.keys(t.pinturaSe).find(k => temMarca(c, k)); return m ? t.pinturaSe[m] : t.pintura !== undefined ? t.pintura : padrao; };
   function telasDe(c, it) {
     const p = it.ref.split('.'), g = it.geral || geralDe(c), o = { geral: g, fora: !inverno(it.data || dataDe(c)) }, a = p[0] === 'ATOS' ? D.ATOS[p[1]] : null; let x = p.reduce((q, k) => q && q[k], D);
     if (typeof x === 'string') x = { texto: x, pintura: D.ATOS[3].pintura };
     const telas = [].concat(x); if (it.agua) telas.unshift({ texto: D.CERCO[temMarca(c, 'escrito') ? 'semAgua' : 'agua'] }); // ninguém cavou: a água de Mahin abre a véspera
-    return telas.filter(t => !t.so || t.so === g).map((t, i) => ({ antes: !i && it.ref === 'ATOS.2.saida' && indice(dataDe(c)) > indice({ mes: 12, ano: 1457 }) ? D.lacunas(CAL.atraso, { ano: 1457 }) : null, pintura: t.pintura !== undefined ? t.pintura : a ? a.pintura : null, ano: t.ano, quem: t.quem, retrato: t.retrato, texto: variante(c, t, o), fala: falaDe(c, t), margem: (t.margemGeral && t.margemGeral[g]) || t.margem }));
+    return telas.filter(t => !t.so || t.so === g).map((t, i) => ({ antes: !i && it.ref === 'ATOS.2.saida' && indice(dataDe(c)) > indice({ mes: 12, ano: 1457 }) ? D.lacunas(CAL.atraso, { ano: 1457 }) : null, pintura: pinturaDe(c, t, a ? a.pintura : null), ano: t.ano, quem: t.quem, retrato: t.retrato, texto: variante(c, t, o), fala: falaDe(c, t), margem: (t.margemGeral && t.margemGeral[g]) || t.margem }));
   }
   /* Fecha a cena da vez. Devolve eventos para o mapa. */
   function passarCena(c) {
@@ -463,7 +465,7 @@
     const reg = regiaoAtual(c), cand = NOS.map((n, i) => i).filter(i => NOS[i].regiao === reg && c.nos[i].dono === 1 && !c.nos[i].jaTomado).sort((a, b) => valorDe(guarnicaoPlena(NOS[b], dif(c), leva(c)).filter(e => !U[e[0]].chefe)) - valorDe(guarnicaoPlena(NOS[a], dif(c), leva(c)).filter(e => !U[e[0]].chefe)));
     if (!cand.length) return; const o = cand[0], mx = c.efeitos.find(e => e.id === 'incursaoMaior'), f = (mx ? 1 + mx.v / 100 : 1) * (1 - R.incursaoVaria + 2 * R.incursaoVaria * sorte(c)); c.efeitos = c.efeitos.filter(e => e !== mx);
     // o inimigo mede o seu maior exército: a incursão é uma parte dele, entre um mínimo e um teto dados pela maior guarnição da região
-    const base = guarnicaoPlena(NOS[o], dif(c), leva(c)).filter(e => !U[e[0]].chefe), vb = valorDe(base), nosso = Math.max(...c.exercitos.map(e => valorDe(e.esq))), total = lim(nosso * dif(c).incursaoMede, vb * dif(c).incursaoPiso, vb * R.incursaoTeto) * f * folga(c), tipos = base.slice().sort((a, b) => b[1] * U[b[0]].ouro - a[1] * U[a[0]].ouro).slice(0, 4), soma = valorDe(tipos);
+    const base = guarnicaoPlena(NOS[o], dif(c), leva(c)).filter(e => !U[e[0]].chefe), vb = valorDe(base), nosso = Math.max(...c.exercitos.map(e => valorDe(e.esq))), total = lim(nosso * dif(c).incursaoMede, vb * dif(c).incursaoPiso, vb * R.incursaoTeto) * f * folga(c) * (dif(c).incursaoRampa[c.seqInc] || 1), tipos = base.slice().sort((a, b) => b[1] * U[b[0]].ouro - a[1] * U[a[0]].ouro).slice(0, 4), soma = valorDe(tipos);
     const esq = tipos.map(([t, n]) => [t, Math.max(1, Math.round(n * total / soma))]);
     const inc = { id: ++c.seqInc, origem: o, no: o, esq, espera: 1, vista: false }; c.incursoes.push(inc); inc.espera += Math.max(0, 3 - etaIncursao(c, inc)); // ninguém chega à base sem três meses de aviso
     c.proxIncursao = Math.max(c.proxIncursao, c.dia) + dif(c).incursaoIntervalo; verIncursao(c, inc, ev); anotar(c, `Uma incursão deixa ${NOS[o].nome}.`);
@@ -653,7 +655,7 @@
   /* As doze paradas, com as variantes desta campanha */
   function montagem(c) {
     const b = c.est.baixas, n = Math.max(1, Math.ceil(b / 120)), v = { baixas: b === 1 ? '1 nome' : `${b.toLocaleString('pt-BR')} nomes`, noites: n === 1 ? 'uma noite' : `${n} noites` }, atraso = indice(dataDe(c)) > indice({ mes: 11, ano: 1460 }), falta = NOS.some((x, i) => i && !c.nos[i].jaTomado);
-    return D.EPILOGOS.montagem.map((p, i) => ({ data: atraso && / de 1460$/.test(p.data) ? String(dataDe(c).ano) : p.data, pintura: p.pintura, quem: p.quem, fala: p.fala, mapa: !!p.mapa, segundos: p.segundos, antes: !i && atraso ? D.lacunas(CAL.atraso, { ano: 1460 }) : null,
+    return D.EPILOGOS.montagem.map((p, i) => ({ data: atraso && / de 1460$/.test(p.data) ? String(dataDe(c).ano) : p.data, pintura: pinturaDe(c, p), quem: p.quem, fala: p.fala, mapa: !!p.mapa, segundos: p.segundos, antes: !i && atraso ? D.lacunas(CAL.atraso, { ano: 1460 }) : null,
       texto: p.texto || p.geral ? D.lacunas(variante(c, p, { geral: (c.fim && c.fim.geral) || geralDe(c), zero: !b }) || '', v) + (falta && p.seFaltaLugar ? ' ' + p.seFaltaLugar : '') : null, pessoas: p.pessoas ? p.pessoas.map(([id]) => pessoa(c, id)).filter(Boolean) : null }));
   }
   /* "Ler o livro inteiro": lugares, escolhas e quem não coube na montagem */

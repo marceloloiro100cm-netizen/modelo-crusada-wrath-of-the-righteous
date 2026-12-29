@@ -1407,6 +1407,7 @@ Pormenores:
 - Tilverton é `livre`: dá passagem, renda e decreto, mas mantém bandeira própria e não conta como território.
 - A página de 1522 de Halfhap (`aguarda: 'linha'`) espera a carta `linha`. Ao tomar o forte aparece `TEXTOS.casaGuardada`; logo depois da carta, a página abre com `TEXTOS.casaRevelada`.
 - Com a ponte aberta, o caminho até a base fica curto. Uma incursão não sai do acampamento enquanto faltarem menos de três meses para ela chegar a Hawkhar: o jogador tem sempre três meses de aviso.
+- O tamanho de uma incursão é medido pelo maior exército do jogador (`incursaoMede`), entre um piso e um teto da guarnição de onde ela sai, com sorteio de 40% para mais ou para menos (`incursaoVaria`). Cada incursão que nos vence encolhe as seguintes em 25% (`folgaPasso`), até 40% do tamanho (`folgaMin`), e cada uma destruída devolve um passo: quem está apanhando respira, quem está ganhando é cobrado. `incursaoRampa` diminui as primeiras no Recruta e, de leve, a primeira no Implacável.
 - `NOS[i].estado` e `NOS[i].tomado`, quando existem, trocam `TEXTOS.deInimigo` e `TEXTOS.tomado` naquele lugar.
 
 ## 11.5 O dono do céu
@@ -1484,6 +1485,24 @@ Pormenores:
 
 ## 11.10 O que foi testado
 
+### No jogo pronto (V1)
+
+`node testes/campanha.js 24 <perfil>`: 72 campanhas por dificuldade e perfil, até 160 meses, na grade de quadrados.
+
+| | Recruta | Veterano | Implacável |
+|---|---|---|---|
+| Robô médio: vitórias | 72 de 72 | 68 de 72 (94%) | 53 de 72 (74%) |
+| Robô médio: meses até vencer (mediana) | 27 | 56 | 84 |
+| Robô médio: batalhas, e derrotas por campanha | 14 e 0,0 | 20 e 2,3 | 21 e 4,1 |
+| Robô bom (só luta com vantagem clara): vitórias e meses | 100%, 37 | 93%, 81 | 39%, 114 |
+| Robô descuidado (erra um quarto das jogadas): vitórias e meses | 100%, 50 | 14%, 133 | 1%, 89 |
+
+Os números das incursões foram acertados olhando em parte estas mesmas sementes. Em 120 campanhas por dificuldade com sementes novas, o robô médio venceu 98% no Veterano (3,0 derrotas, 59 meses) e 75% no Implacável (3,8 derrotas, 82 meses). O alvo do Veterano era de 85 a 95%: ele está um pouco acima.
+
+A maioria das campanhas que o robô médio perde cai nos meses 17 e 18, quando a primeira incursão toma Hawkhar. O robô bom vence menos que o médio no Implacável e demora mais, 114 meses contra 84. O robô descuidado, do Veterano em diante, na maior parte das vezes não chega ao fim em 160 meses.
+
+### Na cópia de teste do roteiro, antes da programação
+
 Montei uma cópia do jogo, fora do repositório, a partir da cópia do corretor, e pus nela este `textos.js`, a ponte de verdade, as seis portas, a ordem das cartas, o cerco, a captura, o ataque aos comboios, o sopro com e sem `bobinas` e os três monstros. O robô médio jogou 36 campanhas em cada dificuldade.
 
 | | Recruta | Veterano | Implacável |
@@ -1500,7 +1519,7 @@ Montei uma cópia do jogo, fora do repositório, a partir da cópia do corretor,
 
 Nas 108 campanhas do robô médio saíram todas as 14 cartas garantidas: `desertor`, `poco`, `cobrador`, `familias`, `escravos`, `fortalezas`, `isca`, `nomes`, `brinde`, `linha`, `carta`, `barra`, `cerca`, `proposta`. Com o robô descuidado, no Veterano, foram 22 vitórias em 36.
 
-**Limites.** Robô não lê e não hesita. O Implacável ficou fácil para o robô médio, porque o cerco e o salto ajudam: convém subir a guarnição ou o ataque nessa dificuldade. No Recruta, quem é muito rápido lê duas cartas, luta com o dragão e lê mais duas no mesmo mês. A interface não foi testada, só as regras.
+**Limites.** Robô não lê e não hesita. Nesta cópia o Implacável ficou fácil para o robô médio, porque o cerco e o salto ajudam; no jogo pronto a guarnição, o ataque e as incursões subiram nessa dificuldade. No Recruta, quem é muito rápido lê duas cartas, luta com o dragão e lê mais duas no mesmo mês. A interface não foi testada, só as regras.
 
 ## 11.11 Notas para o programador
 

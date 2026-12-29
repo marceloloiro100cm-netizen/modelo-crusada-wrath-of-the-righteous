@@ -101,7 +101,7 @@
     "comboioCobre": "O raio pegou o comboio, e o cobre do rapaz segurou uma parte. Perdemos {n}.",
     "comboioSalvo": "O raio desceu pelos mastros de cobre. O comboio chegou com cheiro de queimado e {n} a menos.",
     "livreDica": "Cidade livre. Aceita a sua ajuda, não a sua bandeira. Rende e dá passagem, mas não vira território.",
-    "creditosExtra": "<p>Mapa das Stonelands, retratos, castelos, estandartes das casas nobres e pinturas da Rainha Olivier Phelles: arte do autor da campanha. Cormyr e os Forgotten Realms pertencem à Wizards of the Coast; este é um projeto de fã, sem fins comerciais.</p>"
+    "creditosExtra": "<p>Mapa das Stonelands, castelos, bandeiras e retratos de 1522 e pinturas da Rainha Olivier Phelles: arte do autor da campanha. A carta de 1455 e os estandartes foram feitos a partir dela. Cormyr e os Forgotten Realms pertencem à Wizards of the Coast; este é um projeto de fã, sem fins comerciais.</p>"
   },
   INTERFACE: {
     "Dia N": "{mes} de {ano}",

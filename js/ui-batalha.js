@@ -17,8 +17,9 @@
   /* ---------- Geometria: quadrados vistos de frente e um pouco de cima ----------
      Tudo passa por px(): do tabuleiro (u, v) para a tela, com a escala k da fila e o tamanho w por h da casa.
      Em tela larga, a fila de trás é um pouco menor que a da frente. Em tela em pé, o tabuleiro gira: os nossos ficam embaixo e cada casa ganha espaço. */
+  const emPe = () => raiz.clientHeight > raiz.clientWidth * 1.05;
   function medir() {
-    const w = raiz.clientWidth, a = raiz.clientHeight, dpr = Math.min(2, devicePixelRatio || 1), ret = a > w * 1.05, gira = ret, cols = gira ? H : W, lins = gira ? W : H;
+    const w = raiz.clientWidth, a = raiz.clientHeight, dpr = Math.min(2, devicePixelRatio || 1), ret = emPe(), gira = ret, cols = gira ? H : W, lins = gira ? W : H;
     cv.width = w * dpr; cv.height = a * dpr; cv.style.width = w + 'px'; cv.style.height = a + 'px';
     const q = s => { const e = raiz.querySelector(s); return e ? e.getBoundingClientRect() : { width: 0, height: 0, top: a, bottom: 0 }; }, rr = raiz.getBoundingClientRect();
     const lados = ret ? 6 : Math.max(8, q('.b-esq').width + 14), dir = ret ? 6 : Math.max(8, q('.b-dir').width + 14), ac = q('.b-acoes'), aoLado = !ret && ac.left > rr.right - dir - 20, topo = q('.b-topo').bottom - rr.top + 6, pe = ret ? a - (Math.min(q('.b-esq').top, q('.b-dir').top) - rr.top) + 6 : aoLado ? 8 : a - (ac.top - rr.top) + 6;
@@ -245,7 +246,7 @@
   }
   const capital = () => { const q = JOGO.estado && JOGO.estado.batalhas[0]; return !!q && q.tipo === 'capital'; };
   function pintarAcoes() {
-    if (b.fase === 'posicao') { acoes.replaceChildren(h('span', { class: 'b-dica' }, UI.toque ? 'Toque num esquadrão e depois na casa.' : 'Arraste os esquadrões nas duas primeiras colunas.'), botao({ id: 'comecar', icone: 'combate', texto: 'Começar', cls: 'forte grande', som: 'trompa-batalha', acao: comecar })); return; }
+    if (b.fase === 'posicao') { const onde = emPe() ? 'duas fileiras de baixo' : 'duas primeiras colunas'; acoes.replaceChildren(h('span', { class: 'b-dica' }, UI.toque ? `Toque num esquadrão e depois numa casa das ${onde}.` : `Arraste os esquadrões nas ${onde}.`), botao({ id: 'comecar', icone: 'combate', texto: 'Começar', cls: 'forte grande', som: 'trompa-batalha', acao: comecar })); return; }
     const s = b.atual !== null ? b.esq[b.atual] : null, m = auto ? 'O automático está no comando.' : !humano || tocando ? 'Espere a sua vez.' : null, md = s && !s.lado ? s : null, temCura = md && U[md.tipo].cura, usosC = md ? md.usosCura : 0;
     acoes.replaceChildren(...[botao({ id: 'esperar', icone: 'esperar', texto: 'Esperar', motivo: m || (s && s.esperou ? 'Já esperou nesta rodada.' : null), dica: 'Age no fim da rodada. Tecla W.', dicaTitulo: 'Esperar', acao: () => fazer({ t: 'esperar' }) }), botao({ id: 'defender', icone: 'defender', texto: 'Defender', cls: b.eclipse && md && b.eclipse.alvo === md.id ? 'alerta' : '', motivo: m, dica: '+3 de Defesa até o próximo turno deste esquadrão. Tecla D.', dicaTitulo: 'Defender', acao: () => fazer({ t: 'defender' }) }),
       temCura ? botao({ id: 'socorro', icone: 'cura', texto: `Socorro (${usosC})`, cls: mira === 'cura' ? 'sel' : '', motivo: m || (usosC ? B.alvosCura(b, md).length ? null : 'Ninguém ferido.' : 'Sem usos nesta batalha.'), dica: 'Escolha um aliado ferido. Tecla S.', dicaTitulo: D.TRACOS.socorro.nome, acao: () => { mira = mira === 'cura' ? null : 'cura'; poder = null; preparar(); } }) : null,
@@ -282,7 +283,7 @@
     if (vivo() && meu === vez && b.fase === 'fim' && !acabou) { acabou = true; GUIA.esconder(); aoFim(b); }
   }
   async function fazer(ac) { if (!humano || tocando || !vivo()) return; const ev = B.agir(b, ac); if (!ev) { SOM.tocar('erro-golpe', 0.4); return; } humano = false; poder = mira = null; casasPod = []; GUIA.esconder(); await tocar(ev); if (vivo()) correr(); }
-  function comecar() { if (b.fase !== 'posicao' || tocando) return; GUIA.esconder(); arrasto = pendente = null; const ev = B.iniciar(b); cabecalho(); (async () => { await tocar(ev); correr(); })(); }
+  function comecar() { if (b.fase !== 'posicao') return; if (cortar) cortar(); if (tocando) return; GUIA.esconder(); arrasto = pendente = null; const ev = B.iniciar(b); cabecalho(); (async () => { await tocar(ev); correr(); })(); }
   function alternarAuto() { auto = !auto; if (b.fase === 'posicao') { if (auto) comecar(); return; } pintarAcoes(); if (auto && humano && !tocando) { humano = false; correr(); } }
   function mudarVel() { const l = [1, 2, 4]; UI.pref.velocidade = l[(l.indexOf(UI.pref.velocidade) + 1) % 3]; JOGO.guardarPref(); pintarAcoes(); }
   function escolherPoder(p) { if (!humano || tocando) return; if (D.PODERES[p].alvo === 'nenhum') { fazer({ t: 'poder', poder: p }); return; } poder = poder === p ? null : p; mira = null; preparar(); }
@@ -312,7 +313,7 @@
       if (e.pointerType !== 'mouse' || !humano || tocando) { if (mudou) pintarInfo(); return; } const m = mirar(c, mx, my, false); if (!igual(m, mirado)) { mirado = m; mostrarPrevia(m && !m.mover ? m : null); } if (mudou) pintarInfo(); cv.style.cursor = m ? 'pointer' : 'default';
     });
     cv.addEventListener('pointerleave', () => { foco = null; if (!tocando && !(mirado && mirado.toque)) { mirado = null; casasPod = []; mostrarPrevia(null); } pintarInfo(); });
-    cv.addEventListener('pointerdown', e => { if (e.button || tocando) return; const [mx, my] = pos(e), c = b.fase === 'posicao' ? casaEm(mx, my) : alvoEm(mx, my); foco = c; pintarInfo(); if (b.fase !== 'posicao') return; const s = esqEm(c); if (pendente !== null && c && c.x < 2 && (!s || s.id !== pendente)) { por(pendente, c); pendente = null; return; } if (s && !s.lado) { arrasto = { id: s.id, x: mx, y: my }; cv.setPointerCapture(e.pointerId); } }); // colocação por toque: primeiro o esquadrão, depois a casa
+    cv.addEventListener('pointerdown', e => { if (e.button) return; if (cortar) cortar(); if (tocando || (b.fase === 'luta' && !humano)) { if (!auto && agora() - pediuVez > 2500) { pediuVez = agora(); UI.aviso('Espere a sua vez.', 'esperar'); } return; } const [mx, my] = pos(e), c = b.fase === 'posicao' ? casaEm(mx, my) : alvoEm(mx, my); foco = c; pintarInfo(); if (b.fase !== 'posicao') return; const s = esqEm(c); if (pendente !== null && c && c.x < 2 && (!s || s.id !== pendente)) { por(pendente, c); pendente = null; return; } if (s && !s.lado) { arrasto = { id: s.id, x: mx, y: my }; cv.setPointerCapture(e.pointerId); } }); // colocação por toque: primeiro o esquadrão, depois a casa
     cv.addEventListener('pointerup', e => {
       const [mx, my] = pos(e); if (b.fase === 'posicao') { if (!arrasto) return; const a = arrasto, c = casaEm(mx, my), s = b.esq[a.id]; arrasto = null; if (a.andou) { if (c && c.x < 2) por(a.id, c); else Object.assign(V[a.id], uv(s.x, s.y)); pendente = null; } else { pendente = pendente === a.id ? null : a.id; if (pendente !== null) SOM.tocar('selecionar', 0.4); } return; }
       if (e.button || !humano || tocando) return; const c = alvoEm(mx, my), tq = e.pointerType !== 'mouse', m = mirar(c, mx, my, tq); if (!m) { mirado = null; casasPod = []; mostrarPrevia(null); const s = esqEm(c); const z = b.esq[b.atual]; if (s && s.lado === 1) UI.aviso(poder ? 'Este poder não serve para esse alvo.' : U[z.tipo].tiro && !B.podeAtirar(b, z) ? `Com inimigo ao lado, ${U[z.tipo].nome} não atiram.` : 'Fora de alcance neste turno.', 'alcance'); return; }
@@ -338,7 +339,7 @@
   }
   async function abrir(bat, conf, fim) {
     await UI.precarregar(imagens(conf), null, 6000);
-    b = bat; cfg = conf; aoFim = fim; cancelAnimationFrame(rodando); vez++; auto = tocando = humano = acabou = falou = false; alc = null; alv = []; cura = []; mira = foco = mirado = poder = arrasto = pendente = null; casasPod = []; tec = null; fxs = []; nums = []; fundo = false; trem = 0; GUIA.esconder();
+    b = bat; cfg = conf; aoFim = fim; cancelAnimationFrame(rodando); vez++; auto = tocando = humano = acabou = falou = false; alc = null; alv = []; cura = []; mira = foco = mirado = poder = arrasto = pendente = cortar = null; casasPod = []; tec = null; fxs = []; nums = []; fundo = false; trem = 0; GUIA.esconder();
     V = b.esq.map(s => Object.assign({ s, n: s.n, vida: B.pvTotal(s), alfa: s.n > 0 ? 1 : 0, morto: false, vira: s.lado === 1, dx: 0, dy: 0, pisca: -1e4, anim: null, cai: 0 }, uv(s.x, s.y)));
     cv = h('canvas', { class: 'campo', 'aria-label': 'Campo de batalha' }); x = cv.getContext('2d'); fila = h('div', { class: 'b-fila' }); cabeca = h('div', { class: 'b-cab' }); painel = h('div', { class: 'b-general k-painel' }); acoes = h('div', { class: 'b-acoes' }); info = h('div', { class: 'b-info' }); prev = h('div', { class: 'b-prev k-dica', role: 'status' });
     const lista = h('ol', {}), ult = h('span', {}), reg = h('div', { class: 'b-reg k-painel' }, h('button', { type: 'button', class: 'reg-t', 'data-id': 'registro', 'aria-expanded': 'false', onclick: () => abrirReg() }, ic('livro'), ult), lista); registro = { lista, ult, el: reg };
@@ -346,8 +347,13 @@
     UI.tela('batalha', raiz, () => { vez++; cancelAnimationFrame(rodando); if (raiz === minha) raiz = null; }); cabecalho(); pintarPainel(); pintarAcoes(); medir(); ponteiros(); Object.values(EF).forEach(e => UI.imagem(`assets/icons/${e[0]}.svg`)); ['flanquear', 'anel-de-fogo'].forEach(n => UI.imagem(`assets/icons/${n}.svg`)); b.obst.forEach(obstaculo); rodando = requestAnimationFrame(laco); SOM.tema('musica-batalha'); anotar('As tropas se alinham.', 'rod');
     const chefao = V.find(v => U[v.s.tipo].gigante && v.s.n > 0); const rei = !chefao && V.find(v => U[v.s.tipo].chefe && v.s.n > 0); if (chefao) entrada(chefao); else if (rei) { setTimeout(() => { if (!vivo()) return; faixa(U[rei.s.tipo].nome, U[rei.s.tipo].papel, 'mau'); SOM.tocar('tambores-guerra', 0.9); anima(rei, ['attack']); tremer(500, 1.2); falaEntrada(); }, 500); setTimeout(() => { if (vivo()) guia(); }, 2400); } else setTimeout(() => { if (vivo()) { falaEntrada(); guia(); } }, 700);
   }
-  async function entrada(v) { // a wyrm chega voando
-    tocando = true; v.entra = true; const o = { u: v.u, v: v.v }; desloca(v, o, 6, -3.4); await UI.espera(UI.reduzido() ? 0 : 500); SOM.tocar('asas', 0.9); const g = Math.max(0.3, T()) / T(); await tween(1300 * g, q => { const k = 1 - Math.pow(1 - q, 3); desloca(v, o, 6 * (1 - k), -3.4 * (1 - k)); }); if (!vivo()) return; tremer(1100, 2.4); SOM.tocar('dragao-rugido', 1); SOM.tocar('trovao', 0.7); anima(v, ['ranged']); faixa(U[v.s.tipo].nome, U[v.s.tipo].papel, 'mau'); falaEntrada(); for (let k = 0; k < 4; k++) efeito(k % 2 ? 'raio-1' : 'raio-2', { x: px(v).x - G.S * (1.6 - k * 0.9), y: px(v).y + G.S * 0.4 }, 0.9, { ay: 0.98, t0: agora() + k * 110 }); await UI.espera(900); v.entra = false; tocando = false;
+  /* O dragão chega voando. "Começar", Enter, Auto ou um toque no campo cortam a chegada: nenhum clique fica sem resposta. */
+  let cortar = null, pediuVez = 0;
+  async function entrada(v) {
+    const meuV = V, o = { u: v.u, v: v.v }; let fora = false, falada = false; tocando = true; v.entra = true; desloca(v, o, 6, -3.4);
+    const falar1 = () => { if (!falada) { falada = true; falaEntrada(); } }, fim = () => { if (fora) return; fora = true; if (V !== meuV) return; cortar = null; Object.assign(v, o); v.entra = false; tocando = false; if (vivo()) falar1(); }; cortar = fim;
+    await UI.espera(UI.reduzido() ? 0 : 500); if (fora || !vivo()) return; SOM.tocar('asas', 0.9); const g = Math.max(0.3, T()) / T(); await tween(1300 * g, q => { if (fora) return; const k = 1 - Math.pow(1 - q, 3); desloca(v, o, 6 * (1 - k), -3.4 * (1 - k)); }); if (fora || !vivo() || V !== meuV) return;
+    tremer(1100, 2.4); SOM.tocar('dragao-rugido', 1); SOM.tocar('trovao', 0.7); anima(v, ['ranged']); faixa(U[v.s.tipo].nome, U[v.s.tipo].papel, 'mau'); falar1(); for (let k = 0; k < 4; k++) efeito(k % 2 ? 'raio-1' : 'raio-2', { x: px(v).x - G.S * (1.6 - k * 0.9), y: px(v).y + G.S * 0.4 }, 0.9, { ay: 0.98, t0: agora() + k * 110 }); await UI.espera(900); fim();
   }
   /* Teclado: setas movem o cursor, Tab passa pelos alvos, Enter confirma */
   function cursor(c) {
@@ -366,7 +372,7 @@
     if (!humano || tocando) return true; if (mirado) { tec = null; confirmar(); } else { SOM.tocar('erro-golpe', 0.4); UI.aviso('Nada a fazer nesta casa.', 'alcance'); } return true;
   }
   function abrirReg() { const v = registro.el.classList.toggle('ver'); registro.el.firstChild.setAttribute('aria-expanded', String(v)); registro.lista.scrollTop = 1e6; }
-  addEventListener('resize', () => { if (vivo()) { medir(); fundo = false; pintarFila(); mostrarPrevia(null); } });
+  addEventListener('resize', () => { if (vivo()) { if (b.fase === 'posicao') pintarAcoes(); medir(); fundo = false; pintarFila(); mostrarPrevia(null); } });
   function tecla(k, ev) {
     if (!vivo()) return false; if (teclaCampo(k, ev)) return true; const cl = id => { const e = raiz.querySelector(`[data-id="${id}"]`); if (e) e.click(); return true; };
     if (/^[1-4]$/.test(k)) return cl('poder-' + k); if (k === 'escape') { if (poder || mira) { poder = mira = null; if (humano && !tocando) preparar(); } else TELAS.ajustes(); return true; } if ((k === 'enter' || k === ' ') && b.fase === 'posicao') { comecar(); return true; } if (k === 'l') { abrirReg(); return true; }

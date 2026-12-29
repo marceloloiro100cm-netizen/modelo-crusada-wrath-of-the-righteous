@@ -4,9 +4,7 @@ import os
 from PIL import Image, ImageDraw, ImageFilter
 R = os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'portraits')
 ROSTOS = {
-    'marechal': ('general-marechal', .47, .20, .36), 'espadachim-deserto': ('general-espadachim-deserto', .30, .18, .28), 'arquimago': ('general-arquimago', .40, .37, .36),
-    'veterano': ('general-veterano', .44, .26, .34), 'capitao-deserto': ('general-capitao-deserto', .50, .15, .34), 'falcoeira': ('general-falcoeira', .80, .26, .32), 'cavaleiro': ('general-cavaleiro', .38, .15, .30),
-    'anao': ('u-anao', .44, .20, .40), 'lanceiro': ('u-lanceiro', .49, .24, .32), 'arqueiro': ('u-arqueiro', .50, .17, .34), 'rei-goblin': ('vilao-senhor-orc', .60, .40, .42),
+    'marechal': ('general-marechal', .47, .20, .36), 'espadachim-deserto': ('general-espadachim-deserto', .30, .18, .28), 'arquimago': ('general-arquimago', .40, .37, .36), 'capitao-deserto': ('general-capitao-deserto', .50, .15, .34), 'rei-goblin': ('vilao-senhor-orc', .60, .40, .42),
 }
 def fundo(n):
     f = Image.new('RGB', (n, n)); d = ImageDraw.Draw(f)

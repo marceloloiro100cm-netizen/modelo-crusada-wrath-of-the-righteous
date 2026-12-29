@@ -48,7 +48,7 @@ function jogar(o) {
     const e0 = c.exercitos[0], prox = pf.ordem && pf.ordem.find(id => !C.temPredio(c, id)), ergue = (id, s) => { if (s !== undefined && !C.motivoObra(c, id) && C.construir(c, id, s)) reg.obras.push([c.dia, id]); };
     // obras
     if (!c.obra && so) { const e = Object.keys(D.EDIFICIOS).find(k => D.EDIFICIOS[k].tropas.includes(so)); for (const id of [...(D.EDIFICIOS[e].exige || []), e, 'mercado', 'enfermaria', 'ermida']) if (!c.obra && !D.EDIFICIOS[id].inicial && !C.temPredio(c, id)) ergue(id, [0, 1, 2, 4, 6, 7, 8].find(i => !c.predios[i])); const i = c.predios.findIndex(x => x && x.id === e); if (i >= 0) C.melhorar(c, i); }
-    else if (!c.obra && !pf.ordem) { if (r() < 0.25) { const l = OBRAS.filter(id => !C.motivoObra(c, id)), v = [0, 1, 2, 4, 6, 7, 8].filter(i => !c.predios[i]); if (l.length && v.length) ergue(r.de(l), r.de(v)); } }
+    else if (!c.obra && !pf.ordem) { if (r() < 0.25) { const l = OBRAS.filter(id => !C.motivoObra(c, id)), v = [0, 1, 2, 4, 6, 7, 8].filter(i => !c.predios[i]); if (l.length && v.length) ergue(r.de(l), r.de(v)); else C.melhorar(c, r.i(0, 8)); } } // sem terreno livre, melhora o que tiver
     else if (!c.obra) { if (prox) ergue(prox, [SLOT[prox], 1, 2, 0, 7, 8, 6].find(i => !c.predios[i])); else for (const s of [4, 2, 8, 6, 1, 5, 3]) if (c.predios[s] && C.melhorar(c, s)) break; }
     // pedidos e decretos
     if (pf.bencao && c.graca >= 3 && c.moral < 30) C.bencao(c, 'moral', 0); else if (pf.bencao && c.graca >= 6 && !so) C.bencao(c, 'sentinelas', 0);

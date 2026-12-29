@@ -195,23 +195,6 @@ Names in the form (nick) are the nicknames recorded in the files; "unknown" is w
 | terrain/floresta-seca.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/forest/`: deciduous-winter.png |
 | terrain/floresta-verao.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/forest/`: mixed-summer.png |
 | terrain/fogueira.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/scenery/`: fire1.png |
-| terrain/hex-areia.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/sand/`: desert.png |
-| terrain/hex-caverna.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/cave/`: floor.png |
-| terrain/hex-colinas-secas.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/hills/`: dry.png |
-| terrain/hex-colinas.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/hills/`: regular.png |
-| terrain/hex-estrada.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/flat/`: road.png |
-| terrain/hex-folhas.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/grass/`: leaf-litter.png |
-| terrain/hex-gelo.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/frozen/`: ice.png |
-| terrain/hex-grama-seca.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/grass/`: semi-dry.png |
-| terrain/hex-grama.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/grass/`: green.png |
-| terrain/hex-lama.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/swamp/`: mud.png |
-| terrain/hex-lava.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/unwalkable/`: lava.png |
-| terrain/hex-neve.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/frozen/`: snow.png |
-| terrain/hex-palha.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/grass/`: dry.png |
-| terrain/hex-pantano.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/swamp/`: water-tile.png |
-| terrain/hex-pedra.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/cave/`: flagstones-dark.png |
-| terrain/hex-terra-escura.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/flat/`: dirt-dark.png |
-| terrain/hex-terra.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/terrain/flat/`: dirt.png |
 | terrain/monolito.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/scenery/`: monolith4.png |
 | terrain/ossos.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/items/`: bones.png |
 | terrain/palha.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/items/`: straw-bale1.png |
@@ -493,13 +476,7 @@ Cropped from the portraits above by `tools/arte/rostos.py`, over a plain purple 
 | portraits/rosto-marechal.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | crop of `portraits/general-marechal.webp`: `data/core/images/portraits/humans/`: marshal.webp |
 | portraits/rosto-espadachim-deserto.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | crop of `portraits/general-espadachim-deserto.webp`: `data/campaigns/Under_the_Burning_Suns/images/portraits/`: garak.webp |
 | portraits/rosto-arquimago.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | crop of `portraits/general-arquimago.webp`: `data/core/images/portraits/humans/`: mage-arch.webp |
-| portraits/rosto-veterano.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | crop of `portraits/general-veterano.webp`: `data/campaigns/The_South_Guard/images/portraits/`: sir-gerrick.webp |
 | portraits/rosto-capitao-deserto.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | crop of `portraits/general-capitao-deserto.webp`: `data/campaigns/Under_the_Burning_Suns/images/portraits/`: commander.webp |
-| portraits/rosto-falcoeira.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | crop of `portraits/general-falcoeira.webp`: `data/core/images/portraits/dunefolk/`: falconer.webp |
-| portraits/rosto-cavaleiro.webp | GPL-2.0-or-later | GNU GPL v2+ | Jason Lutes | crop of `portraits/general-cavaleiro.webp`: `data/core/images/portraits/humans/`: grand-knight.webp |
-| portraits/rosto-anao.webp | GPL-2.0-or-later | GNU GPL v2+ | Phil Barber(thespaceinvader) | crop of `portraits/u-anao.webp`: `data/core/images/portraits/dwarves/`: fighter.webp |
-| portraits/rosto-lanceiro.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | crop of `portraits/u-lanceiro.webp`: `data/core/images/portraits/humans/`: spearman-2.webp |
-| portraits/rosto-arqueiro.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | crop of `portraits/u-arqueiro.webp`: `data/core/images/portraits/humans/`: master-bowman.webp |
 | portraits/rosto-rei-goblin.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | crop of `portraits/vilao-senhor-orc.webp`: `data/core/images/portraits/orcs/`: sovereign.webp |
 | portraits/rosto-debor.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | `data/core/images/portraits/dunefolk/`: falconer.webp |
 | portraits/rosto-erina.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/portraits/humans/`: mage-arch+female.webp |

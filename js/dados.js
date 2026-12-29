@@ -83,10 +83,11 @@
      guarnicao: tamanho das guarnições; crescimento: por leva; fortaleza: multiplicador extra das três fortalezas; ataque: bônus de Ataque do inimigo; ouro: renda mensal da base;
      enfermaria: % de baixas que voltam após vitória; retirada: idem após derrota; incursaoMede: força das incursões, sobre o valor do seu maior exército;
      incursaoIntervalo: meses entre elas; parada: meses sem tomar um lugar até a moral cair, e quanto cai por mês */
+  /* incursaoRampa: tamanho das primeiras incursões, para Hawkhar aprender a se defender antes de precisar */
   const DIFICULDADES = {
-    recruta: { icone: 'recrutas', milicia: 1, guarnicao: 0.85, crescimento: 0.03, fortaleza: 1, ataque: 0, ouro: 130, enfermaria: 55, incursaoMede: 0.4, incursaoPiso: 0.3, incursaoIntervalo: 9, parada: { dias: 12, moral: 1 }, retirada: 55 },
-    veterano: { icone: 'medalha', milicia: 1, guarnicao: 1.25, crescimento: 0.045, fortaleza: 1, ataque: 0, ouro: 125, enfermaria: 45, incursaoMede: 1.6, incursaoPiso: 0.35, incursaoIntervalo: 8, parada: { dias: 7, moral: 2 }, retirada: 45 },
-    implacavel: { icone: 'caveira', milicia: 0.3, guarnicao: 1.3, crescimento: 0.05, fortaleza: 1, ataque: 3, ouro: 125, enfermaria: 35, incursaoMede: 1.7, incursaoPiso: 0.5, incursaoIntervalo: 9, parada: { dias: 7, moral: 2 }, retirada: 35 }
+    recruta: { icone: 'recrutas', milicia: 1, guarnicao: 0.85, crescimento: 0.03, fortaleza: 1, ataque: 0, ouro: 130, enfermaria: 55, incursaoRampa: [0.7, 0.85], incursaoMede: 0.4, incursaoPiso: 0.3, incursaoIntervalo: 9, parada: { dias: 12, moral: 1 }, retirada: 55 },
+    veterano: { icone: 'medalha', milicia: 1, guarnicao: 1.25, crescimento: 0.045, fortaleza: 1, ataque: 0, ouro: 125, enfermaria: 45, incursaoRampa: [], incursaoMede: 1.45, incursaoPiso: 0.35, incursaoIntervalo: 7, parada: { dias: 7, moral: 2 }, retirada: 45 },
+    implacavel: { icone: 'caveira', milicia: 0.3, guarnicao: 1.3, crescimento: 0.05, fortaleza: 1, ataque: 3, ouro: 125, enfermaria: 35, incursaoRampa: [0.95], incursaoMede: 1.55, incursaoPiso: 0.5, incursaoIntervalo: 9, parada: { dias: 7, moral: 2 }, retirada: 35 }
   };
 
   const RECURSOS = {
@@ -128,7 +129,7 @@
     incursaoDesgaste: 15,
     incursaoTeto: 1.8,
     incursaoVaria: 0.4,
-    folgaPasso: 0.2, // cada incursão que nos vence encolhe as seguintes; cada uma destruída devolve o tamanho
+    folgaPasso: 0.25, // cada incursão que nos vence encolhe as seguintes; cada uma destruída devolve o tamanho
     folgaMin: 0.4,
     levasCresce: 7,
     recompoe: 20,
@@ -164,7 +165,7 @@
   const DADOS = { MAPA, MUNDO, AMBIENTE, RECURSOS, UNIDADES, PODERES, GENERAIS, NIVEIS, EDIFICIOS, MELHORIA_EDIFICIO, CIDADELA_INICIAL, REGIOES, DIFICULDADES, REGRAS, PESSOAS, FALA_NA_CARTA, TEXTOS };
   for (const k in MARCHA) DADOS[k] = TROCA.includes(k) ? copia(MARCHA[k]) : junta(DADOS[k], MARCHA[k]);
   for (const k in DADOS.MUNDO.regioes) Object.assign(DADOS.MUNDO.regioes[k], GEO.mundo.regioes[k]);
-  Object.assign(DADOS.AMBIENTE, FUNDOS_FIM); // o demônio roxo não tem lugar numa história de livro-caixa
+  Object.assign(DADOS.AMBIENTE, FUNDOS_FIM);
   for (const k in FOCO_CASTELO) DADOS.CASAS[k].foco = FOCO_CASTELO[k];
 
   // lugares: posição pelo id da pintura; estradas: o desenho pode vir no sentido contrário, então o par segue o desenho

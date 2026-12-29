@@ -69,15 +69,16 @@
   }
   function arrumar(b, lado) {
     const frente = lado ? W - 2 : 1, tras = lado ? W - 1 : 0, extra = lado ? W - 3 : 2, ordem = [3, 2, 4, 1, 5, 0, 6], livre = (x, y) => !b.esq.some(s => s.x === x && s.y === y);
-    const poe = (s, cs) => { for (const c of cs) for (const y of ordem) if (livre(c, y)) { s.x = c; s.y = y; return; } };
+    let guarda = false; const poe = (s, cs) => { for (const folga of [guarda, false]) for (const c of cs) for (const y of ordem) if (livre(c, y) && !(folga && c === tras && Math.abs(y - 3) === 1)) { s.x = c; s.y = y; return; } };
     const meus = b.esq.filter(s => s.lado === lado); meus.forEach(s => { s.x = s.y = -1; });
-    const peso = s => s.n * U[s.tipo].pv, gig = meus.find(s => U[s.tipo].gigante);
+    const peso = s => s.n * U[s.tipo].pv, gig = meus.find(s => U[s.tipo].gigante), rei = !gig && meus.find(s => U[s.tipo].chefe);
+    if (rei) { rei.x = tras; rei.y = 3; guarda = true; } // o chefe fica atrás da linha, sem ninguém colado em cima nem embaixo: dá para ver quem manda
     if (gig) { // a criatura gigante toma o fundo do campo; os outros abrem espaço à frente e abaixo dela
       gig.x = tras; gig.y = 4; const resto = meus.filter(s => s !== gig).sort((a, c) => peso(c) - peso(a)), vao = l => l.map(([x, y]) => ({ x, y }));
       const perto = vao([[6, 3], [6, 4], [6, 2], [6, 5], [6, 1], [7, 6], [6, 6], [6, 0]]), longe = vao([[8, 6], [7, 5], [8, 5], [7, 6], [6, 6], [6, 0], [6, 1]]);
       resto.forEach(s => { const c = (U[s.tipo].tiro ? longe.concat(perto) : perto.concat(longe)).find(q => livre(q.x, q.y)); s.x = c.x; s.y = c.y; }); return;
     }
-    meus.filter(s => !U[s.tipo].tiro).sort((a, c) => peso(c) - peso(a)).forEach(s => poe(s, lado && tem(s, 'bote') ? [tras, frente, extra] : [frente, tras, extra]));
+    meus.filter(s => s !== rei && !U[s.tipo].tiro).sort((a, c) => peso(c) - peso(a)).forEach(s => poe(s, lado && tem(s, 'bote') ? [tras, frente, extra] : [frente, tras, extra]));
     meus.filter(s => U[s.tipo].tiro).sort((a, c) => peso(c) - peso(a)).forEach(s => poe(s, [tras, frente, extra]));
   }
   function posicionar(b, id, x, y) {

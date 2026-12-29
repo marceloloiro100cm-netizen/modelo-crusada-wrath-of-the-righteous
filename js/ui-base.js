@@ -84,7 +84,16 @@
     const corpo = h('div', { class: 'painel-corpo' }); cx.append(corpo); if (o.pe) cx.append(h('footer', { class: /^(cartao|ginkgo)$/.test(o.moldura) ? 'painel-pe k-cartao-rodape' : 'painel-pe' }, o.pe)); corpo.append(...[].concat(o.corpo || []).filter(Boolean));
     const v = h('div', { class: `veu ${o.veu || ''}` }, cx); const nasceu = performance.now(); if (!o.fixo) v.addEventListener('pointerdown', e => { if (e.target === v && performance.now() - nasceu > 400) { e.preventDefault(); fechar(); } });
     document.getElementById('avisos').replaceChildren(); document.querySelectorAll('.falador').forEach(e => e.remove()); document.getElementById('app').append(v); const p = { fechar, el: cx, corpo, veu: v, fixo: !!o.fixo, foco: () => cx.focus({ preventScroll: true }) }; pilha.push(p); prender(); calar();
-    requestAnimationFrame(() => { v.classList.add('ver'); p.foco(); }); return p;
+    requestAnimationFrame(() => { v.classList.add('ver'); p.foco(); }); avisarMais(cx, corpo); return p;
+  }
+  /* Quando o painel continua para baixo, uma seta pequena avisa */
+  function avisarMais(cx, corpo) {
+    const s = h('i', { class: 'k-mais', 'aria-hidden': 'true' }); cx.append(s); let marcado = 0;
+    const medir = () => {
+      marcado = 0; if (!cx.isConnected) return; const l = [corpo, ...corpo.querySelectorAll('div, ul, ol, section, article')].find(e => e.scrollHeight - e.clientHeight > 16 && /auto|scroll/.test(getComputedStyle(e).overflowY)), falta = l ? l.scrollHeight - l.scrollTop - l.clientHeight : 0; s.classList.toggle('ver', falta > 16); if (!l) return;
+      const a = l.getBoundingClientRect(), b = cx.getBoundingClientRect(), k = b.width / cx.offsetWidth || 1; s.style.left = (a.left - b.left) / k + l.clientWidth - 24 + 'px'; s.style.top = (a.bottom - b.top) / k + 'px';
+    }, pedir = () => { if (!marcado) marcado = requestAnimationFrame(medir); };
+    corpo.addEventListener('scroll', pedir, { capture: true, passive: true }); cx.addEventListener('click', pedir); if (window.ResizeObserver) { const o = new ResizeObserver(pedir); o.observe(corpo); [...corpo.children].forEach(f => o.observe(f)); } setTimeout(pedir, 260);
   }
   const topo = () => pilha[pilha.length - 1] || null;
   function prender() { const t = topo(), app = document.getElementById('app'); [...app.children].forEach(f => { f.inert = t ? f !== t.veu : !!f.classList.contains('veu'); }); } // só a janela de cima recebe foco e clique
