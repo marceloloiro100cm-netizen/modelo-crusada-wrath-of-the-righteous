@@ -41,7 +41,7 @@
   document.addEventListener('pointerdown', ev => {
     toque = ev.pointerType !== 'mouse'; const e = ev.target.closest && ev.target.closest('[data-dica]'); clearTimeout(tempo);
     if (!toque) return esconderDica(); if (!e) return esconderDica();
-    const passivo = !e.matches('button,a,[role=button]') || e.getAttribute('aria-disabled') === 'true';
+    const passivo = !e.matches('button:not(.k-recurso),a,[role=button]') || e.getAttribute('aria-disabled') === 'true';
     if (passivo) { if (alvoDica === e) esconderDica(); else mostrarDica(e); } else { esconderDica(); tempo = setTimeout(() => mostrarDica(e), 420); }
   }, true);
   document.addEventListener('pointerup', () => clearTimeout(tempo), true);
