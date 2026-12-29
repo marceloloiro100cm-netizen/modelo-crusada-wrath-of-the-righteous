@@ -1,5 +1,5 @@
 import torch,torch.nn as nn,torch.nn.functional as F,numpy as np,cv2,sys,time
-D='/tmp/claude-0/s/466473674924/scratchpad/mapa/dl/'
+D='trabalho-mapa/dl/'
 class RDB(nn.Module):
     def __init__(s,nf=64,gc=32):
         super().__init__()

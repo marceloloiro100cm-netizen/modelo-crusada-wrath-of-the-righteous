@@ -1,6 +1,6 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/466473674924/scratchpad/mapa/py')
+import sys; sys.path.insert(0,'trabalho-mapa/py')
 from kit import *
-W='/tmp/claude-0/s/466473674924/scratchpad/mapa/'; B=cv2.imread(W+'work/base2x.png').astype(np.float32); rng=np.random.default_rng(7)
+W='trabalho-mapa/'; B=cv2.imread(W+'work/base2x.png').astype(np.float32); rng=np.random.default_rng(7)
 class Cam:
     def __init__(s,w,h): s.c=np.zeros((h,w,3),np.float32); s.a=np.zeros((h,w),np.float32); s.w,s.h=w,h; s.ox=0
     def over(s,c,m,x=0,y=0):

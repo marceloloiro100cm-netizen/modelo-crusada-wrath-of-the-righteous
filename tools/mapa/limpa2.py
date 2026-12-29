@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/466473674924/scratchpad/mapa/py')
+import sys; sys.path.insert(0,'trabalho-mapa/py')
 import limpa,cv2,numpy as np; W=limpa.W
 O=cv2.imread(W+'stonelands-modelo.png'); L=cv2.imread(W+'work/limpo1.png'); M=cv2.imread(W+'work/mask1.png',0); B=cv2.imread(W+'work/mask2.png',0)
 out=L.copy(); n,lab,st,_=cv2.connectedComponentsWithStats(B)

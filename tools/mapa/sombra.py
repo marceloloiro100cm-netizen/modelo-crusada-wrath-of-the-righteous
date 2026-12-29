@@ -1,7 +1,7 @@
-import sys,json,os; sys.path.insert(0,'/tmp/claude-0/s/466473674924/scratchpad/mapa/py')
+import sys,json,os; sys.path.insert(0,'trabalho-mapa/py')
 import cv2,numpy as np
 from PIL import Image
-W='/tmp/claude-0/s/466473674924/scratchpad/mapa/'; OUT='/home/user/cruzada/assets/map/'
+W='trabalho-mapa/'; OUT='assets/map/'
 blur=lambda m,s:cv2.GaussianBlur(m,(0,0),s)
 def noise(h,w,sc,seed=0,oct=5):
     r=np.random.default_rng(seed); o=np.zeros((h,w),np.float32); amp=1.;t=0

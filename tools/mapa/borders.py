@@ -1,6 +1,6 @@
 # livewire dos contornos das regioes do mapa de Cormyr (coordenadas do original 1600x1194)
 import cv2,numpy as np,heapq,json
-W='/tmp/claude-0/s/466473674924/scratchpad/mapa/'
+W='trabalho-mapa/'
 im=cv2.imread(W+'cormyr-original.jpg'); S=2
 g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY); g=cv2.resize(g,None,fx=S,fy=S,interpolation=cv2.INTER_CUBIC).astype(np.float32)
 bh=cv2.morphologyEx(g,cv2.MORPH_BLACKHAT,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(15,15))); bh=cv2.GaussianBlur(bh,(0,0),1.6); cost=1/(1+np.clip(bh,0,90)/7)+0.04

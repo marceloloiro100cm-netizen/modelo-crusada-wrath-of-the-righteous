@@ -1,7 +1,7 @@
 # gera docs/mapa-stonelands.json
-import json,numpy as np,cv2,os,sys; sys.path.insert(0,'/tmp/claude-0/s/466473674924/scratchpad/mapa/py')
+import json,numpy as np,cv2,os,sys; sys.path.insert(0,'trabalho-mapa/py')
 from kit import bezier,spline
-W='/tmp/claude-0/s/466473674924/scratchpad/mapa/'; FW,FH=3072,2048; k=FW/1704.
+W='trabalho-mapa/'; FW,FH=3072,2048; k=FW/1704.
 F=lambda p:(np.array(p,float)+[84,56])*k
 pc=lambda x,y:(round((x+84)/1704*100,2),round((y+56)/1136*100,2))
 C=json.load(open(W+'work/contorno.json')); PL=json.load(open(W+'work/plano.json'))
@@ -47,4 +47,4 @@ Bd=json.load(open(W+'work/borders.json'))['reg']; MW,MH=2000,1492; kk=MW/1600.; 
 reg=[]
 for q,(no,x,y,a) in nm.items(): reg.append(dict(id=q,nome=no,x=round(x/16,2),y=round(y/11.94,2),angulo=a,cenario=q in('dragonmere','anauroch'),jogavel=q=='stonelands',d=d(simp(np.array(Bd[q])*kk,1.1))))
 J=dict(versao=2,obs='d em pixels do mapa (base.w x base.h); x,y,area,rotulos em % do mapa. sombra = overlay do mesmo tamanho.',base=dict(src='assets/map/stonelands.webp',w=FW,h=FH,sombra='assets/map/stonelands-sombra.webp'),capital=0,nos=nos,estradas=est,contorno=d(F(simp(st,.7))),chifres=[d(F(simp(co,.8))),d(F(simp(cl,.8)))],sub=sub,bloqueadas=bl,rotulos=rot,ocupado='assets/map/ocupado.webp',estandartes=dict(aliado='assets/map/estandarte-cormyr.webp',horda='assets/map/estandarte-horda.webp'),mundo=dict(src='assets/map/cormyr.webp',sombra='assets/map/cormyr-sombra.webp',w=MW,h=MH,regioes=reg))
-o='/home/user/cruzada/docs/mapa-stonelands.json'; open(o+'.tmp','w').write(json.dumps(J,ensure_ascii=False,indent=1)); os.replace(o+'.tmp',o); print('json',os.path.getsize(o))
+o='docs/mapa-stonelands.json'; open(o+'.tmp','w').write(json.dumps(J,ensure_ascii=False,indent=1)); os.replace(o+'.tmp',o); print('json',os.path.getsize(o))

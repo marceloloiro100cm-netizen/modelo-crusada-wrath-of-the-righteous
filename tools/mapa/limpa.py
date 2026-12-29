@@ -1,5 +1,5 @@
 import cv2,numpy as np,torch,json,sys
-W='/tmp/claude-0/s/466473674924/scratchpad/mapa/'
+W='trabalho-mapa/'
 from torch.jit._serialization import load as _jl
 lama=_jl(W+'dl/big-lama.pt',map_location='cpu').eval()
 def run(img,mask,box,pad=0):

@@ -1,5 +1,5 @@
 # limpa rotulos do mapa de Cormyr (so para servir de terreno vizinho) e sobe 2x
-import sys; sys.path.insert(0,'/tmp/claude-0/s/466473674924/scratchpad/mapa/py')
+import sys; sys.path.insert(0,'trabalho-mapa/py')
 import limpa; from esr2 import *
 W=limpa.W; im=cv2.imread(W+'cormyr-original.jpg'); L=im.astype(int).mean(2); H,WW=L.shape
 P=lambda q:cv2.fillPoly(np.zeros((H,WW),np.uint8),[np.int32(q)],255)>0

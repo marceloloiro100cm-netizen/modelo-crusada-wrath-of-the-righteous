@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/466473674924/scratchpad/mapa/py')
+import sys; sys.path.insert(0,'trabalho-mapa/py')
 from kit import *; import limpa
 W=limpa.W; O=cv2.imread(W+'stonelands-modelo.png').astype(np.float32); im=cv2.imread(W+'work/limpo1b.png')
 # --- LaMa extra: roxo nas margens do rio, pontos soltos

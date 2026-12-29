@@ -1,4 +1,4 @@
-import sys,json; sys.path.insert(0,'/tmp/claude-0/s/466473674924/scratchpad/mapa/py')
+import sys,json; sys.path.insert(0,'trabalho-mapa/py')
 from marcos import *
 OXY=np.array([84,56]); CW,CH=1704,1136; S=2; w,h=CW*S,CH*S      # tela estendida, 2x
 C1=json.load(open(W+'work/contorno.json')); T=lambda p:(np.array(p,float)+OXY)*S

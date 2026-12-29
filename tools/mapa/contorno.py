@@ -1,6 +1,6 @@
 # traca a linha roxa do mapa-modelo (coordenadas do original 1536x1024) + mascaras
 import cv2,numpy as np,heapq,json
-W='/tmp/claude-0/s/466473674924/scratchpad/mapa/'
+W='trabalho-mapa/'
 im=cv2.imread(W+'stonelands-modelo.png'); H,WW=im.shape[:2]
 f=im.astype(np.float32); b,g,r=f[...,0],f[...,1],f[...,2]
 pur=np.clip(np.minimum(b,r+40)-g-55,0,120)/120          # roxo: azul e vermelho altos, verde baixo

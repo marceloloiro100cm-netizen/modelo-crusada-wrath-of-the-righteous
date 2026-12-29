@@ -1,5 +1,5 @@
 import cv2,sys
-im=cv2.imread('/tmp/claude-0/s/466473674924/scratchpad/mapa/cormyr-original.jpg')
+im=cv2.imread('trabalho-mapa/cormyr-original.jpg')
 x0,y0,x1,y1,s,out=[int(v) for v in sys.argv[1:6]]+[sys.argv[6]]
 c=cv2.resize(im[y0:y1,x0:x1],None,fx=s,fy=s,interpolation=cv2.INTER_CUBIC)
 for x in range((x0+19)//20*20,x1,20):

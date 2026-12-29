@@ -1,7 +1,7 @@
 import json,cv2,numpy as np,re
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from fontTools.ttLib import TTFont
-W='/tmp/claude-0/s/466473674924/scratchpad/mapa/'; A='/home/user/cruzada/'
+W='trabalho-mapa/'; A=''
 def font(n):
     f=TTFont(A+f'assets/fonts/{n}.woff2'); f.flavor=None; f.save(W+f'work/{n}.ttf'); return W+f'work/{n}.ttf'
 CZ=font('cinzel-var'); AL=font('alegreya-italic-var')

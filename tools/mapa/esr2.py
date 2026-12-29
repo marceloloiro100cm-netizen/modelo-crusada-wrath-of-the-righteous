@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/466473674924/scratchpad/mapa/py')
+import sys; sys.path.insert(0,'trabalho-mapa/py')
 from esr import *
 class VGG(nn.Module):
     def __init__(s,nf=64,nc=32,up=4):

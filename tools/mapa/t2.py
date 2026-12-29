@@ -1,6 +1,6 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/466473674924/scratchpad/mapa/py')
+import sys; sys.path.insert(0,'trabalho-mapa/py')
 from esr2 import *
-R='/tmp/claude-0/s/466473674924/scratchpad/mapa/'
+R='trabalho-mapa/'
 im=cv2.imread(R+'stonelands-modelo.png')[150:290,1130:1330]
 dn=lambda a:cv2.resize(a,(400,280),interpolation=cv2.INTER_AREA)
 lz=cv2.resize(im,(400,280),interpolation=cv2.INTER_LANCZOS4)

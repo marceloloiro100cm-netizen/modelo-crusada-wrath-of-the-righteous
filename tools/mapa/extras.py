@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/466473674924/scratchpad/mapa/py')
+import sys; sys.path.insert(0,'trabalho-mapa/py')
 from marcos import *; from sombra import salva
 def recorta(p,pad=4):
     ys,xs=np.where(p[...,3]>6); return p[max(0,ys.min()-pad):ys.max()+pad+1,max(0,xs.min()-pad):xs.max()+pad+1]
@@ -44,7 +44,7 @@ cam_=[(544,1564),(550,1545),(556,1530),(566,1528),(574,1538),(584,1540),(588,153
 def exercito(aliado):
     C=Cam(300,300); yy,xx=np.mgrid[0:300,0:300].astype(np.float32); r=np.random.default_rng(3)
     e=np.sqrt(((xx-150)/122)**2+((yy-238)/40)**2)+(noise(300,300,30,7)-.5)*.3; g=cv2.resize(B[1500:1530,560:680],(300,300)); C.over(g*(.88 if aliado else .55),np.clip((1-e)/.22,0,1)*.92)
-    b=cv2.imread('/home/user/cruzada/assets/map/'+('estandarte-cormyr.webp' if aliado else 'estandarte-horda.webp'),-1).astype(np.float32); s=.66; m=b[...,3]/255; c=cv2.resize(b[...,:3],None,fx=s,fy=s,interpolation=cv2.INTER_AREA); m=cv2.resize(m,None,fx=s,fy=s,interpolation=cv2.INTER_AREA)
+    b=cv2.imread('assets/map/'+('estandarte-cormyr.webp' if aliado else 'estandarte-horda.webp'),-1).astype(np.float32); s=.66; m=b[...,3]/255; c=cv2.resize(b[...,:3],None,fx=s,fy=s,interpolation=cv2.INTER_AREA); m=cv2.resize(m,None,fx=s,fy=s,interpolation=cv2.INTER_AREA)
     pos=[(78,206,1),(108,200,2),(196,202,0),(224,208,1),(58,226,0),(96,226,1),(204,228,2),(240,230,0),(80,250,2),(116,254,0),(182,254,1),(218,252,2),(150,262,1)]
     def h(x,y,k):
         sp=take(B,fig[k],scale=1.55,feather=.8,flip=bool(int(x)%2)); c_,m_=sp; L=c_.mean(2,keepdims=True); m_=blur(m_*np.clip((150-cv2.GaussianBlur(L[...,0],(0,0),.8))/34,0,1),.6); m_=(m_*1.25).clip(0,1); t=(np.array([1.25,.62,1.02],np.float32) if aliado else np.array([.42,.46,.98],np.float32)); c_=(L*.75+c_*.25)*t*(1.35 if aliado else 1.15)+(np.array([46,18,34],np.float32) if aliado else np.array([12,12,34],np.float32)); C.fill((12,14,24),lines((300,300),[[(x+11,y+3),(x+13,y-66)]],2.6)); C.fill((190,206,214) if aliado else (96,110,132),shp(C,[(x+13,y-78),(x+17,y-66),(x+13,y-60),(x+9,y-66)])); C.spr((c_.clip(0,255),m_),x,y); C.fill((176,52,122) if aliado else (28,34,132),shp(C,[(x-9,y-34),(x+1,y-36),(x+2,y-24),(x-4,y-16),(x-9,y-24)])); C.fill((90,210,245) if aliado else (120,150,170),shp(C,[(x-6,y-31),(x-1,y-31),(x-2,y-25),(x-5,y-25)]))
@@ -55,5 +55,5 @@ def exercito(aliado):
 for q,a in(('exercito-aliado',True),('exercito-inimigo',False)): p=recorta(exercito(a).png()); salva(rgba(p),q+'.webp',88,92)
 t=np.zeros((430,1720,3),np.uint8); t[:]=(150,190,215); x=10
 for q in('ocupado','estandarte-cormyr','estandarte-horda','exercito-aliado','exercito-inimigo'):
-    p=cv2.imread(f'/home/user/cruzada/assets/map/{q}.webp',-1).astype(np.float32); a=p[...,3:]/255; hh,ww=p.shape[:2]; t[5:5+hh,x:x+ww]=(t[5:5+hh,x:x+ww]*(1-a)+p[...,:3]*a).astype(np.uint8); x+=ww+20
+    p=cv2.imread(f'assets/map/{q}.webp',-1).astype(np.float32); a=p[...,3:]/255; hh,ww=p.shape[:2]; t[5:5+hh,x:x+ww]=(t[5:5+hh,x:x+ww]*(1-a)+p[...,:3]*a).astype(np.uint8); x+=ww+20
 cv2.imwrite(W+'work/ex.png',t)

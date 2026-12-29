@@ -1,0 +1,1 @@
+Scripts usados uma vez para ampliar e limpar o mapa. Rodam a partir da raiz do projeto e esperam os originais e os modelos (Real-ESRGAN, LaMa) em `trabalho-mapa/`, que não acompanha o repositório. Servem de registro do processo; o jogo não depende deles.
