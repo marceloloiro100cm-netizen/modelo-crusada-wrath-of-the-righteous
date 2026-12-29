@@ -14,16 +14,15 @@
   }
   const inteiro = (b, a, z) => a + Math.floor(sorte(b) * (z - a + 1));
 
-  /* ---------- Grade hexagonal (linhas ímpares deslocadas para a direita) ---------- */
-  const K = (x, y) => y * W + x;
-  const PAR = [[1, 0], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1]], IMPAR = [[1, 0], [1, -1], [0, -1], [-1, 0], [0, 1], [1, 1]];
+  /* ---------- Grade quadrada, com diagonais ----------
+     Oito vizinhos; o passo em diagonal custa 1, como os outros. q1 e q2 são as duas casas retas ao lado de um passo em diagonal:
+     com as duas ocupadas, quem anda no chão não se espreme pela quina. */
+  const K = (x, y) => y * W + x, LADOS8 = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [1, 1], [-1, -1], [-1, 1]];
   const VIZ = [];
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) VIZ.push((y & 1 ? IMPAR : PAR).map(([a, c]) => ({ x: x + a, y: y + c })).filter(p => p.x >= 0 && p.y >= 0 && p.x < W && p.y < H));
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) VIZ.push(LADOS8.map(([a, c]) => ({ x: x + a, y: y + c, q1: a && c ? K(x + a, y) : -1, q2: a && c ? K(x, y + c) : -1 })).filter(p => p.x >= 0 && p.y >= 0 && p.x < W && p.y < H));
   const vizinhos = (x, y) => VIZ[K(x, y)];
-  function distancia(a, c) {
-    const q1 = a.x - ((a.y - (a.y & 1)) >> 1), q2 = c.x - ((c.y - (c.y & 1)) >> 1), dq = q1 - q2, dr = a.y - c.y;
-    return Math.max(Math.abs(dq), Math.abs(dr), Math.abs(dq + dr));
-  }
+  const distancia = (a, c) => Math.max(Math.abs(a.x - c.x), Math.abs(a.y - c.y));
+  const aoLado = (a, c) => Math.abs(a.x - c.x) + Math.abs(a.y - c.y) === 1; // só em linha reta, sem as quinas
 
   const TRIBO = ['ras', 'cus', 'mas', 'car']; // quem ouve os tambores do rei
   const MEL = {}; for (const g in D.GENERAIS) for (const m of D.GENERAIS[g].melhorias.flat()) for (const k in m.mods) MEL[k] = m.nome;
@@ -115,7 +114,7 @@
     for (let i = 0; i < fila.length; i++) {
       const k = fila[i], d = r[k].d; if (d >= vel) continue;
       for (const p of VIZ[k]) {
-        const q = K(p.x, p.y); if (r[q] !== undefined || (bloq[q] && !voa)) continue;
+        const q = K(p.x, p.y); if (r[q] !== undefined || (!voa && (bloq[q] || (p.q1 >= 0 && bloq[p.q1] && bloq[p.q2])))) continue;
         r[q] = { d: d + 1, ant: k }; fila.push(q);
       }
     }
@@ -239,7 +238,7 @@
   }
   function atirar(b, s, a, ev) {
     ev.push({ t: 'atirar', id: s.id, alvo: a.id });
-    const perto = tem(s, 'labareda') ? vivos(b, a.lado).filter(e => e !== a && distancia(e, a) === 1) : [], longe = distancia(s, a) > R.tiroLongo;
+    const perto = tem(s, 'labareda') ? vivos(b, a.lado).filter(e => e !== a && aoLado(e, a)) : [], longe = distancia(s, a) > R.tiroLongo;
     ferir(b, a, rolar(b, s, conta(b, s, a, { tiro: true }).mult), ev, { de: s.id, tiro: true });
     if (tem(s, 'labareda')) [a].concat(perto).forEach(e => { e.queimado = b.rodada; });
     if (a.n > 0 && tem(s, 'acido') && a.acido < 3) { a.acido++; ev.push({ t: 'efeito', id: a.id, ef: 'acido', v: a.acido }); }
@@ -382,10 +381,10 @@
     if (p.alvo === 'aliado') return vivos(b, lado).filter(s => id === 'reserva' ? pvTotal(s) < s.n0 * U[s.tipo].pv : id === 'avanco' ? s.id !== b.atual : true).map(s => s.id);
     return [];
   }
-  /* Casas atingidas por um poder de área */
+  /* Casas atingidas por um poder de área: a estrela pega 3 por 3; os fossos, três em coluna */
   function casasPoder(b, id, x, y) {
     if (id === 'estrela') return [{ x, y }].concat(vizinhos(x, y));
-    if (id === 'fosso') { const v = vizinhos(x, y).filter(p => p.y !== y).sort((a, c) => a.y - c.y || c.x - a.x), up = v.find(p => p.y < y), dn = v.find(p => p.y > y); return [{ x, y }, up, dn].filter(p => p && !ocupado(b, p.x, p.y)); }
+    if (id === 'fosso') return [y, y - 1, y + 1].filter(q => q >= 0 && q < H && !ocupado(b, x, q)).map(q => ({ x, y: q }));
     return [{ x, y }];
   }
   function alvosChuva(b, a, n) {
@@ -479,7 +478,7 @@
       const a = b.esq[t.alvo];
       if (t.tiro) {
         let nota = ganho(a, mediaDano(s, conta(b, s, a, { tiro: true }).mult));
-        if (tem(s, 'labareda')) for (const e of inim) if (e !== a && distancia(e, a) === 1) nota += ganho(e, mediaDano(s, conta(b, s, e, { tiro: true, area: true }).mult));
+        if (tem(s, 'labareda')) for (const e of inim) if (e !== a && aoLado(e, a)) nota += ganho(e, mediaDano(s, conta(b, s, e, { tiro: true, area: true }).mult));
         if (tem(s, 'acido') && a.acido < 3) nota += valor(a) * 0.03; if (tem(s, 'pavor') && a.pavor < 3 && !tem(a, 'vontade')) nota += valor(a) * 0.05;
         if (!m || nota > m.nota) m = { nota, ac: { t: 'atirar', alvo: a.id } };
       } else for (const c of t.casas) {
@@ -570,6 +569,6 @@
     return { vitoria: vit / n, perdaMin: q(0.1), perdaMax: q(0.9), perdaMed: q(0.5), rodadas: rod / n, vigor: vigor / n };
   }
 
-  const BATALHA = { sorte, inteiro, K, vizinhos, distancia, criar, arrumar, posicionar, iniciar, agir, decidir, resolver, autoTurno, simular, resumo, fila, atual: emAtual, vivos, pvTotal, valor, tem, moralDe, velDe, inicDe, defDe, ocupado, alcance, caminho, alvos, alvosCura, podeAtirar, prever, conta, valorPoder, textoPoder, motivoPoder, alvosPoder, casasPoder, alvosChuva, usosPoder };
+  const BATALHA = { sorte, inteiro, K, vizinhos, distancia, aoLado, criar, arrumar, posicionar, iniciar, agir, decidir, resolver, autoTurno, simular, resumo, fila, atual: emAtual, vivos, pvTotal, valor, tem, moralDe, velDe, inicDe, defDe, ocupado, alcance, caminho, alvos, alvosCura, podeAtirar, prever, conta, valorPoder, textoPoder, motivoPoder, alvosPoder, casasPoder, alvosChuva, usosPoder };
   if (typeof module !== 'undefined' && module.exports) module.exports = BATALHA; else raiz.BATALHA = BATALHA;
 })(typeof window !== 'undefined' ? window : globalThis);

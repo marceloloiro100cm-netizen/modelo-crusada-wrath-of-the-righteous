@@ -1,4 +1,4 @@
-# Especificação técnica: A Última Vigília
+# Especificação técnica: Guerras Cormyrianas
 
 Base de design: `docs/analise-modo-cruzada.md`, parte B. Em conflito, este arquivo prevalece.
 
@@ -8,16 +8,25 @@ Base de design: `docs/analise-modo-cruzada.md`, parte B. Em conflito, este arqui
 - localStorage sempre em try/catch; o jogo funciona sem ele. Áudio só depois de um clique, falha silenciosa.
 - Áudio, imagens e fontes por caminho relativo em `assets/`.
 
+## Campo de batalha
+- Grade 9x7 quadrada com diagonais, como no original, a pedido do autor. Distância é o maior dos dois lados; oito vizinhos; a diagonal custa 1.
+- Quem anda no chão não passa na diagonal entre duas casas ocupadas. Quem voa passa, e golpe pela quina vale.
+- Áreas: poder numa casa, 3 por 3; cauda e garras, os oito vizinhos do alvo; fogo dos magos, os quatro lados do alvo; fossos, três casas em fila.
+- Desenho em perspectiva leve: a fila de trás tem 88% da largura da fila da frente. Tudo passa por `px()` em `js/ui-batalha.js`, que devolve posição, escala e tamanho da casa. Em tela em pé o tabuleiro gira um quarto de volta: os nossos ficam embaixo, e a casa passa de 42 para mais de 50 pixels num telefone de 390.
+- Alcance: mancha clara com contorno dourado só por fora. Inimigo ao alcance: cantoneiras vermelhas. Casa de onde sai o golpe: moldura dupla e uma seta para o alvo.
+
 ## Arquivos
 ```
 index.html            esqueleto, meta, ordem dos scripts
-css/estilo.css
-js/assets-data.js     gerado
+css/kit.css, estilo.css, livro.css, batalha.css
+js/assets-data.js     gerado por tools/gerar-assets.js
+js/dados-marcha.js    textos da campanha, gerado por tools/gerar-marcha.js a partir de docs/roteiro/textos.js
+js/dados-mapa.js      geometria do mapa, gerada por tools/gerar-mapa.js
 js/dados.js           unidades, generais, edifícios, nós, cartas, dificuldades (só dados)
 js/batalha.js         motor PURO de batalha + IA (sem DOM), RNG com semente
 js/campanha.js        motor PURO da campanha (sem DOM): estado JSON serializável
 js/audio.js
-js/ui-*.js            telas: título, mapa, cidadela, exército/recrutar, carta, batalha, fim, ajuda, créditos
+js/ui-*.js            telas: título, mundo, mapa, cidadela, exército/recrutar, carta, livro (cenas e fim), batalha, guia
 js/principal.js       inicialização, navegação, salvar/carregar
 testes/               `node testes/*.js`, sem dependências
 ```

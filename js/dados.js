@@ -16,8 +16,8 @@
     cur: { lado: 0, atq: 7, def: 8, min: 4, max: 6, pv: 24, vel: 4, inic: 7, ouro: 38, cresc: 8, edificio: 'ermida', icone: 'cura', escala: 1.05, tiro: true, projetil: 'luz', cura: 12, usosCura: 2, tracos: ['tiro', 'socorro'], arte: { sprite: ['clerigo'], retrato: ['u-clerigo'] } },
     cav: { lado: 0, atq: 12, def: 9, min: 10, max: 14, pv: 42, vel: 7, inic: 10, ouro: 75, cresc: 7, edificio: 'estrebaria', icone: 'cavalaria', escala: 1.12, tracos: ['investida'], arte: { sprite: ['cavaleiro'], retrato: ['u-cavaleiro'] } },
     pir: { lado: 0, atq: 12, def: 7, min: 11, max: 14, pv: 30, vel: 4, inic: 9, ouro: 65, cresc: 7, edificio: 'torre', icone: 'magos', escala: 1.05, tiro: true, projetil: 'bola-de-fogo', tracos: ['tiro', 'labareda'], arte: { sprite: ['arquimago'], retrato: ['u-arquimago'] } },
-    sen: { lado: 0, atq: 15, def: 14, min: 22, max: 30, pv: 115, vel: 5, inic: 9, ouro: 220, cresc: 3, edificio: 'salao', icone: 'luz-sagrada', escala: 1.2, brilho: '#ffd97a', tracos: ['vontade'] },
-    ras: { lado: 1, atq: 5, def: 4, min: 2, max: 3, pv: 9, vel: 5, inic: 7, ouro: 11, icone: 'erguer-mortos', escala: 0.86, tracos: ['enxame'], arte: { sprite: ['goblin'], retrato: ['u-goblin'] } },
+    sen: { lado: 0, atq: 15, def: 14, min: 22, max: 30, pv: 115, vel: 4, inic: 9, ouro: 220, cresc: 3, edificio: 'salao', icone: 'luz-sagrada', escala: 1.2, brilho: '#ffd97a', tracos: ['vontade'] },
+    ras: { lado: 1, atq: 5, def: 4, min: 2, max: 3, pv: 9, vel: 4, inic: 7, ouro: 11, icone: 'erguer-mortos', escala: 0.86, tracos: ['enxame'], arte: { sprite: ['goblin'], retrato: ['u-goblin'] } },
     cus: { lado: 1, atq: 8, def: 4, min: 3, max: 4, pv: 12, vel: 3, inic: 6, ouro: 18, icone: 'veneno', escala: 0.98, tiro: true, projetil: 'acido', tracos: ['tiro', 'acido'], arte: { sprite: ['orc-arqueiro'], retrato: ['u-orc-arqueiro'] } },
     mas: { lado: 1, atq: 8, def: 5, min: 4, max: 6, pv: 17, vel: 6, inic: 11, ouro: 28, icone: 'velocidade', escala: 1.15, tracos: ['bote'], arte: { sprite: ['goblin-worg'], retrato: ['u-goblin-worg'] } },
     car: { lado: 1, atq: 11, def: 8, min: 8, max: 11, pv: 42, vel: 4, inic: 6, ouro: 58, icone: 'sangramento', escala: 1.06, tracos: ['frenesi'], arte: { sprite: ['orc-guerreiro'], retrato: ['u-orc-guerreiro'] } },
@@ -84,9 +84,9 @@
      enfermaria: % de baixas que voltam após vitória; retirada: idem após derrota; incursaoMede: força das incursões, sobre o valor do seu maior exército;
      incursaoIntervalo: meses entre elas; parada: meses sem tomar um lugar até a moral cair, e quanto cai por mês */
   const DIFICULDADES = {
-    recruta: { icone: 'recrutas', guarnicao: 0.85, crescimento: 0.03, fortaleza: 1, ataque: 0, ouro: 130, enfermaria: 55, incursaoMede: 0.4, incursaoPiso: 0.3, incursaoIntervalo: 9, parada: { dias: 12, moral: 1 }, retirada: 55 },
-    veterano: { icone: 'medalha', guarnicao: 1.15, crescimento: 0.04, fortaleza: 1, ataque: 0, ouro: 125, enfermaria: 45, incursaoMede: 1.3, incursaoPiso: 0.35, incursaoIntervalo: 10, parada: { dias: 7, moral: 2 }, retirada: 45 },
-    implacavel: { icone: 'caveira', guarnicao: 1.3, crescimento: 0.055, fortaleza: 1, ataque: 2, ouro: 125, enfermaria: 35, incursaoMede: 1.35, incursaoPiso: 0.5, incursaoIntervalo: 9, parada: { dias: 7, moral: 2 }, retirada: 35 }
+    recruta: { icone: 'recrutas', milicia: 1, guarnicao: 0.85, crescimento: 0.03, fortaleza: 1, ataque: 0, ouro: 130, enfermaria: 55, incursaoMede: 0.4, incursaoPiso: 0.3, incursaoIntervalo: 9, parada: { dias: 12, moral: 1 }, retirada: 55 },
+    veterano: { icone: 'medalha', milicia: 1, guarnicao: 1.25, crescimento: 0.045, fortaleza: 1, ataque: 0, ouro: 125, enfermaria: 45, incursaoMede: 1.6, incursaoPiso: 0.35, incursaoIntervalo: 8, parada: { dias: 7, moral: 2 }, retirada: 45 },
+    implacavel: { icone: 'caveira', milicia: 0.3, guarnicao: 1.3, crescimento: 0.05, fortaleza: 1, ataque: 3, ouro: 125, enfermaria: 35, incursaoMede: 1.7, incursaoPiso: 0.5, incursaoIntervalo: 9, parada: { dias: 7, moral: 2 }, retirada: 35 }
   };
 
   const RECURSOS = {
@@ -116,8 +116,8 @@
     vigorBase: 20,
     vigorNivel: 5,
     vigorDia: 5,
-    guarnicaoCapital: 50,
-    guarnicaoLeva: 12,
+    guarnicaoCapital: 42,
+    guarnicaoLeva: 6,
     moralVitoria: 5,
     moralChefe: 15,
     moralDerrota: -8,
@@ -126,8 +126,10 @@
     folegoDerrota: 5,
     paradaPiso: 20,
     incursaoDesgaste: 15,
-    incursaoTeto: 1.5,
+    incursaoTeto: 1.8,
     incursaoVaria: 0.4,
+    folgaPasso: 0.2, // cada incursão que nos vence encolhe as seguintes; cada uma destruída devolve o tamanho
+    folgaMin: 0.4,
     levasCresce: 7,
     recompoe: 20,
     eclipseDano: 220,
@@ -135,19 +137,20 @@
   };
 
   /* ---------- Arte do cenário ---------- */
-  const AMBIENTE = { ornamento: 'ui/ornamento-titulo', estandarte: ['map/estandarte-phelles', 'map/estandarte-cormyr'], estandarteInimigo: ['map/estandarte-horda', 'map/estandarte-inimigo'], estandarteLivre: ['map/estandarte-livre', 'map/estandarte-cormyr'], fumaca: ['map/ocupado'], capa: 'olivier/muralha-largo' }; const FUNDOS_FIM = { pinturaVitoria: 'olivier/conselho-largo', pinturaDerrota: 'olivier/muralha-largo' }; // as versões largas mostram o rosto ao lado do cartão
+  const AMBIENTE = { ornamento: 'ui/ornamento-titulo', estandarte: ['map/estandarte-phelles', 'map/estandarte-cormyr'], estandarteInimigo: ['map/estandarte-horda', 'map/estandarte-inimigo'], estandarteLivre: ['map/estandarte-livre', 'map/estandarte-cormyr'], fumaca: ['map/ocupado'], capa: 'olivier/muralha-largo' }; const FUNDOS_FIM = { pinturaVitoria: 'olivier/conselho-largo', pinturaDerrota: 'art/cena-campo' }; // as versões largas mostram o rosto ao lado do cartão
   const MARCOS = [null, 'mina', 'marco-black-crater', 'cidade-2', 'cidade-ruina', 'fortim-ruina', 'ruinas', 'marco-gnoll-pass', 'castelo-ruina', 'covil-de-ossos', 'marco-wyvernwatch', 'marco-portal-netherese', 'marco-startop-peak', 'fortaleza-demoniaca']; // figura de cada lugar na ficha, enquanto ele não tem casa
+  const ARTIGOS = { 1: 'os', 9: 'o', 11: 'o', 13: 'a' }; // "tomar os Picos", "tomar o Covil"; os outros nomes vão sem artigo
   const TEXTOS = { mundoAno: 'A Marcha de Ferro, 1455' }; // rótulo da tela de escolha; o resto vem do roteiro
   const MUNDO = { arte: { luz: ['map/cormyr'], sombra: ['map/cormyr-sombra'] }, largura: GEO.mundo.largura, altura: GEO.mundo.altura, regioes: { stonelands: { aberta: true } } };
   const FOCO_CASTELO = {}; // enquadramento da pintura, se a do meio não servir: { casa: '50% 40%' }
 
   /* Quem fala e que rosto aparece ao lado. Sem retrato que sirva, vale o emblema da casa ou as iniciais. */
   const PESSOAS = {
-    olivier: { nome: 'Rainha Olivier Phelles', rosto: 'olivier/rosto' }, garrick: { nome: 'Sargento Garrick', rosto: 'portraits/rosto-veterano' }, holt: { nome: 'Cabo Wenna Holt', iniciais: 'W.H.' },
-    margareth: { nome: 'Lady Margareth Rowanmantle', rosto: 'casas/rowanmantle-emblema' }, harun: { nome: 'Sheikh Harun Indesm', rosto: 'casas/indesm-emblema' }, zaynab: { nome: 'Lady Zaynab al-Qadir', rosto: 'casas/indesm-emblema' },
-    regard: { nome: 'Lorde Regard Warblade', rosto: 'portraits/rosto-anao' }, hassan: { nome: 'Emir Hassan Braelbane', rosto: 'portraits/rosto-capitao-deserto' }, erina: { nome: 'Lady Erina Huntingdown', rosto: 'portraits/rosto-falcoeira' },
-    tobin: { nome: 'Tobin Marl', rosto: 'portraits/rosto-lanceiro' }, vayle: { nome: 'Sor Orlan Vayle', rosto: 'portraits/rosto-cavaleiro' }, hild: { nome: 'Hild Marrow', iniciais: 'H.M.' }, olvir: { nome: 'Olvir Helstallion', rosto: 'casas/helstallion-emblema' }, unais: { nome: 'Unais Helstallion', rosto: 'casas/helstallion-emblema' },
-    yurislav: { nome: 'Yurislav, de Rashemen', rosto: 'portraits/rosto-arqueiro' }, debor: { nome: 'Debor Misrim', rosto: 'casas/misrim-emblema' }, mahin: { nome: 'Mahin Misrim', rosto: 'casas/misrim-emblema' }, korlys: { nome: 'Korlys Sorndrake', rosto: 'casas/sorndrake-rosto' }, srubaash: { nome: 'Rei Srubaash', rosto: 'portraits/rosto-rei-goblin' }
+    olivier: { nome: 'Rainha Olivier Phelles', rosto: 'olivier/rosto' }, garrick: { nome: 'Sargento Garrick', rosto: 'portraits/rosto-garrick' }, holt: { nome: 'Cabo Wenna Holt', rosto: 'portraits/rosto-holt' },
+    margareth: { nome: 'Lady Margareth Rowanmantle', rosto: 'portraits/rosto-margareth' }, harun: { nome: 'Sheikh Harun Indesm', rosto: 'portraits/rosto-harun' }, zaynab: { nome: 'Lady Zaynab al-Qadir', rosto: 'portraits/rosto-zaynab' },
+    regard: { nome: 'Lorde Regard Warblade', rosto: 'portraits/rosto-regard' }, hassan: { nome: 'Emir Hassan Braelbane', rosto: 'portraits/rosto-capitao-deserto' }, erina: { nome: 'Lady Erina Huntingdown', rosto: 'portraits/rosto-erina' },
+    tobin: { nome: 'Tobin Marl', rosto: 'portraits/rosto-tobin' }, vayle: { nome: 'Sor Orlan Vayle', rosto: 'portraits/rosto-vayle' }, hild: { nome: 'Hild Marrow', rosto: 'portraits/rosto-hild' }, olvir: { nome: 'Olvir Helstallion', rosto: 'casas/helstallion-emblema' }, unais: { nome: 'Unais Helstallion', rosto: 'casas/helstallion-emblema' },
+    yurislav: { nome: 'Yurislav, de Rashemen', rosto: 'portraits/rosto-yurislav' }, debor: { nome: 'Debor Misrim', rosto: 'portraits/rosto-debor' }, mahin: { nome: 'Mahin Misrim', rosto: 'casas/misrim-emblema' }, korlys: { nome: 'Korlys Sorndrake', rosto: 'casas/sorndrake-rosto' }, srubaash: { nome: 'Rei Srubaash', rosto: 'portraits/rosto-rei-goblin' }
   };
   /* Fala que aparece dentro da carta */
   const FALA_NA_CARTA = { desertor: ['tobin', 'fuga'], mesa: ['vayle', 'brinde'], fortalezas: ['hild', 'pergunta'], pastores: ['olvir', 'dedos'], asas: ['unais', 'corrente'], brinde: ['yurislav', 'arco'], linha: ['debor', 'nome'] };
@@ -161,12 +164,12 @@
   const DADOS = { MAPA, MUNDO, AMBIENTE, RECURSOS, UNIDADES, PODERES, GENERAIS, NIVEIS, EDIFICIOS, MELHORIA_EDIFICIO, CIDADELA_INICIAL, REGIOES, DIFICULDADES, REGRAS, PESSOAS, FALA_NA_CARTA, TEXTOS };
   for (const k in MARCHA) DADOS[k] = TROCA.includes(k) ? copia(MARCHA[k]) : junta(DADOS[k], MARCHA[k]);
   for (const k in DADOS.MUNDO.regioes) Object.assign(DADOS.MUNDO.regioes[k], GEO.mundo.regioes[k]);
-  Object.assign(DADOS.AMBIENTE, FUNDOS_FIM); Object.assign(DADOS.CARTAS.cobrador, { arte: 'portraits/u-goblin' }); Object.assign(DADOS.CARTAS.proposta, { arte: 'portraits/vilao-senhor-orc' }); // o demônio roxo não tem lugar numa história de livro-caixa
+  Object.assign(DADOS.AMBIENTE, FUNDOS_FIM); // o demônio roxo não tem lugar numa história de livro-caixa
   for (const k in FOCO_CASTELO) DADOS.CASAS[k].foco = FOCO_CASTELO[k];
 
   // lugares: posição pelo id da pintura; estradas: o desenho pode vir no sentido contrário, então o par segue o desenho
   const { NOS, ESTRADAS, PONTE } = DADOS, chave = (a, b) => [a, b].sort((p, q) => p - q).join('-');
-  NOS.forEach((n, i) => Object.assign(n, GEO.nos[n.geo], { marco: MARCOS[i] })); NOS.forEach(n => { if (n.casa1522) n.lar = n.casa1522; else if (n.casa) n.lar = n.casa; });
+  NOS.forEach((n, i) => Object.assign(n, GEO.nos[n.geo], { marco: MARCOS[i], artigo: ARTIGOS[i] ? ARTIGOS[i] + ' ' : '' })); NOS.forEach(n => { if (n.casa1522) n.lar = n.casa1522; else if (n.casa) n.lar = n.casa; });
   ESTRADAS.forEach(e => { const nova = e.join('-'), velha = DADOS.DESENHO_ESTRADAS[nova], d = velha ? GEO.estradas[velha] : GEO.novas[nova]; if (velha && +velha.split('-')[0] !== NOS[e[0]].geo) e.reverse(); e.push(d); });
   PONTE.estradas = PONTE.estradas.map(k => chave(...k.split('-').map(Number)));
   const naPonte = (a, b) => PONTE.estradas.includes(chave(a, b));

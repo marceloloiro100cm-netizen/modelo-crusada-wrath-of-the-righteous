@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" width="840" height="920">
+<defs>
+<linearGradient id="p" x1="0" x2="1"><stop offset="0" stop-color="#a39a8b"/><stop offset=".45" stop-color="#8d8576"/><stop offset="1" stop-color="#4b463f"/></linearGradient>
+<linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#9a7550"/><stop offset="1" stop-color="#51371f"/></linearGradient>
+<radialGradient id="f" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#0d1a22"/><stop offset=".7" stop-color="#0a0e13"/><stop offset="1" stop-color="#15171a"/></radialGradient>
+<radialGradient id="s" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1b1108" stop-opacity=".62"/><stop offset="1" stop-color="#1b1108" stop-opacity="0"/></radialGradient>
+<linearGradient id="c" x1="0" x2="1"><stop offset="0" stop-color="#7fe0e2"/><stop offset=".5" stop-color="#2fa5b2"/><stop offset="1" stop-color="#14596b"/></linearGradient>
+</defs>
+<ellipse cx="236" cy="402" rx="184" ry="36" fill="url(#s)"/>
+<g stroke="#231a14" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M92 262 C88 312 92 366 100 392 C150 420 252 420 302 392 C311 366 314 312 310 262 Z" fill="url(#p)"/>
+<g fill="none" stroke-width="2.2" opacity=".85">
+<path d="M91 300 C140 324 262 324 311 300"/><path d="M93 336 C142 361 260 361 310 336"/><path d="M96 368 C146 394 256 394 306 368"/>
+<path d="M124 279 L126 312 M166 289 L166 321 M208 291 L208 324 M250 288 L250 320 M286 279 L284 312"/>
+<path d="M108 309 L111 344 M146 321 L148 355 M188 325 L189 359 M231 325 L230 359 M270 319 L267 353 M298 309 L294 343"/>
+<path d="M128 353 L131 384 M170 361 L172 395 M212 362 L211 396 M252 359 L249 391 M284 350 L280 382"/>
+</g>
+<ellipse cx="201" cy="262" rx="110" ry="33" fill="#b5ac9c"/>
+<ellipse cx="201" cy="264" rx="80" ry="21" fill="url(#f)"/>
+<g fill="none" stroke-width="2"><path d="M92 268 L122 266 M106 246 L132 252 M146 233 L158 244 M201 229 L201 243 M255 233 L245 244 M296 246 L270 253 M310 268 L281 266 M282 285 L264 278 M232 294 L226 284 M171 294 L176 284 M121 285 L138 278"/></g>
+<path d="M112 258 L106 78 L122 76 L130 260 Z" fill="url(#m)"/><path d="M276 260 L284 76 L300 78 L294 258 Z" fill="url(#m)"/>
+<path d="M92 92 C160 82 246 82 314 90 L315 106 C246 98 160 98 92 108 Z" fill="url(#m)"/>
+<path d="M190 88 L188 104 M202 87 L201 103 M214 87 L213 103 M178 89 L176 105 M226 88 L225 104" stroke="#d8c196" stroke-width="7"/>
+<path d="M190 88 L188 104 M202 87 L201 103 M214 87 L213 103 M178 89 L176 105 M226 88 L225 104" stroke-width="1.4" transform="translate(4.2 0)"/>
+<path d="M203 104 C204 160 200 210 202 266" stroke="#2b2018" stroke-width="7.4" fill="none"/><path d="M203 104 C204 160 200 210 202 266" stroke="#dcc79c" stroke-width="4" fill="none" stroke-dasharray="7 2.4"/>
+<path d="M314 98 L334 98 L334 124" fill="none" stroke-width="6" stroke="#2b2018"/><path d="M314 98 L334 98 L334 124" fill="none" stroke-width="3" stroke="#8b6a45"/>
+</g>
+<ellipse cx="292" cy="279" rx="26" ry="7" fill="#241a12" opacity=".45"/>
+<g stroke="#0e2b33" stroke-width="3" stroke-linejoin="round"><path d="M259 236 C260 256 263 271 268 276 C275 281 287 281 293 276 C299 270 301 256 302 236 Z" fill="url(#c)"/><ellipse cx="280.500" cy="236" rx="21.500" ry="6.600" fill="#0f4754"/><path d="M302 243 C318 241 318 262 299 263" fill="none"/></g>
+<path d="M266 246 C267 256 268 264 271 271" stroke="#d8fbfa" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
+<g><path id="arco" d="M96 316 C146 340 256 340 306 316" fill="none"/><path d="M108 301 C152 318 250 318 294 301 L292 340 C250 357 152 357 110 340 Z" fill="#a49a88" stroke="#231a14" stroke-width="2.6" stroke-linejoin="round"/>
+<text font-family="Cz" font-size="37" font-weight="900" letter-spacing="6" text-anchor="middle" fill="#f3e6c8" opacity=".55" transform="translate(1.4 13.6)"><textPath href="#arco" startOffset="50%">HOLT</textPath></text>
+<text font-family="Cz" font-size="37" font-weight="900" letter-spacing="6" text-anchor="middle" fill="#1d140e" transform="translate(0 12)"><textPath href="#arco" startOffset="50%">HOLT</textPath></text></g></svg>

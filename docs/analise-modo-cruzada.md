@@ -82,7 +82,7 @@ Inimigos [F: wiki]: Dretch 96 PV/CA 17 · Babau 91/17 · Brimorak 112/17 · Vroc
 
 ## A5. Combate tático
 
-- **Grade de 9 colunas × 7 linhas**, com diagonais [P: Darkvision]. Portanto quadrada, não hexagonal (inferência a partir da coordenada tipo xadrez e do movimento diagonal).
+- **Grade de 9 colunas × 7 linhas**, com diagonais [P: Darkvision]. Portanto quadrada (inferência a partir da coordenada tipo xadrez e do movimento diagonal).
 - Interface [P]: previsão de ataque com **dano e tropas mortas**; ordem de turno **desta rodada e da próxima**; Esperar e Defesa Total; mana, barra de magias e grimório; contagem da enfermaria; combate automático, acelerar, recuar com confirmação; tela final com perdas e tropas restauradas. O combate automático mostra uma **previsão**, com opção de jogar manualmente.
 - **Dano** [F: guias Steam]: `N × dano base × (21 + Ataque − CA) × 0,05`. Cada ponto vale 5%. A fórmula vira multiplicador 1,0 quando Ataque − CA = −1.
 - **Iniciativa**: da maior para a menor; quem espera age no fim, em ordem inversa [F].
@@ -230,7 +230,7 @@ Pares de resposta para ensinar: Lanceiros contra Mastins e Asas-Rotas; Piromante
 
 ## B7. Regras de combate
 
-- Grade **9×7 hexagonal** (o original é quadrado; hexágono remove a ambiguidade das diagonais). 3 a 5 obstáculos nas colunas centrais. Jogador à esquerda: corpo a corpo na 2ª coluna, tiro na 1ª. Permitir reposicionar antes de começar.
+- **Grade 9x7 quadrada com diagonais, como no original, a pedido do autor.** Oito vizinhos, e o passo em diagonal custa 1, para andar, bater e ficar encostado. Quem anda no chão não passa na diagonal entre duas casas ocupadas; quem voa, passa. Formas de área: poder numa casa pega 3 por 3; cauda e garras, os oito vizinhos; fogo dos magos, só os quatro lados; fossos, três casas em fila. 3 a 5 obstáculos nas colunas centrais. Jogador à esquerda: corpo a corpo na 2ª coluna, tiro na 1ª. Permitir reposicionar antes de começar.
 - `dano = N × sorteio(mín, máx) × limitar(1 + 0,05 × (Atq − Def); 0,3; 2,5) × modificadores`, mínimo 1. Dano excedente passa à próxima unidade da pilha.
 - **Retaliação**: 1 por rodada, com as tropas que sobraram. Atirador revida com metade.
 - **Moral de combate** de −3 a +3: por ponto, 8% de chance de ação extra ou de perder a ação. Máximo de uma ação extra por rodada. Mostrar a porcentagem.
@@ -356,7 +356,7 @@ Posições em % (x, y a partir do topo). Guarnição no dia 0, dificuldade Veter
 
 ## B13. Balanceamento: o que foi testado
 
-Escrevi um simulador da grade hexagonal com as unidades e traços acima e a **mesma IA simples** nos dois lados, e uma campanha automática que recruta, constrói e só ataca com 80% de vitória prevista.
+Na primeira fase, escrevi um simulador com as unidades e traços acima e a **mesma IA simples** nos dois lados, e uma campanha automática que recruta, constrói e só ataca com 80% de vitória prevista.
 
 - **Campanha (12 execuções por dificuldade)**: conclusões 12/12, 12/12 e 11/12 (limite de 90 dias). Batalhas de 1 a 8 rodadas nos registros exibidos, a maioria entre 2 e 6.
 - **Curva no Veterano, uma execução** (valor do jogador × inimigo): nó 1, 1262×328 (já com a primeira leva de recrutas; o exército inicial puro vale 910); nó 4, 1570×1289; nó 8, 2996×2792; nó 9, 2652×3784; nó 12, 4092×6254; final, 6360×7706. Perda líquida por batalha, já descontada a enfermaria, em % do valor do exército: 0 a 27% até o nó 8 e 33 a 52% do nó 9 em diante.

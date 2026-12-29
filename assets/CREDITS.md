@@ -18,6 +18,7 @@ Suggested in-game credit: *Art, sound and music adapted from The Battle for Wesn
 - Map markers, props, castles: cropped, enlarged 2x with xBRZ; forts and castles assembled from Wesnoth castle, village and scenery pieces.
 - `terrain/batalha-*.webp`: composed from Wesnoth terrain tiles and scenery, colour-graded, enlarged.
 - `map/mapa-pergaminho.webp`: place names, town marks and roads erased from the "Descent into Darkness" campaign map.
+- `art/cena-*.webp`: scenes for the campaign, recomposed from the listed sources (crop, colour grading, weather, lightning, added drawings such as the well, the copper masts, the rope and the handwritten list). Scripts: `tools/arte/cenas.py` and `tools/arte/camadas.js`.
 - Portraits and art: cropped and resized. Effects: frames joined into strips.
 - Audio: volume adjusted, converted to MP3. Icons: black background removed, colour set to currentColor. Fonts: subset to Latin and converted to WOFF2 (Cinzel Decorative converted only, not subset, because of its reserved font name).
 
@@ -262,6 +263,36 @@ Names in the form (nick) are the nicknames recorded in the files; "unknown" is w
 | art/retirada.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_story_03-A_Harrowing_Escape.webp |
 | art/titulo-estandartes.webp | GPL-2.0-or-later | GNU GPL v2+ | (Stefan) | `data/campaigns/Two_Brothers/images/story/`: Two_Brothers_M2P1.webp |
 | art/vilao-horda.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_intro_03.webp |
+| art/cena-caderno.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (mathbrush) | `data/core/images/story/`: drake.webp |
+| art/cena-campo.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/story/`: landscape-battlefield.webp |
+| art/cena-cisterna.webp | GPL-2.0-or-later | GNU GPL v2+ | (blarumyrran) | `data/campaigns/Descent_Into_Darkness/images/story/`: end.webp |
+| art/cena-cobrador.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty); bera(Bora Orcal) | `data/core/images/story/`: landscape-plain.webp + `data/core/images/portraits/goblins/`: rouser.webp |
+| art/cena-colheita.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_intro_01.webp |
+| art/cena-comboio.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_intro_02.webp |
+| art/cena-copo.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (mathbrush) | `data/core/images/story/`: drake.webp |
+| art/cena-copo-chuva.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (mathbrush) | `data/core/images/story/`: drake.webp |
+| art/cena-copo-raspada.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (mathbrush) | `data/core/images/story/`: drake.webp |
+| art/cena-corda.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/story/`: landscape-plain.webp |
+| art/cena-dragao.webp | GPL-3.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/story/`: landscape-plain.webp + `assets/portraits/vilao-dragao-azul.webp` (see its row) |
+| art/cena-fortaleza.webp | GPL-2.0-or-later | GNU GPL v2+ | (blarumyrran) | `data/campaigns/Liberty/images/story/`: Halstead.webp |
+| art/cena-grifo.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob); Kathrin Polikeit(Kitty) | `data/core/images/story/`: landscape-mountains-04.webp + `data/core/images/portraits/monsters/`: gryphon.webp |
+| art/cena-interior.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_story_06-Temple_in_the_Deep.webp |
+| art/cena-lanterna.webp | GPL-2.0-or-later | GNU GPL v2+ | (blarumyrran) | `data/campaigns/Descent_Into_Darkness/images/story/`: travel.webp |
+| art/cena-linha.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (mathbrush) | `data/core/images/story/`: drake.webp |
+| art/cena-mastros.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/story/`: landscape-plain.webp |
+| art/cena-noite.webp | CC0-1.0 | CC0 | (Simon Berger);(dalas) | `data/campaigns/The_South_Guard/images/story/`: winter4.webp |
+| art/cena-ovos.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | `data/campaigns/Sceptre_of_Fire/images/story/`: cave-rails-glow.webp |
+| art/cena-pasto.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | `data/core/images/story/`: landscape-mountains-04.webp |
+| art/cena-persuasao.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_intro_07.webp |
+| art/cena-piada.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty); bera(Bora Orcal) | `data/core/images/story/`: landscape-plain.webp + `data/core/images/portraits/goblins/`: rouser-2.webp |
+| art/cena-picos.webp | CC0-1.0 | CC0 | Krivec Ales;(dalas) | `data/campaigns/The_Deceivers_Gambit/images/story/`: mountains-wp.png |
+| art/cena-poco.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/story/`: landscape-plain.webp |
+| art/cena-portao.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_story_02-The_Fall.jpg |
+| art/cena-rei.webp | GPL-3.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | `data/core/images/story/`: landscape-mountains-05.webp + `assets/portraits/vilao-senhor-orc.webp` (see its row) |
+| art/cena-ruina.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_story_04b-The_Midlands.webp |
+| art/cena-sapador.webp | GPL-2.0-or-later | GNU GPL v2+ | (Stefan) | `data/campaigns/Two_Brothers/images/story/`: Two_Brothers_M4P1_the_end.webp |
+| art/cena-tunel.webp | GPL-3.0-or-later | CC BY-SA 4.0 | (doofus-01) | `data/campaigns/Sceptre_of_Fire/images/story/`: cave-rails-beam.webp + `assets/units/goblin.webp` (see its row) |
+| art/cena-vayle.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_intro_09.webp |
 
 ### audio/
 
@@ -453,6 +484,43 @@ Same source and commit as above (The Battle for Wesnoth). Changes made (2026-12-
 
 - `units/dragao-azul.webp`, `portraits/u-dragao-azul.webp`, `portraits/vilao-dragao-azul.webp`: recoloração do dragão vermelho feita neste projeto (mesma licença do original).
 
+### portraits/, faces cut out for the round medals
+
+Cropped from the portraits above by `tools/arte/rostos.py`, over a plain purple gradient made in this project. Same licence as each original.
+
+| File | Licence for this file | Source licences | Authors | Source |
+|---|---|---|---|---|
+| portraits/rosto-marechal.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | crop of `portraits/general-marechal.webp`: `data/core/images/portraits/humans/`: marshal.webp |
+| portraits/rosto-espadachim-deserto.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | crop of `portraits/general-espadachim-deserto.webp`: `data/campaigns/Under_the_Burning_Suns/images/portraits/`: garak.webp |
+| portraits/rosto-arquimago.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | crop of `portraits/general-arquimago.webp`: `data/core/images/portraits/humans/`: mage-arch.webp |
+| portraits/rosto-veterano.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | crop of `portraits/general-veterano.webp`: `data/campaigns/The_South_Guard/images/portraits/`: sir-gerrick.webp |
+| portraits/rosto-capitao-deserto.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | crop of `portraits/general-capitao-deserto.webp`: `data/campaigns/Under_the_Burning_Suns/images/portraits/`: commander.webp |
+| portraits/rosto-falcoeira.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | crop of `portraits/general-falcoeira.webp`: `data/core/images/portraits/dunefolk/`: falconer.webp |
+| portraits/rosto-cavaleiro.webp | GPL-2.0-or-later | GNU GPL v2+ | Jason Lutes | crop of `portraits/general-cavaleiro.webp`: `data/core/images/portraits/humans/`: grand-knight.webp |
+| portraits/rosto-anao.webp | GPL-2.0-or-later | GNU GPL v2+ | Phil Barber(thespaceinvader) | crop of `portraits/u-anao.webp`: `data/core/images/portraits/dwarves/`: fighter.webp |
+| portraits/rosto-lanceiro.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | crop of `portraits/u-lanceiro.webp`: `data/core/images/portraits/humans/`: spearman-2.webp |
+| portraits/rosto-arqueiro.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | crop of `portraits/u-arqueiro.webp`: `data/core/images/portraits/humans/`: master-bowman.webp |
+| portraits/rosto-rei-goblin.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | crop of `portraits/vilao-senhor-orc.webp`: `data/core/images/portraits/orcs/`: sovereign.webp |
+| portraits/rosto-debor.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | `data/core/images/portraits/dunefolk/`: falconer.webp |
+| portraits/rosto-erina.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/portraits/humans/`: mage-arch+female.webp |
+| portraits/rosto-garrick.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/portraits/humans/`: thug.webp |
+| portraits/rosto-harun.webp | GPL-2.0-or-later | GNU GPL v2+ | Marcus Rosén(sleepwalker) | `data/core/images/portraits/dunefolk/`: herbalist.webp |
+| portraits/rosto-hild.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/portraits/humans/`: mage+female.webp |
+| portraits/rosto-holt.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/portraits/humans/`: footpad+female.webp |
+| portraits/rosto-margareth.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/portraits/humans/`: mage-silver+female.webp |
+| portraits/rosto-regard.webp | GPL-2.0-or-later | GNU GPL v2+ | Phil Barber(thespaceinvader) | `data/core/images/portraits/dwarves/`: lord.webp |
+| portraits/rosto-tobin.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/portraits/humans/`: footpad.webp |
+| portraits/rosto-yurislav.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/portraits/humans/`: ranger.webp |
+| portraits/rosto-zaynab.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/portraits/humans/`: mage-red+female.webp |
+| portraits/rosto-vayle.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_intro_09.webp |
+
 ## Arte do dono do projeto (Cormyr)
 - `olivier/*` e `casas/phelles-emblema.webp`: pinturas da Rainha Olivier Phelles, fornecidas pelo dono do projeto; direitos reservados.
+- `art/cena-poco-holt.webp`: castelo dos Braelbane, pintura do dono do projeto, com um poço desenhado para o jogo; direitos reservados.
+- `art/cena-vespera.webp`: a mesma pintura do castelo dos Braelbane, escurecida para a noite; direitos reservados.
 - `casas/*` (retratos, castelos, bandeiras) e os mapas-base de `map/stonelands*.webp` e `map/cormyr*.webp`: arte da campanha de Cormyr, fornecida pelo dono do projeto. **Não** está sob a licença do Battle for Wesnoth; todos os direitos ficam com quem a forneceu.
+- Derivados dessa mesma arte, feitos neste projeto por `tools/arte/mapa-1455.py`, com os mesmos direitos reservados a quem forneceu os originais:
+  - `map/stonelands-1455.webp`: o mapa das Stonelands como desenho a tinta, com a ponte de Hawkhar partida e o dragão em azul.
+  - `map/covil-vidro.webp`: o covil sem o dragão, com a areia virada em vidro.
+  - `map/estandarte-phelles.webp`: o estandarte de Cormyr com o emblema da casa Phelles.
+  - `map/estandarte-livre.webp`: o mesmo pano em cor crua, com uma torre desenhada por script, para Tilverton.

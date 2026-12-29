@@ -29,7 +29,7 @@ Pesquisa de 29/12/2026 (UTC). Compara estrutura, fluxo, disposição de tela e s
 
 | Elemento | No original | No nosso | Parecido? | Ação sugerida |
 |---|---|---|---|---|
-| Grade | 9x7 com diagonais, obstáculos [D] | 9x7 hexagonal, obstáculos | parcial | Manter: o hexágono evita a dúvida das diagonais |
+| Grade | 9x7 com diagonais, obstáculos [D] | 9x7 quadrada com diagonais, obstáculos | sim | Feito: grade 9x7 quadrada com diagonais, como no original, a pedido do autor |
 | Pilha | Uma figura por esquadrão, com a contagem [D][A] | Figura, placa com número e barra de vida | sim | Melhorar a leitura de pilhas coladas (item 2) |
 | Vida da criatura da frente | Informada por casa [D] | No painel de informação ("10/11") | sim | Nenhuma |
 | Ordem de turno | Rodada atual e a próxima [D] | Fila no topo, rodada atual e a próxima | sim | Nenhuma; posição na tela do original não verificada |

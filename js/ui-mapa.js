@@ -131,9 +131,9 @@
       const cm = C.comandante(c, i); if (cm) itens.push(UI.dica(h('p', { class: 'comando' }, UI.retrato(cm.tipo, 'redondo'), h('span', {}, h('b', {}, cm.nome), h('small', {}, `${cm.passiva}: ${cm.texto}`))), dicaHTML(cm.nome, `Comanda a guarnição. ${cm.texto}`, null, 'O efeito acaba se o comandante cair.')));
       const fu = C.furia(i), fa = fu + C.dif(c).ataque; if (fa && v) itens.push(UI.dica(h('p', { class: 'furia' }, ic('demonio'), `${D.txt('furia')}: +${fa} de Ataque${fu ? `, +${fu} de Defesa` : ''}`), dicaHTML(D.txt('furia'), D.txt('furiaDica'), [['Dificuldade ' + C.dif(c).nome, `+${C.dif(c).ataque} de Ataque`]].concat(fu ? [['Região', `+${fu} de Ataque e Defesa`]] : []))));
       const sq = s.jaTomado ? [] : Object.entries(n.saque), rd = Object.entries(n.renda);
-      if (sq.length || rd.length) itens.push(h('ul', { class: 'ganhos' }, sq.length ? h('li', {}, h('small', {}, 'Saque'), sq.map(([k, x]) => h('span', {}, ic(ICO[k]), num(x)))) : null, rd.length ? h('li', {}, h('small', {}, 'Renda'), rd.map(([k, x]) => h('span', {}, ic(ICO[k]), `+${x}${k === 'graca' ? ' a cada 3 meses' : '/mês'}`))) : null, n.recruta ? h('li', {}, h('small', {}, 'Além disso'), 'recrutas se juntam aqui na hora') : null, n.chefe && n.chefe < 3 ? h('li', {}, h('small', {}, 'Além disso'), n.chefe === 1 ? 'conselho e segundo exército' : 'conselho') : null));
+      if (sq.length || rd.length) itens.push(h('ul', { class: 'ganhos' }, sq.length ? h('li', {}, h('small', {}, 'Saque'), sq.map(([k, x]) => h('span', {}, ic(ICO[k]), `${num(x)} de ${NOMES[k]}`))) : null, rd.length ? h('li', {}, h('small', {}, 'Renda'), rd.map(([k, x]) => h('span', {}, ic(ICO[k]), `+${x} de ${NOMES[k]} ${k === 'graca' ? 'a cada 3 meses' : 'por mês'}`))) : null, n.recruta ? h('li', {}, h('small', {}, 'Além disso'), 'recrutas se juntam aqui na hora') : null, n.chefe && n.chefe < 3 ? h('li', {}, h('small', {}, 'Além disso'), n.chefe === 1 ? 'conselho e segundo exército' : 'conselho') : null));
     } else {
-      const rd = Object.entries(n.renda || {}); if (rd.length) itens.push(h('ul', { class: 'ganhos' }, h('li', {}, h('small', {}, 'Rende'), rd.map(([k, x]) => h('span', {}, ic(ICO[k]), `+${x}${k === 'graca' ? ' a cada 3 meses' : '/mês'}`)))));
+      const rd = Object.entries(n.renda || {}); if (rd.length) itens.push(h('ul', { class: 'ganhos' }, h('li', {}, h('small', {}, 'Rende'), rd.map(([k, x]) => h('span', {}, ic(ICO[k]), `+${x} de ${NOMES[k]} ${k === 'graca' ? 'a cada 3 meses' : 'por mês'}`)))));
       if (i === 0) { const df = C.defensoresCapital(c); itens.push(h('p', { class: 'k-sub' }, 'Guarnição de Hawkhar'), h('div', { class: 'guarn' }, df.map(e => UI.dica(h('span', { class: 'tropa-n' }, UI.contado(e[0], e[1]), h('small', {}, e[2].origem === 'milicia' ? 'Milícia' : D.UNIDADES[e[0]].nome)), () => UI.fichaUnidade(e[0]))))); }
     }
     inc.forEach(x => itens.push(h('div', { class: 'guarn inc' }, h('p', { class: 'k-sub' }, `Incursão rumo a Hawkhar: ${C.meses(C.etaIncursao(c, x))}`), x.esq.map(e => UI.dica(h('span', { class: 'tropa-n' }, UI.contado(e[0], e[1]), h('small', {}, D.UNIDADES[e[0]].nome)), () => UI.fichaUnidade(e[0]))))));
@@ -213,7 +213,7 @@
     }; requestAnimationFrame(passo); });
   }
   function tocarNo(i) { SOM.tocar('selecionar', 0.5); if (i === 0 && sel === 0) return TELAS.cidadela(); selecionar(i); GUIA.evento('no', i); }
-  function selecionar(i) { sel = i; raiz.classList.toggle('tem-sel', i !== null); pintarNo(); pintarNos(); if (i !== null) requestAnimationFrame(() => { if (sel !== i || !raiz.isConnected) return; const f = livre(), c = mira || cam, x = c.x + P(i).x * c.z; if (innerWidth < 900 || x > f.r - 90 || x < f.l + 50) centrar(i); }); }
+  function selecionar(i) { sel = i; raiz.classList.toggle('tem-sel', i !== null); pintarNo(); pintarNos(); medirRotulos(); if (i !== null) requestAnimationFrame(() => { if (sel !== i || !raiz.isConnected) return; const f = livre(), c = mira || cam, x = c.x + P(i).x * c.z; if (innerWidth < 900 || x > f.r - 90 || x < f.l + 50) centrar(i); }); }
 
   /* ---------- Câmera: arrastar, roda, pinça ---------- */
   function livre() { // parte da janela que o HUD deixa à mostra
@@ -222,7 +222,13 @@
   }
   function limites() { const f = livre(), w = f.r - f.l, a = f.b - f.t, toda = Math.min(w / MW, a / MH), cheia = Math.max(janela.clientWidth / MW, (janela.clientHeight - f.t) / MH); return { f, w, a, toda, cheia, max: Math.max(1.5, cheia * 1.9) }; }
   function prender(c, L) { const { f, w, a } = L || limites(), mw = MW * c.z, mh = MH * c.z; c.x = mw <= w ? f.l + (w - mw) / 2 : Math.min(f.l, Math.max(f.r - mw, c.x)); c.y = mh <= a ? f.t + (a - mh) / 2 : Math.min(f.t, Math.max(f.b - mh, c.y)); return c; }
-  function aplicar() { palco.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; palco.style.setProperty('--inv', Math.min(2.4, Math.pow(1 / cam.z, 0.86)).toFixed(3)); }
+  function aplicar() { const inv = Math.min(2.4, Math.pow(1 / cam.z, 0.86)); palco.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; palco.style.setProperty('--inv', inv.toFixed(3)); ajeitarRotulos(inv * cam.z); }
+  /* Rótulo que ficaria cortado por um painel escorrega para a parte livre da tela, com a bandeira junto */
+  let bordas = null, largs = [], deslocs = [];
+  function medirRotulos() { largs = nosEl.map(e => e.querySelector('.placa').offsetWidth); const f = livre(); bordas = f.l > 0 ? { l: f.l + 6, r: f.r - 6 } : null; deslocs = []; aplicar(); }
+  function ajeitarRotulos(esc) {
+    nosEl.forEach((e, i) => { const x = cam.x + P(i).x * cam.z, m = (largs[i] || 0) * esc / 2; let d = 0; if (bordas && m) { const e1 = bordas.l - x + m, d1 = x + m - bordas.r; if (e1 > 0 && e1 < m * 1.35) d = e1; else if (d1 > 0 && d1 < m * 1.35) d = -d1; } if (deslocs[i] === d) return; deslocs[i] = d; e.querySelector('.marca-n').style.translate = d ? `${(d / cam.z).toFixed(1)}px` : ''; });
+  }
   function zoom(z, px, py, seco) { const L = limites(); z = Math.min(L.max, Math.max(L.toda, z)); const o = mira || cam, c = prender({ z, x: px - (px - o.x) * z / o.z, y: py - (py - o.y) * z / o.z }, L); if (seco) { mira = null; Object.assign(cam, c); aplicar(); } else mira = c; }
   /* Leva o lugar para a parte livre da tela. Depois, enquanto couber: objetivo, vizinhos inimigos e a carta cobrindo a janela toda */
   function centrar(i, seco, z) {
@@ -257,7 +263,7 @@
     const jan = criarPalco(); raiz = h('section', { class: 'mapa' }, jan, h('div', { class: 'vinheta' }), ...criarHud(), h('div', { class: 'zoom' }, botao({ texto: '+', cls: 'redondo mini-t', rotulo: 'Aproximar', dica: 'Também pela roda do mouse ou com dois dedos.', acao: () => passoZoom(1.35) }), botao({ texto: '−', cls: 'redondo mini-t', rotulo: 'Afastar', acao: () => passoZoom(1 / 1.35) }), botao({ icone: 'bussola', cls: 'redondo mini-t', rotulo: 'Ir ao exército', dica: 'Centra o mapa no exército selecionado.', acao: () => centrar(est().exercitos[exSel].no) })));
     let soltar = () => {}; UI.tela('mapa', raiz, () => { cancelAnimationFrame(quadroId); soltar(); SOM.ambiente(null); }); atualizar(); medir(true); soltar = gestos(); if (C.objetivo(est()).no !== undefined && innerWidth > 1000 && est().dia > 1) selecionar(C.objetivo(est()).no); quadroId = requestAnimationFrame(laco); SOM.tema('musica-deserto'); SOM.ambiente('vento-deserto', 0.35);
   }
-  function atualizar() { if (!raiz || !raiz.isConnected) return; pintarNos(); pintarFichas(); pintarHud(); }
+  function atualizar() { if (!raiz || !raiz.isConnected) return; pintarNos(); pintarFichas(); pintarHud(); medirRotulos(); }
   function travar(v) { ocupado = v; if (raiz && raiz.isConnected) { pintarHud(); raiz.classList.toggle('ocupado', v); } }
   function flutuar(no, texto, cls, desce) { const n = P(no), e = h('div', { class: `flutua ${cls || ''}`, style: { left: n.x + 'px', top: n.y - D.NOS[no].area[1] / 100 * MH * 0.6 + 'px', '--desce': (desce || 0) + 'px' } }, texto); palco.append(e); setTimeout(() => e.remove(), 1900); }
   /* Mostra os acontecimentos de um dia */

@@ -29,7 +29,8 @@
   TELAS.folhear = folhear;
 
   /* ---------- Abertura ---------- */
-  TELAS.prologo = ao => { SOM.tema('musica-mapa'); folhear(D.ABERTURA.map(t => Object.assign({ data: C.nomeData({ mes: D.CALENDARIO.inicio.mes, ano: t.ano }) }, t)), { rotulo: 'Prólogo', cls: 'prologo', botao: 'Escolher o general', ao }); };
+  TELAS.prologo = ao => { SOM.tema('musica-mapa'); const mes = C.nomeData({ mes: D.CALENDARIO.inicio.mes, ano: D.ABERTURA[0].ano }), so = mes.split(' ')[0]; // "Hawkhar, mês de Ches" e a data viram uma linha só; "A ordem" é título
+    folhear(D.ABERTURA.map(t => { const x = Object.assign({ data: mes }, t); if (t.fala || !t.quem) return x; delete x.quem; if (t.quem.endsWith(so)) x.data = t.quem.replace(/mês de \S+$/, mes); else x.titulo = t.quem; return x; }), { rotulo: 'Prólogo', cls: 'prologo', botao: 'Escolher o general', ao }); };
   /* Depois da escolha: a fala do general e a revista da coluna */
   TELAS.abertura = ao => {
     const c = JOGO.estado, id = C.geralDe(c), g = D.GENERAIS[id], data = C.nomeData(C.dataDe(c));
@@ -51,12 +52,12 @@
   /* Sessenta anos depois: o castelo pintado, a bandeira e o senhor de hoje */
   TELAS.pagina = () => {
     const c = JOGO.estado, it = c.fila[0], n = D.NOS[it.no], id = n.casa1522, k = D.CASAS[id], l = D.EPILOGOS.lugares[it.no]; SOM.tocar('fanfarra', 0.5);
-    const ganhos = Object.entries(n.renda || {}).map(([r, v]) => UI.custo(D.RECURSOS[r].icone, `+${v} ${r === 'graca' ? 'a cada 3 meses' : 'por mês'}`, 'ganho')).concat(n.recruta ? [UI.custo('recrutas', 'Recrutas na hora', 'ganho')] : [], Object.keys(D.EDIFICIOS).filter(e => D.EDIFICIOS[e].exigeNo === it.no).map(e => UI.custo(D.EDIFICIOS[e].icone, D.EDIFICIOS[e].nome, 'ganho')));
+    const ganhos = Object.entries(n.renda || {}).map(([r, v]) => UI.custo(D.RECURSOS[r].icone, `+${v} de ${D.RECURSOS[r].nome} ${r === 'graca' ? 'a cada 3 meses' : 'por mês'}`, 'ganho')).concat(n.recruta ? [UI.custo('recrutas', 'Recrutas na hora', 'ganho')] : [], Object.keys(D.EDIFICIOS).filter(e => D.EDIFICIOS[e].exigeNo === it.no).map(e => UI.custo(D.EDIFICIOS[e].icone, D.EDIFICIOS[e].nome, 'ganho')));
     folhear([{ data: D.txt('casaLibertada', { sede: k.sede }), titulo: l.nome, pintura: `casas/${id}-castelo`, estandarte: UI.casa(id, 'bandeira'), texto: it.revelada ? D.txt('casaRevelada') : l.texto, quem: k.lorde, fala: C.falaDaCasa(c, id), retrato: `casas/${id}-rosto`, extra: ganhos.length && !it.revelada ? h('div', { class: 'k-custos lv-ganhos' }, h('small', {}, '1455'), ganhos) : null }], { rotulo: l.nome, cls: 'c1522 p1522', botao: D.txt('casaBotao'), ao: () => passa(it.revelada ? null : () => MAPA.libertar(it.no)) });
   };
   TELAS.vala = () => {
     const c = JOGO.estado, it = c.fila[0], f = C.falaDaVala(c, it.n), l = C.textosDaVala(c, it.n), pct = Math.round(C.perdaDaVala(c) * 100);
-    folhear([{ data: C.nomeData(C.dataDe(c)), titulo: 'O cerco de Neidlig', pintura: 'casas/braelbane-castelo', texto: it.n === 1 ? l.concat(D.CERCO.comandante) : l, quem: f ? P[f.quem].nome : null, fala: f ? f.texto : null, extra: h('div', { class: 'k-custos lv-ganhos' }, UI.custo('oficina', `vala ${it.n} de ${D.MECANICA.cerco.maximo}`), UI.custo('cerco', `guarnição −${pct}%`, 'ganho'), UI.custo('moral', `${C.moralDaVala(c)} de moral`.replace('-', '−'), 'perda')) }], { rotulo: 'O cerco de Neidlig', ao: () => passa() });
+    folhear([{ data: C.nomeData(C.dataDe(c)), titulo: 'O cerco de Neidlig', pintura: 'casas/braelbane-castelo', texto: it.n === 1 ? l.concat(D.CERCO.comandante) : l, quem: f ? P[f.quem].nome : null, fala: f ? f.texto : null, extra: h('div', { class: 'k-custos lv-ganhos' }, UI.custo('oficina', `vala ${it.n} de ${D.MECANICA.cerco.maximo}`), UI.custo('cerco', `guarnição do rei −${pct}%`, 'ganho'), UI.custo('moral', `${C.moralDaVala(c)} de moral`.replace('-', '−'), 'perda')) }], { rotulo: 'O cerco de Neidlig', ao: () => passa() });
   };
 
   /* ---------- Fim ---------- */

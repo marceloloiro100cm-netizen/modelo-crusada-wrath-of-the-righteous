@@ -1358,24 +1358,28 @@ São cinco mecânicas novas, todas pequenas: calendário com seis portas (11.1 e
 | 1. O inverno na borda | um exército chega para o primeiro assalto a Halfhap | Alturiak de 1456 | `poco` (Flamerule de 1455), `cobrador` (Uktar de 1455) | nenhum | `ATOS[1].antesChefe` |
 | 2. A ponte | Halfhap é tomado | Ches de 1456 | nenhuma | o comum | `ATOS[2].entrada` |
 | 3. A isca | um exército chega para o primeiro assalto ao Covil de Ghondalaath | Eleint de 1457 | `fortalezas` (Flamerule de 1457), `isca` (Eleasis de 1457) | o comum | `ATOS[2].antesChefe` |
-| 4. A lista e a festa | o Covil de Ghondalaath é tomado | Ches de 1458 | `nomes` (Nightal de 1457), `brinde` (Alturiak de 1458) | o comum | `ATOS[3].entrada` |
+| 4. A lista e a festa | acaba o mês seguinte à tomada do Covil de Ghondalaath | Ches de 1458 | `nomes` (Nightal de 1457), `brinde` (Alturiak de 1458) | o comum | `ATOS[3].entrada`, no fim do outro mês (item 6) |
 | 5. O pátio | um exército chega para o primeiro assalto a Startop Peak | Ches de 1459 | `carta` (Uktar de 1458), `barra` (Nightal de 1458) | o comum | a do pátio, colada em `barra` |
 | 6. A véspera | um exército chega para o primeiro assalto à Cidadela de Neidlig | Tarsakh de 1460 | `cerca` (Eleint de 1459), `proposta` (Hammer de 1460) | "O cerco durou mais {meses}. As valas ganharam nome de rua, e a tropa já marca encontro nelas. A guerra continua em {mes} de {ano}." | `ATOS[3].antesChefe` |
 
 Texto comum do salto, com o título "Nos quartéis": "A coluna foi mais rápida que o calendário. {meses} de quartel, com remendo, latrina e carta para casa. A guerra continua em {mes} de {ano}."
 
-1. A porta abre uma vez por campanha. Nas portas 1, 3, 5 e 6, isso acontece quando um exército chega para o primeiro assalto, antes da tela de pré-batalha. Nas portas 2 e 4, depois da tela de resultado.
+1. A porta abre uma vez por campanha. Nas portas 1, 3, 5 e 6, isso acontece quando um exército chega para o primeiro assalto, antes da tela de pré-batalha. A porta 2 abre depois da tela de resultado. A porta 4 abre no fim do mês seguinte à tomada do covil, para que as telas do dragão não se empilhem com a lista e a festa.
 2. Ordem interna: o texto do salto, se houve salto; cada carta da porta que ainda não saiu, na ordem da tabela; a cena. O cabeçalho da carta mostra a mais tardia entre a data da tabela e a data em que a porta abriu.
 3. Se a data do jogo já é igual ou maior que a mínima, não há salto. Cartas e cena tocam do mesmo jeito.
 4. Uma porta mostra no máximo duas cartas. Nenhuma outra carta sai no mesmo mês, salvo a imediata.
 5. Se o jogador desiste, recua ou perde a batalha, a porta não abre de novo.
-6. Sequência completa das portas 2 e 4: resultado, telas de saída do ato, página de 1522 se houver, conselho, segundo general (só na 2), salto, cartas, telas de entrada do ato seguinte.
+6. Sequências completas:
+   - **Halfhap e porta 2:** resultado, saída do ato I, conselho, segundo general, salto, entrada do ato II.
+   - **Covil e porta 4:** no mês da vitória, resultado, saída do ato II e conselho. No fim do mês seguinte, salto, `nomes` e `brinde`. No fim do mês depois da festa, antes de qualquer outra carta, a entrada do ato III, com a captura. Entre a festa e a captura há um mês comum, para a alegria respirar. Se Wyvernwatch cair nesse meio-tempo, `linha` espera e sai logo depois da captura.
 7. Porta 2: as incursões que estavam na estrada se desfazem, porque perderam o acampamento de Halfhap, de onde vinham. Sem esta regra, uma incursão que saiu de Halfhap atravessa a ponte nova e chega a Hawkhar em um mês. No teste, isso derrubou a base em 5 de 36 campanhas no Veterano.
 8. Porta 4: se a coluna não perdeu ninguém, `nomes` vira a tela `zero`, sem escolha. Se a data que ela mostra não é de inverno, usa `textoFora`. `textoFora` vale também para a cena da porta 1, conforme a data do jogo.
 9. A cena do pátio pertence à carta `barra` e vem colada nela, mesmo que a carta saia fora da porta.
 10. Porta 1 não tem texto de salto: a cena já conta o inverno.
 11. Se o dragão cai depois de Nightal de 1457, as telas de saída do ato II abrem com `CALENDARIO.atraso`, com {ano} = 1457. Na montagem, {ano} = 1460.
 12. Em `antesChefe`, `geral` e `so` olham o general do exército que chegou.
+13. Depois de Neidlig: resultado, `ATOS[3].saida` e montagem, sem nada no meio. A página de 1522 dos Braelbane não abre nesse ponto. Ela fica só em "Ler o livro inteiro".
+14. Com Rashid no comando, a parada do poço na montagem usa `EPILOGOS.montagem[4].geral.caio`. É a quinta parada nesta versão; nas anteriores era a oitava.
 
 ## 11.3 A ordem das cartas
 
@@ -1383,7 +1387,7 @@ No fim de cada mês, sem batalha pendente e sem porta aberta naquele mês, sai n
 
 1. **Primeira carta da campanha:** `desertor`, no primeiro fim de mês sem batalha.
 2. **Especial:** `chama`, no mês em que a moral chega a 0, uma vez por campanha.
-3. **Imediata:** `familias` ao tomar Darkenshield, `escravos` ao tomar Teerac, `linha` ao tomar Wyvernwatch. Sai no mesmo mês, sem olhar intervalo.
+3. **Imediata:** `familias` ao tomar Darkenshield, `escravos` ao tomar Teerac, `linha` ao tomar Wyvernwatch. Sai no mesmo mês, sem olhar intervalo. Só `linha` pode esperar: se a captura ainda não tocou, sai logo depois dela (11.2, item 6).
 4. **De porta, adiantada:** se a data da carta (`data`) já chegou e a última carta saiu há 1 mês ou mais. Lista: `poco`, `cobrador`, `fortalezas`, `isca`, `carta`, `barra`, `proposta`, `cerca`. Carta sem `data` pode sair assim que `quando` for verdadeiro; a data da tabela de 11.2 é só o cabeçalho. As da porta 4, `nomes` e `brinde`, nunca se adiantam.
 5. **De fio:** última carta há 2 meses ou mais. Lista: `desertor`, `veu`, `cisterna`, `mesa`, `vidro`, `pastores`, `asas`, `ovos`.
 6. **Solta:** última carta há 4 meses ou mais. Lista: `celeiros`, `piada`.
@@ -1402,6 +1406,7 @@ Pormenores:
 - As estradas de `PONTE.estradas` só existem depois que Halfhap foi tomado pela primeira vez (`jaTomado`), e não fecham mais, mesmo que o lugar seja perdido. Antes disso aparecem partidas no mapa, com o aviso `TEXTOS.estradaFechada`.
 - Tilverton é `livre`: dá passagem, renda e decreto, mas mantém bandeira própria e não conta como território.
 - A página de 1522 de Halfhap (`aguarda: 'linha'`) espera a carta `linha`. Ao tomar o forte aparece `TEXTOS.casaGuardada`; logo depois da carta, a página abre com `TEXTOS.casaRevelada`.
+- Com a ponte aberta, o caminho até a base fica curto. Uma incursão não sai do acampamento enquanto faltarem menos de três meses para ela chegar a Hawkhar: o jogador tem sempre três meses de aviso.
 - `NOS[i].estado` e `NOS[i].tomado`, quando existem, trocam `TEXTOS.deInimigo` e `TEXTOS.tomado` naquele lugar.
 
 ## 11.5 O dono do céu
@@ -1423,7 +1428,7 @@ Pormenores:
 7. Se o exército sai de Startop Peak, ou se o lugar é perdido, o cerco para, e as valas feitas continuam valendo.
 8. O assalto pode ser ordenado a qualquer momento, até sem vala nenhuma. Se falha, as perdas do inimigo ficam, e ainda se pode cavar até completar 6.
 9. O salto da porta 6 não é vala: não tira guarnição nem moral.
-10. Textos: uma frase por vala, na ordem. `semAgua` (com a marca `escrito`) ou `agua` (sem ela) vem junto da primeira; `sapadores`, junto da segunda. Sem nenhuma vala, `agua` ou `semAgua` aparece com o texto da porta 6.
+10. Textos: uma frase por vala, na ordem. `semAgua` (com a marca `escrito`) ou `agua` (sem ela) vem junto da primeira; `sapadores`, junto da segunda. Se a porta 6 abre sem nenhuma vala cavada, com ou sem salto, `agua` ou `semAgua` é a primeira tela da cena da véspera. Assim a recusa de Mahin chega a todo mundo.
 
 ## 11.7 A captura e a contagem
 
@@ -1692,7 +1697,7 @@ Nenhuma chave, id ou marca foi renomeada ou retirada. Nenhum número de regra mu
 
 ## O que ficou de fora
 
-Os três pedidos abaixo mexem em regra ou marcador que a revisão não pediu para mudar, e a parte 11 já está sendo programada. Ficam para quem coordena decidir.
+Os três pedidos abaixo mexem em regra ou marcador que a revisão não pediu para mudar. Quem coordena aprovou os três durante a programação, e eles já estão na parte 11: C4 em 11.2, item 6; S6 em 11.2, itens 13 e 14; S8 em 11.6, item 10.
 
 - **C4:** tocar a entrada do ato III um mês depois da porta 4, para a festa respirar.
 - **S6, a regra:** escrever que, depois de Neidlig, vêm resultado, saída do ato e montagem, sem a página dos Braelbane.

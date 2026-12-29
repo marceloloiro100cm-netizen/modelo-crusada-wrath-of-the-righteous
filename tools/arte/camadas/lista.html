@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Mao;src:url(FONTE) format('woff2')}
+body{margin:0;background:transparent;width:1010px;height:960px;overflow:hidden;position:relative;font-family:Mao;font-style:italic;color:#2a2148}
+div{position:absolute;transform-origin:0 0;transform:rotate(5.85deg) skewX(-14deg);white-space:pre;letter-spacing:.2px}
+b{font-weight:400;letter-spacing:.5px}
+</style><body></body><script>{
+const L=[['A quem se deve',34,1],['Pão: Harun Indesm',34],['Machados: R. Warblade',35],['Ponte: sargento Garrick',36],['Água:',38],['Cobre: Marco Sorndrake',40],['Cães: Erina Huntingdown',42]];
+let y=452;L.forEach(([t,s,u],i)=>{const x=685-(y-425)*.392+ (i?30:36);const d=document.createElement('div');d.style.cssText=`left:${x}px;top:${y}px;font-size:${s}px;opacity:${.86+.1*((i*7)%3)/3}`;d.innerHTML=[...t].map((c,k)=>`<span style="display:inline-block;transform:translateY(${(Math.sin(k*2.3+i*5)*.9).toFixed(2)}px) rotate(${(Math.sin(k*1.7+i*3)*1.6).toFixed(2)}deg)">${c===' '?'&nbsp;':c}</span>`).join('');if(u)d.style.borderBottom='2px solid #2a2148';document.body.append(d);y+=s*1.62+(u?20:9)})}
+</script>

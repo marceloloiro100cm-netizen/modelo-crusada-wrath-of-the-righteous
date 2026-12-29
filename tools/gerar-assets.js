@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), raiz = path.join(__dirname, '.
 const D = require('../js/dados.js');
 const folhas = JSON.parse(le('assets/units/units.json')), fx = JSON.parse(le('assets/fx/fx.json'));
 // imagens que existem, sem extensão: 'map/cidade', 'casas/misrim-lorde'... (a interface escolhe a primeira candidata que existir)
-const arquivos = []; for (const p of fs.readdirSync(path.join(raiz, 'assets'))) { const d = path.join(raiz, 'assets', p); if (fs.statSync(d).isDirectory() && !['units', 'fx', 'icons'].includes(p)) fs.readdirSync(d).filter(f => /\.(webp|svg|png)$/.test(f)).sort().forEach(f => arquivos.push(p + '/' + f)); }
+const arquivos = []; for (const p of fs.readdirSync(path.join(raiz, 'assets'))) { const d = path.join(raiz, 'assets', p); if (fs.statSync(d).isDirectory() && !['units', 'fx', 'icons'].includes(p)) fs.readdirSync(d).filter(f => /\.(webp|svg|png)$/.test(f) && !/^hex-/.test(f)).sort().forEach(f => arquivos.push(p + '/' + f)); }
 const tem = n => arquivos.some(a => a.replace(/\.\w+$/, '') === n), unidades = {}, faltam = [];
 for (const t in D.UNIDADES) {
   const a = D.UNIDADES[t].arte, sprite = a.sprite.find(s => folhas[s]), retrato = a.retrato.find(r => tem('portraits/' + r)) || null; if (!sprite) throw new Error('nenhuma folha para ' + t);

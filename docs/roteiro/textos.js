@@ -28,7 +28,7 @@ const AMBIENTE = {
 const ABERTURA = [
   { ano: 1455, pintura: 'casas/indesm-castelo', quem: 'Hawkhar, mês de Ches', texto: 'Um hipogrifo pousou no pátio sem cavaleiro. Dentro da sela, costurado no forro, havia um bilhete do forte de Halfhap: cercados desde Nightal, com água até Mirtul. Faltavam dois meses.' },
   { ano: 1455, pintura: 'olivier/mapa', quem: 'Rainha Olivier Phelles', texto: 'São quatro dias até Halfhap, com ponte. A rede negra derrubou a ponte e paga gigantes para apedrejar quem encostar viga ou barco na outra margem. A Rainha leu o bilhete duas vezes e pediu o mapa.', fala: 'Se estão mortos, vamos enterrá-los. Se não estão, temos pressa.' },
-  { ano: 1455, pintura: 'olivier/conselho-largo', quem: 'A ordem', texto: 'Resta dar a volta: subir os Picos de Urlspur, passar por Black Crater e chegar a Halfhap por trás, onde não há rio. A conta da água e a conta da estrada não fecham. Cem mil soldados vão marchar. Os primeiros sessenta e três são seus.' }
+  { ano: 1455, pintura: 'art/cena-picos', quem: 'A ordem', texto: 'Resta dar a volta: subir os Picos de Urlspur, passar por Black Crater e chegar a Halfhap por trás, onde não há rio. A conta da água e a conta da estrada não fecham. Cem mil soldados vão marchar. Os primeiros sessenta e três são seus.' }
 ];
 
 /* Uma tela só, logo depois da primeira vitória, antes da primeira página de 1522. */
@@ -68,7 +68,7 @@ const TRACOS = {
   inabalavel: { nome: 'Pés de Pedra', texto: 'Revida todos os ataques, sem limite por rodada.' },
   socorro: { nome: 'Socorro', texto: 'Duas vezes por batalha, cura 12 PV por clérigo e reergue caídos, até o tamanho inicial do esquadrão.' },
   investida: { nome: 'Investida', texto: '+8% de dano por casa percorrida antes do golpe, até +40%.' },
-  labareda: { nome: 'Fogo de Guerra', texto: 'O fogo atinge também os inimigos vizinhos ao alvo, com metade do dano.' },
+  labareda: { nome: 'Fogo de Guerra', texto: 'O fogo pega também quem estiver colado nos quatro lados do alvo, com metade do dano. Nas quinas, não.' },
   vontade: { nome: 'Vontade Firme', texto: 'Nunca sofre moral de combate negativa.' },
   enxame: { nome: 'Todos de Uma Vez', texto: '+20% de dano se o alvo já foi atacado nesta rodada.' },
   acido: { nome: 'Pontas Farpadas', texto: 'Cada tiro tira 1 de Defesa do alvo, até 3.' },
@@ -77,7 +77,7 @@ const TRACOS = {
   voo: { nome: 'Voo', texto: 'Passa por cima de obstáculos e tropas.' },
   pavor: { nome: 'Medo Negro', texto: 'Cada tiro tira 1 de moral de combate do alvo, até o mínimo de -3.' },
   couraca: { nome: 'Couro Grosso', texto: 'Sofre metade do dano de tiros. Poderes do general causam dano normal.' },
-  varredura: { nome: 'Cauda e Garras', texto: 'O golpe atinge também os vizinhos do alvo, com metade do dano.' },
+  varredura: { nome: 'Cauda e Garras', texto: 'O golpe atinge também quem estiver nas oito casas em volta do alvo, com metade do dano.' },
   eclipse: { nome: 'Sopro de Raio', texto: 'Ghondalaath enche o peito e marca um esquadrão. No começo da rodada seguinte, o raio causa {eclipseDano} de dano. Quem estiver em posição de Defesa sofre metade. {eclipseUsos} vezes por batalha.' },
   ossos: { nome: 'Escudos Altos', texto: 'Sofre 25% menos dano de flechas e tiros comuns.' },
   tambores: { nome: 'Tambores de Hlundadim', texto: 'Goblins, orcs e worgs ao lado do rei causam +20% de dano. Com metade da vida, ele manda tocar os tambores uma vez: o bônus vale para todos, onde estiverem, até o fim da rodada seguinte.' },
@@ -93,13 +93,13 @@ const PODERES = {
   brado: { nome: 'Pelo Trono do Dragão', texto: 'Todos os aliados ganham +1 de moral de combate por 3 rodadas.' },
   reserva: { nome: 'De Pé, os que Podem', texto: 'Reergue {reserva} PV de tropas caídas em um esquadrão. {usosReserva} por batalha.' },
   presa: { nome: 'Presa Marcada', texto: 'O alvo sofre +{presa}% de dano por 2 rodadas.' },
-  fosso: { nome: 'Areia Traiçoeira', texto: 'Arma 3 casas com fossos cobertos de areia. O inimigo que pisar sofre {fosso} de dano e para ali.' },
+  fosso: { nome: 'Areia Traiçoeira', texto: 'Arma uma fila de 3 casas com fossos cobertos de areia. O inimigo que pisar sofre {fosso} de dano e para ali.' },
   chuva: { nome: 'Chuva de Flechas', texto: 'Causa {chuva} de dano a até {alvosChuva} inimigos próximos.' },
   emboscada: { nome: 'Véu de Areia', texto: 'Só na 1ª rodada: a tempestade cega o campo e todos os inimigos agem por último.' },
   lanca: { nome: 'Lança Condutora', texto: 'Causa {lanca} de dano a um alvo.' },
   nevoa: { nome: 'Muralha de Poeira', texto: 'O alvo perde 3 casas de movimento e 4 de iniciativa por {rodadasNevoa} rodadas.' },
   veu: { nome: 'Bobina de Cobre', texto: 'Um aliado absorve os próximos {veu} de dano.' },
-  estrela: { nome: 'Devolver a Tempestade', texto: 'Causa {estrela} de dano na casa escolhida e nas vizinhas{estrelaAliados}. 1 vez por batalha.' }
+  estrela: { nome: 'Devolver a Tempestade', texto: 'Causa {estrela} de dano na casa escolhida e nas oito em volta{estrelaAliados}. 1 vez por batalha.' }
 };
 
 /* "retrato" é novo: em 1455 os lordes das pinturas de assets/casas ainda não nasceram (menos Korlys). */
@@ -265,37 +265,37 @@ const DIFICULDADES = {
    textoFora: se o mês não é de inverno. zero: tela sem escolha quando "baixas" falha. aoAbrir: efeito aplicado ao abrir, conforme a marca.
    sorteio: aplica "ef", sorteia, aplica "sim" ou "nao" e mostra só o eco do resultado. */
 const CARTAS = {
-  desertor: { titulo: 'Tobin Marl', arte: 'art/guerreiro-solitario', classe: 'fio', quando: { ato: [1] },
+  desertor: { titulo: 'Tobin Marl', arte: 'art/cena-sapador', classe: 'fio', quando: { ato: [1] },
     texto: 'Tobin Marl, dezessete anos, largou a lança e foi pego a meio dia de casa. O Édito de Ferro manda punir. Garrick, sargento dos sapadores, passa os dias cortando viga para uma ponte que ninguém pode erguer, e pede o rapaz emprestado.', opcoes: [
       { nome: 'Cumprir o Édito', ef: { moral: -8, atq: { v: 1, dias: 7 } }, NOVA_MECANICA: { marca: 'tobin-casa' }, eco: 'Tiraram o manto dele diante de todos e o mandaram embora. Em casa, a notícia tinha chegado antes.' },
       { nome: 'Entregá-lo ao sargento', ef: { material: 10, moral: -7 }, NOVA_MECANICA: { marca: 'tobin-ponte' }, eco: 'Quem não fugiu achou injusto. Garrick deu ao rapaz uma pá e um apito, para apitar quando cansasse.' },
       { nome: 'Perdoar', ef: { moral: 6, tropas: { lan: -4 } }, NOVA_MECANICA: { marca: 'tobin-perdao' }, eco: 'Na mesma noite, outros quatro se lembraram de que também tinham mãe.' }] },
 
-  poco: { titulo: 'O Poço Fora do Mapa', arte: 'art/cavaleiro-moinho', classe: 'porta', porta: 1, quando: { ato: [1], depois: 1 },
+  poco: { titulo: 'O Poço Fora do Mapa', arte: 'art/cena-poco', classe: 'porta', porta: 1, quando: { ato: [1], depois: 1 },
     texto: 'O mapa diz vale seco. A cabo Holt achou um poço, com corda nova e um copo de barro azul na borda. A água é limpa e fria, e as pegadas em volta param na pedra.', opcoes: [
       { nome: 'Beber, encher os odres e seguir', ef: { moral: 8 }, NOVA_MECANICA: { marca: 'bebeu' }, eco: 'Na volta, o copo não estava mais lá. O balde estava, e cheio.' },
       { nome: 'Deixar pão e sal ao lado do copo', ef: { ouro: -60, moral: 4, graca: 1 }, NOVA_MECANICA: { marca: 'oferta' }, eco: 'De manhã, o pão tinha sumido. O sal estava dividido ao meio.' },
       { nome: 'Esconder uma sentinela', ef: { parar: 1, revelar: 1 }, NOVA_MECANICA: { marca: 'espiou' }, eco: 'A sentinela dormiu e acordou debaixo de um cobertor que não era dela.' }] },
 
-  cobrador: { titulo: 'O Cobrador do Rei', arte: 'art/vilao-horda', classe: 'porta', porta: 1, quando: { ato: [1, 2], depois: 2 },
+  cobrador: { titulo: 'O Cobrador do Rei', arte: 'art/cena-cobrador', classe: 'porta', porta: 1, quando: { ato: [1, 2], depois: 2 },
     texto: 'Um goblin velho chega com bandeira branca, tinteiro e livro-caixa. O Rei Srubaash cobra pedágio: um cobre por bota. Cem mil soldados, duzentas mil botas, e ele trouxe a conta pronta.', opcoes: [
       { nome: 'Pagar só pelas botas desta coluna', ef: { ouro: -80, graca: -2, revelar: 1 }, NOVA_MECANICA: { marca: 'recibo' }, eco: 'Ele contou bota por bota, deu recibo, devolveu o troco e marcou no nosso mapa o próximo posto de cobrança.' },
       { nome: 'Mandá-lo de volta com uma bota velha', ef: { moral: 8, incursaoMaior: 20 }, NOVA_MECANICA: { marca: 'bota' }, eco: 'O rei agradeceu a bota por escrito e mandou gente armada cobrar o par.' },
       { nome: 'Ficar com o livro e com o velho', ef: { revelar: 2, moral: -5 }, NOVA_MECANICA: { marca: 'cobrador-preso' }, eco: 'São quarenta anos de estradas anotadas, e o velho só pediu que não dobrássemos as páginas.' }] },
 
-  cisterna: { titulo: 'A Cisterna de Halfhap', arte: 'casas/misrim-castelo', classe: 'fio', quando: { ato: [2], depois: 4 },
+  cisterna: { titulo: 'A Cisterna de Halfhap', arte: 'art/cena-cisterna', classe: 'fio', quando: { ato: [2], depois: 4 },
     texto: 'A água dava até Mirtul. Na parede da cisterna, alguém riscou o nível a cada dezena. De Mirtul em diante, os riscos sobem. O comandante diz que choveu. Não choveu.', opcoes: [
       { nome: 'Interrogar a guarnição', ef: { moral: -6, revelar: 2 }, eco: 'Cada um viu uma coisa diferente. Só concordam que havia um véu, e que não era para contar.' },
       { nome: 'Descer e procurar a passagem', ef: { parar: 1, material: 12 }, eco: 'Achamos um cano de pedra lisa, mais velho que o reino, e um copo azul emborcado para secar.' },
       { nome: 'Agradecer pela chuva', ef: { graca: -2, moral: 6 }, eco: 'O comandante chorou e disse que era a poeira. A Rainha queria um nome, e você voltou sem ele.' }] },
 
-  mesa: { titulo: 'Um Brinde no Salão', arte: 'casas/indesm-lorde', classe: 'fio', quando: { ato: [1, 2] },
+  mesa: { titulo: 'Um Brinde no Salão', arte: 'art/cena-vayle', classe: 'fio', quando: { ato: [1, 2] },
     texto: 'Jantar em Hawkhar. Sor Orlan Vayle, das Crownlands, ergue a taça à nossa rainha de passagem, já que elfa não se cansa do trono e nós, sim. É ele quem paga metade da nossa cavalaria, e todos olham para você.', opcoes: [
       { nome: 'Pousar a taça', ef: { ouro: -250, moral: 8 }, eco: 'Vayle mandou a conta dos cavalos na manhã seguinte, com um ramo de flores e um bilhete muito gentil.' },
       { nome: 'Beber', ef: { ouro: 250, moral: -8 }, NOVA_MECANICA: { marca: 'bebeu-vayle' }, eco: 'Os criados viram, e os soldados souberam antes da sobremesa.' },
       { nome: 'Brindar aos cavalos', ef: { graca: -1, moral: 3 }, eco: 'Riram todos, menos ele. A Rainha quis saber depois o nome do cavalo mais velho.' }] },
 
-  vidro: { titulo: 'Vidro na Estrada', arte: 'casas/sorndrake-castelo', classe: 'fio', quando: { ato: [1, 2], depois: 2, antes: 9 },
+  vidro: { titulo: 'Vidro na Estrada', arte: 'art/cena-comboio', classe: 'fio', quando: { ato: [1, 2], depois: 2, antes: 9 },
     texto: 'Nove carroças de farinha viraram carvão. No chão, a areia derreteu em forma de raiz. O filho de Marco Sorndrake, que ainda não faz barba, embrulha os cacos num pano e pede cobre, muito cobre.',
     geral: { ysolda: 'Nove carroças de farinha viraram carvão. No chão, a areia derreteu em forma de raiz. O seu filho, que ainda não faz barba, embrulha os cacos num pano e pede cobre, muito cobre.' }, opcoes: [
       { nome: 'Dar o cobre ao rapaz', ef: { ouro: -200 }, nota: 'Os comboios perdem menos na estrada.', NOVA_MECANICA: { marca: 'cobre' }, eco: 'Ele devolveu o troco com uma lista do que ainda faltava, por ordem de urgência.' },
@@ -303,37 +303,37 @@ const CARTAS = {
       { nome: 'Dobrar a escolta', ef: { tropas: { lan: -6 }, moral: 4 }, eco: 'Os lanceiros saíram com as carroças. Voltaram as carroças.' }] },
 
   /* Ato II */
-  familias: { titulo: 'Vinte Famílias', arte: 'art/retirada', classe: 'imediata', quando: { depois: 5 },
+  familias: { titulo: 'Vinte Famílias', arte: 'art/cena-ruina', classe: 'imediata', quando: { depois: 5 },
     texto: 'Vinte famílias chegaram a Darkenshield com enxada, galinha e um papel da Coroa que promete terra. Faz cem anos que ninguém colhe aqui. O papel não fala de muralha, e de noite ainda se ouvem os worgs.', opcoes: [
       { nome: 'Deixar soldados morando com elas', ef: { tropas: { mil: -12 }, moral: 4 }, NOVA_MECANICA: { marca: 'lavoura' }, eco: 'Os milicianos deram baixa e ficaram com a terra do fundo. Foram os primeiros nomes que a cabo Holt riscou contente.' },
       { nome: 'Dar a terra e seguir em frente', ef: { graca: 3 }, NOVA_MECANICA: { marca: 'sozinhas' }, eco: 'Agradeceram muito. Quando olhamos para trás, fechavam o portão com uma carroça, porque folha não havia.' },
       { nome: 'Mandá-las de volta a Arabel', ef: { ouro: 100, moral: -6 }, NOVA_MECANICA: { marca: 'adiou' }, eco: 'Voltaram pela ponte nova, na contramão dos comboios. Um menino quis deixar a galinha, para guardar o lugar dele.' }] },
 
-  veu: { titulo: 'A Lanterna', arte: 'art/muralha-inverno', classe: 'fio', quando: { ato: [2], depois: 5 },
+  veu: { titulo: 'A Lanterna', arte: 'art/cena-lanterna', classe: 'fio', quando: { ato: [2], depois: 5 },
     texto: 'Terceiro dia de tempestade de areia, coluna perdida. Alguém de véu, com uma conta azul no pulso, ergue uma lanterna e anda. Para, espera, anda de novo. A cabo Holt quer saber se é socorro ou isca.', opcoes: [
       { nome: 'Seguir a lanterna', ef: { material: -10, moral: 10 }, eco: 'Ao amanhecer havia água e nenhuma lanterna. As carroças ficaram na areia, e ninguém quis voltar para buscar.' },
       { nome: 'Amarrar todos na mesma corda e esperar', ef: { baixas: 5, graca: 2 }, eco: 'Holt deu um nó para cada um. De manhã refez a conta pelos nós, e alguns já não tinham dono.' },
       { nome: 'Agarrar quem segura a lanterna', ef: { moral: -8, revelar: 3 }, NOVA_MECANICA: { marca: 'agarrou' }, eco: 'A conta azul ficou na mão da cabo, com o fio arrebentado. A luz se apagou, e andamos às cegas até de manhã.' }] },
 
-  pastores: { titulo: 'Quem Come as Ovelhas', arte: 'casas/helstallion-castelo', classe: 'fio', quando: { ato: [2], depois: 6 },
+  pastores: { titulo: 'Quem Come as Ovelhas', arte: 'art/cena-pasto', classe: 'fio', quando: { ato: [2], depois: 6 },
     texto: 'Os pastores querem óleo e tochas para queimar os ninhos. Perderam trinta ovelhas. Olvir Helstallion, que já perdeu dois dedos e está encantado, pede um ano de prazo.', opcoes: [
       { nome: 'Pagar as ovelhas', ef: { ouro: -250, graca: 1 }, NOVA_MECANICA: { marca: 'ninhos' }, eco: 'Fechado o acordo, toda ovelha que morre, até de velhice, foi um grifo.' },
       { nome: 'Queimar os ninhos baixos', ef: { moral: 8, graca: -2 }, NOVA_MECANICA: { marca: 'queimou' }, eco: 'Sobraram os do penhasco, onde óleo não chega. Olvir passou um mês sem falar com ninguém.' },
       { nome: 'Prometer a colina aos Helstallion', ef: { graca: 3, moral: -8 }, NOVA_MECANICA: { marca: 'ninhos' }, eco: 'Os pastores souberam pelo escudo pregado na estalagem. Naquela noite, a estalagem pegou fogo outra vez.' }] },
 
-  asas: { titulo: 'O Céu Escolhe', arte: 'casas/helstallion-lorde', classe: 'fio', quando: { ato: [2, 3], depois: 6, marca: ['ninhos', 'queimou'] },
+  asas: { titulo: 'O Céu Escolhe', arte: 'art/cena-grifo', classe: 'fio', quando: { ato: [2, 3], depois: 6, marca: ['ninhos', 'queimou'] },
     texto: 'Unais, o filho de Olvir, quer voar. O grifo está na corrente há dois meses e não come. O pai manda soltar. O capitão lembra que soltar é jogar trezentas moedas para o alto.', opcoes: [
       { nome: 'Soltar', ef: { ouro: -100 }, nota: 'Pode não voltar.', NOVA_MECANICA: { sorteio: { chance: 0.6, sim: { ef: { tropas: { gri: 4 } }, marca: 'soltou', eco: 'Voou até virar um ponto. Unais esperou no penhasco, e no terceiro dia o grifo desceu com mais três.' }, nao: { ef: { moral: -4 }, eco: 'Voou até virar um ponto. Unais esperou uma dezena no penhasco e voltou a pé, com a corrente no ombro.' } } } },
       { nome: 'Manter na corrente', ef: { tropas: { gri: 3 }, moral: -8 }, eco: 'Voa quando mandam e morde quando pode. Dois cavaleiros já trocaram a mão com que assinam.' },
       { nome: 'Voltar aos hipogrifos', ef: { tropas: { cav: 6 }, graca: -2 }, eco: 'Hipogrifo obedece. Olvir assinou a ordem, rasgou a cópia e foi ele mesmo levar comida ao grifo.' }] },
 
-  escravos: { titulo: 'Os que Saíram do Túnel', arte: 'art/retirada', classe: 'imediata', quando: { depois: 8 },
+  escravos: { titulo: 'Os que Saíram do Túnel', arte: 'art/cena-tunel', classe: 'imediata', quando: { depois: 8 },
     texto: 'Trezentos goblins de tornozelo ferido piscam para o sol de Teerac. A xamã os vendia para o fundo da terra. Não são do nosso povo. Já não são do dela.', opcoes: [
       { nome: 'Dar pão e abrir o caminho', ef: { ouro: -150, moral: 8, incursaoMaior: 20 }, NOVA_MECANICA: { marca: 'soltos' }, eco: 'Metade foi para as charnecas. A outra metade tinha família em Neidlig.' },
       { nome: 'Contratá-los como sapadores', ef: { material: 20, moral: -8 }, NOVA_MECANICA: { marca: 'sapadores' }, eco: 'Cavam melhor que nós. Dormiam longe do fogo, até a noite em que Garrick foi comer com eles.' },
       { nome: 'Selar o túnel e seguir', ef: { graca: 2, moral: -5 }, NOVA_MECANICA: { marca: 'ficaram' }, eco: 'Sentaram na beira do lago para ver a coluna passar. Um deles contava as nossas botas.' }] },
 
-  fortalezas: { titulo: 'Duas Fortalezas', arte: 'art/queda-da-cidade', classe: 'porta', porta: 3, data: { mes: 7, ano: 1457 }, quando: { ato: [2], antes: 9 },
+  fortalezas: { titulo: 'Duas Fortalezas', arte: 'art/cena-fortaleza', classe: 'porta', porta: 3, data: { mes: 7, ano: 1457 }, quando: { ato: [2], antes: 9 },
     texto: 'Duas fortalezas pela metade viraram cascalho em duas manhãs. Morreram quarenta pedreiros. Hild Marrow, viúva do mestre de obras, atravessou o acampamento e perguntou à Rainha quanto tempo ela ainda pretende viver.', opcoes: [
       { nome: 'Derreter as panelas e erguer mastros', ef: { ouro: -250, material: -10, moral: -8 }, nota: 'Protege os comboios e enfraquece o sopro do dragão.', NOVA_MECANICA: { marca: 'bobinas' }, eco: 'Dezesseis mastros em fila, onde havia dezesseis cozinhas. Comemos frio até o outono, e o cozinheiro ia visitar o cobre dele.' },
       { nome: 'Recomeçar os muros', ef: { material: -20, graca: 3 }, eco: 'Hild Marrow ficou com a obra do marido. Paga em dia, grita pouco e deixa sempre um menino olhando o céu.' },
@@ -348,7 +348,7 @@ const CARTAS = {
     nomeGeral: { ysolda: [null, 'Não contar a ninguém', null] },
     ecoGeral: { ysolda: [null, 'Você ouviu até o fim. Fez um pedido só, e quis que não ficasse anotado.', null] } },
 
-  piada: { titulo: 'Quantos Goblins', arte: 'art/guerreiro-solitario', classe: 'solta', quando: { ato: [2, 3] },
+  piada: { titulo: 'Quantos Goblins', arte: 'art/cena-piada', classe: 'solta', quando: { ato: [2, 3] },
     texto: 'Quantos goblins são precisos para atravessar uma muralha? Cem: noventa e nove para o óleo fervente e um para cavar por baixo. O acampamento ri. O goblin preso também, e depois pede para contar a dele.', opcoes: [
       { nome: 'Deixar que ele conte', ef: { moral: 8, graca: -1 }, eco: 'Quantos humanos para tapar um buraco de goblin? Cem mil. Ninguém quis rir primeiro.' },
       { nome: 'Proibir a piada no acampamento', ef: { moral: -6, graca: 3 }, eco: 'A tropa reclamou por um mês. Os goblins presos passaram a responder quando alguém lhes dava bom dia.' },
@@ -375,27 +375,27 @@ const CARTAS = {
       { nome: 'Apostar na cabo', ef: { ouro: 400, moral: 4 }, eco: 'Holt ganhou em dois fôlegos. Você saiu com o soldo de três capitães, um cinto e um queijo, e dividiu o queijo.' },
       { nome: 'Aprender a atirar com Yurislav', ef: { atqPerm: 1 }, eco: 'Ele ensina a soltar a flecha junto com o ar. A aula acabou quando o urso se deitou na frente dos alvos e pegou no sono.' }] },
 
-  linha: { titulo: 'Um Nome Escrito', arte: 'casas/misrim-castelo', classe: 'imediata', quando: { depois: 10 },
+  linha: { titulo: 'Um Nome Escrito', arte: 'art/cena-linha', classe: 'imediata', quando: { depois: 10 },
     texto: 'Debor Misrim, a do véu, levou uma flecha guiando a coluna. O povo dela veio buscá-la e pede para não entrar no livro. “Um nome escrito é um poço marcado”, diz a velha Mahin. A Rainha quer saber a quem deve.', opcoes: [
       { nome: 'Escrever o nome', ef: { graca: 5, moral: 4 }, NOVA_MECANICA: { marca: 'escrito' }, eco: 'A Rainha leu e raspou a linha com a faca, mas a notícia correu na frente. Quando voltamos aos poços, eles já não estavam lá.' },
       { nome: 'Deixar a linha em branco', ef: { graca: -2, moral: 5 }, eco: 'Ficou só a data. A velha tocou o papel com o dedo molhado, leu o que não estava escrito e foi embora.' },
       { nome: 'Escrever que choveu', ef: { graca: 1, moral: -3 }, NOVA_MECANICA: { marca: 'choveu' }, eco: 'Nome: em branco. Motivo: chuva, em três vales onde não chove. Os eruditos discutem isso até hoje.' }],
     ecoMarca: { agarrou: 'Debor pediu a conta azul. Estava com a cabo Holt.', espiou: 'Debor perguntou à sentinela pelo cobertor.', oferta: 'A velha devolveu o nosso saco de sal, cheio.', bebeu: 'Mahin deixou um copo azul para a cabo Holt.' } },
 
-  ovos: { titulo: 'Três Ovos', arte: 'casas/braelbane-castelo', classe: 'fio', quando: { ato: [3], depois: 9 },
+  ovos: { titulo: 'Três Ovos', arte: 'art/cena-ovos', classe: 'fio', quando: { ato: [3], depois: 9 },
     texto: 'No fundo do covil havia três ovos azuis. Passaram-se meses, e continuam mornos. Os caçadores querem quebrá-los, os magos querem estudá-los, e Hassan Braelbane pede que voltem para a areia de onde vieram.', opcoes: [
       { nome: 'Quebrar', ef: { moral: 6, graca: -2 }, eco: 'Regard Warblade fez isso sozinho, de manhã cedo, e não quis companhia para beber depois.' },
       { nome: 'Entregar aos Magos de Guerra', ef: { graca: 4, moral: -6 }, eco: 'Saíram de noite, numa caixa de chumbo com rótulo de louça e dois guardas que não sabiam de nada.' },
       { nome: 'Mandar para o fundo do deserto', ef: { ouro: -150, revelar: 2 }, eco: 'Os Braelbane os enterraram na areia negra, longe de qualquer estrada, e Hassan não quis marcar o lugar.' }] },
 
-  carta: { titulo: 'A Carta sem Assinatura', arte: 'olivier/trono', classe: 'porta', porta: 5, quando: { ato: [3], depois: 10 },
+  carta: { titulo: 'A Carta sem Assinatura', arte: 'art/cena-persuasao', classe: 'porta', porta: 5, quando: { ato: [3], depois: 10 },
     texto: 'Sete lordes querem um regente de guerra, humano e com pressa. A letra é de Vayle: um regente assinaria o resgate amanhã, e os doze voltariam para casa. Ela pode esperar, escreve ele. Eles, não. Falta o seu nome.', opcoes: [
       { nome: 'Assinar', ef: { ouro: 300, tropas: { cav: 4 }, moral: -8 }, NOVA_MECANICA: { marca: 'assinou' }, eco: 'A carta foi para Suzail com oito nomes. Voltou com o seu riscado, na letra da Rainha, e ela nunca tocou no assunto.' },
       { nome: 'Levá-la à Rainha', ef: { graca: 4, moral: -4 }, NOVA_MECANICA: { marca: 'entregou' }, eco: '“Numa linha ele tem razão”, ela disse. “Os doze não podem esperar.” Guardou a carta, porque o verso estava limpo.' },
       { nome: 'Queimar a carta', ef: { moral: 6, tropas: { cav: -4 } }, eco: 'Vayle chamou de volta quatro cavaleiros. A Rainha entrou logo depois, olhou a cinza, olhou para você e falou de cobertores.' }],
     ecoMarca: { 'bebeu-vayle': 'Na margem: conto com quem já ergueu a taça.' } },
 
-  barra: { titulo: 'A Barra', arte: 'olivier/neve', classe: 'porta', porta: 5, data: { mes: 12, ano: 1458 }, quando: { ato: [3], cartaAntes: 'carta' },
+  barra: { titulo: 'A Barra', arte: 'art/cena-portao', classe: 'porta', porta: 5, data: { mes: 12, ano: 1458 }, quando: { ato: [3], cartaAntes: 'carta' },
     texto: 'Gigantes e mercenários pagos por Sembia caíram sobre o forte dos depósitos, a leste. O aríete partiu a tranca do portão. Sor Orlan Vayle, que comandava, mandou recuar. O sargento Garrick mandou Sor Orlan dormir.', opcoes: [
       { nome: 'Levar a coluna inteira', ef: { baixas: 8, moral: 12 }, eco: 'A primeira notícia já nos tinha posto na estrada. Quem caiu no caminho ficou com água e um cobertor, e nem todos nos alcançaram.' },
       { nome: 'Mandar só a cavalaria', ef: { tropas: { cav: -6 }, moral: 6 }, eco: 'A cavalaria entrou atrás da Rainha. Seis cavalos voltaram com os estribos amarrados em cima da sela.' },
@@ -406,7 +406,7 @@ const CARTAS = {
       { pintura: 'olivier/neve', quem: 'Sargento Garrick', texto: 'No pátio, ela perguntou quem era o senhor daquele forte. Apontaram para o chão. Garrick estava sentado no barro, encostado na viga rachada, com os dois ombros fora do lugar.', se: { 'tobin-ponte': 'No pátio, ela perguntou quem era o senhor daquele forte. Apontaram para o chão. Garrick estava sentado no barro, com os ombros fora do lugar, ao lado de Tobin Marl, que ainda mordia o apito.' }, fala: 'Seis horas, senhora. Fomos cinco. Ponha os cinco no livro.' },
       { pintura: 'olivier/rosto-ira', quem: 'Rainha Olivier Phelles', fala: 'Os cinco, então. Levante quando puder, Lorde Battlebar. O portão é seu.' }] },
 
-  cerca: { titulo: 'A Cerca', arte: 'casas/downshield-castelo', classe: 'porta', porta: 6, data: { mes: 9, ano: 1459 }, quando: { ato: [3], marca: ['lavoura', 'sozinhas', 'adiou'] },
+  cerca: { titulo: 'A Cerca', arte: 'art/cena-colheita', classe: 'porta', porta: 6, data: { mes: 9, ano: 1459 }, quando: { ato: [3], marca: ['lavoura', 'sozinhas', 'adiou'] },
     texto: 'Primeira colheita de Darkenshield: cevada, pouca e nossa. As ovelhas da colina entraram na roça. O lavrador quer que paguem. O pastor diz que aquilo já era pasto antes de haver Cormyr, e os dois pedem que você julgue.',
     se: { sozinhas: 'Das vinte famílias de Darkenshield, os worgs e o frio deixaram nove. Colheram cevada assim mesmo, e as ovelhas da colina entraram na roça. O pastor diz que já era pasto antes de haver Cormyr, e os dois pedem que você julgue.', adiou: 'As famílias mandadas embora voltaram a Darkenshield com menos galinhas e plantaram tarde. As ovelhas da colina entraram na roça. O pastor diz que já era pasto antes de haver Cormyr, e os dois pedem que você julgue.' },
     aoAbrir: { lavoura: { ouro: 200 }, sozinhas: { moral: -10 } }, opcoes: [
@@ -414,14 +414,14 @@ const CARTAS = {
       { nome: 'O pasto tem razão', ef: { ouro: -120, moral: 4 }, NOVA_MECANICA: { marca: 'cerca-pasto' }, eco: 'A Coroa pagou a cevada comida. O lavrador quis saber quem ia avisar as ovelhas no ano que vem.' },
       { nome: 'Os dois levantam uma cerca', ef: { material: -15, graca: 1 }, NOVA_MECANICA: { marca: 'cerca-juntos' }, eco: 'Levaram um mês e não trocaram palavra. A cerca saiu reta, e cada um pediu que anotassem de quem foi a ideia.' }] },
 
-  proposta: { titulo: 'Os Termos do Rei', arte: 'art/vilao-horda', classe: 'porta', porta: 6, quando: { ato: [3], depois: 12, antes: 13 },
+  proposta: { titulo: 'Os Termos do Rei', arte: 'art/cena-rei', classe: 'porta', porta: 6, quando: { ato: [3], depois: 12, antes: 13 },
     texto: 'Srubaash escreve em cormyriano correto. Fica com Neidlig, abre a estrada e devolve os doze. Os escravos dele ficam. Junto vem a conta do que a cabo Holt comeu. A Rainha pergunta o que você faria.', opcoes: [
       { nome: 'Aceitar, com uma emenda: os escravos também', ef: { tropas: { lan: 11 }, moral: -4 }, NOVA_MECANICA: { marca: 'emenda' }, eco: 'Ele riscou a emenda e, por cortesia, devolveu onze. A cabo Holt mandou dizer que a conta dela fechava.' },
       { nome: 'Recusar: todos ou nenhum', ef: { moral: 5, incursaoMaior: 20 }, eco: 'Ele lamentou por escrito e pôs os doze para cavar. À noite, do acampamento, dava para ouvir as picaretas.' },
       { nome: 'Negociar para ganhar tempo', ef: { emboscada: 1, moral: -6 }, NOVA_MECANICA: { marca: 'enganou' }, eco: 'Enquanto os escribas discutiam vírgulas, abrimos mais uma vala. Às famílias dos doze, dissemos que a conversa ia bem.' }],
     ecoMarca: { recibo: 'Só a você ele chama de senhor.', 'cobrador-preso': 'O rei pergunta se o velho do livro-caixa está comendo.' } },
 
-  chama: { titulo: 'Última Fogueira', arte: 'art/muralha-inverno', classe: 'especial', especial: true, quando: {},
+  chama: { titulo: 'Última Fogueira', arte: 'art/cena-noite', classe: 'especial', especial: true, quando: {},
     texto: 'Ninguém acendeu o fogo esta noite. A Rainha senta num barril de pregos, pega a pederneira e erra três vezes. Um lanceiro ri, e é a primeira risada em um mês.', opcoes: [
       { nome: 'Abrir o que sobrou do vinho', ef: { ouroPct: -50, moralFixa: 25 }, eco: 'O fogo pegou na quarta. Ela não disse nada, e sentamos todos em volta como se fosse ideia nossa.' },
       { nome: 'Marchar no escuro, com raiva', ef: { atq: { v: 2, dias: 3 } }, nota: 'A moral continua em 0.', eco: 'Marchamos sem fogo e sem conversa. O barril ficou lá atrás, com a pederneira em cima.' }] }
@@ -510,47 +510,47 @@ const ATOS = {
     entrada: [
       { texto: 'A coluna formou no pátio antes do sol. A cabo Wenna Holt pesava farinha num moinho de Arabel e conta gente como contava saco: dá um nó na corda para cada um e confere em voz alta.', quem: 'Cabo Wenna Holt', fala: 'Sessenta e dois, general. Ah. E eu. Sessenta e três.' },
       { quem: 'Rainha Olivier Phelles', fala: 'Não me tragam quantos matamos. Tragam quantos voltaram.' }],
-    virada: { no: 2, texto: 'Da borda da cratera se vê Halfhap: o cerco em volta e, atrás da muralha, fumaça de cozinha. A Rainha subiu para olhar e ficou lá em cima até escurecer, contando as chaminés.' },
+    virada: { no: 2, pintura: 'olivier/muralha-largo', texto: 'Da borda da cratera se vê Halfhap: o cerco em volta e, atrás da muralha, fumaça de cozinha. A Rainha subiu para olhar e ficou lá em cima até escurecer, contando as chaminés.' },
     antesChefe: [
       { pintura: 'olivier/neve', texto: 'Cem mil soldados em fila por uma trilha de cabra levam meses para chegar. Passamos o inverno na borda, à espera deles. A água de Halfhap tinha acabado em Mirtul, e toda manhã a Rainha subia para contar as chaminés acesas.', quem: 'Rainha Olivier Phelles', fala: 'Onze fogos. Enquanto forem onze, esperamos o exército. Se faltar um, descemos com quem estiver aqui.' },
       { pintura: 'olivier/neve', texto: 'O último regimento chegou com neve pela canela. Ainda eram onze. Descemos.', textoFora: 'O último regimento chegou coberto de poeira. Ainda eram onze. Descemos.' }],
     saida: [
       { texto: 'Rompemos o cerco de madrugada e contamos os vivos na muralha. Eram mais do que a água permitia. A cisterna estava cheia, e ninguém ali queria falar de água.', quem: 'Rainha Olivier Phelles', fala: 'Então não perguntem. Bebam. E anotem que eu quero saber a quem devo.' },
-      { texto: 'Com o cerco rompido, ninguém mais pagava os gigantes, e eles foram embora. O sargento Garrick pôs a ponte de pé em vinte dias. Tinha passado o ano inteiro cortando as vigas e numerando cada uma.', quem: 'Sargento Garrick', fala: 'Podem passar.' },
+      { pintura: 'art/cena-sapador', texto: 'Com o cerco rompido, ninguém mais pagava os gigantes, e eles foram embora. O sargento Garrick pôs a ponte de pé em vinte dias. Tinha passado o ano inteiro cortando as vigas e numerando cada uma.', quem: 'Sargento Garrick', fala: 'Podem passar.' },
       { pintura: 'olivier/mapa', texto: 'Halfhap estava salvo, e Sor Orlan Vayle perguntou que dia voltávamos para casa. A Rainha encostou a ponta da espada no mapa, em Halfhap, e foi riscando o papel até Neidlig, do outro lado.', quem: 'Rainha Olivier Phelles', fala: 'Faz cem anos que a gente vem, ganha e volta. Desta vez, ficamos. Mandem lenha para Black Crater. Todo mês.', margem: 'A lenha chega até hoje. Quem assina o pedido sou eu. M.R.' }] },
   2: { nome: 'O Céu', titulo: 'Ato II: O Céu', regiao: 2, chefe: 9, pintura: 'casas/sorndrake-castelo',
     entrada: [
-      { texto: 'Com a ponte de pé, os comboios voltaram a andar. Vista de cima, uma fila de carroças parece um colar, e Ghondalaath gostava de colares. Meu pai caçava aquele dragão num caderno, havia trinta anos.' },
-      { quem: 'Rainha Olivier Phelles', fala: 'Lugar tomado e vazio a gente perde de novo. Arranjem quem queira morar lá.' }],
-    virada: { no: 8, texto: 'A Rainha espalhou os caçadores da Shieldmark num círculo em volta do covil: Ambrival, Blackwyrm, Wintercoat, Muscalian, Orthwood. Sobrou um pedaço estreito, bem na porta, e ficou conosco.', margem: 'Não sobrou. Um dia eu explico. M.R.', margemGeral: { ysolda: 'O rapaz dormiu mal aquela dezena inteira. Eu soube por carta. M.R.' } },
+      { pintura: 'art/cena-caderno', texto: 'Com a ponte de pé, os comboios voltaram a andar. Vista de cima, uma fila de carroças parece um colar, e Ghondalaath gostava de colares. Meu pai caçava aquele dragão num caderno, havia trinta anos.' },
+      { pintura: 'olivier/conselho-largo', quem: 'Rainha Olivier Phelles', fala: 'Lugar tomado e vazio a gente perde de novo. Arranjem quem queira morar lá.' }],
+    virada: { no: 8, pintura: 'olivier/mapa', texto: 'A Rainha espalhou os caçadores da Shieldmark num círculo em volta do covil: Ambrival, Blackwyrm, Wintercoat, Muscalian, Orthwood. Sobrou um pedaço estreito, bem na porta, e ficou conosco.', margem: 'Não sobrou. Um dia eu explico. M.R.', margemGeral: { ysolda: 'O rapaz dormiu mal aquela dezena inteira. Eu soube por carta. M.R.' } },
     antesChefe: [
-      { pintura: 'casas/sorndrake-castelo', texto: 'Fincamos dezesseis mastros de cobre na porta do covil, sentamos atrás deles e esperamos a nuvem. Quem vai à casa do dragão não precisa procurar por ele. A isca éramos nós.', seSem: 'bobinas', textoSem: 'Fincamos na porta do covil as três bobinas que havia, sentamos atrás delas e esperamos a nuvem. Quem vai à casa do dragão não precisa procurar por ele. A isca éramos nós.' },
+      { pintura: 'art/cena-mastros', texto: 'Fincamos dezesseis mastros de cobre na porta do covil, sentamos atrás deles e esperamos a nuvem. Quem vai à casa do dragão não precisa procurar por ele. A isca éramos nós.', seSem: 'bobinas', textoSem: 'Fincamos na porta do covil as três bobinas que havia, sentamos atrás delas e esperamos a nuvem. Quem vai à casa do dragão não precisa procurar por ele. A isca éramos nós.' },
       { pintura: 'olivier/muralha-largo', quem: 'Rainha Olivier Phelles', fala: 'O pedaço fraco é este. Por isso estou nele.' }],
     saida: [
-      { texto: 'Ele desceu em cima de nós e soltou a tempestade, e a tempestade foi para o cobre. Nunca mais ouvi um silêncio como aquele: um dragão sem entender. Aí a coluna inteira correu para a frente. Eu também, sem querer.', seSem: 'bobinas', textoSem: 'Ele desceu em cima de nós. As três bobinas seguraram o primeiro raio, e a coluna segurou o resto, a tarde inteira. Quando ele caiu, ninguém tinha fôlego para gritar.' },
-      { texto: 'Nos livros, o comandante daquele dia sou eu. Eu tinha dezessete anos. Eu carregava cobre.',
+      { pintura: 'art/cena-dragao', texto: 'Ele desceu em cima de nós e soltou a tempestade, e a tempestade foi para o cobre. Nunca mais ouvi um silêncio como aquele: um dragão sem entender. Aí a coluna inteira correu para a frente. Eu também, sem querer.', seSem: 'bobinas', textoSem: 'Ele desceu em cima de nós. As três bobinas seguraram o primeiro raio, e a coluna segurou o resto, a tarde inteira. Quando ele caiu, ninguém tinha fôlego para gritar.' },
+      { pintura: 'art/cena-mastros', texto: 'Nos livros, o comandante daquele dia sou eu. Eu tinha dezessete anos. Eu carregava cobre.',
         geral: { odila: 'Nos livros, o comandante daquele dia sou eu. Eu tinha dezessete anos e carregava cobre. Quem mandou firmar os escudos, com a sombra já em cima, foi Amaury Downshield.',
           caio: 'Nos livros, o comandante daquele dia sou eu. Eu tinha dezessete anos e carregava cobre. Quem escolheu a pedra onde o dragão ia pousar foi Rashid Braelbane, que tinha vinte.' } },
-      { texto: 'No fundo do covil havia um cofre da rede negra. Dentro, as nossas rotas, na letra do escrivão, e um contrato de Idrel Kront: a ponte, o cerco de Halfhap e o dragão, tudo na mesma folha. Prenderam o escrivão antes do jantar, ainda com tinta nos dedos.' },
-      { quem: 'Rainha Olivier Phelles', fala: 'Duas fortalezas, quarenta pedreiros, noventa carroças. Tragam a lista. Quero ler antes da festa.' }] },
+      { pintura: 'art/cena-caderno', texto: 'No fundo do covil havia um cofre da rede negra. Dentro, as nossas rotas, na letra do escrivão, e um contrato de Idrel Kront: a ponte, o cerco de Halfhap e o dragão, tudo na mesma folha. Prenderam o escrivão antes do jantar, ainda com tinta nos dedos.' },
+      { pintura: 'olivier/neve', quem: 'Rainha Olivier Phelles', fala: 'Duas fortalezas, quarenta pedreiros, noventa carroças. Tragam a lista. Quero ler antes da festa.' }] },
   3: { nome: 'A Conta', titulo: 'Ato III: A Conta', regiao: 3, chefe: 13, pintura: 'casas/braelbane-castelo',
     /* "efeito" é aplicado quando a primeira tela fecha */
     entrada: [
-      { texto: 'A Rainha pagou a aposta e fez a ronda no lugar da cabo Holt. Na noite seguinte, a cabo voltou ao posto dela, na estrada. Foi a noite em que Srubaash mandou cobrar. Levaram doze.', NOVA_MECANICA: { efeito: { captura: 12, moral: -6 } } },
-      { quem: 'Rei Srubaash, por carta', retrato: 'portraits/vilao-senhor-orc', fala: 'Doze soldados, por conta do pedágio em atraso. Estão bem e comem do meu pão. Segue o recibo de cada um.', falaSe: { recibo: 'O senhor está em dia. A sua Rainha, não. Doze soldados por conta. Comem do meu pão, e segue o recibo de cada um.' } },
+      { pintura: 'art/cena-noite', texto: 'A Rainha pagou a aposta e fez a ronda no lugar da cabo Holt. Na noite seguinte, a cabo voltou ao posto dela, na estrada. Foi a noite em que Srubaash mandou cobrar. Levaram doze.', NOVA_MECANICA: { efeito: { captura: 12, moral: -6 } } },
+      { quem: 'Rei Srubaash, por carta', pintura: 'art/cena-rei', retrato: 'portraits/rosto-rei-goblin', fala: 'Doze soldados, por conta do pedágio em atraso. Estão bem e comem do meu pão. Segue o recibo de cada um.', falaSe: { recibo: 'O senhor está em dia. A sua Rainha, não. Doze soldados por conta. Comem do meu pão, e segue o recibo de cada um.' } },
       { quem: 'Rainha Olivier Phelles', pintura: 'olivier/mapa', texto: 'O resgate não era ouro. Era uma assinatura: Cormyr reconhecendo o pedágio dele, para sempre.', fala: 'Não me digam doze. Digam os nomes.', margem: 'Mandaram-me os doze nomes, para eu negociar. Ainda sei todos. M.R.' }],
-    virada: { no: 12, texto: 'Hassan Braelbane abriu a primeira vala a quinhentos passos da muralha. Os goblins subiram para olhar, com as crianças nos ombros. Dali em diante, eles também iam contar os meses.' },
+    virada: { no: 12, pintura: 'casas/braelbane-castelo', texto: 'Hassan Braelbane abriu a primeira vala a quinhentos passos da muralha. Os goblins subiram para olhar, com as crianças nos ombros. Dali em diante, eles também iam contar os meses.' },
     antesChefe: [
-      { pintura: 'casas/braelbane-castelo', texto: 'Na véspera, encostamos o ouvido na pedra. Lá embaixo alguém batia: onze batidas, uma pausa, onze outra vez. O rei tinha levado doze.', quem: 'Rainha Olivier Phelles', fala: 'Onze. Ela nunca se conta. Os doze estão vivos.',
+      { pintura: 'art/cena-vespera', texto: 'Na véspera, encostamos o ouvido na pedra. Lá embaixo alguém batia: onze batidas, uma pausa, onze outra vez. O rei tinha levado doze.', quem: 'Rainha Olivier Phelles', fala: 'Onze. Ela nunca se conta. Os doze estão vivos.',
         se: { emenda: 'Na véspera, encostamos o ouvido na pedra. Lá embaixo só tinha ficado a cabo, e alguém ainda batia: onze batidas, uma pausa, onze outra vez.' }, falaSe: { emenda: 'Ela quer saber se os onze chegaram. Batam de volta.' } },
       { pintura: 'olivier/mapa', quem: 'Rainha Olivier Phelles', fala: 'Amanhã muita gente vai morrer, e uma parte vai ser decisão minha. Durmam o que puderem.' },
-      { so: 'caio', pintura: 'casas/braelbane-castelo', texto: 'Hassan Braelbane olhou para o filho e ficou esperando a ordem. Rashid demorou a entender que era com ele.' }],
+      { so: 'caio', pintura: 'art/cena-vespera', texto: 'Hassan Braelbane olhou para o filho e ficou esperando a ordem. Rashid demorou a entender que era com ele.' }],
     saida: [
-      { texto: 'Lutamos quarto por quarto, dentro de uma casa só. Quando os tambores pararam, contamos os mortos do Pátio do Rei. Faltava o rei.' },
-      { texto: 'Onze dos nossos saíram do poço fundo, cobertos de terra. A galeria tinha cedido com a batalha em cima. Disseram que a cabo Holt contou os onze na escada, um por um, e mandou subir.', se: { emenda: 'As batidas tinham parado. A galeria do poço fundo cedeu com a batalha em cima, e a cabo Holt ainda estava do lado de lá. Os onze que o rei devolvera foram os primeiros a pegar a pá.' } },
-      { quem: 'Emir Hassan Braelbane', texto: 'Hassan achou o rastro do rei antes de todo mundo. Eram três cavalos e um pônei, com meia hora de vantagem, e ele pediu ordem para seguir. Só a gente dele sabia escorar aquela areia.', fala: 'Se eu sair agora, trago o rei até a noite.' },
+      { pintura: 'art/cena-interior', texto: 'Lutamos quarto por quarto, dentro de uma casa só. Quando os tambores pararam, contamos os mortos do Pátio do Rei. Faltava o rei.' },
+      { pintura: 'art/cena-interior', texto: 'Onze dos nossos saíram do poço fundo, cobertos de terra. A galeria tinha cedido com a batalha em cima. Disseram que a cabo Holt contou os onze na escada, um por um, e mandou subir.', se: { emenda: 'As batidas tinham parado. A galeria do poço fundo cedeu com a batalha em cima, e a cabo Holt ainda estava do lado de lá. Os onze que o rei devolvera foram os primeiros a pegar a pá.' } },
+      { quem: 'Emir Hassan Braelbane', pintura: 'art/titulo-estandartes', texto: 'Hassan achou o rastro do rei antes de todo mundo. Eram três cavalos e um pônei, com meia hora de vantagem, e ele pediu ordem para seguir. Só a gente dele sabia escorar aquela areia.', fala: 'Se eu sair agora, trago o rei até a noite.' },
       { pintura: 'olivier/rosto-ira', quem: 'Rainha Olivier Phelles', fala: 'Cavem aqui. O rei que fuja.' },
-      { pintura: 'casas/braelbane-castelo', texto: 'A Rainha tirou as luvas e cavou conosco a noite inteira, e o rei teve a noite inteira de estrada. De manhã achamos a cabo Holt. Estava com a corda de contar na mão, e a corda tinha onze nós.' }] }
+      { pintura: 'art/cena-corda', texto: 'A Rainha tirou as luvas e cavou conosco a noite inteira, e o rei teve a noite inteira de estrada. De manhã achamos a cabo Holt. Estava com a corda de contar na mão, e a corda tinha onze nós.' }] }
 };
 
 /* ---------- A contagem da cabo Holt ----------
@@ -719,15 +719,15 @@ const EPILOGOS = {
     /* o mapa inteiro numa cena só: os lugares mudam de cor um a um, na ordem dos índices, com o nome de 1522 aparecendo em cada um */
     { data: 'De 1461 em diante', mapa: true, segundos: 9, texto: 'Seis fortalezas ficaram prontas em 1461, uma delas pelas mãos de Hild Marrow. Em 1463 as caravanas foram e voltaram. Depois vieram os anões, Tilverton, casas com nome novo. Levou a vida inteira de quem começou.',
       seFaltaLugar: 'O que a nossa coluna deixou para trás, outra tomou. A Marcha tinha cem mil soldados.' },
-    { data: '1522', pintura: 'casas/braelbane-castelo', quem: 'Korlys Sorndrake', texto: 'No Pátio do Rei há um poço com um nome na borda: Holt. Os Misrim não deixam escrever nome em poço nenhum. Naquele, foram eles que escreveram.',
+    { data: '1522', pintura: 'art/cena-poco-holt', quem: 'Korlys Sorndrake', texto: 'No Pátio do Rei há um poço com um nome na borda: Holt. Os Misrim não deixam escrever nome em poço nenhum. Naquele, foram eles que escreveram.',
       geral: { caio: 'No Pátio do Rei há um poço com um nome na borda: Holt. Em casa, Rashid Braelbane só falava dele. Os Misrim não deixam escrever nome em poço nenhum. Naquele, foram eles que escreveram.' } },
-    { data: '1522', pintura: 'art/titulo-estandartes', pessoas: [['garrick'], ['vayle']] },
-    { data: '1522', pintura: 'casas/downshield-castelo', pessoas: [['tobin'], ['cerca'], ['goblins']] },
+    { data: '1522', pintura: 'art/cena-sapador', pessoas: [['garrick'], ['vayle']] },
+    { data: '1522', pintura: 'art/cena-colheita', pessoas: [['tobin'], ['cerca'], ['goblins']] },
     { data: '1522', pintura: 'olivier/muralha-largo', pessoas: [['srubaash'], ['olivier']] },
     { data: '1522', pintura: 'casas/rowanmantle-castelo', quem: 'Nota à margem, letra de Lady Margareth Rowanmantle, 94 anos', texto: 'O pedaço fraco não sobrou. O pai de Korlys pediu por ele à Rainha, e me escreveu na véspera pedindo que o rapaz não soubesse. O rapaz tem oitenta e dois anos. Acho que já pode saber.',
       geral: { ysolda: 'Na véspera do dragão, o pai de Korlys me escreveu. Tinha ficado uma hora na porta da tenda do filho, sem entrar, e pediu que o rapaz não soubesse. O rapaz tem oitenta e dois anos. Acho que já pode saber.' } },
     { data: '1522', pintura: 'casas/sorndrake-castelo', quem: 'Korlys Sorndrake', texto: 'Li a nota de Margareth. Desci para a oficina e passei a tarde consertando uma bobina que não estava quebrada.' },
-    { data: '1522', pintura: 'casas/misrim-castelo', quem: 'Korlys Sorndrake', texto: 'O livro voltou ontem de Everflow. Zahira Misrim, filha de Debor, ficou com ele um mês e não escreveu nada na linha em branco. Ao lado, no papel, há uma marca redonda, de copo.',
+    { data: '1522', pintura: 'art/cena-copo', pinturaSe: { choveu: 'art/cena-copo-chuva', escrito: 'art/cena-copo-raspada' }, quem: 'Korlys Sorndrake', texto: 'O livro voltou ontem de Everflow. Zahira Misrim, filha de Debor, ficou com ele um mês e não escreveu nada na linha em branco. Ao lado, no papel, há uma marca redonda, de copo.',
       se: { choveu: 'O livro voltou ontem de Everflow. Zahira Misrim, filha de Debor, ficou com ele um mês. O nome continua em branco. Ao lado da palavra chuva, no papel, há uma marca redonda, de copo.', escrito: 'O livro voltou ontem de Everflow. Zahira Misrim, filha de Debor, ficou com ele um mês. A linha raspada continua raspada. Ao lado, no papel, há uma marca redonda, de copo.' } },
     { data: '1522', pintura: 'casas/misrim-castelo', quem: 'Korlys Sorndrake', texto: 'Vou devolver assim. Está conferido.' }]
 };
@@ -769,8 +769,8 @@ const TEXTOS = {
   incursao: 'Incursão',
   incursaoDica: 'Traz o selo do Rei Srubaash. Chega a {capital} em {dias} e toma os lugares por onde passa.',
   defenda: 'Defenda {capital}: incursão em {dias}.',
-  objetivoFinal: 'Tome a {final}.',
-  objetivoNinho: 'Próximo passo da Marcha: {no}.',
+  objetivoFinal: 'Tomar a {final}',
+  objetivoNinho: 'Tomar {no}',
   moralFim: 'Moral em 0. A marcha se desfaz em {dias}.',
   semanaDica: 'Em Ches e em Eleint chega a leva de Arabel. No mesmo mês, as guarnições inimigas crescem.',
   cidadela: 'Hawkhar',
