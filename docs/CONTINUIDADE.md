@@ -1,20 +1,18 @@
 # Continuidade
 
-**Projeto:** "Guerras Cormyrianas" (nome escolhido pelo autor; primeira campanha: "Stonelands: A Segunda Marcha"), jogo de gerenciamento de exército inspirado no modo Cruzada de Pathfinder: Wrath of the Righteous, ambientado na Cormyr da campanha do autor (1522 DR).
+**Jogo:** Guerras Cormyrianas. **Campanha:** A Marcha de Ferro, Stonelands, 1455 a 1460 DR. A campanha anterior (A Segunda Marcha, 1522) está na etiqueta `modelo-1522`.
 
-## Pedido
-- Só o modo de exércitos: simples, bonito e funcional.
-- Mapa das Stonelands ampliado; outras regiões sombreadas, como expansão futura. Chifres da Tempestade em meia-sombra (decidido).
+## Pedido do autor para a V1
+1. Roteiro completo, escrito por um agente, criticado por outro, revisado por outro e corrigido por outro. Aprovado por 4 a 0 (votos em `roteiro/voto-*.md`).
+2. Implementação que passa por programador, jogador, testador e especialista em game design. Quando os quatro aprovarem, a V1 está completa.
 
-## Onde está cada coisa
-- Análise e design: `analise-modo-cruzada.md` (parte B). Técnica: `especificacao-tecnica.md`.
-- Ambientação: `lore/ambientacao-cormyr.js`. Invenções e dúvidas de cânone: `lore/canone.md`.
-- Andamento: `progresso-programador.md`, `progresso-cartografo.md`. Comparação com o original: `comparacao-videos.md`.
-- Interface: `kit-ui.html`. Mapa: `mapa-stonelands.json`.
+## Situação
+- Roteiro 2 aprovado; versão 2.1 é só polimento. `roteiro/roteiro.md` e `roteiro/textos.js`.
+- Implementação em andamento. Ver `progresso-programador.md`.
 
-## Falta
-1. Ouvir os sons e testar em Firefox, Safari e celular de verdade.
-2. Comparar com capturas ou vídeos do modo original.
-3. Ajustar o Veterano, que ficou fácil para um jogador mediano.
-4. Confirmar os nomes em dúvida (`lore/canone.md`).
-5. Ideias para depois: obras em fortes conquistados, promoção de tropas, gnolls, novas regiões.
+## Depois da implementação
+- Rodada de votos: jogador, testador, game designer e programador, sobre uma cópia congelada. Corrigir e votar de novo até os quatro aprovarem.
+- Atualizar o artefato jogável e avisar o autor.
+
+## Perguntas em aberto para o autor
+Lista no fim de `roteiro/roteiro.md` (parte 13).
