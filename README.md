@@ -16,6 +16,10 @@ Abra `index.html` no navegador. Não precisa instalar nada.
 - `docs/`: análise do modo original, design, ambientação e continuidade
 - `testes/` e `tools/`: robôs de teste e geradores de dados
 
+## Testes
+Com Node.js, sem instalar nada: `node testes/tudo.js rapido` (regras, batalhas, salvamento e campanhas inteiras jogadas por robôs). Sem `rapido`, também joga pela interface, e para isso precisa do pacote `playwright`.
+`node testes/campanha.js 16 medio` mede o equilíbrio; os perfis são `descuidado`, `medio` e `bom`.
+
 ## Licenças
 - **Código** e **arte e sons do Battle for Wesnoth:** GPL-3.0 ou posterior (veja `LICENSE`, `assets/CREDITS.md` e `assets/licenses/`).
 - **Ícones:** game-icons.net, CC BY 3.0. **Fontes:** OFL.

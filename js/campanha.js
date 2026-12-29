@@ -16,7 +16,7 @@
   function novo(o) {
     const c = {
       v: 1, rng: (o.semente | 0) || 1, dif: o.dif || 'veterano', dia: 1, ouro: R.inicio.ouro, material: R.inicio.material, graca: R.inicio.graca, moral: R.inicio.moral,
-      contaGraca: 0, moralZero: 0, chamaUsada: false,
+      contaGraca: 0, moralZero: 0, avanco: 1, decreto: null, erguidos: [], chamaUsada: false,
       nos: NOS.map((n, i) => ({ dono: i ? 1 : 0, tropa: i ? guarnicaoPlena(n, D.DIFICULDADES[o.dif || 'veterano'], 1) : [], revelado: false, jaTomado: false })),
       generais: {}, exercitos: [], comboios: [], guarnicao: [], reserva: {}, predios: D.CIDADELA_INICIAL.map(p => p ? { id: p, melhorado: false } : null), obra: null,
       incursoes: [], proxIncursao: R.incursaoDia, seqInc: 0, treguaAte: 0, carta: null, cartasUsadas: [], proxCarta: 0, conselhos: [], conselhoPendente: null, efeitos: [],
@@ -33,7 +33,13 @@
   const exercitoNovo = (c, g, esq) => ({ id: c.exercitos.length, general: g, no: 0, antes: 0, rota: [], esq, parado: 0, inicial: valorDe(esq) });
   function novoGeneral(c, id, nivel) { c.generais[id] = { nivel, xp: D.NIVEIS.xp[nivel - 1], melhorias: [], pendentes: 0, vigor: 0, ferido: 0 }; c.generais[id].vigor = vigorMax(c, id); }
   function anotar(c, texto) { c.diario.push({ dia: c.dia, texto }); if (c.diario.length > 60) c.diario.shift(); }
-  function guarnicaoPlena(n, d, sem) { const f = d.guarnicao * (1 + d.crescimento * (sem - 1)); return n.guarnicao.map(([t, q]) => [t, U[t].chefe ? 1 : Math.max(1, Math.round(q * f))]); }
+  function guarnicaoPlena(n, d, sem) { const f = d.guarnicao * (n.chefe ? d.fortaleza : 1) * (1 + d.crescimento * (Math.min(sem, R.semanasCresce) - 1)); return n.guarnicao.map(([t, q]) => [t, U[t].chefe ? 1 : Math.max(1, Math.round(q * f))]); }
+
+  /* Reforço semanal: quem não foi atacado cresce; quem sofreu um assalto se recompõe aos poucos, e chefe morto não volta */
+  function reforcar(n, plena) {
+    if (!n.abalada) { if (valorDe(plena) > valorDe(n.tropa)) n.tropa = plena; return; }
+    let falta = false; n.tropa = plena.map(([t, q]) => { const v = (n.tropa.find(e => e[0] === t) || [0, 0])[1]; if (U[t].chefe) return [t, v]; const x = Math.min(q, v + Math.ceil(q * R.recompoe / 100)); if (x < q) falta = true; return [t, Math.max(x, v)]; }).filter(e => e[1] > 0); n.abalada = falta;
+  }
 
   /* ---------- Generais ---------- */
   function mods(c, id) {
@@ -61,11 +67,11 @@
   }
 
   /* ---------- Decretos: um por vez, por alguns dias ---------- */
-  const decretoAtivo = c => c.decreto && D.DECRETOS[c.decreto.id] && c.dia < c.decreto.ate ? { id: c.decreto.id, dias: c.decreto.ate - c.dia, d: D.DECRETOS[c.decreto.id] } : null;
+  const decretoAtivo = c => c.decreto && D.DECRETOS[c.decreto.id] && c.dia <= c.decreto.ate ? { id: c.decreto.id, dias: Math.max(1, c.decreto.ate - c.dia), d: D.DECRETOS[c.decreto.id] } : null;
   const modDecreto = (c, k) => { const a = decretoAtivo(c); return (a && a.d.mods[k]) || 0; };
   function motivoDecreto(c, id) {
     const a = decretoAtivo(c), d = D.DECRETOS[id]; if (a) return `${a.d.nome} vale por mais ${a.dias} ${a.dias > 1 ? 'dias' : 'dia'}.`;
-    if (c.nos[d.no].dono !== 0) return `Liberte ${NOS[d.no].nome} primeiro.`; for (const r in d.custo) if (c[r] < d.custo[r]) return `Faltam ${d.custo[r] - c[r]} de ${D.RECURSOS[r].nome}.`; return null;
+    if (c.nos[d.no].dono !== 0) return `Liberte ${NOS[d.no].nome} primeiro.`; for (const r in d.custo) if (c[r] < d.custo[r]) return `${d.custo[r] - c[r] === 1 ? 'Falta' : 'Faltam'} ${d.custo[r] - c[r]} de ${D.RECURSOS[r].nome}.`; return null;
   }
   function decretar(c, id) {
     if (motivoDecreto(c, id)) return false; const d = D.DECRETOS[id]; for (const r in d.custo) if (r === 'moral') mudarMoral(c, -d.custo[r]); else c[r] -= d.custo[r];
@@ -81,6 +87,8 @@
     return { ouro: s(o), material: s(m), graca: s(g), itens: { ouro: o, material: m, graca: g } };
   }
   function faixaMoral(c) { return c.moral < 25 ? { id: 'abatida', nome: 'Abatida', recr: -20, comb: -1 } : c.moral < 75 ? { id: 'firme', nome: 'Firme', recr: 0, comb: 0 } : { id: 'inspirada', nome: 'Inspirada', recr: 15, comb: 1 }; }
+  /* Marcha parada: sem tomar um lugar por alguns dias, a moral cai um pouco a cada dia */
+  function marchaParada(c) { const o = dif(c).parada, d = c.dia - (c.avanco || c.dia); return { dias: d, limite: o.dias, perda: d > o.dias && c.moral > R.paradaPiso ? o.moral : 0, falta: Math.max(0, o.dias - d) }; }
   function mudarMoral(c, v) { const a = c.moral; c.moral = lim(c.moral + v, 0, 100); return c.moral - a; }
   function crescimento(c, t) { // recrutas por semana, já com tudo
     const p = c.predios.find(x => x && ED[x.id].tropas.includes(t)); if (!p) return 0;
@@ -124,16 +132,16 @@
   }
   function construir(c, id, slot) {
     if (motivoObra(c, id) || c.predios[slot] || !(slot in c.predios)) return false;
-    const k = custoObra(c, id); c.ouro -= k.ouro; c.material -= k.material; c.efeitos = c.efeitos.filter(e => e.id !== 'obraMetade');
-    c.obra = { id, slot, dias: k.dias, total: k.dias, ouro: k.ouro, material: k.material }; return true;
+    const k = custoObra(c, id), desc = c.efeitos.find(e => e.id === 'obraMetade') || null; c.ouro -= k.ouro; c.material -= k.material; c.efeitos = c.efeitos.filter(e => e.id !== 'obraMetade');
+    c.obra = { id, slot, desc, dias: k.dias, total: k.dias, ouro: k.ouro, material: k.material }; return true;
   }
   function motivoMelhoria(c, slot) {
     const p = c.predios[slot]; if (!p || !ED[p.id].tropas.length) return 'Só edifícios de tropa têm melhoria.';
     if (p.melhorado) return 'Já melhorado.'; if (c.obra) return 'Já existe uma obra em andamento.'; return falta(c, custoObra(c, 'melhoria'));
   }
   function melhorar(c, slot) {
-    if (motivoMelhoria(c, slot)) return false; const k = custoObra(c, 'melhoria'); c.ouro -= k.ouro; c.material -= k.material; c.efeitos = c.efeitos.filter(e => e.id !== 'obraMetade');
-    c.obra = { id: c.predios[slot].id, slot, melhoria: true, dias: k.dias, total: k.dias, ouro: k.ouro, material: k.material }; return true;
+    if (motivoMelhoria(c, slot)) return false; const k = custoObra(c, 'melhoria'), desc = c.efeitos.find(e => e.id === 'obraMetade') || null; c.ouro -= k.ouro; c.material -= k.material; c.efeitos = c.efeitos.filter(e => e.id !== 'obraMetade');
+    c.obra = { id: c.predios[slot].id, slot, desc, melhoria: true, dias: k.dias, total: k.dias, ouro: k.ouro, material: k.material }; return true;
   }
   function motivoDemolir(c, slot) {
     const p = c.predios[slot]; if (!p) return 'Terreno vazio.'; if (ED[p.id].inicial) return 'Os edifícios iniciais não podem ser demolidos.';
@@ -143,13 +151,13 @@
     if (motivoDemolir(c, slot)) return false; const e = ED[c.predios[slot].id]; c.ouro += Math.round(e.ouro / 2); c.material += Math.round(e.material / 2);
     c.predios[slot] = null; Object.keys(c.generais).forEach(g => { c.generais[g].vigor = Math.min(c.generais[g].vigor, vigorMax(c, g)); }); return true;
   }
-  function cancelarObra(c) { if (!c.obra) return false; c.ouro += c.obra.ouro; c.material += c.obra.material; c.obra = null; return true; }
+  function cancelarObra(c) { if (!c.obra) return false; c.ouro += c.obra.ouro; c.material += c.obra.material; if (c.obra.desc) c.efeitos.push(c.obra.desc); c.obra = null; return true; }
   function concluirObra(c, ev) {
     const o = c.obra; if (!o) return; if (o.melhoria) c.predios[o.slot].melhorado = true; else c.predios[o.slot] = { id: o.id, melhorado: false };
-    c.obra = null; if (!o.melhoria) ED[o.id].tropas.forEach(t => { c.reserva[t] += Math.round(crescimento(c, t) / 2); });
-    else ED[o.id].tropas.forEach(t => { c.reserva[t] += Math.round(U[t].cresc / 4); });
+    const marco = o.id + (o.melhoria ? '+' : ''), primeira = !c.erguidos.includes(marco); c.obra = null; if (primeira) c.erguidos.push(marco); // demolir e refazer não traz recrutas de novo
+    if (primeira) ED[o.id].tropas.forEach(t => { c.reserva[t] += Math.round(o.melhoria ? U[t].cresc / 4 : crescimento(c, t) / 2); });
     if (o.id === 'torre' && !o.melhoria) Object.keys(c.generais).forEach(g => { c.generais[g].vigor += 5; });
-    anotar(c, o.melhoria ? `${ED[o.id].nome}: melhoria concluída.` : `${ED[o.id].nome} pronta para uso.`); ev.push({ t: 'obra', id: o.id, slot: o.slot, melhoria: !!o.melhoria });
+    anotar(c, o.melhoria ? `${ED[o.id].nome}: melhoria concluída.` : `Obra concluída: ${ED[o.id].nome}.`); ev.push({ t: 'obra', id: o.id, slot: o.slot, melhoria: !!o.melhoria });
   }
 
   /* ---------- Tropas ---------- */
@@ -168,7 +176,7 @@
   function motivoRecrutar(c, t, destino) {
     if (!crescimento(c, t)) { const e = Object.keys(ED).find(k => ED[k].tropas.includes(t)); return `Construa ${ED[e].nome} para liberar.`; }
     if (c.reserva[t] <= 0) return 'Sem recrutas. A reserva se renova a cada semana.';
-    if (c.ouro < U[t].ouro) return `Faltam ${U[t].ouro - c.ouro} de Ouro para o primeiro.`;
+    if (c.ouro < U[t].ouro) return `${U[t].ouro - c.ouro === 1 ? 'Falta' : 'Faltam'} ${U[t].ouro - c.ouro} de Ouro para o primeiro.`;
     if (destino !== 'guarnicao' && !cabe(c, c.exercitos[destino], t)) return `Sem vaga de esquadrão (${vagas(c, c.exercitos[destino].general)} no nível atual). Envie à guarnição ou dispense um tipo.`;
     return null;
   }
@@ -180,11 +188,13 @@
     else { const ex = c.exercitos[destino], d = diasReforco(c, ex); if (!d) somar(ex.esq, t, n); else { const k = c.comboios.find(k => k.ex === ex.id && k.tipo === t && k.dias === d); if (k) k.n += n; else c.comboios.push({ ex: ex.id, tipo: t, n, dias: d }); } c.est.maior = Math.max(c.est.maior, valorDe(ex.esq)); }
     return n;
   }
+  /* Ouro que o recrutamento rápido deixa de lado: o decreto mais barato à mão, se nenhum está em vigor e há folga */
+  function poupaDecreto(c) { if (decretoAtivo(c)) return 0; const l = Object.values(D.DECRETOS).filter(d => c.nos[d.no].dono === 0 && d.custo.ouro).map(d => d.custo.ouro), m = l.length ? Math.min(...l) : 0; return c.ouro >= m * 2 ? m : 0; }
   /* Recruta o que der, do mais valioso ao mais simples. Devolve {tipo:n}. */
   function recrutarTudo(c, destino, simular) {
-    const g = simular ? JSON.parse(JSON.stringify(c)) : c, r = {};
+    const g = simular ? JSON.parse(JSON.stringify(c)) : c, r = {}, guarda = poupaDecreto(c); g.ouro -= guarda;
     for (const t of ORDEM) { const n = recrutar(g, t, 9999, destino); if (n) r[t] = n; }
-    return r;
+    g.ouro += guarda; return r;
   }
   /* Transferência entre exércitos ou guarnição, no mesmo lugar */
   function motivoTransferir(c, de, para, t) {
@@ -197,7 +207,7 @@
     const e = A.find(x => x[0] === t); if (!e) return false; n = Math.min(n, e[1]); if (de !== 'guarnicao' && A.length === 1 && n >= e[1]) return false;
     somar(A, t, -n); somar(P, t, n); return true;
   }
-  function receber(c, ex, t, n) { if (n > 0 && cabe(c, ex, t)) somar(ex.esq, t, n); else if (n > 0) somar(c.guarnicao, t, n); else { const a = [ex.esq, c.guarnicao].find(l => l.some(e => e[0] === t)); if (a) somar(a, t, Math.max(n, -a.find(e => e[0] === t)[1] + (a === ex.esq && ex.esq.length === 1 ? 1 : 0))); } }
+  function receber(c, ex, t, n) { somar(cabe(c, ex, t) ? ex.esq : c.guarnicao, t, n); }
 
   /* ---------- Rotas ---------- */
   /* Caminho mais curto; passa por território próprio e termina no destino. */
@@ -227,28 +237,32 @@
   const aviso = c => temPredio(c, 'vigia') ? 3 : 0;
 
   /* ---------- Batalhas ---------- */
-  function ladoAliado(c, ex, extra) {
+  /* Casas Unidas: exército variado luta com ânimo; exército de um ou dois tipos, longe de casa, desanima */
+  function uniao(tipos, regiao) { const v = tipos >= R.uniao.muitos ? 1 : tipos <= R.uniao.poucos && regiao >= R.uniao.regiao ? -1 : 0; return { v, tipos }; }
+  const uniaoDe = (l, regiao) => uniao(new Set(l.map(e => e[0])).size, regiao);
+  function ladoAliado(c, ex, extra, p) {
     const l = { esq: [], atq: c.permanente.atq, def: (c.conselhos.includes('aco') ? 1 : 0) + modDecreto(c, 'def'), moral: faixaMoral(c).comb, atqTipo: {} }, ad = adjacencias(c);
     c.efeitos.forEach(e => { if (e.id === 'atq') l.atq += e.v; if (e.id === 'def') l.def += e.v; });
     if (ad.includes('forja')) ['mil', 'lan', 'gua'].forEach(t => { l.atqTipo[t] = 1; }); if (ad.includes('torre')) ['arq', 'pir'].forEach(t => { l.atqTipo[t] = 1; });
     if (ex) { const g = c.generais[ex.general]; l.esq = ex.esq.map(e => [e[0], e[1], { origem: 'ex' }]); if (!g.ferido) l.general = { id: ex.general, nivel: g.nivel, vigor: Math.min(g.vigor, vigorMax(c, ex.general)), vigorMax: vigorMax(c, ex.general), mods: mods(c, ex.general) }; }
-    if (extra) l.esq = l.esq.concat(extra); return l;
+    if (extra) l.esq = l.esq.concat(extra); l.uniao = uniaoDe(l.esq, p ? NOS[p.no].regiao : 0); l.moral += l.uniao.v; return l;
   }
   const furia = no => NOS[no].chefe === 3 ? D.REGIOES[3].furia + 1 : D.REGIOES[NOS[no].regiao].furia;
   /* Quem comanda a guarnição, enquanto estiver vivo */
   const comandante = (c, no) => { const m = D.COMANDANTES[no]; return m && !c.nos[no].jaTomado && c.nos[no].tropa.some(e => e[0] === m.tipo) ? m : null; };
   function furiaIncursao(i) { return D.REGIOES[NOS[i.origem].regiao].furia; }
-  function defensoresCapital(c) {
+  const linhaDaGuarnicao = (c, noCampo) => c.guarnicao.slice().sort((a, b) => valorDe([b]) - valorDe([a])).slice(0, Math.max(0, R.esquadroesCampo - 1 - noCampo));
+  function defensoresCapital(c, noCampo) {
     const d = temPredio(c, 'vigia') ? 2 : 0, m = [['mil', R.guarnicaoCapital + R.guarnicaoSemana * (semana(c) - 1), { origem: 'milicia', def: d }]];
-    c.guarnicao.forEach(e => m.push([e[0], e[1], { origem: 'guarnicao', def: d }])); return m;
+    linhaDaGuarnicao(c, noCampo || 0).forEach(e => m.push([e[0], e[1], { origem: 'guarnicao', def: d }])); return m;
   }
   /* cfg para o motor de batalha a partir da batalha pendente */
   function cfgBatalha(c, p) {
     p = p || c.batalhas[0]; if (!p) return null; const ex = p.ex !== null && p.ex !== undefined ? c.exercitos[p.ex] : null, inc = p.inc ? c.incursoes.find(i => i.id === p.inc) : null;
     const emb = p.tipo !== 'capital' && c.efeitos.some(e => e.id === 'emboscada'), fu = inc ? furiaIncursao(inc) : furia(p.no);
-    const cm = p.tipo === 'assalto' && comandante(c, p.no), m = cm ? cm.mods : {}, nosso = ladoAliado(c, ex, p.tipo === 'capital' ? defensoresCapital(c) : null); if (m.moralInimiga) nosso.moral += m.moralInimiga;
-    return { semente: p.semente, atacante: p.tipo === 'assalto' ? 0 : 1, regiao: Math.max(1, NOS[p.no].regiao), emboscada: emb, no: p.no, comandante: cm ? p.no : null, enfermaria: taxaEnfermaria(c, ex ? ex.general : null).total,
-      lados: [nosso, { esq: (inc ? inc.esq : c.nos[p.no].tropa).map(e => e.slice()), atq: fu, def: fu, atqTipo: m.atqTipo, defTipo: m.defTipo }] };
+    const cm = p.tipo === 'assalto' && comandante(c, p.no), m = cm ? cm.mods : {}, nosso = ladoAliado(c, ex, p.tipo === 'capital' ? defensoresCapital(c, ex ? ex.esq.length : 0) : null, p); if (m.moralInimiga) nosso.moral += m.moralInimiga;
+    return { semente: p.semente, obst: NOS[p.no].obst, semRecuo: p.tipo === 'capital', atacante: p.tipo === 'assalto' ? 0 : 1, regiao: Math.max(1, NOS[p.no].regiao), emboscada: emb, no: p.no, comandante: cm ? p.no : null, enfermaria: taxaEnfermaria(c, ex ? ex.general : null).total, retirada: dif(c).retirada,
+      lados: [nosso, { esq: (inc ? inc.esq : c.nos[p.no].tropa).map(e => e.slice()), atq: fu + dif(c).ataque, def: fu, atqTipo: m.atqTipo, defTipo: m.defTipo }] };
   }
   /* Estimativa para o painel do nó, sem precisar estar lá */
   function cfgHipotetica(c, exId, no) { return cfgBatalha(c, { tipo: 'assalto', ex: exId, no, semente: 1000 + no * 31 + c.dia }); }
@@ -259,7 +273,7 @@
   function concluirBatalha(c, b) {
     const p = c.batalhas.shift(), ev = [], ex = p.ex !== null && p.ex !== undefined ? c.exercitos[p.ex] : null, venceu = b.vencedor === 0, recuo = b.motivo === 'recuo', inc = p.inc ? c.incursoes.find(i => i.id === p.inc) : null, no = NOS[p.no];
     const rel = { venceu, recuo, motivo: b.motivo, tipo: p.tipo, no: p.no, rodadas: b.rodada, esq: [], inim: [], saque: {}, moral: 0, xp: 0, eventos: ev, ex: p.ex };
-    const taxa = venceu ? taxaEnfermaria(c, ex ? ex.general : null) : { total: 20, itens: [['Retirada dos feridos', 20]] }; rel.taxa = taxa;
+    const taxa = venceu ? taxaEnfermaria(c, ex ? ex.general : null) : { total: dif(c).retirada, itens: [['Retirada dos feridos', dif(c).retirada]] }; rel.taxa = taxa;
     if (b.lados[0].general && ex) c.generais[ex.general].vigor = b.lados[0].general.vigor;
     const novo = [], guarn = []; let abatido = 0;
     b.esq.forEach(s => {
@@ -271,19 +285,19 @@
       } else { rel.inim.push({ tipo: s.tipo, antes: s.n0, perdeu: s.n0 - s.n }); abatido += (s.n0 - s.n) * U[s.tipo].ouro; c.est.abatidos += s.n0 - s.n; }
     });
     if (ex) { ex.esq = novo.length ? novo : [['mil', 5]]; }
-    if (p.tipo === 'capital') c.guarnicao = guarn;
+    if (p.tipo === 'capital') { const lutou = new Set(b.esq.filter(s => s.origem === 'guarnicao').map(s => s.tipo)); c.guarnicao = guarn.concat(c.guarnicao.filter(e => !lutou.has(e[0]))); }
     c.efeitos = c.efeitos.filter(e => e.id !== 'emboscada' || p.tipo === 'capital'); c.est.batalhas++;
     const sobra = b.esq.filter(s => s.lado === 1 && s.n > 0).map(s => [s.tipo, s.n]);
     if (ex) { rel.xp = Math.round(venceu ? abatido : abatido * 0.5); ganharXp(c, ex.general, rel.xp, ev); }
     if (venceu) {
       c.est.vitorias++; rel.moral = mudarMoral(c, no.chefe && p.tipo === 'assalto' ? R.moralChefe : R.moralVitoria);
       if (p.tipo === 'assalto') { const sq = c.nos[p.no].jaTomado ? {} : no.saque, extra = 1 + ((ex && mods(c, ex.general).saque) || 0) / 100; if (sq.ouro) rel.saque.ouro = Math.round(sq.ouro * extra); if (sq.material) rel.saque.material = sq.material; tomarNo(c, p.no, ev); }
-      if (inc) { c.incursoes = c.incursoes.filter(i => i !== inc); c.est.incursoes++; rel.saque.ouro = Math.round(valorDe(inc.esq) * 0.12 / 10) * 10; anotar(c, `Incursão destruída em ${no.nome}.`); }
+      if (inc) { c.incursoes = c.incursoes.filter(i => i !== inc); c.est.incursoes++; rel.saque.ouro = Math.round(valorDe(inc.esq) * 0.12 * (1 + ((ex && mods(c, ex.general).saque) || 0) / 100) / 10) * 10; anotar(c, `Incursão destruída em ${no.nome}.`); }
       c.ouro += rel.saque.ouro || 0; c.material += rel.saque.material || 0;
     } else {
       if (recuo) { rel.moral = mudarMoral(c, R.moralRecuo); if (p.tipo === 'assalto') ex.no = ex.antes; else if (ex) { const v = VIZ[ex.no].filter(v => c.nos[v].dono === 0).sort((a, d) => distNos(c, a, 0) - distNos(c, d, 0))[0]; if (v !== undefined) ex.no = v; } ex.rota = []; }
-      else { c.est.derrotas++; rel.moral = mudarMoral(c, R.moralDerrota); if (ex) { c.generais[ex.general].ferido = 3; voltarCapital(c, ex); } }
-      if (inc) inc.esq = sobra; else c.nos[p.no].tropa = sobra;
+      else { c.est.derrotas++; rel.moral = mudarMoral(c, R.moralDerrota); c.proxIncursao = Math.max(c.proxIncursao, c.dia + R.folegoDerrota); if (ex) { c.generais[ex.general].ferido = 3; voltarCapital(c, ex); } }
+      if (inc) inc.esq = sobra; else { c.nos[p.no].tropa = sobra; c.nos[p.no].abalada = true; }
       anotar(c, recuo ? `Retirada de ${no.nome}.` : `Derrota em ${no.nome}.`);
       if (p.tipo === 'capital') { c.fim = { venceu: false, motivo: 'capital' }; ev.push({ t: 'fim' }); }
       else if (inc) chegadaIncursao(c, inc, ev);
@@ -301,7 +315,7 @@
   function evitarBatalha(c) { if (motivoEvitar(c)) return false; const p = c.batalhas.shift(), ex = c.exercitos[p.ex]; ex.no = ex.antes; ex.rota = []; return true; }
 
   function tomarNo(c, i, ev) {
-    const n = c.nos[i], primeiro = !n.jaTomado; n.dono = 0; n.tropa = []; n.jaTomado = true; ev.push({ t: 'tomado', no: i, primeiro }); anotar(c, primeiro ? D.txt('tomado', { no: NOS[i].nome }) : `${NOS[i].nome} foi retomado.`);
+    const n = c.nos[i], primeiro = !n.jaTomado; n.dono = 0; n.tropa = []; n.jaTomado = true; c.avanco = c.dia; ev.push({ t: 'tomado', no: i, primeiro }); anotar(c, primeiro ? D.txt('tomado', { no: NOS[i].nome }) : `${NOS[i].nome} foi retomado.`);
     if (primeiro && NOS[i].casa) c.casas.push(i);
     if (primeiro && NOS[i].chefe) {
       if (NOS[i].chefe === 3) { c.fim = { venceu: true }; ev.push({ t: 'fim' }); return; }
@@ -322,16 +336,17 @@
   function regiaoAtual(c) { const i = NOS.findIndex((n, k) => n.chefe && c.nos[k].dono === 1 && !c.nos[k].jaTomado); return i < 0 ? 3 : NOS[i].regiao; }
   function criarIncursao(c, ev) {
     const reg = regiaoAtual(c), cand = NOS.map((n, i) => i).filter(i => NOS[i].regiao === reg && c.nos[i].dono === 1 && !c.nos[i].jaTomado).sort((a, b) => valorDe(guarnicaoPlena(NOS[b], dif(c), semana(c)).filter(e => !U[e[0]].chefe)) - valorDe(guarnicaoPlena(NOS[a], dif(c), semana(c)).filter(e => !U[e[0]].chefe)));
-    if (!cand.length) return; const o = cand[0], mx = c.efeitos.find(e => e.id === 'incursaoMaior'), f = dif(c).incursao * (mx ? 1 + mx.v / 100 : 1); c.efeitos = c.efeitos.filter(e => e !== mx);
-    const base = guarnicaoPlena(NOS[o], dif(c), semana(c)).filter(e => !U[e[0]].chefe), total = valorDe(base) * f, tipos = base.slice().sort((a, b) => b[1] * U[b[0]].ouro - a[1] * U[a[0]].ouro).slice(0, 4), soma = valorDe(tipos);
+    if (!cand.length) return; const o = cand[0], mx = c.efeitos.find(e => e.id === 'incursaoMaior'), f = (mx ? 1 + mx.v / 100 : 1) * (1 - R.incursaoVaria + 2 * R.incursaoVaria * sorte(c)); c.efeitos = c.efeitos.filter(e => e !== mx);
+    // a horda mede o seu maior exército: a incursão é uma parte dele, entre um mínimo e um teto dados pela maior guarnição da região
+    const base = guarnicaoPlena(NOS[o], dif(c), semana(c)).filter(e => !U[e[0]].chefe), vb = valorDe(base), nosso = Math.max(...c.exercitos.map(e => valorDe(e.esq))), total = lim(nosso * dif(c).incursaoMede, vb * dif(c).incursaoPiso, vb * R.incursaoTeto) * f, tipos = base.slice().sort((a, b) => b[1] * U[b[0]].ouro - a[1] * U[a[0]].ouro).slice(0, 4), soma = valorDe(tipos);
     const esq = tipos.map(([t, n]) => [t, Math.max(1, Math.round(n * total / soma))]);
-    const inc = { id: ++c.seqInc, origem: o, no: o, esq, espera: 1, vista: false }; c.incursoes.push(inc); c.proxIncursao = c.dia + R.incursaoIntervalo; verIncursao(c, inc, ev); anotar(c, `Uma incursão deixa ${NOS[o].nome}.`);
+    const inc = { id: ++c.seqInc, origem: o, no: o, esq, espera: 1, vista: false }; c.incursoes.push(inc); c.proxIncursao = Math.max(c.proxIncursao, c.dia) + dif(c).incursaoIntervalo; verIncursao(c, inc, ev); anotar(c, `Uma incursão deixa ${NOS[o].nome}.`);
   }
   function rotaIncursao(c, inc) { const d = NOS.map((_, i) => distNos(c, i, 0)); let k = inc.no; const r = []; while (k !== 0) { k = VIZ[k].slice().sort((a, b) => d[a] - d[b] || (c.nos[b].dono === 1) - (c.nos[a].dono === 1) || a - b)[0]; r.push(k); } return r; }
   function etaIncursao(c, inc) { const r = rotaIncursao(c, inc); return inc.espera + r.length + r.slice(0, -1).filter(i => c.nos[i].dono === 0).length; }
   function verIncursao(c, inc, ev) { if (!inc.vista) { inc.vista = true; ev.push({ t: 'incursao', id: inc.id, dias: etaIncursao(c, inc) }); } }
   function chegadaIncursao(c, inc, ev) { // toma o nó onde está, se for nosso
-    if (inc.no !== 0 && c.nos[inc.no].dono === 0) { c.nos[inc.no].dono = 1; c.nos[inc.no].tropa = []; inc.espera = 1; const m = mudarMoral(c, R.moralNo); ev.push({ t: 'perdido', no: inc.no, moral: m }); anotar(c, `${NOS[inc.no].nome} caiu.`); }
+    if (inc.no !== 0 && c.nos[inc.no].dono === 0) { c.nos[inc.no].dono = 1; c.nos[inc.no].tropa = []; inc.espera = 1; inc.esq.forEach(e => { e[1] = Math.max(1, Math.round(e[1] * (1 - R.incursaoDesgaste / 100))); }); const m = mudarMoral(c, R.moralNo); ev.push({ t: 'perdido', no: inc.no, moral: m }); anotar(c, `${NOS[inc.no].nome} caiu.`); }
   }
   function moverIncursoes(c, ev) {
     for (const inc of c.incursoes.slice()) {
@@ -350,16 +365,20 @@
     if (!ok.length) return; const id = c.cartasUsadas.length === 0 ? 'celeiros' : ok[inteiro(c, 0, ok.length - 1)];
     c.carta = id; c.cartasUsadas.push(id); c.proxCarta = c.dia + inteiro(c, 4, 5); ev.push({ t: 'carta', id });
   }
+  const quantos = (l, t) => (l.find(x => x[0] === t) || [0, 0])[1];
+  const doExercito = (ex, t) => Math.max(0, quantos(ex.esq, t) - (ex.esq.length === 1 ? 1 : 0)); // o exército nunca fica vazio
+  const disponiveis = (c, ex, t) => doExercito(ex, t) + quantos(c.guarnicao, t);
+  function cobrar(c, ex, t, n) { const a = Math.min(n, doExercito(ex, t)); somar(ex.esq, t, -a); somar(c.guarnicao, t, -(n - a)); }
   function motivoOpcao(c, i) {
     const o = c.carta && D.CARTAS[c.carta].opcoes[i]; if (!o) return 'Sem carta.'; const e = o.ef, ex = c.exercitos[0];
-    if (e.ouro < 0 && c.ouro < -e.ouro) return `Faltam ${-e.ouro - c.ouro} de Ouro.`; if (o.exige && !temPredio(c, o.exige)) return `Exige ${ED[o.exige].nome}.`;
-    if (e.tropas) for (const t in e.tropas) if (e.tropas[t] < 0) { const n = Math.max(...[ex.esq, c.guarnicao].map(l => (l.find(x => x[0] === t) || [0, 0])[1])); if (n < -e.tropas[t] + 1) return `Precisa de mais de ${-e.tropas[t]} ${U[t].nome}.`; }
+    if (e.ouro < 0 && c.ouro < -e.ouro) return `${-e.ouro - c.ouro === 1 ? 'Falta' : 'Faltam'} ${-e.ouro - c.ouro} de Ouro.`; if (o.exige && !temPredio(c, o.exige)) return `Exige ${ED[o.exige].nome}.`;
+    if (e.tropas) for (const t in e.tropas) if (e.tropas[t] < 0 && disponiveis(c, ex, t) < -e.tropas[t]) return `Precisa de ${-e.tropas[t]} ${U[t].nome}, sem esvaziar o exército.`;
     return null;
   }
   function decidirCarta(c, i) {
     if (motivoOpcao(c, i)) return null; const o = D.CARTAS[c.carta].opcoes[i], e = o.ef, ex = c.exercitos[0], ev = [], g = c.generais[ex.general];
     if (e.ouro) c.ouro += e.ouro; if (e.ouroPct) c.ouro = Math.round(c.ouro * (1 + e.ouroPct / 100)); if (e.material) c.material += e.material; if (e.graca) c.graca += e.graca; if (e.moral) mudarMoral(c, e.moral); if (e.moralFixa) { c.moral = e.moralFixa; c.moralZero = 0; }
-    if (e.tropas) for (const t in e.tropas) receber(c, ex, t, e.tropas[t]);
+    if (e.tropas) for (const t in e.tropas) if (e.tropas[t] < 0) cobrar(c, ex, t, -e.tropas[t]); else receber(c, ex, t, e.tropas[t]);
     if (e.atq) c.efeitos.push({ id: 'atq', v: e.atq.v, ate: c.dia + e.atq.dias, nome: o.nome }); if (e.def) c.efeitos.push({ id: 'def', v: e.def.v, ate: c.dia + e.def.dias, nome: o.nome });
     if (e.emboscada) c.efeitos.push({ id: 'emboscada', nome: o.nome }); if (e.obraMetade) c.efeitos.push({ id: 'obraMetade', nome: o.nome }); if (e.cavMais) c.efeitos.push({ id: 'cavMais', v: e.cavMais, nome: o.nome });
     if (e.incursaoMaior) c.efeitos.push({ id: 'incursaoMaior', v: e.incursaoMaior, nome: o.nome }); if (e.vigorMax) { c.permanente.vigorMax += e.vigorMax; g.vigor += e.vigorMax; } if (e.atqPerm) c.permanente.atq += e.atqPerm;
@@ -371,7 +390,7 @@
 
   /* ---------- Bênçãos ---------- */
   function motivoBencao(c, id) {
-    const b = D.BENCAOS[id]; if (c.bencaoDia === c.dia) return 'Um por dia. Volte amanhã.'; if (c.graca < b.graca) return `Faltam ${b.graca - c.graca} de ${D.RECURSOS.graca.nome}.`; if (id === 'obra' && !c.obra) return 'Nenhuma obra em andamento.'; if (id === 'moral' && c.moral >= 100) return 'A moral já está no máximo.'; return null;
+    const b = D.BENCAOS[id]; if (c.bencaoDia === c.dia) return 'Um por dia. Volte amanhã.'; if (c.graca < b.graca) return `${b.graca - c.graca === 1 ? 'Falta' : 'Faltam'} ${b.graca - c.graca} de ${D.RECURSOS.graca.nome}.`; if (id === 'obra' && !c.obra) return 'Nenhuma obra em andamento.'; if (id === 'moral' && c.moral >= 100) return 'A moral já está no máximo.'; return null;
   }
   function bencao(c, id, exId) {
     if (motivoBencao(c, id)) return null; const ev = [], ex = c.exercitos[exId || 0]; if (id === 'vigor') { const g = c.generais[ex.general]; if (g.vigor >= vigorMax(c, ex.general)) return null; g.vigor = Math.min(vigorMax(c, ex.general), g.vigor + 10); }
@@ -383,12 +402,30 @@
   /* O que precisa ser resolvido antes de o dia passar */
   /* Casa nobre libertada: a cena aparece uma vez por lugar */
   function verCasa(c) { const no = c.casas.shift(); return no; }
-  /* Estado vindo de um salvamento: confere o formato antes de usar */
+  /* Estado vindo de um salvamento: confere cada campo, porque o arquivo pode estar velho ou estragado */
+  const num = (v, a, z) => Number.isFinite(v) && v >= (a === undefined ? -Infinity : a) && v <= (z === undefined ? Infinity : z), int = (v, a, z) => Number.isInteger(v) && num(v, a, z);
+  const tropas = l => Array.isArray(l) && l.every(e => Array.isArray(e) && U[e[0]] && int(e[1], 1)), lista = (l, f) => Array.isArray(l) && l.every(f), noOk = i => int(i, 0, NOS.length - 1);
   function valido(c) {
     try {
-      return !!c && c.v === 1 && Array.isArray(c.nos) && c.nos.length === NOS.length && c.nos.every(n => (n.dono === 0 || n.dono === 1) && n.tropa.every(e => U[e[0]] && e[1] > 0)) && c.exercitos.length > 0 && c.exercitos.every(e => D.GENERAIS[e.general] && c.generais[e.general] && NOS[e.no] && e.esq.every(x => U[x[0]] && x[1] > 0))
-        && !!D.DIFICULDADES[c.dif] && [c.dia, c.ouro, c.material, c.graca, c.moral].every(Number.isFinite) && c.predios.length === 9 && c.predios.every(p => !p || ED[p.id]) && Array.isArray(c.casas) && Array.isArray(c.batalhas) && Array.isArray(c.incursoes) && !!c.est && !!c.reserva && (!c.carta || !!D.CARTAS[c.carta]);
+      return !!c && c.v === 1 && !!D.DIFICULDADES[c.dif] && int(c.rng) && int(c.dia, 1) && num(c.ouro, 0) && num(c.material, 0) && num(c.graca, 0) && num(c.moral, 0, 100) && [c.contaGraca, c.moralZero, c.avanco, c.proxIncursao, c.seqInc, c.treguaAte, c.proxCarta, c.bencaoDia, c.guia].every(v => Number.isFinite(v))
+        && Array.isArray(c.nos) && c.nos.length === NOS.length && c.nos.every(n => (n.dono === 0 || n.dono === 1) && tropas(n.tropa))
+        && !!c.generais && Object.keys(c.generais).length > 0 && Object.keys(c.generais).every(id => { const g = c.generais[id]; return D.GENERAIS[id] && int(g.nivel, 1, D.NIVEIS.max) && num(g.xp, 0) && num(g.vigor, 0) && num(g.ferido, 0) && int(g.pendentes, 0, D.NIVEIS.max) && Array.isArray(g.melhorias); })
+        && lista(c.exercitos, (e, i) => e.id === i && D.GENERAIS[e.general] && c.generais[e.general] && noOk(e.no) && noOk(e.antes) && num(e.parado, 0) && lista(e.rota, noOk) && tropas(e.esq) && e.esq.length > 0) && c.exercitos.length > 0
+        && tropas(c.guarnicao) && lista(c.comboios, k => c.exercitos[k.ex] && U[k.tipo] && int(k.n, 1) && num(k.dias)) && !!c.reserva && Object.keys(U).every(t => !U[t].cresc || num(c.reserva[t], 0))
+        && Array.isArray(c.predios) && c.predios.length === 9 && c.predios.every(p => !p || ED[p.id]) && (!c.obra || (ED[c.obra.id] && int(c.obra.slot, 0, 8) && num(c.obra.dias) && num(c.obra.ouro) && num(c.obra.material))) && Array.isArray(c.erguidos)
+        && lista(c.incursoes, i => noOk(i.no) && noOk(i.origem) && int(i.id) && num(i.espera) && tropas(i.esq) && i.esq.length > 0) && lista(c.batalhas, p => ['assalto', 'incursao', 'capital'].includes(p.tipo) && noOk(p.no) && int(p.semente) && (p.ex === null || p.ex === undefined || !!c.exercitos[p.ex]) && (!p.inc || c.incursoes.some(i => i.id === p.inc)))
+        && lista(c.efeitos, e => e && typeof e.id === 'string') && lista(c.conselhos, x => typeof x === 'string') && (!c.conselhoPendente || !!D.CONSELHOS[c.conselhoPendente]) && (!c.carta || !!D.CARTAS[c.carta]) && lista(c.cartasUsadas, k => !!D.CARTAS[k]) && lista(c.casas, i => noOk(i) && NOS[i].casa)
+        && (!c.decreto || (!!D.DECRETOS[c.decreto.id] && num(c.decreto.ate))) && !!c.permanente && num(c.permanente.atq) && num(c.permanente.vigorMax) && lista(c.diario, x => num(x.dia) && typeof x.texto === 'string') && !!c.est && ['batalhas', 'vitorias', 'derrotas', 'baixas', 'recuperados', 'abatidos', 'incursoes', 'recrutas', 'maior'].every(k => Number.isFinite(c.est[k])) && Array.isArray(c.est.escolhas);
     } catch (e) { return false; }
+  }
+  /* Completa o que uma versão mais nova acrescentou e devolve o estado pronto para jogar, ou null */
+  function restaurar(c) {
+    try {
+      if (!c || typeof c !== 'object' || !D.DIFICULDADES[c.dif]) return null; const m = novo({ semente: 1, dif: c.dif, general: c.exercitos && c.exercitos[0] && D.GENERAIS[c.exercitos[0].general] ? c.exercitos[0].general : undefined });
+      for (const k of ['decreto', 'erguidos', 'efeitos', 'conselhos', 'conselhoPendente', 'cartasUsadas', 'permanente', 'comboios', 'guarnicao', 'diario', 'casas', 'contaGraca', 'moralZero', 'bencaoDia', 'guia', 'chamaUsada', 'segundoPendente']) if (c[k] === undefined) c[k] = m[k];
+      if (c.avanco === undefined) c.avanco = c.dia; if (c.est) for (const k in m.est) if (c.est[k] === undefined) c.est[k] = m.est[k];
+      return valido(c) ? c : null;
+    } catch (e) { return null; }
   }
   function pendencia(c) { return c.fim ? 'fim' : c.batalhas.length ? 'batalha' : c.casas.length ? 'casa' : melhoriaPendente(c) ? 'nivel' : c.conselhoPendente ? 'conselho' : c.segundoPendente ? 'segundo' : c.carta ? 'carta' : null; }
   function marchar(c, ex, ev) {
@@ -410,14 +447,16 @@
     c.contaGraca++; if (c.contaGraca >= R.gracaDias) { c.contaGraca = 0; c.graca += r.graca; ev.push({ t: 'graca', v: r.graca }); }
     ev.push({ t: 'dia', dia: c.dia, ouro: r.ouro, material: r.material });
     if (c.moral > 50) c.moral--; else if (c.moral < 50 && c.moral > 0) c.moral++; if (modDecreto(c, 'moral')) mudarMoral(c, modDecreto(c, 'moral'));
-    if (c.decreto && c.dia >= c.decreto.ate) { ev.push({ t: 'decretoFim', id: c.decreto.id }); c.decreto = null; }
+    const par = marchaParada(c); if (par.perda) { if (c.moral > R.paradaPiso) mudarMoral(c, -Math.min(par.perda, c.moral - R.paradaPiso)); // sozinha, nunca encerra a campanha
+      if (par.dias === par.limite + 1) ev.push({ t: 'parada', perda: par.perda }); }
+    if (c.decreto && c.dia > c.decreto.ate) { ev.push({ t: 'decretoFim', id: c.decreto.id }); c.decreto = null; }
     c.efeitos = c.efeitos.filter(e => !e.ate || c.dia <= e.ate);
     for (const id in c.generais) { const g = c.generais[id], ex = c.exercitos.find(e => e.general === id); if (g.ferido > 0 && --g.ferido === 0) ev.push({ t: 'recuperado', general: id }); g.vigor = Math.min(vigorMax(c, id), ex && ex.no === 0 ? 999 : g.vigor + R.vigorDia); }
     c.comboios.forEach(k => { k.dias--; if (k.dias <= 0) { receber(c, c.exercitos[k.ex], k.tipo, k.n); ev.push({ t: 'reforco', ex: k.ex, tipo: k.tipo, n: k.n }); } }); c.comboios = c.comboios.filter(k => k.dias > 0);
     if (c.obra && --c.obra.dias <= 0) concluirObra(c, ev);
     if ((c.dia - 1) % 7 === 0) {
       const novos = {}; for (const t in c.reserva) { const n = crescimento(c, t); if (n) { novos[t] = n; c.reserva[t] += n; } } c.efeitos = c.efeitos.filter(e => e.id !== 'cavMais');
-      c.nos.forEach((n, i) => { if (n.dono === 1 && !n.jaTomado) { const p = guarnicaoPlena(NOS[i], dif(c), semana(c)); if (valorDe(p) > valorDe(n.tropa)) n.tropa = p; } });
+      c.nos.forEach((n, i) => { if (n.dono === 1 && !n.jaTomado) reforcar(n, guarnicaoPlena(NOS[i], dif(c), semana(c))); });
       ev.push({ t: 'semana', n: semana(c), novos });
     }
     c.exercitos.forEach(ex => marchar(c, ex, ev)); if (c.fim) return ev;
@@ -430,7 +469,7 @@
     if (c.proxCarta === 0 && c.est.vitorias > 0) c.proxCarta = c.dia; if (!c.fim && !c.batalhas.length) sortearCarta(c, ev); if (c.fim) c.batalhas = [];
     return ev;
   }
-  const PARA = ['batalha', 'obra', 'carta', 'incursao', 'perdido', 'semana', 'chegada', 'tomado', 'fim', 'reforco', 'recuperado', 'moralZero', 'nivel', 'decretoFim'];
+  const PARA = ['batalha', 'obra', 'carta', 'incursao', 'perdido', 'semana', 'chegada', 'tomado', 'fim', 'reforco', 'recuperado', 'moralZero', 'nivel', 'decretoFim', 'parada'];
   const interrompe = ev => ev.some(e => PARA.includes(e.t));
   function avancarAte(c, max) { // até algo acontecer; devolve lista de dias (cada um com seus eventos)
     const dias = []; for (let i = 0; i < (max || 14); i++) { const ev = avancarDia(c); if (!ev) break; dias.push(ev); if (interrompe(ev) || pendencia(c) || c.incursoes.some(x => etaIncursao(c, x) === 1)) break; } return dias;
@@ -451,6 +490,6 @@
     return { titulo: tit, dias: d, nos, total: NOS.length - 1 };
   }
 
-  const CAMPANHA = { faixaCurta, decretoAtivo, motivoDecreto, decretar, comandante, ORDEM, novo, valido, verCasa, VIZ, valorDe, semana, dif, mods, vigorMax, vagas, melhoriaPendente, escolherMelhoria, renda, faixaMoral, crescimento, taxaEnfermaria, LADOS, adjacencias, adjacenciaEm, custoObra, motivoObra, construir, motivoMelhoria, melhorar, motivoDemolir, demolir, cancelarObra, temPredio, temRecruta, cabe, diasReforco, motivoRecrutar, maxRecrutar, recrutar, recrutarTudo, motivoTransferir, transferir, rotaAte, motivoMarchar, definirRota, parar, diasRota, visao, faixaNumero, cfgBatalha, cfgHipotetica, defensoresCapital, concluirBatalha, motivoEvitar, evitarBatalha, escolherConselho, escolherSegundo, regiaoAtual, rotaIncursao, etaIncursao, motivoOpcao, decidirCarta, motivoBencao, bencao, pendencia, avancarDia, avancarAte, objetivo, balanco, distNos, furia, furiaIncursao, interrompe, diasPara: (c, ex, para) => { const r = rotaAte(c, ex, para); return r ? diasRota(c, ex, r) : null; } };
+  const CAMPANHA = { poupaDecreto, uniaoDe, restaurar, linhaDaGuarnicao, marchaParada, faixaCurta, decretoAtivo, motivoDecreto, decretar, comandante, ORDEM, novo, valido, verCasa, VIZ, valorDe, semana, dif, mods, vigorMax, vagas, melhoriaPendente, escolherMelhoria, renda, faixaMoral, crescimento, taxaEnfermaria, LADOS, adjacencias, adjacenciaEm, custoObra, motivoObra, construir, motivoMelhoria, melhorar, motivoDemolir, demolir, cancelarObra, temPredio, temRecruta, cabe, diasReforco, motivoRecrutar, maxRecrutar, recrutar, recrutarTudo, motivoTransferir, transferir, rotaAte, motivoMarchar, definirRota, parar, diasRota, visao, faixaNumero, cfgBatalha, cfgHipotetica, defensoresCapital, concluirBatalha, motivoEvitar, evitarBatalha, escolherConselho, escolherSegundo, regiaoAtual, rotaIncursao, etaIncursao, motivoOpcao, decidirCarta, motivoBencao, bencao, pendencia, avancarDia, avancarAte, objetivo, balanco, distNos, furia, furiaIncursao, interrompe, diasPara: (c, ex, para) => { const r = rotaAte(c, ex, para); return r ? diasRota(c, ex, r) : null; } };
   if (typeof module !== 'undefined' && module.exports) module.exports = CAMPANHA; else raiz.CAMPANHA = CAMPANHA;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -6,12 +6,6 @@
      botao* e moldura-dica 46 82 fill | placa-nome 0 82 fill (altura livre, sem corte vertical)
    Ladrilhos: pergaminho e couro-noite 512x512; faixa-hud repete em x; tapete-* repetem em y. */
 
-@font-face { font-family: Cinzel; src: url(../assets/fonts/cinzel-var.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: "Cinzel Decorative"; src: url(../assets/fonts/cinzel-decorative-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: Alegreya; src: url(../assets/fonts/alegreya-var.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: Alegreya; src: url(../assets/fonts/alegreya-italic-var.woff2) format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
-@font-face { font-family: "Alegreya Sans"; src: url(../assets/fonts/alegreya-sans-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Alegreya Sans"; src: url(../assets/fonts/alegreya-sans-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   /* noite: HUD, painéis sobre o mapa e a batalha */

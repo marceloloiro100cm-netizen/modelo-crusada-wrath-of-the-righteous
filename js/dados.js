@@ -10,7 +10,7 @@
   const UNIDADES = {
     mil: { nome: 'Milicianos', um: 'Miliciano', lado: 0, atq: 5, def: 5, min: 2, max: 3, pv: 10, vel: 4, inic: 5, ouro: 12, cresc: 24, edificio: 'quartel', icone: 'infantaria', escala: 1, papel: 'Linha barata', tracos: [], arte: { sprite: ['milicia'], retrato: ['u-milicia'] } },
     lan: { nome: 'Lanceiros', um: 'Lanceiro', lado: 0, atq: 6, def: 6, min: 3, max: 4, pv: 15, vel: 4, inic: 6, ouro: 20, cresc: 10, edificio: 'quartel', icone: 'contra-ataque', escala: 1.05, papel: 'Contra investidas', tracos: ['parede'], arte: { sprite: ['lanceiro'], retrato: ['u-lanceiro'] } },
-    arq: { nome: 'Arqueiros', um: 'Arqueiro', lado: 0, atq: 8, def: 4, min: 3, max: 4, pv: 11, vel: 4, inic: 8, ouro: 18, cresc: 12, edificio: 'campo', icone: 'arqueiros', escala: 1, papel: 'Tiro', tiro: true, projetil: 'flecha', tracos: ['tiro'], arte: { sprite: ['arqueiro'], retrato: ['u-arqueiro'] } },
+    arq: { nome: 'Arqueiros', um: 'Arqueiro', lado: 0, atq: 8, def: 4, min: 3, max: 4, pv: 11, vel: 4, inic: 8, ouro: 16, cresc: 12, edificio: 'campo', icone: 'arqueiros', escala: 1, papel: 'Tiro', tiro: true, projetil: 'flecha', tracos: ['tiro'], arte: { sprite: ['arqueiro'], retrato: ['u-arqueiro'] } },
     gua: { nome: 'Escudos Downshield', um: 'Escudo Downshield', lado: 0, atq: 8, def: 11, min: 5, max: 7, pv: 30, vel: 3, inic: 4, ouro: 40, cresc: 9, edificio: 'forja', icone: 'defesa', escala: 1.06, papel: 'Muralha', tracos: ['inabalavel'], arte: { sprite: ['infantaria-pesada'], retrato: ['u-infantaria-pesada'] } },
     cur: { nome: 'Clérigos de Helm', um: 'Clérigo de Helm', lado: 0, atq: 7, def: 8, min: 4, max: 6, pv: 24, vel: 4, inic: 7, ouro: 38, cresc: 8, edificio: 'ermida', icone: 'cura', escala: 1.05, papel: 'Apoio', tiro: true, projetil: 'luz', cura: 12, usosCura: 2, tracos: ['tiro', 'socorro'], arte: { sprite: ['clerigo'], retrato: ['u-clerigo'] } },
     cav: { nome: 'Purple Dragons', um: 'Purple Dragon', lado: 0, atq: 12, def: 9, min: 10, max: 14, pv: 42, vel: 7, inic: 10, ouro: 75, cresc: 7, edificio: 'estrebaria', icone: 'cavalaria', escala: 1.12, papel: 'Flanco', tracos: ['investida'], arte: { sprite: ['cavaleiro'], retrato: ['u-cavaleiro'] } },
@@ -18,20 +18,20 @@
     sen: { nome: 'Lâminas Rowanmantle', um: 'Lâmina Rowanmantle', lado: 0, atq: 15, def: 14, min: 22, max: 30, pv: 115, vel: 5, inic: 9, ouro: 220, cresc: 3, edificio: 'salao', icone: 'luz-sagrada', escala: 1.2, brilho: '#ffd97a', papel: 'Elite', tracos: ['vontade'], arte: { sprite: ['guarda-real'], retrato: ['u-guarda-real'] } },
     ras: { nome: 'Goblins', um: 'Goblin', lado: 1, atq: 5, def: 4, min: 2, max: 3, pv: 9, vel: 5, inic: 7, ouro: 11, icone: 'erguer-mortos', escala: 0.86, papel: 'Enxame', tracos: ['enxame'], arte: { sprite: ['goblin'], retrato: ['u-goblin'] } },
     cus: { nome: 'Arqueiros Orcs', um: 'Arqueiro Orc', lado: 1, atq: 8, def: 4, min: 3, max: 4, pv: 12, vel: 3, inic: 6, ouro: 18, icone: 'veneno', escala: 0.98, papel: 'Tiro corrosivo', tiro: true, projetil: 'acido', tracos: ['tiro', 'acido'], arte: { sprite: ['orc-arqueiro'], retrato: ['u-orc-arqueiro'] } },
-    mas: { nome: 'Cavaleiros de Worg', um: 'Cavaleiro de Worg', lado: 1, atq: 8, def: 5, min: 4, max: 6, pv: 17, vel: 7, inic: 11, ouro: 28, icone: 'velocidade', escala: 1.15, papel: 'Caçada', tracos: ['bote'], arte: { sprite: ['goblin-worg'], retrato: ['u-goblin-worg'] } },
+    mas: { nome: 'Cavaleiros de Worg', um: 'Cavaleiro de Worg', lado: 1, atq: 8, def: 5, min: 4, max: 6, pv: 17, vel: 6, inic: 11, ouro: 28, icone: 'velocidade', escala: 1.15, papel: 'Caçada', tracos: ['bote'], arte: { sprite: ['goblin-worg'], retrato: ['u-goblin-worg'] } },
     car: { nome: 'Saqueadores Orcs', um: 'Saqueador Orc', lado: 1, atq: 11, def: 8, min: 8, max: 11, pv: 42, vel: 4, inic: 6, ouro: 58, icone: 'sangramento', escala: 1.06, papel: 'Choque', tracos: ['frenesi'], arte: { sprite: ['orc-guerreiro'], retrato: ['u-orc-guerreiro'] } },
     asa: { nome: 'Wyverns', um: 'Wyvern', lado: 1, atq: 11, def: 8, min: 9, max: 12, pv: 36, vel: 7, inic: 12, ouro: 65, icone: 'voar', escala: 1.4, papel: 'Voo', voa: true, tracos: ['voo'], arte: { sprite: ['wyvern'], retrato: ['u-wyvern'] } },
     sus: { nome: 'Magos Zhentarim', um: 'Mago Zhentarim', lado: 1, atq: 11, def: 7, min: 9, max: 13, pv: 32, vel: 4, inic: 8, ouro: 64, icone: 'medo', escala: 1.05, papel: 'Terror à distância', tiro: true, projetil: 'missil-sombrio', tracos: ['tiro', 'pavor'], arte: { sprite: ['zhent-mago'], retrato: ['u-zhent-mago'] } },
     col: { nome: 'Trolls das Ravinas', um: 'Troll das Ravinas', lado: 1, atq: 14, def: 14, min: 21, max: 29, pv: 135, vel: 3, inic: 3, ouro: 210, icone: 'muralha', escala: 1.32, papel: 'Rolo compressor', tracos: ['couraca'], arte: { sprite: ['troll-guerreiro'], retrato: ['u-troll-guerreiro'] } },
     ara: { nome: 'Grinnsira', um: 'Grinnsira', lado: 1, atq: 18, def: 16, min: 60, max: 80, pv: 900, vel: 5, inic: 10, ouro: 1500, icone: 'demonio', escala: 3.4, papel: 'A grande wyrm vermelha', chefe: true, tracos: ['voo', 'varredura', 'eclipse', 'vontade'], voa: true, gigante: true, arte: { sprite: ['dragao-vermelho'], retrato: ['u-dragao-vermelho'] } },
     gri: { nome: 'Cavaleiros de Grifo', um: 'Cavaleiro de Grifo', lado: 0, atq: 13, def: 10, min: 16, max: 21, pv: 62, vel: 8, inic: 12, ouro: 130, cresc: 4, edificio: 'grifos', voa: true, tracos: ['voo'], papel: 'Ataque aéreo', icone: 'voar', escala: 1.35, arte: { sprite: ['grifo'], retrato: ['u-grifo'] } },
-    mid: { nome: 'Midnight Men', um: 'Midnight Man', lado: 1, atq: 9, def: 8, min: 5, max: 7, pv: 26, vel: 4, inic: 5, ouro: 36, tracos: ['vontade', 'ossos'], papel: 'Mortos em formação', icone: 'erguer-mortos', escala: 1.06, arte: { sprite: ['meia-noite'], retrato: ['u-meia-noite'] } },
-    sru: { nome: 'Rei Srubaash', um: 'Rei Srubaash', lado: 1, chefe: true, atq: 14, def: 12, min: 30, max: 40, pv: 380, vel: 4, inic: 8, ouro: 600, tracos: ['tambores'], papel: 'Rei goblin de Neidlig', icone: 'coroa', escala: 1.3, arte: { sprite: ['orc-senhor'], retrato: ['u-orc-senhor'] } }
+    mid: { nome: 'Midnight Men', um: 'Midnight Man', lado: 1, atq: 9, def: 8, min: 5, max: 7, pv: 26, vel: 4, inic: 5, ouro: 36, tracos: ['vontade', 'ossos', 'parede'], papel: 'Mortos em formação', icone: 'erguer-mortos', escala: 1.06, arte: { sprite: ['meia-noite'], retrato: ['u-meia-noite'] } },
+    sru: { nome: 'Rei Srubaash', um: 'Rei Srubaash', lado: 1, chefe: true, atq: 14, def: 12, min: 30, max: 40, pv: 380, vel: 4, inic: 8, ouro: 600, tracos: ['tambores'], papel: 'Rei goblin de Neidlig', icone: 'coroa', escala: 2.08, arte: { sprite: ['orc-senhor'], retrato: ['u-orc-senhor'] } }
   };
 
   const TRACOS = {
-    parede: { nome: 'Parede de Lanças', texto: 'Golpeia antes de quem vem atacar, uma vez por rodada (gasta a retaliação). Causa +50% contra tropas de velocidade 7 ou mais.' },
-    tiro: { nome: 'Tiro', texto: 'Ataca de longe sem sofrer retaliação. Metade do dano além de 5 casas ou com um inimigo encostado.' },
+    parede: { nome: 'Parede de Lanças', texto: 'Golpeia antes de quem vem atacar, uma vez por rodada (gasta a retaliação). Causa +50% contra tropas de velocidade 6 ou mais.' },
+    tiro: { nome: 'Tiro', texto: 'Ataca de longe sem sofrer retaliação. Metade do dano além de 6 casas ou com um inimigo encostado.' },
     inabalavel: { nome: 'Inabaláveis', texto: 'Revida todos os ataques, sem limite por rodada.' },
     socorro: { nome: 'Socorro', texto: 'Duas vezes por batalha, cura 12 PV por clérigo e reergue caídos, até o tamanho inicial do esquadrão.' },
     investida: { nome: 'Investida', texto: '+8% de dano por casa percorrida antes do golpe, até +40%.' },
@@ -47,14 +47,14 @@
     varredura: { nome: 'Cauda e Garras', texto: 'O golpe atinge também os vizinhos do alvo, com metade do dano.' },
     eclipse: { nome: 'Sopro de Fogo', texto: 'Grinnsira enche o peito e marca um esquadrão. No começo da rodada seguinte, o sopro causa 350 de dano. Quem estiver em posição de Defesa sofre metade. Seis vezes por batalha.' },
     ossos: { nome: 'Só Ossos', texto: 'Sofre 25% menos dano de flechas e tiros comuns.' },
-    tambores: { nome: 'Tambores de Hlundadim', texto: 'Goblins, orcs e worgs ao lado do rei causam +20% de dano.' }
+    tambores: { nome: 'Tambores de Hlundadim', texto: 'Goblins, orcs e worgs ao lado do rei causam +20% de dano. Com metade da vida, ele toca os tambores uma vez: o bônus vale para todos, onde estiverem, até o fim da rodada seguinte.' }
   };
 
   /* ---------- Generais e poderes ---------- */
   const PODERES = {
-    avanco: { nome: 'Ordem de Avanço', icone: 'avancar', vigor: 8, alvo: 'aliado', texto: 'Um esquadrão age logo depois do atual, com +2 casas de movimento, mesmo que já tenha agido nesta rodada.' },
-    muralha: { nome: 'Muro de Escudos', icone: 'defender', vigor: 10, alvo: 'aliado', texto: 'Um aliado sofre {muralha}% menos dano por 2 rodadas.' },
-    brado: { nome: 'Pelo Trono do Dragão', icone: 'moral', vigor: 10, alvo: 'nenhum', texto: 'Todos os aliados ganham +1 de moral de combate por 3 rodadas.' },
+    avanco: { nome: 'Ordem de Avanço', icone: 'avancar', vigor: 7, alvo: 'aliado', texto: 'Um esquadrão age logo depois do atual, com +2 casas de movimento, mesmo que já tenha agido nesta rodada.' },
+    muralha: { nome: 'Muro de Escudos', icone: 'defender', vigor: 8, alvo: 'aliado', texto: 'Um aliado sofre {muralha}% menos dano por 2 rodadas.' },
+    brado: { nome: 'Pelo Trono do Dragão', icone: 'moral', vigor: 8, alvo: 'nenhum', texto: 'Todos os aliados ganham +1 de moral de combate por 3 rodadas.' },
     reserva: { nome: 'Última Reserva', icone: 'ressurreicao', vigor: 14, alvo: 'aliado', usos: 1, texto: 'Reergue {reserva} PV de tropas caídas em um esquadrão. {usosReserva} por batalha.' },
     presa: { nome: 'Presa Marcada', icone: 'objetivo', vigor: 8, alvo: 'inimigo', texto: 'O alvo sofre +{presa}% de dano por 2 rodadas.' },
     fosso: { nome: 'Areia Traiçoeira', icone: 'flanquear', vigor: 10, alvo: 'casa', texto: 'Arma 3 casas com fossos cobertos de areia. O inimigo que pisar sofre {fosso} de dano e para ali.' },
@@ -75,7 +75,7 @@
       cor: '#5E7F4E',
       icone: 'defesa',
       lema: 'Nunca quebramos.',
-      passiva: { nome: 'Linha Cerrada', texto: '+1 de Defesa para todo o exército.', mods: { def: 1 } },
+      passiva: { nome: 'Linha Cerrada', texto: '+2 de Defesa para todo o exército.', mods: { def: 2 } },
       poderes: ['avanco', 'muralha', 'brado', 'reserva'],
       sobre: 'Senhor de Darkenshield. Escudo cormyriano, cimitarra do deserto. Defesa e ordem: perdoa erros de posição. Bom para a primeira campanha.',
       casa: 'downshield',
@@ -84,7 +84,7 @@
          { id: 'o1b', nome: 'Marcha Cantada', icone: 'bota', texto: 'Milicianos, Lanceiros e Escudos: +1 de velocidade e +1 de iniciativa.', mods: { velTipo: { mil: 1, lan: 1, gua: 1 }, inicTipo: { mil: 1, lan: 1, gua: 1 } } }],
         [{ id: 'o2a', nome: 'Provisões de Guerra', icone: 'energia', texto: '+10 de Vigor máximo.', mods: { vigorMax: 10 } },
          { id: 'o2b', nome: 'Cirurgiões de Campo', icone: 'hospital', texto: '+8 pontos de baixas recuperadas após vitórias.', mods: { enfermaria: 8 } }],
-        [{ id: 'o3a', nome: 'Nunca Quebramos', icone: 'defender', texto: 'Muro de Escudos reduz 50% do dano em vez de 35%.', mods: { muralha: 15 } },
+        [{ id: 'o3a', nome: 'Nunca Quebramos', icone: 'defender', texto: 'Muro de Escudos reduz 55% do dano em vez de 40%.', mods: { muralha: 15 } },
          { id: 'o3b', nome: 'Toque de Carga', icone: 'avancar', texto: 'Quem recebe a Ordem de Avanço causa +25% de dano nessa ação.', mods: { avancoDano: 25 } }],
         [{ id: 'o4a', nome: 'Lâminas Temperadas', icone: 'ataque', texto: '+1 de Ataque para todo o exército.', mods: { atq: 1 } },
          { id: 'o4b', nome: 'Nervos de Aço', icone: 'moral', texto: 'O exército começa a batalha com +1 de moral de combate.', mods: { moral: 1 } }],
@@ -161,16 +161,17 @@
 
   /* ---------- Mapa ----------
      Posição, área clicável e estradas vêm de js/dados-mapa.js (GEO). "casa": sede de casa nobre (ver CASAS).
+     obst: pedras fixas do campo de batalha [coluna, linha]; sem isso, são sorteadas.
      arte e artePerdida: ilustração do lugar nos painéis (vale a primeira que existir). */
   const NOS = [
     { nome: 'Tilverton', tipo: 'capital', regiao: 0, texto: 'A porta oriental do reino. Ruínas de uma feiticeira no alto, um quarto de milhão de pessoas embaixo.', slug: 'tilverton', casa: 'rowanmantle' },
     { nome: 'Black Crater', tipo: 'vila', regiao: 1, arte: ['marco-black-crater', 'moinho'], artePerdida: ['marco-black-crater-perdido', 'marco-black-crater', 'moinho-abandonado'], guarnicao: [['ras', 20], ['mas', 4]], saque: { ouro: 200 }, renda: { ouro: 20 }, texto: 'O posto dos Purple Dragons parou de mandar sinais há seis noites.', slug: 'black-crater' },
-    { nome: 'Everflow', tipo: 'vila', regiao: 1, guarnicao: [['ras', 26], ['mas', 8]], saque: { ouro: 200, material: 5 }, renda: { ouro: 25 }, texto: 'Halfhap ainda resiste atrás dos portões. Os Misrim não têm sede. Têm pressa.', slug: 'everflow', casa: 'misrim', fundo: ['batalha-campo'] },
+    { nome: 'Everflow', tipo: 'vila', regiao: 1, obst: [[6, 1], [6, 3], [6, 5], [5, 2], [4, 5]], guarnicao: [['ras', 24], ['cus', 7], ['mas', 4]], saque: { ouro: 200, material: 5 }, renda: { ouro: 25 }, texto: 'Halfhap ainda resiste atrás dos portões. Os Misrim não têm sede. Têm pressa.', slug: 'everflow', casa: 'misrim', fundo: ['batalha-campo'] },
     { nome: 'Bottomstone', tipo: 'mina', regiao: 1, guarnicao: [['ras', 30], ['mas', 8], ['mid', 6]], saque: { ouro: 100, material: 15 }, renda: { material: 2 }, texto: 'Se um Hammerfalling disse que a parede aguenta, ela aguenta. Até alguém cavar por baixo.', slug: 'bottomstone', casa: 'hammerfalling' },
     { nome: 'Hawkhar', tipo: 'ninho', chefe: 1, regiao: 1, guarnicao: [['mid', 26], ['sus', 5], ['mas', 6]], saque: { ouro: 500, material: 15 }, renda: {  }, texto: 'Mortos de uniforme azul-escuro patrulham o cais. A rede negra tem contas antigas com os Indesm.', slug: 'hawkhar', casa: 'indesm', fundo: ['batalha-campo'] },
-    { nome: 'Darkenshield', tipo: 'passagem', regiao: 2, guarnicao: [['ras', 46], ['mas', 18], ['car', 12]], saque: { ouro: 300 }, renda: { ouro: 25 }, texto: 'Já queimou uma vez, em 1352. Os Downshield juraram que seria a última.', slug: 'darkenshield', casa: 'downshield' },
+    { nome: 'Darkenshield', tipo: 'passagem', regiao: 2, obst: [[5, 0], [5, 2], [5, 3], [5, 6]], guarnicao: [['ras', 46], ['mas', 18], ['car', 12]], saque: { ouro: 300 }, renda: { ouro: 25 }, texto: 'Já queimou uma vez, em 1352. Os Downshield juraram que seria a última.', slug: 'darkenshield', casa: 'downshield' },
     { nome: 'Griffon Hill', tipo: 'santuario', regiao: 2, guarnicao: [['ras', 48], ['cus', 22], ['car', 13], ['col', 2]], saque: { ouro: 300 }, renda: { graca: 1 }, texto: 'O céu escolhe o cavaleiro. Desta vez, o céu está cheio de flechas.', slug: 'griffon-hill', casa: 'helstallion' },
-    { nome: 'Gnoll Pass', tipo: 'vila', regiao: 2, arte: ['marco-gnoll-pass', 'vila-2'], artePerdida: ['marco-gnoll-pass-perdido', 'marco-gnoll-pass', 'vila-queimada-2'], guarnicao: [['mas', 26], ['cus', 34], ['car', 15], ['col', 2]], saque: { ouro: 400 }, renda: { ouro: 40 }, texto: 'Quem segura Castle Crag cobra pedágio até do vento.', slug: 'gnoll-pass' },
+    { nome: 'Gnoll Pass', tipo: 'vila', regiao: 2, arte: ['marco-gnoll-pass', 'vila-2'], artePerdida: ['marco-gnoll-pass-perdido', 'marco-gnoll-pass', 'vila-queimada-2'], obst: [[3, 0], [4, 0], [5, 0], [3, 6], [4, 6], [5, 6]], guarnicao: [['mas', 26], ['cus', 34], ['car', 15], ['col', 2]], saque: { ouro: 400 }, renda: { ouro: 40 }, texto: 'Quem segura Castle Crag cobra pedágio até do vento.', slug: 'gnoll-pass' },
     { nome: 'Teerac Citadel', tipo: 'forte', regiao: 2, guarnicao: [['car', 22], ['ras', 56], ['col', 3], ['cus', 22], ['mas', 12]], saque: { ouro: 400, material: 15 }, renda: { ouro: 25 }, recruta: true, texto: 'Uma cidadela no meio de um lago, dentro de uma cratera. Algo bate nos túneis selados.', slug: 'teerac', casa: 'sorndrake' },
     { nome: 'Cidadela de Neidling', tipo: 'ninho', chefe: 2, regiao: 2, guarnicao: [['sru', 1], ['car', 22], ['ras', 60], ['cus', 36], ['mas', 24], ['col', 3]], saque: { ouro: 900, material: 20 }, renda: { ouro: 30 }, texto: 'Diziam que Srubaash morreu no Pátio do Rei. Os tambores discordam.', slug: 'neidling', casa: 'braelbane' },
     { nome: 'Startop Peak', tipo: 'passagem', regiao: 3, arte: ['marco-startop-peak', 'monolito'], artePerdida: ['marco-startop-peak-perdido', 'marco-startop-peak', 'covil-de-ossos'], guarnicao: [['asa', 22], ['car', 28], ['cus', 50], ['sus', 16]], saque: { ouro: 600 }, renda: {  }, texto: 'Alusair caiu numa emboscada aqui. A pedra guarda o lugar para o próximo.', slug: 'startop-peak' },
@@ -190,11 +191,14 @@
   const MAPA = { imagem: ['map/stonelands'], sombra: ['map/stonelands-sombra'], largura: GEO.largura, altura: GEO.altura, terra: GEO.terra, rotulos: GEO.rotulos, vizinhas: GEO.vizinhas };
   const TIPOS_NO = { capital: 'Capital', vila: 'Povoado', mina: 'Minas', ninho: 'Fortaleza inimiga', passagem: 'Passagem', santuario: 'Lugar sagrado', forte: 'Forte' };
 
-  /* ---------- Dificuldades ---------- */
+  /* ---------- Dificuldades ----------
+     guarnicao: tamanho das guarnições; crescimento: por semana; fortaleza: multiplicador extra das três fortalezas; ataque: bônus de Ataque da horda; ouro: renda diária de Tilverton;
+     enfermaria: % de baixas que voltam após vitória; retirada: idem após derrota; incursaoMede: força das incursões, sobre o valor do seu maior exército;
+     incursaoIntervalo: dias entre elas; parada: dias sem tomar um lugar até a moral cair, e quanto cai por dia */
   const DIFICULDADES = {
-    recruta: { nome: 'Recruta', icone: 'recrutas', guarnicao: 0.75, crescimento: 0.01, ouro: 120, enfermaria: 55, incursao: 0.3, texto: 'Guarnições menores e mais feridos recuperados. Para aprender ou descansar.' },
-    veterano: { nome: 'Veterano', icone: 'medalha', guarnicao: 1, crescimento: 0.02, ouro: 100, enfermaria: 45, incursao: 0.35, texto: 'A fronteira como ela é. Cada decisão conta, nenhuma condena.' },
-    implacavel: { nome: 'Implacável', icone: 'caveira', guarnicao: 1.25, crescimento: 0.03, ouro: 90, enfermaria: 35, incursao: 0.4, texto: 'A horda cresce rápido e guarda o que toma. Para quem já marchou uma vez.' }
+    recruta: { nome: 'Recruta', icone: 'recrutas', guarnicao: 0.85, crescimento: 0.03, fortaleza: 1, ataque: 0, ouro: 130, enfermaria: 55, incursaoMede: 0.4, incursaoPiso: 0.3, incursaoIntervalo: 9, parada: { dias: 12, moral: 1 }, retirada: 55, texto: 'Guarnições menores e mais feridos recuperados. Para aprender ou descansar.' },
+    veterano: { nome: 'Veterano', icone: 'medalha', guarnicao: 1.15, crescimento: 0.04, fortaleza: 1, ataque: 0, ouro: 125, enfermaria: 45, incursaoMede: 1.3, incursaoPiso: 0.35, incursaoIntervalo: 10, parada: { dias: 7, moral: 2 }, retirada: 45, texto: 'A horda cresce toda semana, e nem toda incursão deve ser enfrentada de peito aberto.' },
+    implacavel: { nome: 'Implacável', icone: 'caveira', guarnicao: 1.3, crescimento: 0.055, fortaleza: 1, ataque: 2, ouro: 125, enfermaria: 35, incursaoMede: 1.65, incursaoPiso: 0.5, incursaoIntervalo: 9, parada: { dias: 7, moral: 2 }, retirada: 35, texto: 'A horda bate forte e guarda o que toma. Para quem já marchou uma vez.' }
   };
 
   /* ---------- Cartas ----------
@@ -308,24 +312,35 @@
     largura: 9,
     altura: 7,
     moralPct: 8,
-    exaustaoRodada: 10,
-    exaustaoPct: 20,
-    rodadaMax: 30,
+    exaustaoRodada: 8,
+    exaustaoPct: 35,
+    rodadaMax: 20,
+    tiroLongo: 6,
+    velCarga: 6,
+    debandada: 0.5,
+    esquadroesCampo: 12,
+    uniao: { muitos: 5, poucos: 2, regiao: 2 },
     inicio: { ouro: 400, material: 20, graca: 2, moral: 60, exercito: [['mil', 40], ['arq', 15], ['lan', 8]] },
     materialDia: 2,
     gracaDias: 3,
     incursaoDia: 10,
-    incursaoIntervalo: 7,
     vigorBase: 20,
     vigorNivel: 5,
     vigorDia: 5,
-    guarnicaoCapital: 30,
-    guarnicaoSemana: 5,
+    guarnicaoCapital: 50,
+    guarnicaoSemana: 12,
     moralVitoria: 5,
     moralChefe: 15,
-    moralDerrota: -12,
-    moralNo: -6,
+    moralDerrota: -8,
+    moralNo: -3,
     moralRecuo: -4,
+    folegoDerrota: 5,
+    paradaPiso: 20,
+    incursaoDesgaste: 15,
+    incursaoTeto: 1.5,
+    incursaoVaria: 0.4,
+    semanasCresce: 7,
+    recompoe: 20,
     eclipseDano: 350,
     eclipseUsos: 6
   };
@@ -351,8 +366,9 @@
     noForteVigor: 'Em {capital}',
     segundoBloqueado: 'Segundo exército: liberte {ninho1}',
     segundoDica: 'Ao libertar {ninho1}, outro general se junta à marcha com tropas próprias.',
-    furia: 'Fúria da wyrm',
-    furiaDica: 'Quanto mais perto do covil, melhor a horda luta: +{v} de Ataque e +{v} de Defesa.',
+    furia: 'Fúria da horda',
+    furiaDica: 'Quanto mais perto do covil e maior a dificuldade, melhor a horda luta.',
+    parada: 'A marcha está parada. Moral −{v} por dia até tomar um lugar.',
     incursao: 'Incursão',
     incursaoDica: 'Chega a {capital} em {dias}. Toma os lugares por onde passa.',
     defenda: 'Defenda {capital}: incursão em {dias}.',
@@ -366,6 +382,8 @@
     nivelTitulo: '{general} chega ao nível {nivel}',
     segundoTitulo: 'Outro estandarte na estrada',
     segundoTexto: 'Com {ninho1} livre, outro general aceita o comando de um segundo exército, já com tropas em {capital}.',
+    wyrmFoge: 'A wyrm bate em retirada',
+    wyrmFogeTexto: 'Com uma asa rasgada, Grinnsira sobe sobre Anauroch e não olha para trás. A horda vê, e larga as armas.',
     vitoria: 'A Segunda Marcha venceu',
     vitoriaTexto: 'Grinnsira fugiu ferida sobre Anauroch, e as tribos acordaram sem dono. Em {capital}, alguém já discute o preço do pedágio.',
     derrotaCapital: 'Tilverton caiu',
@@ -373,13 +391,13 @@
     derrotaMoral: 'A marcha se desfez',
     derrotaMoralTexto: 'Ninguém ordenou a retirada. Certa manhã, a estrada para o sul estava cheia e o acampamento, vazio.',
     ajObjetivo: '<p>Tome os lugares do mapa, um vizinho de cada vez, até o <b>{final}</b>, e derrote {chefe}. Você perde se <b>{capital}</b> cair ou se a moral ficar em 0 por 3 dias seguidos.</p><p>Perder uma batalha não encerra nada: o general volta ferido por 3 dias, e a guarnição inimiga guarda as perdas que sofreu.</p>',
-    ajDias: '<p>Exércitos andam <b>1 lugar por dia</b> e seguem a rota sozinhos. <b>Até algo acontecer</b> passa os dias e para quando há uma decisão.</p><p>No 1º dia de cada semana chegam recrutas. As guarnições da horda também crescem um pouco.</p>',
-    ajRecrutas: '<p>Recrute de qualquer lugar. Em {capital} e em {posto} a tropa entra na hora; longe dali, ela viaja por metade da distância em dias.</p><p>O nível do general define quantos esquadrões diferentes ele leva. Tropa sem vaga pode ficar na guarnição, que também defende a capital.</p>',
+    ajDias: '<p>Exércitos andam <b>1 lugar por dia</b> e seguem a rota sozinhos. <b>Até algo acontecer</b> passa os dias e para quando há uma decisão.</p><p>No 1º dia de cada semana chegam recrutas. As guarnições da horda crescem no mesmo dia, mais nas dificuldades altas.</p><p>Quem para de avançar perde moral: {parada} dias sem tomar um lugar, e ela cai todo dia até a marcha andar.</p><p>Um <b>decreto</b> por vez, por alguns dias. Cada casa libertada abre mais um.</p>',
+    ajRecrutas: '<p>Recrute de qualquer lugar. Em {capital} e em {posto} a tropa entra na hora; longe dali, ela viaja por metade da distância em dias.</p><p><b>Casas Unidas:</b> um exército com 5 ou mais tipos de tropa luta com +1 de moral. Com 1 ou 2 tipos, da Stonebolt Trail em diante, luta com −1.</p><p>O nível do general define quantos esquadrões diferentes ele leva. Tropa sem vaga pode ficar na guarnição, que também defende a capital.</p>',
     ajGeneral: '<p>O general não entra na grade. Uma vez por rodada, na vez de um esquadrão seu, ele usa um poder e gasta <b>Vigor</b>. O Vigor volta 5 por dia, ou inteiro em {capital}.</p><p>Cada nível dá +1 de Ataque e Defesa ao exército e uma escolha entre duas melhorias.</p>',
     ajContra: '<p><b>Lanceiros</b> seguram Worgs e Wyverns.<br><b>Magos de Guerra e Purple Dragons</b> derrubam Trolls, que ignoram metade dos tiros comuns.<br><b>Purple Dragons e Grifos</b> caçam Arqueiros Orcs e Magos Zhentarim.<br><b>Escudos Downshield</b> moem Goblins, porque revidam sempre.</p>',
-    ajIncursoes: '<p>A partir do dia 10, a horda envia incursões rumo à capital. A rota e os dias restantes aparecem no mapa. Intercepte com um exército no caminho, ou deixe tropas na guarnição. Vencer a fortaleza inimiga da região dá 7 dias de trégua.</p>',
+    ajIncursoes: '<p>A partir do dia 10, a horda envia incursões rumo à capital. A rota e os dias restantes aparecem no mapa. Intercepte com um exército no caminho, ou deixe tropas na guarnição. A horda mede o seu maior exército antes de mandar gente: umas são pequenas, outras pedem os dois exércitos juntos. A cada lugar que toma, a incursão perde 15% da tropa. Vencer a fortaleza inimiga da região dá 7 dias de trégua.</p>',
     terraFechada: 'Em breve',
-    titulos: { quase: 'Quase a Aurora', brasa: 'Fogueira Teimosa', nome: 'Nome na Lista', limpa: 'Marcha Impecável', rapida: 'Relâmpago das Stonelands', nomes: 'Guardião dos Nomes', media: 'Comando da Segunda Marcha', longa: 'A Marcha Mais Longa' },
+    titulos: { quase: 'Quase em Casa', brasa: 'Fogueira Teimosa', nome: 'Nome na Lista', limpa: 'Marcha Impecável', rapida: 'Relâmpago das Stonelands', nomes: 'Guardião dos Nomes', media: 'Comando da Segunda Marcha', longa: 'A Marcha Mais Longa' },
     casaLibertada: '{sede} está livre',
     casaBotao: 'Hastear o estandarte',
     guiaLote: 'A linha dourada marca um bônus. A Forja ao lado do Quartel dá +1 de Ataque à infantaria. Escolha este terreno.',
@@ -392,7 +410,7 @@
 
   /* Tela "Escolha a campanha" */
   const MUNDO = {
-    titulo: 'Cormyr, 1522 DR', chamada: 'Escolha a campanha', aberta: 'Campanha disponível', fechada: 'Em breve', entrar: 'Abrir a campanha', arte: { luz: ['map/cormyr'], sombra: ['map/cormyr-sombra'] }, largura: GEO.mundo.largura, altura: GEO.mundo.altura,
+    titulo: 'Cormyr, 1522 DR', chamada: 'Escolha a campanha', aberta: 'Campanha disponível', fechada: 'Em breve', entrar: 'Abrir Stonelands', arte: { luz: ['map/cormyr'], sombra: ['map/cormyr-sombra'] }, largura: GEO.mundo.largura, altura: GEO.mundo.altura,
     regioes: {
       stonelands: { nome: 'Stonelands', texto: 'A linha onde o reino enfrenta o desconhecido. 14 lugares, 3 generais, uma wyrm.', aberta: true },
       veilstone: { nome: 'Veilstone', texto: 'Gigantes juramentados vigiam as Goblin Marches.', aberta: false },

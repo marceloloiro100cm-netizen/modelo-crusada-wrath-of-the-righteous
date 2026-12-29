@@ -25,7 +25,7 @@
   const reduzido = () => pref.reduzido === null ? matchMedia('(prefers-reduced-motion: reduce)').matches : pref.reduzido;
 
   /* ---------- Dicas ---------- */
-  const caixa = h('div', { id: 'dica', class: 'k-dica', role: 'tooltip' }); let alvoDica = null, toque = false, tempo = 0;
+  const caixa = h('div', { id: 'dica', class: 'k-dica', role: 'tooltip' }); let alvoDica = null, toque = false, tempo = 0, quieto = false, px0 = -1, py0 = -1;
   function dica(e, c) { e.setAttribute('data-dica', ''); dicas.set(e, c); return e; }
   function mostrarDica(e, x, y) {
     let c = dicas.get(e); if (typeof c === 'function') c = c(); if (!c) return esconderDica();
@@ -33,9 +33,11 @@
   }
   function posicionarDica(cx, e) {
     const r = e.getBoundingClientRect ? e.getBoundingClientRect() : e, w = cx.offsetWidth, a = cx.offsetHeight, W = innerWidth, H = innerHeight;
-    let x = r.left + r.width / 2 - w / 2, y = r.top - a - 10; if (y < 6) y = r.bottom + 10; if (y + a > H - 6) y = Math.max(6, H - a - 6);
-    if (y < r.bottom && y + a > r.top) { if (r.right + 10 + w < W) x = r.right + 10; else if (r.left - 10 - w > 0) x = r.left - 10 - w; }
-    const fx = Math.max(6, Math.min(W - w - 6, x)); cx.style.left = fx + 'px'; cx.style.top = y + 'px'; const acima = y + a <= r.top; cx.classList.toggle('seta', acima); if (acima) cx.style.setProperty('--seta', Math.max(26, Math.min(w - 26, r.left + r.width / 2 - fx)) + 'px');
+    // quatro lugares possíveis; fica o que menos cobre o alvo e os botões principais
+    const pren = (v, m) => Math.max(6, Math.min(m - 6, v)), meioX = r.left + r.width / 2 - w / 2, meioY = r.top + r.height / 2 - a / 2, raizBt = topo() ? topo().veu : document, fortes = [...raizBt.querySelectorAll('.k-botao.primario')].filter(b => b !== e && !(e.contains && e.contains(b))).map(b => b.getBoundingClientRect());
+    const cobre = (p, q) => Math.max(0, Math.min(p.x + w, q.right) - Math.max(p.x, q.left)) * Math.max(0, Math.min(p.y + a, q.bottom) - Math.max(p.y, q.top));
+    const op = [[meioX, r.top - a - 10], [meioX, r.bottom + 10], [r.right + 10, meioY], [r.left - 10 - w, meioY]].map(([x, y], i) => { const p = { x: pren(x, W - w), y: pren(y, H - a) }; p.nota = cobre(p, r) * 4 + fortes.reduce((t, f) => t + cobre(p, f), 0) * 6 + i; return p; }).sort((p, q) => p.nota - q.nota)[0];
+    const fx = op.x, y = op.y; cx.style.left = fx + 'px'; cx.style.top = y + 'px'; const acima = y + a <= r.top; cx.classList.toggle('seta', acima); if (acima) cx.style.setProperty('--seta', Math.max(26, Math.min(w - 26, r.left + r.width / 2 - fx)) + 'px');
   }
   function esconderDica() { alvoDica = null; caixa.classList.remove('ver'); }
   document.addEventListener('pointerdown', ev => {
@@ -46,7 +48,9 @@
   }, true);
   document.addEventListener('pointerup', () => clearTimeout(tempo), true);
   document.addEventListener('scroll', esconderDica, true);
-  document.addEventListener('pointerover', ev => { if (ev.pointerType !== 'mouse') return; const e = ev.target.closest && ev.target.closest('[data-dica]'); if (e === alvoDica) return; if (e) mostrarDica(e); else esconderDica(); });
+  const calar = () => { quieto = true; esconderDica(); };
+  document.addEventListener('pointermove', ev => { if (ev.clientX === px0 && ev.clientY === py0) return; const parado = quieto && px0 >= 0; px0 = ev.clientX; py0 = ev.clientY; quieto = false; if (parado && ev.pointerType === 'mouse') { const e = ev.target.closest && ev.target.closest('[data-dica]'); if (e && e !== alvoDica) mostrarDica(e); } }, true);
+  document.addEventListener('pointerover', ev => { if (ev.pointerType !== 'mouse' || quieto || (ev.clientX === px0 && ev.clientY === py0)) return; /* a tela mudou sob o ponteiro parado: sem dica */ const e = ev.target.closest && ev.target.closest('[data-dica]'); if (e === alvoDica) return; if (e) mostrarDica(e); else esconderDica(); });
   document.addEventListener('focusin', ev => { if (toque || !ev.target.matches || !ev.target.matches(':focus-visible')) return; const e = ev.target.closest('[data-dica]'); if (e) mostrarDica(e); });
   document.addEventListener('focusout', () => { if (!toque) esconderDica(); });
   setInterval(() => { if (alvoDica && !alvoDica.isConnected) esconderDica(); }, 300);
@@ -74,15 +78,16 @@
   /* ---------- Painéis: noite (sobre o mapa), papel, cartao (o que se lê) e cena ---------- */
   const pilha = [], MOLDURAS = { noite: 'k-painel', papel: 'k-painel papel', cartao: 'k-cartao', ginkgo: 'k-cartao ginkgo', cena: 'k-cena' };
   function abrir(o) {
-    const fechar = () => { const i = pilha.indexOf(p); if (i < 0) return; pilha.splice(i, 1); v.classList.remove('ver'); esconderDica(); setTimeout(() => v.remove(), reduzido() ? 0 : 220); if (o.aoFechar) o.aoFechar(); const q = pilha[pilha.length - 1]; if (q) q.foco(); };
-    const cx = h('div', { class: `painel ${MOLDURAS[o.moldura || 'noite']} ${o.cls || ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': o.titulo || o.rotulo || 'Painel', tabindex: '-1' });
+    const fechar = () => { const i = pilha.indexOf(p); if (i < 0) return; pilha.splice(i, 1); v.classList.remove('ver'); v.inert = true; prender(); calar(); setTimeout(() => v.remove(), reduzido() ? 0 : 220); if (o.aoFechar) o.aoFechar(); const q = pilha[pilha.length - 1]; if (q) q.foco(); };
+    const cx = h('div', { class: `painel ${MOLDURAS[o.moldura || 'noite']} ${o.cls || ''} ${o.pe ? 'com-pe' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': o.titulo || o.rotulo || 'Painel', tabindex: '-1' });
     if (o.titulo) cx.append(h('header', { class: 'painel-topo' }, h('h2', { class: 'k-titulo' }, o.icone ? ic(o.icone) : null, o.titulo), o.topo || null, o.fixo ? null : botao({ icone: 'cancelar', cls: 'redondo fechar', rotulo: 'Fechar', dica: 'Atalho: Esc', acao: fechar })));
     const corpo = h('div', { class: 'painel-corpo' }); cx.append(corpo); if (o.pe) cx.append(h('footer', { class: /^(cartao|ginkgo)$/.test(o.moldura) ? 'painel-pe k-cartao-rodape' : 'painel-pe' }, o.pe)); corpo.append(...[].concat(o.corpo || []).filter(Boolean));
-    const v = h('div', { class: `veu ${o.veu || ''}` }, cx); if (!o.fixo) v.addEventListener('pointerdown', e => { if (e.target === v) { e.preventDefault(); fechar(); } });
-    document.getElementById('avisos').replaceChildren(); document.getElementById('app').append(v); const p = { fechar, el: cx, corpo, veu: v, fixo: !!o.fixo, foco: () => cx.focus({ preventScroll: true }) }; pilha.push(p);
+    const v = h('div', { class: `veu ${o.veu || ''}` }, cx); const nasceu = performance.now(); if (!o.fixo) v.addEventListener('pointerdown', e => { if (e.target === v && performance.now() - nasceu > 400) { e.preventDefault(); fechar(); } });
+    document.getElementById('avisos').replaceChildren(); document.getElementById('app').append(v); const p = { fechar, el: cx, corpo, veu: v, fixo: !!o.fixo, foco: () => cx.focus({ preventScroll: true }) }; pilha.push(p); prender(); calar();
     requestAnimationFrame(() => { v.classList.add('ver'); p.foco(); }); return p;
   }
   const topo = () => pilha[pilha.length - 1] || null;
+  function prender() { const t = topo(), app = document.getElementById('app'); [...app.children].forEach(f => { f.inert = t ? f !== t.veu : !!f.classList.contains('veu'); }); } // só a janela de cima recebe foco e clique
   const fecharTudo = () => pilha.slice().forEach(p => p.fechar());
   function confirmar(titulo, texto, sim, acao) { const p = abrir({ titulo, moldura: 'papel', cls: 'estreito', corpo: h('p', { class: 'texto' }, texto), pe: [botao({ texto: 'Voltar', acao: () => p.fechar() }), botao({ texto: sim, cls: 'forte', acao: () => { p.fechar(); acao(); } })] }); return p; }
 
@@ -130,8 +135,8 @@
   function montar() { document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${A.simbolos}</svg>`); document.body.append(caixa); }
   /* Troca de tela com escurecimento */
   let telaAtual = null;
-  function tela(nome, el, aoSair) { const app = document.getElementById('app'); if (telaAtual) { if (telaAtual.sair) telaAtual.sair(); telaAtual.el.remove(); } fecharTudo(); esconderDica(); el.classList.add('tela', `tela-${nome}`); app.prepend(el); telaAtual = { nome, el, sair: aoSair }; app.dataset.tela = nome; }
+  function tela(nome, el, aoSair) { const app = document.getElementById('app'); if (telaAtual) { if (telaAtual.sair) telaAtual.sair(); telaAtual.el.remove(); } fecharTudo(); calar(); el.classList.add('tela', `tela-${nome}`); app.prepend(el); telaAtual = { nome, el, sair: aoSair }; prender(); app.dataset.tela = nome; }
   async function transicao(f) { const c = document.getElementById('cortina'); if (reduzido()) return f(); c.classList.add('ver'); await espera(260); await f(); await espera(60); c.classList.remove('ver'); }
 
-  window.UI = { h, ic, num, sinal, plural, espera, reduzido, dica, dicaHTML, mostrarDica, esconderDica, posicionarDica, botao, abas, barra, custo, moldura, contado, abrir, topo, fecharTudo, confirmar, aviso, imagem, precarregar, arte, casa, retratoGeneral, fundoDe, folhaDe, quadro, spriteEl, retrato, fichaUnidade, montar, tela, transicao, pref, get tela_() { return telaAtual; }, get toque() { return toque; } };
+  window.UI = { h, ic, num, sinal, plural, espera, reduzido, dica, dicaHTML, mostrarDica, esconderDica, calar, posicionarDica, botao, abas, barra, custo, moldura, contado, abrir, topo, fecharTudo, confirmar, aviso, imagem, precarregar, arte, casa, retratoGeneral, fundoDe, folhaDe, quadro, spriteEl, retrato, fichaUnidade, montar, tela, transicao, pref, get tela_() { return telaAtual; }, get toque() { return toque; } };
 })();

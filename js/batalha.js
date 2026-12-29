@@ -37,11 +37,11 @@
     const b = {
       rng: (cfg.semente | 0) || 1, rodada: 0, fase: 'posicao', atacante: cfg.atacante || 0, regiao: cfg.regiao || 1,
       lados: [], esq: [], obst: [], armadilhas: [], atual: null, fura: null, emboscada: null, eclipse: null, rei: null,
-      vencedor: null, motivo: null, chamadoEmboscada: !!cfg.emboscada
+      vencedor: null, motivo: null, rufo: 0, chamadoEmboscada: !!cfg.emboscada, semRecuo: !!cfg.semRecuo
     };
     cfg.lados.forEach((l, i) => {
       const g = l.general ? Object.assign({ mods: {} }, l.general) : null;
-      b.lados.push({ general: g, vigorInicial: g ? g.vigor : 0, poderUsado: false, usos: {}, brado: 0, dano: 0, moral: (l.moral || 0) + somaMods(g, 'moral') });
+      b.lados.push({ general: g, vigorInicial: g ? g.vigor : 0, poderUsado: false, usos: {}, brado: 0, dano: 0, feriu: 0, moral: (l.moral || 0) + somaMods(g, 'moral') });
       const nv = g ? g.nivel - 1 : 0;
       l.esq.filter(e => e[1] > 0).forEach(e => {
         const u = U[e[0]], ex = e[2] || {};
@@ -57,7 +57,8 @@
     });
     b.esq.forEach(s => { s.desempate = sorte(b); if (tem(s, 'tambores')) b.rei = s.id; });
     // obstáculos: 3 a 5 nas colunas centrais, sem fechar passagem
-    const alvo = inteiro(b, 3, 5);
+    if (cfg.obst) cfg.obst.forEach(([x, y], i) => b.obst.push({ x, y, v: i % 4 }));
+    const alvo = cfg.obst ? 0 : inteiro(b, 3, 5);
     for (let t = 0; t < 40 && b.obst.length < alvo; t++) {
       const x = inteiro(b, 3, 5), y = inteiro(b, 0, H - 1);
       if (b.obst.some(o => o.x === x && o.y === y)) continue;
@@ -68,7 +69,7 @@
     return b;
   }
   function arrumar(b, lado) {
-    const frente = lado ? W - 2 : 1, tras = lado ? W - 1 : 0, ordem = [3, 2, 4, 1, 5, 0, 6], livre = (x, y) => !b.esq.some(s => s.x === x && s.y === y);
+    const frente = lado ? W - 2 : 1, tras = lado ? W - 1 : 0, extra = lado ? W - 3 : 2, ordem = [3, 2, 4, 1, 5, 0, 6], livre = (x, y) => !b.esq.some(s => s.x === x && s.y === y);
     const poe = (s, cs) => { for (const c of cs) for (const y of ordem) if (livre(c, y)) { s.x = c; s.y = y; return; } };
     const meus = b.esq.filter(s => s.lado === lado); meus.forEach(s => { s.x = s.y = -1; });
     const peso = s => s.n * U[s.tipo].pv, gig = meus.find(s => U[s.tipo].gigante);
@@ -77,8 +78,8 @@
       const perto = vao([[6, 3], [6, 4], [6, 2], [6, 5], [6, 1], [7, 6], [6, 6], [6, 0]]), longe = vao([[8, 6], [7, 5], [8, 5], [7, 6], [6, 6], [6, 0], [6, 1]]);
       resto.forEach(s => { const c = (U[s.tipo].tiro ? longe.concat(perto) : perto.concat(longe)).find(q => livre(q.x, q.y)); s.x = c.x; s.y = c.y; }); return;
     }
-    meus.filter(s => !U[s.tipo].tiro).sort((a, c) => peso(c) - peso(a)).forEach(s => poe(s, [frente, tras]));
-    meus.filter(s => U[s.tipo].tiro).sort((a, c) => peso(c) - peso(a)).forEach(s => poe(s, [tras, frente]));
+    meus.filter(s => !U[s.tipo].tiro).sort((a, c) => peso(c) - peso(a)).forEach(s => poe(s, lado && tem(s, 'bote') ? [tras, frente, extra] : [frente, tras, extra]));
+    meus.filter(s => U[s.tipo].tiro).sort((a, c) => peso(c) - peso(a)).forEach(s => poe(s, [tras, frente, extra]));
   }
   function posicionar(b, id, x, y) {
     const s = b.esq[id];
@@ -148,16 +149,16 @@
 
   /* ---------- A conta do dano (única para previsão e golpe real) ---------- */
   function conta(b, s, a, o) {
-    o = o || {}; const us = U[s.tipo], dif = s.atq - defDe(a), itens = [];
+    o = o || {}; const nS = o.n === undefined ? s.n : o.n, us = U[s.tipo], dif = s.atq - defDe(a), itens = [];
     let m = 1; const f = (rot, v) => { m *= v; itens.push([rot, v]); };
     f(`Ataque ${s.atq} contra Defesa ${defDe(a)}`, Math.max(0.3, Math.min(2.5, 1 + 0.05 * dif)));
-    if (o.tiro) { if (distancia(s, a) > 5) f('Tiro longo (mais de 5 casas)', 0.5); if (tem(a, 'couraca')) f(D.TRACOS.couraca.nome, 0.5); if (tem(a, 'ossos')) f(D.TRACOS.ossos.nome, 0.75); }
+    if (o.tiro) { if (distancia(s, a) > R.tiroLongo) f(`Tiro longo (mais de ${R.tiroLongo} casas)`, 0.5); if (tem(a, 'couraca')) f(D.TRACOS.couraca.nome, 0.5); if (tem(a, 'ossos')) f(D.TRACOS.ossos.nome, 0.75); }
     else if (us.tiro) f('Atirador em corpo a corpo', 0.5);
     if (tem(s, 'investida') && o.passos > 0) f(`${D.TRACOS.investida.nome} (${o.passos} ${o.passos > 1 ? 'casas' : 'casa'})`, 1 + Math.min(0.4, 0.08 * o.passos));
     if (tem(s, 'enxame') && (a.atingido || o.atingido)) f(D.TRACOS.enxame.nome, 1.2);
-    if (tem(s, 'frenesi') && s.n <= s.n0 / 2) f(D.TRACOS.frenesi.nome, 1.25);
-    if (b.rei !== null && b.rei !== s.id && TRIBO.includes(s.tipo) && b.esq[b.rei].n > 0 && b.esq[b.rei].lado === s.lado && distancia(b.esq[b.rei], s) === 1) f(D.TRACOS.tambores.nome, 1.2);
-    if (o.parede && U[a.tipo].vel >= 7) f('Lanças contra investida', 1.5);
+    if (tem(s, 'frenesi') && nS <= s.n0 / 2) f(D.TRACOS.frenesi.nome, 1.25);
+    if (b.rei !== null && b.rei !== s.id && TRIBO.includes(s.tipo) && b.esq[b.rei].n > 0 && b.esq[b.rei].lado === s.lado && (distancia(b.esq[b.rei], s) === 1 || b.rufo >= b.rodada)) f(D.TRACOS.tambores.nome, 1.2);
+    if (o.parede && U[a.tipo].vel >= R.velCarga) f('Lanças contra investida', 1.5);
     if (s.avanco && !o.reacao) { const v = somaMods(b.lados[s.lado].general, 'avancoDano'); if (v) f(MEL.avancoDano, 1 + v / 100); }
     if (b.emboscada === s.lado && b.rodada === 1) { const v = somaMods(b.lados[s.lado].general, 'emboscadaDano'); if (v) f(MEL.emboscadaDano, 1 + v / 100); }
     if (a.ef.muralha) f(D.PODERES.muralha.nome, 1 - a.ef.muralha.v / 100);
@@ -173,6 +174,12 @@
   }
   const revida = (s, a) => !tem(s, 'bote') && (tem(a, 'inabalavel') || !a.ret);
 
+  const meioDe = u => Math.floor(u.n0 / 2);
+  /* Menor ou maior dano de u com x a y tropas de pé; a Fúria Orc pode ligar no meio desse intervalo */
+  function extremo(q, u, x, y, f) {
+    const v = [x, y].concat(tem(u, 'frenesi') && meioDe(u) >= x && meioDe(u) <= y ? [meioDe(u), Math.min(y, meioDe(u) + 1)] : []).filter(n => n > 0);
+    return v.length ? Math[q](...v.map(n => faixa(u, n, f(n).mult)[q])) : 0;
+  }
   /* Previsão completa de um ataque. casa = {x,y,d} de onde o golpe sai (corpo a corpo). */
   function prever(b, s, a, casa) {
     const tiro = !casa, passos = casa ? casa.d : 0, p = { tiro, passos, antes: null, ret: null };
@@ -183,10 +190,10 @@
       p.antes = { min: fx.min, max: fx.max, bMin: baixas(s, fx.min), bMax: baixas(s, fx.max), itens: c.itens };
       nMin -= p.antes.bMax; nMax -= p.antes.bMin; usouRet = true;
     }
-    const c = conta(b, s, a, { tiro, passos }), lo = nMin > 0 ? faixa(s, nMin, c.mult).min : 0, hi = nMax > 0 ? faixa(s, nMax, c.mult).max : 0;
+    const cn = n => conta(b, s, a, { tiro, passos, n }), c = cn(s.n), lo = nMin > 0 ? extremo('min', s, nMin, nMax, cn) : 0, hi = extremo('max', s, nMin, nMax, cn);
     p.min = lo; p.max = hi; p.bMin = baixas(a, lo); p.bMax = baixas(a, hi); p.itens = c.itens; p.mult = c.mult;
     if (!tiro && !usouRet && revida(s, a)) {
-      const rc = conta(b, a, s, { reacao: true }), rMin = a.n - p.bMax > 0 ? faixa(a, a.n - p.bMax, rc.mult).min : 0, rMax = a.n - p.bMin > 0 ? faixa(a, a.n - p.bMin, rc.mult).max : 0;
+      const rn = n => conta(b, a, s, { reacao: true, n }), rc = rn(a.n - p.bMin), rMin = a.n - p.bMax > 0 ? extremo('min', a, a.n - p.bMax, a.n - p.bMin, rn) : 0, rMax = extremo('max', a, a.n - p.bMax, a.n - p.bMin, rn);
       p.ret = { min: rMin, max: rMax, bMin: rMin ? baixas(s, rMin) : 0, bMax: rMax ? baixas(s, rMax) : 0, itens: rc.itens };
     } else p.semRet = tiro ? 'Tiro não sofre retaliação.' : usouRet ? `O alvo gastou a retaliação: ${D.TRACOS.parede.nome}.` : tem(s, 'bote') ? `${D.TRACOS.bote.nome}: sem retaliação.` : 'O alvo já revidou nesta rodada.';
     s.x = pos.x; s.y = pos.y; return p;
@@ -198,8 +205,9 @@
     if (a.ef.veu) { absorvido = Math.min(d, a.ef.veu.pv); d -= absorvido; a.ef.veu.pv -= absorvido; if (a.ef.veu.pv <= 0) delete a.ef.veu; }
     const antes = a.n, h = pvTotal(a) - d, pv = U[a.tipo].pv;
     if (h <= 0) { a.n = 0; a.topo = 0; } else { a.n = Math.ceil(h / pv); a.topo = h - (a.n - 1) * pv; }
-    a.atingido = true; b.lados[1 - a.lado].dano += d;
+    a.atingido = true; b.lados[1 - a.lado].dano += d; b.lados[1 - a.lado].feriu = b.rodada;
     ev.push(Object.assign({ t: 'dano', alvo: a.id, dano, absorvido, baixas: antes - a.n, n: a.n, topo: a.topo }, info));
+    if (a.id === b.rei && a.n > 0 && !b.rufo && pvTotal(a) <= pv / 2) { b.rufo = b.rodada + 1; ev.push({ t: 'rufo', id: a.id }); } // com meia vida, o rei toca os tambores para todos
     if (a.n <= 0) { ev.push({ t: 'morrer', id: a.id }); if (b.eclipse && b.eclipse.alvo === a.id) b.eclipse.alvo = null; }
   }
   const rolar = (b, s, m) => Math.max(1, Math.round(s.n * (U[s.tipo].min + sorte(b) * (U[s.tipo].max - U[s.tipo].min)) * m));
@@ -226,7 +234,7 @@
   }
   function atirar(b, s, a, ev) {
     ev.push({ t: 'atirar', id: s.id, alvo: a.id });
-    const perto = tem(s, 'labareda') ? vivos(b, a.lado).filter(e => e !== a && distancia(e, a) === 1) : [], longe = distancia(s, a) > 5;
+    const perto = tem(s, 'labareda') ? vivos(b, a.lado).filter(e => e !== a && distancia(e, a) === 1) : [], longe = distancia(s, a) > R.tiroLongo;
     ferir(b, a, rolar(b, s, conta(b, s, a, { tiro: true }).mult), ev, { de: s.id, tiro: true });
     if (a.n > 0 && tem(s, 'acido') && a.acido < 3) { a.acido++; ev.push({ t: 'efeito', id: a.id, ef: 'acido', v: a.acido }); }
     if (a.n > 0 && tem(s, 'pavor') && !tem(a, 'vontade') && a.pavor < 3) { a.pavor++; ev.push({ t: 'efeito', id: a.id, ef: 'pavor', v: a.pavor }); }
@@ -264,12 +272,15 @@
   function fim(b, ev) {
     if (b.fase === 'fim') return true;
     const a = vivos(b, 0).length, c = vivos(b, 1).length;
-    if (a && c) return false;
+    if (a && c) { // sem o chefe, a horda debanda quando vale metade do nosso exército ou menos
+      const cai = b.esq.some(s => s.lado === 1 && U[s.tipo].chefe && s.n <= 0), v = l => vivos(b, l).reduce((t, s) => t + valor(s), 0); if (!cai || v(1) > v(0) * R.debandada) return false;
+      ev.push({ t: 'debandada', ids: vivos(b, 1).map(s => s.id) }); b.fase = 'fim'; b.vencedor = 0; b.motivo = 'debandada'; b.atual = null; ev.push({ t: 'fim', vencedor: 0, motivo: b.motivo }); return true;
+    }
     b.fase = 'fim'; b.vencedor = a ? 0 : 1; b.motivo = 'aniquilacao'; b.atual = null; ev.push({ t: 'fim', vencedor: b.vencedor, motivo: b.motivo }); return true;
   }
   function novaRodada(b, ev) {
     b.rodada++;
-    if (b.rodada > R.rodadaMax) { b.fase = 'fim'; b.vencedor = 1 - b.atacante; b.motivo = 'tempo'; b.atual = null; ev.push({ t: 'fim', vencedor: b.vencedor, motivo: 'tempo' }); return; }
+    if (b.rodada > R.rodadaMax) { const parado = l => b.lados[l].feriu < R.rodadaMax - 4, df = 1 - b.atacante; b.fase = 'fim'; b.vencedor = parado(0) ? 1 : parado(1) ? 0 : df; b.motivo = 'tempo'; /* quem só foge não vence */ b.atual = null; ev.push({ t: 'fim', vencedor: b.vencedor, motivo: 'tempo' }); return; }
     b.lados.forEach(l => { l.poderUsado = false; if (l.brado > 0) l.brado--; });
     for (const s of b.esq) {
       s.agiu = s.esperou = s.extra = s.atingido = s.testou = false; s.ret = 0;
@@ -324,8 +335,8 @@
   function valorPoder(g, id) {
     const L = g.nivel, m = k => somaMods(g, k);
     switch (id) {
-      case 'muralha': return 35 + m('muralha');
-      case 'reserva': return 80 + 60 * L;
+      case 'muralha': return 40 + m('muralha');
+      case 'reserva': return 100 + 80 * L;
       case 'presa': return 25 + m('presa');
       case 'fosso': return Math.round((40 + 40 * L) * (1 + m('fosso') / 100));
       case 'chuva': return Math.round((40 + 40 * L) * (1 + m('chuva') / 100));
@@ -405,8 +416,9 @@
       return ev;
     }
     if (ac.t === 'recuar') {
+      if (s.lado === 0 && b.semRecuo) return null;
       b.fase = 'fim'; b.vencedor = 1 - s.lado; b.motivo = 'recuo'; b.atual = null;
-      vivos(b, s.lado).forEach(z => { z.n = Math.floor(z.n * 0.8); }); ev.push({ t: 'fim', vencedor: b.vencedor, motivo: 'recuo' }); return ev;
+      vivos(b, s.lado).forEach(z => { z.n = Math.max(1, Math.round(z.n * 0.8)); }); ev.push({ t: 'fim', vencedor: b.vencedor, motivo: 'recuo' }); return ev;
     }
     if (ac.t === 'esperar') { if (s.esperou || s.agiu) return null; s.esperou = true; s.avanco = false; ev.push({ t: 'esperar', id: s.id }); proximo(b, ev); return ev; }
     if (ac.t === 'defender') { s.defende = true; ev.push({ t: 'defender', id: s.id }); encerrar(b, s, ev, true); return ev; }
@@ -481,18 +493,18 @@
       else if (id === 'estrela') { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let n = 0, al = false; const cs = casasPoder(b, id, x, y); for (const z of b.esq) if (z.n > 0 && cs.some(p => p.x === z.x && p.y === z.y)) { if (z.lado === lado) { if (!somaMods(g, 'estrelaDocil')) n -= 1.4 * ganho(z, v); } else { n += ganho(z, v); al = true; } } if (al && n > 0) add(id, n * 0.95, { x, y }); } }
       else if (id === 'presa') inim.forEach(a => { const d = Math.min(pvTotal(a), nossos.filter(z => !z.agiu && (U[z.tipo].tiro || distancia(z, a) <= velDe(z) + 1)).reduce((t, z) => t + mediaDano(z, 1), 0)); add(id, d / U[a.tipo].pv * peso(a) * v / 100 * 1.5, { alvo: a.id }); });
       else if (id === 'nevoa') inim.filter(a => !U[a.tipo].tiro && !a.ef.nevoa && !a.agiu).forEach(a => { const p = Math.min(...nossos.map(z => distancia(z, a))); if (p > 2) add(id, valor(a) * (a.vel >= 7 || a.vel <= 4 ? 0.12 : 0.09), { alvo: a.id }); });
-      else if (id === 'veu') nossos.forEach(a => add(id, Math.min(v, ameaca(a)) / U[a.tipo].pv * peso(a) * 0.75, { alvo: a.id }));
+      else if (id === 'veu') nossos.forEach(a => { const am = ameaca(a), marcado = b.eclipse && b.eclipse.alvo === a.id; if (!a.ef.veu && (marcado || am >= v * 0.7)) add(id, Math.min(v, am) / U[a.tipo].pv * peso(a) * (marcado ? 1.3 : 1.05), { alvo: a.id }); });
       else if (id === 'muralha') nossos.filter(a => !a.ef.muralha).forEach(a => add(id, Math.min(pvTotal(a), ameaca(a)) / U[a.tipo].pv * peso(a) * v / 100 * 1.6, { alvo: a.id }));
       else if (id === 'reserva') nossos.forEach(a => { const f = a.n0 * U[a.tipo].pv - pvTotal(a); if (f >= v * 0.75) add(id, Math.min(f, v) / U[a.tipo].pv * peso(a), { alvo: a.id }); });
       else if (id === 'brado') { if (b.rodada <= 4 && l.brado < 1) add(id, nossos.reduce((t, z) => t + mediaDano(z, 1), 0) / 30 * 65 * 0.08 * 2.2, {}); }
-      else if (id === 'emboscada') { const f = inim.filter(z => !z.agiu).reduce((t, z) => t + valor(z), 0); add(id, Math.min(f, vN) * 0.10, {}); }
+      else if (id === 'emboscada') { const f = inim.filter(z => !z.agiu && inicDe(b, z) > Math.min(...nossos.map(q => inicDe(b, q)))).reduce((t, z) => t + valor(z), 0); if (vI > vN * 0.6 && f > vI * 0.4) add(id, Math.min(f, vN) * 0.22, {}); }
       else if (id === 'fosso') { const at = nossos.filter(z => U[z.tipo].tiro)[0] || s; inim.filter(e => !U[e.tipo].voa && !U[e.tipo].tiro && !e.agiu).forEach(e => { const r = alcance(b, e, 20); let best = null; for (const p of vizinhos(at.x, at.y)) { const q = r[K(p.x, p.y)]; if (q && (!best || q.d < best.d)) best = { d: q.d, p }; } if (best && best.d >= 2) { const c = caminho(r, best.p.x, best.p.y), p = c[1]; if (p && !b.armadilhas.some(z => z.x === p.x && z.y === p.y)) add(id, ganho(e, v) * 0.7 + valor(e) * 0.05, { x: p.x, y: p.y }); } }); }
       else if (id === 'avanco') { // vale a melhor ação repetida; guarda até o último esquadrão agir
         nossos.filter(z => z !== s).forEach(z => { if (!z.agiu && pend > 0) { return; } z.avanco = true; const m = melhorAtaque(b, z); z.avanco = false; if (m) add(id, m.nota * (z.agiu ? 1 : 0.15) * (1 + somaMods(g, 'avancoDano') / 100), { alvo: z.id }); });
       }
     }
     if (!ops.length) return null; ops.sort((p, q) => q.nota - p.nota); const m = ops[0];
-    if (D.GENERAIS[g.id].poderes.includes('avanco') && m.ac.poder !== 'avanco' && pend > 0 && g.vigor >= 8) { const bom = Math.max(...nossos.map(z => mediaDano(z, 1))) / 30 * 65 * 0.75; if (bom > m.nota) return null; }
+    if (D.GENERAIS[g.id].poderes.includes('avanco') && m.ac.poder !== 'avanco' && pend > 0 && g.vigor >= D.PODERES.avanco.vigor) { const bom = Math.max(...nossos.map(z => mediaDano(z, 1))) / 30 * 65 * 0.75; if (bom > m.nota) return null; }
     const custo = D.PODERES[m.ac.poder].vigor / Math.max(1, g.vigorMax || 20);
     if (vN > vI * 3.2 && m.nota < vI * 0.5) return null; // vitória folgada: poupa Vigor
     return m.nota > vI * 0.12 * custo && m.nota > 25 ? m.ac : null;
@@ -510,7 +522,7 @@
     const chefe = tem(s, 'eclipse'), seguro = !chefe && forcaTiro(b, s.lado) > 1.25 * forcaTiro(b, 1 - s.lado) && b.rodada < 8;
     if (m && (b.rodada >= 6 || !seguro) && m.nota > -0.25 * valor(s)) return m.ac;
     if (seguro) {
-      if (!s.esperou && inim.some(e => !e.agiu)) return { t: 'esperar' };
+      if (!s.esperou && !s.agiu && inim.some(e => !e.agiu)) return { t: 'esperar' };
       return guardar(b, s, r, inim) || { t: 'defender' };
     }
     if (m && b.rodada >= 8) return m.ac;
@@ -521,7 +533,7 @@
     let c = longe[K(alvo.p.x, alvo.p.y)] ? caminho(longe, alvo.p.x, alvo.p.y) : null, dest = null;
     if (c) for (let i = Math.min(c.length - 1, velDe(s)); i > 0 && !dest; i--) { const q = r[K(c[i].x, c[i].y)]; if (q && !q.bloq) dest = c[i]; }
     if (!dest) { let best = null; for (const k of livre) { const p = { x: k % W, y: Math.floor(k / W) }, d = distancia(p, alvo.p); if (r[k].d && (!best || d < best.d)) best = { d, p }; } if (best && best.d < distancia(s, alvo.p)) dest = best.p; }
-    if (dest && !s.esperou && !chefe && velDe(s) >= 6 && b.rodada <= 2 && inim.some(e => !e.agiu)) return { t: 'esperar' };
+    if (dest && !s.esperou && !s.agiu && !chefe && velDe(s) >= 6 && b.rodada <= 2 && inim.some(e => !e.agiu)) return { t: 'esperar' };
     return dest ? { t: 'mover', x: dest.x, y: dest.y } : { t: 'defender' };
   }
   function guardar(b, s, r, inim) { // fica entre os atiradores e o inimigo
