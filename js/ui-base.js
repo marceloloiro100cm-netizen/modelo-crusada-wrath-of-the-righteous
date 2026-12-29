@@ -107,7 +107,7 @@
   const imgs = {}; const imagem = src => imgs[src] || (imgs[src] = (() => { const i = new Image(); i.src = src; return i; })());
   /* Baixa uma lista de imagens; nunca trava a tela por mais que o limite */
   function precarregar(lista, aoPasso, limite) {
-    const l = [...new Set(lista.filter(Boolean))]; let n = 0; const um = src => new Promise(ok => { const i = imagem(src), fim = () => { n++; if (aoPasso) aoPasso(n / l.length); ok(); }; if (i.complete && i.naturalWidth) return fim(); i.addEventListener('load', fim, { once: true }); i.addEventListener('error', fim, { once: true }); });
+    const l = [...new Set(lista.filter(Boolean))]; let n = 0; const um = src => new Promise(ok => { const i = imagem(src), fim = () => { n++; if (aoPasso) aoPasso(n / l.length); ok(); }; if (i.complete) return fim(); i.addEventListener('load', fim, { once: true }); i.addEventListener('error', fim, { once: true }); });
     return Promise.race([Promise.all(l.map(um)), espera(limite || 15000)]);
   }
   function quadro(ctx, folha, i, x, y, esc, vira, alfa) { // desenha o quadro i com os pés (centro do corpo) em x,y
@@ -136,7 +136,7 @@
   /* Troca de tela com escurecimento */
   let telaAtual = null;
   function tela(nome, el, aoSair) { const app = document.getElementById('app'); if (telaAtual) { if (telaAtual.sair) telaAtual.sair(); telaAtual.el.remove(); } fecharTudo(); calar(); el.classList.add('tela', `tela-${nome}`); app.prepend(el); telaAtual = { nome, el, sair: aoSair }; prender(); app.dataset.tela = nome; }
-  async function transicao(f) { const c = document.getElementById('cortina'); if (reduzido()) return f(); c.classList.add('ver'); await espera(260); await f(); await espera(60); c.classList.remove('ver'); }
+  async function transicao(f) { const c = document.getElementById('cortina'); if (reduzido()) return f(); c.classList.add('ver'); try { await espera(260); await f(); await espera(60); } finally { c.classList.remove('ver'); } }
 
   window.UI = { h, ic, num, sinal, plural, espera, reduzido, dica, dicaHTML, mostrarDica, esconderDica, calar, posicionarDica, botao, abas, barra, custo, moldura, contado, abrir, topo, fecharTudo, confirmar, aviso, imagem, precarregar, arte, casa, retratoGeneral, fundoDe, folhaDe, quadro, spriteEl, retrato, fichaUnidade, montar, tela, transicao, pref, get tela_() { return telaAtual; }, get toque() { return toque; } };
 })();
