@@ -3290,5 +3290,74 @@
     "ms": 100
    }
   }
+ },
+ "dragao-azul": {
+  "name": "Dragão azul",
+  "faction": "horda",
+  "sheet": "units/dragao-azul.webp",
+  "frameW": 1038,
+  "frameH": 480,
+  "cols": 5,
+  "count": 15,
+  "facing": "right",
+  "body": [
+   318,
+   12,
+   726,
+   474
+  ],
+  "anims": {
+   "idle": {
+    "frames": [
+     0
+    ],
+    "ms": 1000
+   },
+   "rest": {
+    "frames": [
+     3,
+     4,
+     5,
+     4
+    ],
+    "ms": 260
+   },
+   "attack": {
+    "frames": [
+     1,
+     2,
+     6,
+     7,
+     8,
+     0
+    ],
+    "ms": 100,
+    "hit": 3
+   },
+   "ranged": {
+    "frames": [
+     1,
+     2,
+     1,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     0
+    ],
+    "ms": 95,
+    "hit": 5
+   },
+   "defend": {
+    "frames": [
+     1,
+     2
+    ],
+    "ms": 120
+   }
+  },
+  "scale": 3
  }
 }

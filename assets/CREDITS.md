@@ -451,5 +451,8 @@ Same source and commit as above (The Battle for Wesnoth). Changes made (2026-12-
 
 - `portraits/u-{lanceiro,arqueiro,cavaleiro,guarda-real,grifo}.webp`: tecido vermelho recolorido para púrpura neste projeto (mesma licença do original).
 
+- `units/dragao-azul.webp`, `portraits/u-dragao-azul.webp`, `portraits/vilao-dragao-azul.webp`: recoloração do dragão vermelho feita neste projeto (mesma licença do original).
+
 ## Arte do dono do projeto (Cormyr)
+- `olivier/*` e `casas/phelles-emblema.webp`: pinturas da Rainha Olivier Phelles, fornecidas pelo dono do projeto; direitos reservados.
 - `casas/*` (retratos, castelos, bandeiras) e os mapas-base de `map/stonelands*.webp` e `map/cormyr*.webp`: arte da campanha de Cormyr, fornecida pelo dono do projeto. **Não** está sob a licença do Battle for Wesnoth; todos os direitos ficam com quem a forneceu.
