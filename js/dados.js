@@ -1,4 +1,4 @@
-/* Crusada, campanha "A Segunda Marcha": dados do jogo (só dados, sem lógica).
+/* Guerras Cormyrianas, campanha "A Segunda Marcha": dados do jogo (só dados, sem lógica).
    Uma única fonte para ficha, previsão e combate, e o único arquivo com nomes, textos do cenário e mapa. */
 (function (raiz) {
   'use strict';
@@ -347,7 +347,7 @@
 
   /* ---------- Ambientação: todo nome próprio e frase que cita o cenário mora neste arquivo ----------
      {capital}, {posto}, {ninho1}, {final} e {chefe} saem de NOS e UNIDADES. */
-  const AMBIENTE = { chave: 'segunda-marcha', titulo: 'Crusada', linhas: ['Crusada'], sobre: 'Stonelands: A Segunda Marcha', faccao: 'Cormyr', inimigo: 'Horda', pinturas: ['casas/sorndrake-castelo', 'casas/braelbane-castelo', 'casas/downshield-castelo'], logo: 'Crusada', ornamento: 'ui/ornamento-titulo', pinturaVitoria: 'casas/rowanmantle-castelo', pinturaDerrota: 'casas/downshield-castelo', cidadela: 'casas/rowanmantle-castelo', abertura: 'rowanmantle', estandarte: ['map/estandarte-cormyr'], estandarteInimigo: ['map/estandarte-horda', 'map/estandarte-inimigo'], fumaca: ['map/ocupado'] };
+  const AMBIENTE = { chave: 'segunda-marcha', titulo: 'Guerras Cormyrianas', linhas: ['Guerras', 'Cormyrianas'], sobre: 'Stonelands: A Segunda Marcha', faccao: 'Cormyr', inimigo: 'Horda', pinturas: ['casas/sorndrake-castelo', 'casas/braelbane-castelo', 'casas/downshield-castelo'], logo: 'Guerras Cormyrianas', ornamento: 'ui/ornamento-titulo', pinturaVitoria: 'casas/rowanmantle-castelo', pinturaDerrota: 'casas/downshield-castelo', cidadela: 'casas/rowanmantle-castelo', abertura: 'rowanmantle', estandarte: ['map/estandarte-cormyr'], estandarteInimigo: ['map/estandarte-horda', 'map/estandarte-inimigo'], fumaca: ['map/ocupado'] };
   const TEXTOS = {
     abertura: 'Há sessenta anos, a Marcha de Ferro limpou as Stonelands. Agora os tambores voltaram: Neidling caiu, a Moonsea Ride está cortada e as tribos obedecem a uma só voz. Tilverton lhe entrega sessenta e três soldados e um mapa. Marche.',
     novaTitulo: 'Quem conduz a marcha?',

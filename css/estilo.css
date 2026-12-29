@@ -143,3 +143,4 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px;
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { /* carta inteira na tela: o título não some ao escolher */
   .decisao .carta-t h2 { margin: 0; font-size: 20px; line-height: 1.1; } .decisao .carta-t .k-divisor { margin-block: 2px; } .decisao .carta-t > p { margin-block: 2px; font-size: 15.5px; line-height: 1.25; } .decisao .k-opcao { padding-block: 6px; min-height: 44px; }
 }
+@media (min-aspect-ratio: 1/1) and (min-height: 521px) { .titulo-cx .k-logo { --l: min(820px, 108vh); } }

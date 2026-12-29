@@ -1,4 +1,4 @@
-/* Crusada: motor de batalha. PURO (sem DOM).
+/* Guerras Cormyrianas: motor de batalha. PURO (sem DOM).
    Batalha manual, automática e previsão usam exatamente estas funções.
    O estado é JSON simples; toda sorte vem do gerador com semente em b.rng. */
 (function (raiz) {

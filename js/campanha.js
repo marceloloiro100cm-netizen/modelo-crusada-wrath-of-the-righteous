@@ -1,4 +1,4 @@
-/* Crusada: motor da campanha. PURO (sem DOM).
+/* Guerras Cormyrianas: motor da campanha. PURO (sem DOM).
    O estado "c" é JSON simples. Toda função que muda o tempo devolve uma lista de eventos para a tela. */
 (function (raiz) {
   'use strict';

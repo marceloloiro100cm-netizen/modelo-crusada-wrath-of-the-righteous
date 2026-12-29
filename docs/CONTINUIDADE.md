@@ -1,6 +1,6 @@
 # Continuidade
 
-**Projeto:** "Crusada" (nome escolhido pelo autor; primeira campanha: "Stonelands: A Segunda Marcha"), jogo de gerenciamento de exército inspirado no modo Cruzada de Pathfinder: Wrath of the Righteous, ambientado na Cormyr da campanha do autor (1522 DR).
+**Projeto:** "Guerras Cormyrianas" (nome escolhido pelo autor; primeira campanha: "Stonelands: A Segunda Marcha"), jogo de gerenciamento de exército inspirado no modo Cruzada de Pathfinder: Wrath of the Righteous, ambientado na Cormyr da campanha do autor (1522 DR).
 
 ## Pedido
 - Só o modo de exércitos: simples, bonito e funcional.

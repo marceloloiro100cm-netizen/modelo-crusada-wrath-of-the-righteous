@@ -177,7 +177,7 @@
 .k-logo { display: grid; justify-items: center; width: min(100%, var(--l, 860px)); margin: 0 auto; container-type: inline-size; text-align: center; }
 .k-logo > img { display: block; width: 84%; height: auto; }
 .k-logo > h1 { margin: 1.2cqw 0 0; font: 700 8.7cqw/1 var(--k-letreiro); white-space: nowrap; color: #F0CE78; text-shadow: 0 0 .5px var(--k-noite), .03em .03em 0 var(--k-noite), -.02em -.02em 0 var(--k-noite), .03em -.02em 0 var(--k-noite), -.02em .03em 0 var(--k-noite), 0 .1em .28em rgba(8, 3, 14, .75); }
-.k-logo.curto > h1 { font-size: 15.5cqw; letter-spacing: .03em; } .k-logo.curto > p { margin-top: .6cqw; font-size: max(16px, 3.7cqw); }
+.k-logo.duas > h1 { font-size: 11.6cqw; line-height: .98; letter-spacing: .015em; } .k-logo.duas > h1 > span { display: block; } .k-logo.duas > p { margin-top: .6cqw; font-size: max(16px, 3.7cqw); }
 .k-logo > p { margin: 1.6cqw 0 0; font: 600 max(15px, 3cqw)/1.2 var(--k-titulo); color: #F6E8C8; text-shadow: 0 0 5px var(--k-noite), 0 1px 3px var(--k-noite), 0 0 10px var(--k-noite); }
 :is(.k-cartao, .papel) .k-logo > h1 { color: var(--k-roxo); text-shadow: none; } :is(.k-cartao, .papel) .k-logo > p { color: var(--k-tinta); text-shadow: none; }
 
