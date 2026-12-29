@@ -1,7 +1,7 @@
 # A Marcha de Ferro
-### Roteiro da campanha das Stonelands, 1455 a 1460 DR. Jogo "Guerras Cormyrianas". Versão 2
+### Roteiro da campanha das Stonelands, 1455 a 1460 DR. Jogo "Guerras Cormyrianas". Versão 2.1
 
-**Como ler.** As partes 1 a 6 contam a história. As partes 7 a 10 trazem os textos principais do jogo; traços, poderes, melhorias, ajuda, meses do ano e frases de interface estão só em `textos.js`. A parte 11 tem as regras exatas para quem programa, a 12 a arte, a 13 o cânone e a 14 o que mudou desde a versão 1. Todo texto de jogo citado aqui existe, igual, em `textos.js`; a história em prosa da parte 1 é só para leitura. Marcas: [CANON] vem dos documentos da campanha, [NOVO] é invenção deste roteiro, [CONCILIAÇÃO] resolve uma contradição, [PENDENTE] espera o dono.
+**Como ler.** As partes 1 a 6 contam a história. As partes 7 a 10 trazem os textos principais do jogo; traços, poderes, melhorias, ajuda, meses do ano e frases de interface estão só em `textos.js`. A parte 11 tem as regras exatas para quem programa, a 12 a arte, a 13 o cânone, a 14 o que mudou da versão 1 para a 2 e a 15 o que mudou na 2.1. Todo texto de jogo citado aqui existe, igual, em `textos.js`; a história em prosa da parte 1 é só para leitura. Marcas: [CANON] vem dos documentos da campanha, [NOVO] é invenção deste roteiro, [CONCILIAÇÃO] resolve uma contradição, [PENDENTE] espera o dono.
 
 ---
 
@@ -59,15 +59,15 @@ No covil havia um cofre com as rotas e um contrato de Kront: a ponte, o cerco e 
 
 **A conta.** Antes da festa a Rainha leu os mortos no pátio, na neve. A lista era da cabo Holt. Depois chegou um pelotão de Rashemen com vinho de amora e um urso, e a Rainha perdeu para a cabo na queda de braço. Quem perdesse fazia a ronda da outra. Ela fez. Na noite seguinte a cabo voltou ao posto, na estrada, e foi a noite em que o Rei Srubaash mandou cobrar.
 
-Srubaash morava em Neidlig havia quarenta anos e cobrava pedágio daquela estrada. Tinha mandado um velho com tinteiro e livro-caixa, no começo da guerra: um cobre por bota. Agora levou doze dos nossos, por conta do atraso, e mandou um recibo para cada um. "Não me digam doze", disse a Rainha. "Digam os nomes."
+Srubaash morava em Neidlig havia quarenta anos e cobrava pedágio daquela estrada. Tinha mandado um velho com tinteiro e livro-caixa, no começo da guerra: um cobre por bota. Agora levou doze dos nossos, por conta do atraso, e mandou um recibo para cada um. O resgate não era ouro: ele queria que Cormyr assinasse o pedágio, para sempre. "Não me digam doze", disse a Rainha. "Digam os nomes."
 
 Abrimos o caminho de Wyvernwatch, onde Lady Erina Huntingdown aguentava havia três anos com cães e flechas. Ali a do véu levou uma flecha por nós. Chamava-se Debor Misrim, e o povo dela veio buscá-la de noite. Eram os que cuidavam da água desde antes de haver Cormyr, a poucas léguas de Halfhap, debaixo da terra. Uma velha chamada Mahin pediu para não entrarem no livro. Um nome escrito é um poço marcado, ela disse. A linha ficou em branco.
 
-Sor Orlan escreveu uma carta: um regente de guerra pagaria o resgate no dia seguinte, e a Rainha podia esperar, mas os doze não. Ela leu e disse que numa linha ele tinha razão. No inverno de 1458, gigantes e mercenários pagos por Sembia bateram com um aríete no forte que ele comandava. Ele mandou recuar. Garrick lhe deu um soco, chamou quatro soldados e, com eles, segurou o portão com a viga nos ombros por seis horas. A Rainha chegou com a noite, largou o cavalo no barro e entrou a pé, de espada na mão. Depois perguntou quem era o senhor daquele forte, e apontaram para o chão, onde o sargento estava sentado.
+Sor Orlan escreveu uma carta: um regente de guerra assinaria o resgate no dia seguinte, e a Rainha podia esperar, mas os doze não. Ela leu e disse que numa linha ele tinha razão. No inverno de 1458, gigantes e mercenários pagos por Sembia bateram com um aríete no forte que ele comandava. Ele mandou recuar. Garrick lhe deu um soco, chamou quatro soldados e, com eles, segurou o portão com a viga nos ombros por seis horas. A Rainha chegou com a noite, largou o cavalo no barro e entrou a pé, de espada na mão. Depois perguntou quem era o senhor daquele forte, e apontaram para o chão, onde o sargento estava sentado.
 
 Cavamos em volta de Neidlig, uma vala depois da outra. O cerco era dos Braelbane. Encostando o ouvido na pedra, ouvia-se alguém bater lá embaixo: onze batidas, uma pausa, onze outra vez. "Onze", disse a Rainha. "Ela nunca se conta. Os doze estão vivos." Uma manhã a vala apareceu molhada. Pedimos aos do véu que secassem os poços do rei, e eles não quiseram, porque os nossos também bebiam deles.
 
-Entramos na primavera de 1460 e lutamos quarto por quarto, dentro de uma casa só. Quando os tambores pararam, faltava o rei. Onze dos nossos saíram do poço fundo, cobertos de terra. A galeria tinha cedido, e a cabo Holt contou os onze na escada, um por um, e mandou subir. Hassan Braelbane já tinha achado o rastro de Srubaash, com meia hora de vantagem, e pediu ordem para seguir. A Rainha disse: "Cavem aqui. O rei que fuja."
+Entramos na primavera de 1460 e lutamos quarto por quarto, dentro de uma casa só. Quando os tambores pararam, faltava o rei. Onze dos nossos saíram do poço fundo, cobertos de terra. A galeria tinha cedido, e a cabo Holt contou os onze na escada, um por um, e mandou subir. Hassan Braelbane já tinha achado o rastro de Srubaash, com meia hora de vantagem, e pediu ordem para seguir. Só a gente dele sabia escorar aquela areia. A Rainha disse: "Cavem aqui. O rei que fuja."
 
 Tirou as luvas e cavou conosco a noite inteira. De manhã achamos a cabo. Estava com a corda na mão, e a corda tinha onze nós.
 
@@ -190,7 +190,7 @@ Idade em 1455. Retrato: o arquivo que já serve no jogo. "Quer" é o desejo; "ar
 - Debor: "Não me procure. Quando tiver sede, pare e fique quieto. Tenho de ir."
 - Mahin: "Como se chama a que bate na pedra? Não vou escrever. Só quero saber."
 
-**Yurislav**, arqueiro de Rashemen, pai de Bogdan, que fundaria a casa Redbow em 1518 [CANON]. Chega em Hammer de 1458, com o pelotão e um urso [o urso é NOVO].
+**Yurislav**, arqueiro de Rashemen, pai de Bogdan, que fundaria a casa Redbow em 1518 [CANON]. Chega em Alturiak de 1458, com o pelotão e um urso [o urso é NOVO].
 - "Isto é inverno? Lá em casa, as crianças nadam com este tempo."
 
 ## Do outro lado
@@ -236,7 +236,7 @@ Idade em 1455. Retrato: o arquivo que já serve no jogo. "Quer" é o desejo; "ar
 | 1457 | Queda de Teerac-on-Water | [CANON] fato / [NOVO] data |
 | Eleint de 1457 | O círculo dos caçadores. O cobre. Ghondalaath cai. O cofre de Kront | [CANON] ano e batalha / [NOVO] mês e cofre |
 | Nightal de 1457 | A Rainha lê os mortos antes da festa | [NOVO] |
-| Hammer de 1458 | Chega o pelotão de Rashemen. A queda de braço | [CANON] ano / [NOVO] cena |
+| Alturiak de 1458 | Chega o pelotão de Rashemen. A queda de braço | [CANON] ano / [NOVO] cena |
 | **Ches de 1458** | **Ato III.** Srubaash leva doze soldados | [NOVO] |
 | 1458 | Abre-se a estrada de Wyvernwatch. Debor é ferida. A linha em branco | [CONCILIAÇÃO] |
 | Nightal de 1458 | A Barra: Garrick segura o portão por seis horas; Olivier chega e o faz lorde | [CANON] |
@@ -325,7 +325,7 @@ Ao tomar o lugar aparecem o texto de 1455 e, se houver casa, a página de 1522: 
 - **Função:** Vista da estrada. Libera as cartas do cobrador e do vidro.
 - **Antes:** "Posto dos Purple Dragons que ninguém rende desde 1430. Quem mora lá usa o nosso uniforme, mas só a parte de cima."
 - **Depois:** "Achamos o livro do posto. A última linha pede lenha. A data é de 1430."
-- **Ficha, 1522, Black Crater:** "Três sentinelas, um sino e a melhor vista da estrada. A lenha chega todo mês, desde 1456. Mandei conferir."
+- **Ficha, 1522, Black Crater:** "Três sentinelas, um sino e a melhor vista da estrada. Quem vem render a guarda traz lenha. Mandei conferir."
 
 ### 3. Tilverton
 - **Quem tem em 1455:** Os moradores, que não são de ninguém. Orcs e ogros estão nos currais, fora da cidade.
@@ -342,7 +342,7 @@ Ao tomar o lugar aparecem o texto de 1455 e, se houver casa, a página de 1522: 
 - **O que se acha:** Mais vivos do que a água permitia. Um cerco bem cavado. Riscos na parede da cisterna.
 - **Guarnição:** 5 Magos Zhentarim, 26 Hobgoblins, 6 Cavaleiros de Worg. **Saque:** 500 de Ouro e 15 de Material. **Renda:** nenhuma.
 - **Função:** Chefe 1. Abre a ponte, o segundo general e o primeiro conselho.
-- **Antes:** "O último forte de Cormyr. A água dava até Mirtul, e no cerco ninguém entende por que ainda há gente na muralha." (No mapa: "Nosso, e cercado.")
+- **Antes:** "O último forte de Cormyr. A água dá até Mirtul, e o cerco é bem cavado." (No mapa: "Nosso, e cercado.")
 - **Depois:** "O forte está livre. A cisterna está cheia até a borda, e o comandante muda de assunto." (No resultado: "O cerco de Halfhap acabou.")
 - **1522, Zahira Misrim:** "Os seus avós chegaram com sede. Os meus acharam melhor não fazer perguntas."
 - **Ficha, 1522, Everflow:** "Em volta do velho forte cresceu uma cidade de fontes e pátios verdes. Os Misrim governam aqui, de porta aberta. Em 1455 já estavam por perto, e quem bebeu sabe."
@@ -429,7 +429,7 @@ Ao tomar o lugar aparecem o texto de 1455 e, se houver casa, a página de 1522: 
 - **Guarnição:** Rei Srubaash, 120 Goblins, 50 Hobgoblins, 36 Saqueadores Orcs, 8 Gigantes da Colina, 36 Arqueiros Orcs. **Saque:** nenhum. **Renda:** nenhuma.
 - **Função:** Chefe 3. Fim da campanha.
 - **Antes:** "Muralha caída, torre inteira, túneis sem mapa. Srubaash mora aqui há quarenta anos e nunca precisou fechar o portão."
-- **Depois:** "O Pátio do Rei está em silêncio. Nos túneis embaixo, dizem que é só o vento, e dizem isso bem alto." (No resultado: "A Cidadela de Neidlig caiu.")
+- **Depois:** "O Pátio do Rei está em silêncio. Encostamos o ouvido na pedra, e lá embaixo ninguém batia." (No resultado: "A Cidadela de Neidlig caiu.")
 - **1522, Saahir al-Ghani Braelbane:** "Meu pai entrou aqui com vinte e três anos. Dizia que o deserto julgou. Nunca disse a favor de quem." Se o antepassado comanda: "Meu pai comandou neste pátio. Em casa, ele só falava de um poço."
 - **Ficha, 1522, Cidadela de Neidling:** "É dos Braelbane, com poços, tendas e portão aberto para as caravanas. Nas noites sem lua, os guardas conversam mais alto do que precisam."
 
@@ -484,6 +484,8 @@ Em quem escolher: "Quem leva a primeira coluna?" Depois da escolha, uma fala do 
 > **Rainha Olivier Phelles:** "Onze fogos. Enquanto forem onze, esperamos o exército. Se faltar um, descemos com quem estiver aqui."
 
 > O último regimento chegou com neve pela canela. Ainda eram onze. Descemos.
+>
+> *Se a data não é de inverno:* O último regimento chegou coberto de poeira. Ainda eram onze. Descemos.
 
 **O chefe: Idrel Kront, intendente** (passiva *Contrato Assinado*: Magos Zhentarim e Hobgoblins têm +1 de Ataque.)
 
@@ -571,9 +573,11 @@ Em quem escolher: "Quem leva a primeira coluna?" Depois da escolha, uma fala do 
 >
 > *Com a marca `recibo`, a fala é:* "O senhor está em dia. A sua Rainha, não. Doze soldados por conta. Comem do meu pão, e segue o recibo de cada um."
 
+> O resgate não era ouro. Era uma assinatura: Cormyr reconhecendo o pedágio dele, para sempre.
+>
 > **Rainha Olivier Phelles:** "Não me digam doze. Digam os nomes."
 >
-> *Na margem:* Mandaram-me os doze, para eu negociar o resgate. Ainda sei todos. M.R.
+> *Na margem:* Mandaram-me os doze nomes, para eu negociar. Ainda sei todos. M.R.
 
 **Virada** (ao tomar Startop Peak)
 
@@ -591,9 +595,9 @@ Em quem escolher: "Quem leva a primeira coluna?" Depois da escolha, uma fala do 
 >
 > **Rainha Olivier Phelles:** "Onze. Ela nunca se conta. Os doze estão vivos."
 >
-> *Com a marca `emenda`:* Na véspera, encostamos o ouvido na pedra. Lá embaixo, onde só tinha ficado a cabo, alguém batia: uma batida, uma pausa, outra batida.
+> *Com a marca `emenda`:* Na véspera, encostamos o ouvido na pedra. Lá embaixo só tinha ficado a cabo, e alguém ainda batia: onze batidas, uma pausa, onze outra vez.
 >
-> *Com a marca `emenda`, a fala é:* "É ela. Está dizendo que falta uma."
+> *Com a marca `emenda`, a fala é:* "Ela quer saber se os onze chegaram. Batam de volta."
 
 > **Rainha Olivier Phelles:** "Amanhã muita gente vai morrer, e uma parte vai ser decisão minha. Durmam o que puderem."
 
@@ -614,9 +618,9 @@ Em quem escolher: "Quem leva a primeira coluna?" Depois da escolha, uma fala do 
 
 > Onze dos nossos saíram do poço fundo, cobertos de terra. A galeria tinha cedido com a batalha em cima. Disseram que a cabo Holt contou os onze na escada, um por um, e mandou subir.
 >
-> *Com a marca `emenda`:* A batida tinha parado. A galeria do poço fundo cedeu com a batalha em cima, e a cabo Holt ainda estava do lado de lá. Os onze que o rei devolvera foram os primeiros a pegar a pá.
+> *Com a marca `emenda`:* As batidas tinham parado. A galeria do poço fundo cedeu com a batalha em cima, e a cabo Holt ainda estava do lado de lá. Os onze que o rei devolvera foram os primeiros a pegar a pá.
 
-> Hassan achou o rastro do rei antes de todo mundo. Eram três cavalos e um pônei, com meia hora de vantagem, e ele pediu ordem para seguir.
+> Hassan achou o rastro do rei antes de todo mundo. Eram três cavalos e um pônei, com meia hora de vantagem, e ele pediu ordem para seguir. Só a gente dele sabia escorar aquela areia.
 >
 > **Emir Hassan Braelbane:** "Se eu sair agora, trago o rei até a noite."
 
@@ -630,10 +634,10 @@ Neidlig não cai em um turno. De Startop Peak, o jogador escolhe a cada mês: ca
 
 > O cerco é dos Braelbane: Hassan manda nas valas, e a sua coluna entra pelo portão.
 
-1. Primeira vala. Srubaash mandou um bilhete elogiando o prumo e avisando que o preço dos doze sobe todo mês.
+1. Primeira vala. Srubaash mandou um bilhete elogiando o prumo e lembrando que falta só a assinatura.
    *Com a marca `emenda`:* Primeira vala. Srubaash mandou um bilhete elogiando o prumo e avisando que a cabo Holt tem boa letra e anda corrigindo as contas dele.
 2. Segunda vala. À noite alguém bate na pedra, do lado de dentro: onze batidas, uma pausa, onze outra vez. O rei levou doze.
-   *Com a marca `emenda`:* Segunda vala. À noite alguém bate na pedra, do lado de dentro: uma batida, uma pausa, outra batida.
+   *Com a marca `emenda`:* Segunda vala. À noite alguém bate na pedra, do lado de dentro: onze batidas, uma pausa, onze outra vez. Os onze já estão conosco.
 3. Os tambores tocam do pôr do sol à madrugada, para cobrir as batidas. Nem sempre cobrem.
 4. Um cão de Lady Erina entrou na boca de um túnel e não voltou. Ela mandou o irmão dele pelo mesmo buraco, e esse voltou com um pano nosso nos dentes.
 5. Na muralha apareceu uma criança goblin com uma pipa. Ninguém atirou. Ninguém deu a ordem de não atirar.
@@ -688,7 +692,7 @@ No máximo uma por mês, fora de batalha.
 | Hild Marrow | junto da carta "Duas Fortalezas", uma vez | "Meu marido tinha pressa, senhora, porque tinha uma vida só. A senhora também tem pressa?" |
 | Olvir | junto da carta "Quem Come as Ovelhas", uma vez | "Perdi dois dedos. Ele me olhou nos olhos antes. Hipogrifo nenhum faz isso." |
 | Unais | junto da carta "O Céu Escolhe", uma vez | "Ele não come porque está preso. Eu também não comeria." |
-| Yurislav | junto da carta "A Queda de Braço", uma vez | "Isto é inverno? Lá em casa, as crianças nadam com este tempo." |
+| Yurislav | junto da carta "A Queda de Braço", se a data que ela mostra é de inverno, uma vez | "Isto é inverno? Lá em casa, as crianças nadam com este tempo." |
 | Debor | junto da carta "Um Nome Escrito", uma vez | "Não me procure. Quando tiver sede, pare e fique quieto. Tenho de ir." |
 | Mahin | junto da segunda vala, se há água, uma vez | "Como se chama a que bate na pedra? Não vou escrever. Só quero saber." |
 
@@ -857,9 +861,9 @@ Só existe naquela região, e pede um jeito próprio de lutar.
 ### 5. Vidro na Estrada (`vidro`)
 **De fio:** ato I ou II, com Black Crater tomado, antes de tomar o Covil de Ghondalaath. **Fio:** O dono do céu.
 
-> Doze carroças de farinha viraram carvão. No chão, a areia derreteu em forma de raiz. O filho de Marco Sorndrake, que ainda não faz barba, embrulha os cacos num pano e pede cobre, muito cobre.
+> Nove carroças de farinha viraram carvão. No chão, a areia derreteu em forma de raiz. O filho de Marco Sorndrake, que ainda não faz barba, embrulha os cacos num pano e pede cobre, muito cobre.
 
-Se o general é Marco: "Doze carroças de farinha viraram carvão. No chão, a areia derreteu em forma de raiz. O seu filho, que ainda não faz barba, embrulha os cacos num pano e pede cobre, muito cobre."
+Se o general é Marco: "Nove carroças de farinha viraram carvão. No chão, a areia derreteu em forma de raiz. O seu filho, que ainda não faz barba, embrulha os cacos num pano e pede cobre, muito cobre."
 
 - **Dar o cobre ao rapaz.** −200 Ouro · marca `cobre`. (Na opção: "Os comboios perdem menos na estrada.")
   *Ele devolveu o troco com uma lista do que ainda faltava, por ordem de urgência.*
@@ -888,7 +892,7 @@ Se o general é Marco: "Doze carroças de farinha viraram carvão. No chão, a a
 > Vinte famílias chegaram a Darkenshield com enxada, galinha e um papel da Coroa que promete terra. Faz cem anos que ninguém colhe aqui. O papel não fala de muralha, e de noite ainda se ouvem os worgs.
 
 - **Deixar soldados morando com elas.** +4 moral, −12 Milicianos · marca `lavoura`.
-  *Doze milicianos deram baixa e ficaram com a terra do fundo. Foram os primeiros nomes que a cabo Holt riscou contente.*
+  *Os milicianos deram baixa e ficaram com a terra do fundo. Foram os primeiros nomes que a cabo Holt riscou contente.*
 - **Dar a terra e seguir em frente.** +3 Favor · marca `sozinhas`.
   *Agradeceram muito. Quando olhamos para trás, fechavam o portão com uma carroça, porque folha não havia.*
 - **Mandá-las de volta a Arabel.** +100 Ouro, −6 moral · marca `adiou`.
@@ -994,7 +998,7 @@ Se ninguém morreu, uma tela sem escolha: "Antes da festa, a Rainha leu os morto
 > Chegou um pelotão de Rashemen, com arcos curtos, vinho de amora e um urso manso. À meia-noite, a Rainha sentou diante da cabo Holt e pôs o cotovelo na mesa. Quem perder faz a ronda da outra. Abriram as apostas.
 
 - **Apostar na Rainha.** −300 Ouro, +20 moral.
-  *Holt carregou saco de farinha por doze anos. A Rainha perdeu, pediu revanche, perdeu de novo e mandou abrir todos os barris.*
+  *Holt carregou saco de farinha por dez anos. A Rainha perdeu, pediu revanche, perdeu de novo e mandou abrir todos os barris.*
 - **Apostar na cabo.** +400 Ouro, +4 moral.
   *Holt ganhou em dois fôlegos. Você saiu com o soldo de três capitães, um cinto e um queijo, e dividiu o queijo.*
 - **Aprender a atirar com Yurislav.** +1 de Ataque para sempre.
@@ -1016,7 +1020,7 @@ Uma linha a mais no fim do texto, a primeira que servir:
 - `agarrou`: *Debor pediu a conta azul. Estava com a cabo Holt.*
 - `espiou`: *Debor perguntou à sentinela pelo cobertor.*
 - `oferta`: *A velha devolveu o nosso saco de sal, cheio.*
-- `bebeu`: *Deixou um copo azul para a cabo Holt.*
+- `bebeu`: *Mahin deixou um copo azul para a cabo Holt.*
 
 ### 17. Três Ovos (`ovos`)
 **De fio:** ato III, com o Covil de Ghondalaath tomado. **Fio:** O dono do céu.
@@ -1033,7 +1037,7 @@ Uma linha a mais no fim do texto, a primeira que servir:
 ### 18. A Carta sem Assinatura (`carta`)
 **De porta:** porta 5 (o pátio), com Wyvernwatch tomado. **Fio:** A rainha de passagem.
 
-> Sete lordes querem um regente de guerra, humano e com pressa. A letra é de Vayle: um regente pagaria o resgate amanhã, e os doze voltariam para casa. Ela pode esperar, escreve ele. Eles, não. Falta o seu nome.
+> Sete lordes querem um regente de guerra, humano e com pressa. A letra é de Vayle: um regente assinaria o resgate amanhã, e os doze voltariam para casa. Ela pode esperar, escreve ele. Eles, não. Falta o seu nome.
 
 - **Assinar.** +300 Ouro, −8 moral, +4 Purple Dragons · marca `assinou`.
   *A carta foi para Suzail com oito nomes. Voltou com o seu riscado, na letra da Rainha, e ela nunca tocou no assunto.*
@@ -1051,7 +1055,7 @@ Uma linha a mais no fim do texto, a primeira que servir:
 > Gigantes e mercenários pagos por Sembia caíram sobre o forte dos depósitos, a leste. O aríete partiu a tranca do portão. Sor Orlan Vayle, que comandava, mandou recuar. O sargento Garrick mandou Sor Orlan dormir.
 
 - **Levar a coluna inteira.** +12 moral, −8% do maior esquadrão.
-  *Fizemos em dois dias a estrada de cinco. Quem caiu no caminho ficou com água e um cobertor, e nem todos nos alcançaram.*
+  *A primeira notícia já nos tinha posto na estrada. Quem caiu no caminho ficou com água e um cobertor, e nem todos nos alcançaram.*
 - **Mandar só a cavalaria.** +6 moral, −6 Purple Dragons.
   *A cavalaria entrou atrás da Rainha. Seis cavalos voltaram com os estribos amarrados em cima da sela.*
 - **Confiar no sargento e seguir.** −10 moral, +1 de Ataque por 6 meses · marca `confiou`.
@@ -1074,7 +1078,7 @@ Uma linha a mais no fim do texto, a primeira que servir:
 
 > Primeira colheita de Darkenshield: cevada, pouca e nossa. As ovelhas da colina entraram na roça. O lavrador quer que paguem. O pastor diz que aquilo já era pasto antes de haver Cormyr, e os dois pedem que você julgue.
 
-Com a marca `sozinhas`: "Das vinte famílias de Darkenshield, os worgs e o frio deixaram onze. Colheram cevada assim mesmo, e as ovelhas da colina entraram na roça. O pastor diz que já era pasto antes de haver Cormyr, e os dois pedem que você julgue."
+Com a marca `sozinhas`: "Das vinte famílias de Darkenshield, os worgs e o frio deixaram nove. Colheram cevada assim mesmo, e as ovelhas da colina entraram na roça. O pastor diz que já era pasto antes de haver Cormyr, e os dois pedem que você julgue."
 
 Com a marca `adiou`: "As famílias mandadas embora voltaram a Darkenshield com menos galinhas e plantaram tarde. As ovelhas da colina entraram na roça. O pastor diz que já era pasto antes de haver Cormyr, e os dois pedem que você julgue."
 
@@ -1101,7 +1105,7 @@ Ao abrir: com `lavoura`, +200 Ouro; com `sozinhas`, −10 moral.
 
 Uma linha a mais no fim do texto, a primeira que servir:
 - `recibo`: *Só a você ele chama de senhor.*
-- `cobrador-preso`: *Pergunta se o velho do livro-caixa está comendo.*
+- `cobrador-preso`: *O rei pergunta se o velho do livro-caixa está comendo.*
 
 ## Em qualquer hora
 
@@ -1199,21 +1203,21 @@ O forte dos Indesm vira cidade de campanha. Cada obra ocupa uma parte da casa de
 
 ## A montagem, em 12 paradas
 
-{baixas} são os soldados que o jogador perdeu de verdade. {noites} é uma noite a cada 120 nomes. Se a data do jogo passou de Uktar de 1460, a montagem abre com a frase de `CALENDARIO.atraso` e o mês some do painel.
+{baixas} são os soldados que o jogador perdeu de verdade. {noites} é uma noite a cada 120 nomes. O texto `zero`, de quando ninguém morreu, vem antes de `geral` e de `se`. Se a data do jogo passou de Uktar de 1460, a montagem abre com a frase de `CALENDARIO.atraso` e o mês some do painel.
 
 **1. Uktar de 1460** (`olivier/neve`)
 
 > A Rainha leu os nomes no pátio de Hawkhar: {baixas} da nossa coluna, em {noites}. A lista começava na letra da cabo Holt. No fim, a Rainha fechou o livro e perguntou se alguém tinha ficado de fora.
 >
-> *Se ninguém morreu:* A Rainha leu os nomes no pátio de Hawkhar. A folha da nossa coluna, na letra da cabo Holt, estava vazia. Ela segurou aquela folha mais tempo que as outras e perguntou se alguém tinha ficado de fora.
+> *Se ninguém morreu:* A Rainha leu os nomes no pátio de Hawkhar. A folha da nossa coluna, aberta pela cabo Holt, estava vazia. Ela segurou aquela folha mais tempo que as outras e perguntou se alguém tinha ficado de fora.
 >
-> *Com a marca `entregou`:* A Rainha leu os nomes no pátio de Hawkhar, no verso de uma carta de Vayle: {baixas} da nossa coluna, em {noites}. A lista começava na letra da cabo Holt. No fim, perguntou se alguém tinha ficado de fora.
+> *Com a marca `entregou`:* A Rainha leu os nomes no pátio de Hawkhar: {baixas} da nossa coluna, em {noites}. A lista começava na letra da cabo Holt e terminava em letra de escrivão, no verso de uma carta de Vayle. No fim, perguntou se alguém tinha ficado de fora.
 >
 > *Com a marca `ficou`:* A Rainha leu os nomes no pátio de Hawkhar: {baixas} da nossa coluna, em {noites}. Você ficou até o último, como da outra vez. A lista começava na letra da cabo Holt. No fim, perguntou se alguém tinha ficado de fora.
 
 **2. Uktar de 1460** (`olivier/neve`)
 
-> A cabo anotava todo mundo e nunca se contava. A coluna inteira respondeu ao mesmo tempo. A Rainha abriu o livro de novo e escreveu de próprio punho.
+> A coluna inteira respondeu ao mesmo tempo. A Rainha abriu o livro de novo e escreveu de próprio punho.
 >
 > **Rainha Olivier Phelles:** "Wenna Holt, cabo. Eu vou viver mais do que todos vocês. Alguém tem de lembrar."
 
@@ -1235,21 +1239,23 @@ O forte dos Indesm vira cidade de campanha. Cada obra ocupa uma parte da casa de
 >
 > *Se ficou lugar por tomar, acrescenta:* O que a nossa coluna deixou para trás, outra tomou. A Marcha tinha cem mil soldados.
 
-**5. 1522** (`art/titulo-estandartes`)
+**5. 1522** (`casas/braelbane-castelo`, Korlys Sorndrake)
+
+> No Pátio do Rei há um poço com um nome na borda: Holt. Os Misrim não deixam escrever nome em poço nenhum. Naquele, foram eles que escreveram.
+>
+> *Se o general é Rashid:* No Pátio do Rei há um poço com um nome na borda: Holt. Em casa, Rashid Braelbane só falava dele. Os Misrim não deixam escrever nome em poço nenhum. Naquele, foram eles que escreveram.
+
+**6. 1522** (`art/titulo-estandartes`)
 
 > Duas linhas de "As pessoas": Garrick, Vayle.
 
-**6. 1522** (`casas/downshield-castelo`)
+**7. 1522** (`casas/downshield-castelo`)
 
 > Três linhas de "As pessoas": Tobin, a cerca, os goblins de Teerac.
 
-**7. 1522** (`olivier/muralha-largo`)
+**8. 1522** (`olivier/muralha-largo`)
 
 > Duas linhas de "As pessoas": Srubaash, Olivier.
-
-**8. 1522** (`casas/braelbane-castelo`, Korlys Sorndrake)
-
-> No Pátio do Rei há um poço com um nome na borda: Holt. Os Misrim não deixam escrever nome em poço nenhum. Naquele, foram eles que escreveram.
 
 **9. 1522** (`casas/rowanmantle-castelo`, Nota à margem, letra de Lady Margareth Rowanmantle, 94 anos)
 
@@ -1277,11 +1283,12 @@ Depois da última parada, o título da tela: **A Marcha de Ferro terminou.** Cin
 
 ## As pessoas
 
-Nas paradas 5 a 7. De cada pessoa, vale a primeira linha que servir ao jogador.
+Nas paradas 6 a 8. De cada pessoa, vale a primeira linha que servir ao jogador.
 
-- *(marca `confiou`)* Sor Garrick Battlebar foi o primeiro senhor de Ironhammer Keep. Encontrou o nosso general em 1470, de ombros tortos, e perguntou se ele ainda estava com pressa.
+- *(marca `confiou`)* Sor Garrick Battlebar foi o primeiro senhor de Ironhammer Keep. Em 1470, de ombros tortos, encontrou o nosso general e perguntou se ele ainda estava com pressa.
+  *(e o general é Marco)* Sor Garrick Battlebar foi o primeiro senhor de Ironhammer Keep. Em 1470, de ombros tortos, encontrou meu pai e perguntou se ele ainda estava com pressa.
 - *(nos outros casos)* Sor Garrick Battlebar foi o primeiro senhor de Ironhammer Keep. Os ombros nunca voltaram para o lugar, e ele dizia que o lugar é que tinha saído.
-- *(marca `assinou`)* Sor Orlan Vayle voltou para as Crownlands com o queixo torto e escreveu memórias. Nelas, quem segura a viga é ele, e o seu nome aparece entre os amigos.
+- *(marca `assinou`)* Sor Orlan Vayle voltou para as Crownlands com o queixo torto e escreveu memórias. Nelas, quem segura a viga é ele, e você aparece entre os amigos dele.
 - *(nos outros casos)* Sor Orlan Vayle voltou para as Crownlands com o queixo torto e escreveu memórias. Nelas, quem segura a viga é ele.
 - *(marca `tobin-ponte`)* Tobin Marl segurou a viga com Garrick e abriu uma hospedaria em Arabel. Fechava a porta ele mesmo, toda noite, e não deixava ninguém ajudar.
 - *(marca `tobin-perdao`)* Tobin Marl serviu até o fim e voltou inteiro, o que é mais raro do que parece.
@@ -1351,22 +1358,24 @@ São cinco mecânicas novas, todas pequenas: calendário com seis portas (11.1 e
 | 1. O inverno na borda | um exército chega para o primeiro assalto a Halfhap | Alturiak de 1456 | `poco` (Flamerule de 1455), `cobrador` (Uktar de 1455) | nenhum | `ATOS[1].antesChefe` |
 | 2. A ponte | Halfhap é tomado | Ches de 1456 | nenhuma | o comum | `ATOS[2].entrada` |
 | 3. A isca | um exército chega para o primeiro assalto ao Covil de Ghondalaath | Eleint de 1457 | `fortalezas` (Flamerule de 1457), `isca` (Eleasis de 1457) | o comum | `ATOS[2].antesChefe` |
-| 4. A lista e a festa | o Covil de Ghondalaath é tomado | Ches de 1458 | `nomes` (Nightal de 1457), `brinde` (Hammer de 1458) | o comum | `ATOS[3].entrada` |
+| 4. A lista e a festa | o Covil de Ghondalaath é tomado | Ches de 1458 | `nomes` (Nightal de 1457), `brinde` (Alturiak de 1458) | o comum | `ATOS[3].entrada` |
 | 5. O pátio | um exército chega para o primeiro assalto a Startop Peak | Ches de 1459 | `carta` (Uktar de 1458), `barra` (Nightal de 1458) | o comum | a do pátio, colada em `barra` |
 | 6. A véspera | um exército chega para o primeiro assalto à Cidadela de Neidlig | Tarsakh de 1460 | `cerca` (Eleint de 1459), `proposta` (Hammer de 1460) | "O cerco durou mais {meses}. As valas ganharam nome de rua, e a tropa já marca encontro nelas. A guerra continua em {mes} de {ano}." | `ATOS[3].antesChefe` |
 
 Texto comum do salto, com o título "Nos quartéis": "A coluna foi mais rápida que o calendário. {meses} de quartel, com remendo, latrina e carta para casa. A guerra continua em {mes} de {ano}."
 
 1. A porta abre uma vez por campanha. Nas portas 1, 3, 5 e 6, isso acontece quando um exército chega para o primeiro assalto, antes da tela de pré-batalha. Nas portas 2 e 4, depois da tela de resultado.
-2. Ordem interna: o texto do salto, se houve salto; cada carta da porta que ainda não saiu, na ordem da tabela, com a data dela no cabeçalho; a cena.
-3. Se a data do jogo já é igual ou maior que a mínima, não há salto. Cartas e cena tocam do mesmo jeito, e as cartas mostram a data do jogo.
+2. Ordem interna: o texto do salto, se houve salto; cada carta da porta que ainda não saiu, na ordem da tabela; a cena. O cabeçalho da carta mostra a mais tardia entre a data da tabela e a data em que a porta abriu.
+3. Se a data do jogo já é igual ou maior que a mínima, não há salto. Cartas e cena tocam do mesmo jeito.
 4. Uma porta mostra no máximo duas cartas. Nenhuma outra carta sai no mesmo mês, salvo a imediata.
 5. Se o jogador desiste, recua ou perde a batalha, a porta não abre de novo.
 6. Sequência completa das portas 2 e 4: resultado, telas de saída do ato, página de 1522 se houver, conselho, segundo general (só na 2), salto, cartas, telas de entrada do ato seguinte.
-7. Porta 2: as incursões que estavam na estrada se desfazem, porque o contrato que as pagava acabou. Sem esta regra, uma incursão que saiu de Halfhap atravessa a ponte nova e chega a Hawkhar em um mês. No teste, isso derrubou a base em 5 de 36 campanhas no Veterano.
-8. Porta 4: se a coluna não perdeu ninguém, `nomes` vira a tela `zero`, sem escolha. Se a data que ela mostra não é de inverno, usa `textoFora`.
+7. Porta 2: as incursões que estavam na estrada se desfazem, porque perderam o acampamento de Halfhap, de onde vinham. Sem esta regra, uma incursão que saiu de Halfhap atravessa a ponte nova e chega a Hawkhar em um mês. No teste, isso derrubou a base em 5 de 36 campanhas no Veterano.
+8. Porta 4: se a coluna não perdeu ninguém, `nomes` vira a tela `zero`, sem escolha. Se a data que ela mostra não é de inverno, usa `textoFora`. `textoFora` vale também para a cena da porta 1, conforme a data do jogo.
 9. A cena do pátio pertence à carta `barra` e vem colada nela, mesmo que a carta saia fora da porta.
 10. Porta 1 não tem texto de salto: a cena já conta o inverno.
+11. Se o dragão cai depois de Nightal de 1457, as telas de saída do ato II abrem com `CALENDARIO.atraso`, com {ano} = 1457. Na montagem, {ano} = 1460.
+12. Em `antesChefe`, `geral` e `so` olham o general do exército que chegou.
 
 ## 11.3 A ordem das cartas
 
@@ -1375,11 +1384,12 @@ No fim de cada mês, sem batalha pendente e sem porta aberta naquele mês, sai n
 1. **Primeira carta da campanha:** `desertor`, no primeiro fim de mês sem batalha.
 2. **Especial:** `chama`, no mês em que a moral chega a 0, uma vez por campanha.
 3. **Imediata:** `familias` ao tomar Darkenshield, `escravos` ao tomar Teerac, `linha` ao tomar Wyvernwatch. Sai no mesmo mês, sem olhar intervalo.
-4. **De porta, adiantada:** se a data da carta (`data`) já chegou e a última carta saiu há 1 mês ou mais. Lista: `poco`, `cobrador`, `fortalezas`, `isca`, `carta`, `barra`, `proposta`, `cerca`. As da porta 4, `nomes` e `brinde`, nunca se adiantam.
+4. **De porta, adiantada:** se a data da carta (`data`) já chegou e a última carta saiu há 1 mês ou mais. Lista: `poco`, `cobrador`, `fortalezas`, `isca`, `carta`, `barra`, `proposta`, `cerca`. Carta sem `data` pode sair assim que `quando` for verdadeiro; a data da tabela de 11.2 é só o cabeçalho. As da porta 4, `nomes` e `brinde`, nunca se adiantam.
 5. **De fio:** última carta há 2 meses ou mais. Lista: `desertor`, `veu`, `cisterna`, `mesa`, `vidro`, `pastores`, `asas`, `ovos`.
 6. **Solta:** última carta há 4 meses ou mais. Lista: `celeiros`, `piada`.
 
 Pormenores:
+- Nos lugares sem porta, a ordem das telas é: resultado, virada, página de 1522, carta imediata.
 - `isca` só sai depois de `fortalezas`, e `barra` só depois de `carta` (`cartaAntes`), porque uma cita a outra.
 - `quando.marca` é satisfeito por qualquer marca da lista. `quando.ato`: o ato é I até tomar Halfhap, II até tomar o Covil, III depois. Dentro de uma porta, `ato` e `data` não são conferidos; o resto é.
 - Uma opção pode custar Ouro, Material, Favor ou tropa. `motivoOpcao` precisa conferir os quatro.
@@ -1418,7 +1428,7 @@ Pormenores:
 ## 11.7 A captura e a contagem
 
 1. `captura: 12` tira doze soldados do Exército I: primeiro Lanceiros, depois Milicianos, depois os outros tipos, do mais barato ao mais caro. O exército nunca fica com menos de 5. O texto diz doze em qualquer caso, e eles não entram em `est.baixas`.
-2. A linha da cabo aparece depois de cada batalha do Exército I. Ordem de escolha: `primeira` (primeira vitória), `derrota`, `muitasBaixas` (25% ou mais de mortos), `semBaixas`, `normal`. As de uma mesma lista giram, sem repetir até acabar.
+2. A linha da cabo aparece depois de cada batalha do Exército I. Ordem de escolha: `primeira` (primeira vitória), `derrota`, `muitasBaixas` (25% ou mais de mortos), `semBaixas`, `normal`. As de uma mesma lista giram, sem repetir até acabar. Mortos são os que não voltaram, sobre o tamanho do exército no começo da batalha. {m} já conta os recuperados.
 3. Depois da captura: uma vez `semHolt`, e dali em diante `depois`, sem nome e sem assinatura.
 4. Na vitória, "Nomes na lista" mostra `est.baixas` + 1.
 
@@ -1534,12 +1544,12 @@ O jogo funciona sem nada disto. A lista está em ordem de proveito.
 **[NOVO]**
 - O cerco de Halfhap em 1454 a 1456, a queda da ponte, os gigantes pagos, o hipogrifo e o bilhete, o inverno na borda da cratera.
 - Wenna Holt, a contagem, a corda de nós, a morte dela e o poço com o nome em Neidling.
-- Os doze soldados levados por Srubaash e o recibo de cada um.
+- Os doze soldados levados por Srubaash, o recibo de cada um e o resgate em forma de assinatura.
 - A Rainha deixar o rei fugir para cavar a galeria.
 - Olivier riscar o mapa e decidir ficar; a lenha de Black Crater; as vinte famílias, a primeira colheita e a cerca.
 - O livro da Marcha, a página 212, a linha em branco e a moldura de 1522 com Korlys e Margareth.
 - Marco ter pedido o pedaço fraco, e a carta dele a Margareth. O escrivão, a espera da Rainha e o cofre de Kront no covil.
-- Hild Marrow, Tobin Marl, Mahin Misrim, Idrel Kront, Ansel e Bette Cray, o cobrador, o urso de Rashemen.
+- Hild Marrow, Tobin Marl, Mahin Misrim, Idrel Kront, Ansel e Bette Cray, o cobrador, o urso de Rashemen. Hild Marrow ter erguido uma das seis fortalezas de 1461.
 - O nome Orlan Vayle e a vida dele antes de 1458. O comandante sem nome é [CANON].
 - Debor como guia da Marcha, com 14 anos em 1455. O nome é [CANON]; a idade não consta.
 - Quarenta anos de reinado para Srubaash, o pedágio, os recibos, a carta de paz, a criança com a pipa.
@@ -1563,11 +1573,12 @@ O jogo funciona sem nada disto. A lista está em ordem de proveito.
 10. *Quem comandou em Neidlig.* Os Braelbane, com os Huntingdown. Aqui Hassan e Rashid têm o cerco, os cães de Erina acham os túneis e a coluna do jogador faz o assalto.
 11. *Srubaash.* Os documentos dão a queda como certa e a morte como duvidosa. Aqui a caçada começou uma noite mais tarde, por ordem da Rainha, e o corpo não é achado.
 12. *Garrick.* É feito lorde no próprio pátio, no inverno de 1458, como na ficha. O forte defendia depósitos na fronteira leste.
-13. *Rashemen.* O pelotão chega em Hammer de 1458, na festa do dragão, que atrasou porque a Rainha quis ler a lista antes.
+13. *Rashemen.* O pelotão chega em Alturiak de 1458, na festa do dragão, que atrasou porque a Rainha quis ler a lista antes.
 14. *Trolls perto de Darkenshield.* O documento conta que devoraram a unidade que passou ao largo em 1352. Aqui ainda moram nas adegas.
 15. *O covil do mapa.* Foi pintado para a wyrm vermelha da campanha de 1522. Aqui é de Ghondalaath. Ela aparece só como "a voz de fogo", para não fechar portas.
 16. *Tilverton.* Um documento das Helmlands e um trecho do das Stonelands falam em anexação no século XIV; as fichas a tratam como cidade independente até 1495 ou 1498. O jogo segue as fichas e não cita a data.
 17. *Neidlig ou Neidling.* Em 1455, sempre Neidlig, como a tribo. Em 1522, Cidadela de Neidling.
+18. *Darkenshield.* As famílias acampam nas ruínas durante a Marcha. A vila só é refeita e reconhecida depois de 1460, com os Downshield.
 
 **[PENDENTE] Perguntas ao dono**
 1. A Rainha deixar Srubaash fugir para desenterrar uma cabo combina com a sua Olivier? O jogo inteiro aponta para essa cena.
@@ -1600,7 +1611,7 @@ C é a crítica, R é a revisão, com o número do item em `critica-1.md` e `rev
 | C8 Fios partidos | A prova contra Kront está no covil, que é obrigatório. Margareth manda o livro e escreve quatro notas de margem em página obrigatória. Epílogos presos a lugar ou marca. No máximo duas cartas por salto. |
 | C9 A montagem | De cerca de 33 paradas para 12, com sete linhas de pessoas. O resto está em "Ler o livro inteiro". |
 | C10 O rei não fere | Ele leva doze soldados, com recibo. A carta de Vayle, os termos e o cerco passam a pesar por isso. As incursões trazem o selo dele. |
-| C11 O fecho de efeito | De 61% para 21% dos textos, medido por script. "Nessa ordem" uma vez, cozinheiro duas, recibo só do rei. Hassan, Erina, Harun, Mahin e Debor ganharam fala de ofício. |
+| C11 O fecho de efeito | De 61% para 22% dos textos, medido por script. "Nessa ordem" uma vez, cozinheiro duas, recibo só do rei. Hassan, Erina, Harun, Mahin e Debor ganharam fala de ofício. |
 
 ## Crítica, desejáveis
 
@@ -1646,5 +1657,43 @@ C é a crítica, R é a revisão, com o número do item em `critica-1.md` e `rev
 - **R17, só `dragao-azul`.** Mantive o vermelho como reserva.
 - **C9, "cinco ou seis linhas" de pessoas.** São sete. Tobin, a cerca e os goblins respondem a três decisões do jogador, e nenhuma delas pode ficar só no livro opcional.
 - **Solução do corretor, Eleint de 1460 para o assalto.** Passei para Tarsakh. O salto final caía de um ano e meio de cerco para pouco menos de um, e a data continua dentro do cânone.
-- **Solução do corretor, a contagem de batidas "Aprendeu a se contar".** Troquei. Ela não aprende, e é disso que a cena vive.
+- **Solução do corretor, a contagem de batidas "Aprendeu a se contar".** Troquei. Ela não aprende, e é disso que a cena vive. A 2.1 foi mais longe: até sozinha ela bate onze.
 - **Achado meu no teste:** com a ponte aberta, uma incursão já em marcha chegava à base em um mês. Virou regra (11.2, item 7).
+
+---
+
+# 15. O que mudou na versão 2.1
+
+Polimento pedido nos votos: C é `voto-critico.md`, S é `voto-solucionador.md`, V é `voto-revisor.md`.
+
+| Itens | O que mudou |
+|---|---|
+| C1 | Hassan não pode cavar e perseguir ao mesmo tempo: só a gente dele sabia escorar a areia. |
+| C2, S1 | Fundidos. O resgate é uma assinatura, dita na tela da Rainha; a nota de Margareth fica só com os nomes; Vayle "assinaria" o resgate; o bilhete da primeira vala lembra a assinatura. |
+| C3 | Na primeira opção de "A Barra", a coluna já estava na estrada. |
+| C5, S4 | Fiquei com a do crítico: no ramo `emenda`, Holt sozinha ainda bate onze. |
+| C6, C7 | A parada 2 perdeu a primeira frase. O poço passou para logo depois do mapa, e Olivier é a última das pessoas. |
+| C8 | Onze e doze ficaram para Holt e as chaminés: nove carroças, "Os milicianos", dez anos de farinha, nove famílias. |
+| S2, S3 | Em Neidlig, lá embaixo ninguém batia. As pinturas das três telas combinam com o texto. |
+| S5 | Resolvido só com texto: a ficha de Black Crater não entrega mais a ordem da Rainha. |
+| S6 | O poço ganhou variante para Rashid. |
+| S7, V7 | Mahin e o rei têm nome nas duas lembranças. |
+| S9, V1 | Poeira no lugar da neve para quem chega tarde a Halfhap. |
+| V2, V4, V5, V8, V13, V14, V15, V18 | Textos, datas e notas de cânone, como pedido. |
+| V3, V6, V9, V10, V11, V12, V16, V17 | Regras completadas em 11.2, 11.3, 11.7 e na abertura da parte 10. |
+
+## Chaves e valores que mudaram em `textos.js`
+
+Nenhuma chave, id ou marca foi renomeada ou retirada. Nenhum número de regra mudou.
+
+- **Campo novo em lugar novo:** `ATOS[1].antesChefe[1].textoFora`; `EPILOGOS.pessoas.garrick[0].geral`; `EPILOGOS.montagem[4].geral`; `ATOS[3].entrada[2].texto`; `ATOS[3].saida[3].pintura`.
+- **Ordem:** em `EPILOGOS.montagem`, o poço passou do índice 7 para o 4, e as três paradas de pessoas passaram para 5, 6 e 7. As outras não se moveram.
+- **Valores de campo:** `PORTAS[4].datas[1]` é "Alturiak de 1458"; `FALAS.yurislav.arco.quando` exige data de inverno; `pintura` mudou em `ATOS[3].antesChefe[1]` (`olivier/mapa`) e em `ATOS[3].saida[4]` (`casas/braelbane-castelo`).
+
+## O que ficou de fora
+
+Os três pedidos abaixo mexem em regra ou marcador que a revisão não pediu para mudar, e a parte 11 já está sendo programada. Ficam para quem coordena decidir.
+
+- **C4:** tocar a entrada do ato III um mês depois da porta 4, para a festa respirar.
+- **S6, a regra:** escrever que, depois de Neidlig, vêm resultado, saída do ato e montagem, sem a página dos Braelbane.
+- **S8:** mostrar `agua` ou `semAgua` na porta 6 mesmo sem salto, quando ninguém cavou.
