@@ -1,0 +1,62 @@
+/* Inicialização, navegação, tempo, salvar e carregar. */
+(function () {
+  'use strict';
+  const D = DADOS, C = CAMPANHA, B = BATALHA, PRE = D.AMBIENTE.chave + ':'; let armazem = null, ocupado = false;
+  try { const k = PRE + 'teste'; localStorage.setItem(k, '1'); localStorage.removeItem(k); armazem = localStorage; } catch (e) { armazem = null; }
+  const memoria = {}, le = k => { try { return armazem ? armazem.getItem(PRE + k) : memoria[k] || null; } catch (e) { return memoria[k] || null; } }, grava = (k, v) => { memoria[k] = v; try { if (armazem) armazem.setItem(PRE + k, v); return true; } catch (e) { return false; } };
+
+  const JOGO = window.JOGO = {
+    estado: null, batalha: null, semana: null,
+    podeSalvar: () => !!armazem,
+    lerVaga(v) { try { const c = JSON.parse(le(v) || 'null'); return C.valido(c) ? c : null; } catch (e) { return null; } },
+    salvar(v) { if (!JOGO.estado || JOGO.estado.fim) return false; return grava(v || 'auto', JSON.stringify(JOGO.estado)); },
+    apagarAuto() { delete memoria.auto; try { if (armazem) armazem.removeItem(PRE + 'auto'); } catch (e) { /* sem armazenamento */ } },
+    guardarPref() { grava('pref', JSON.stringify(UI.pref)); },
+    iniciarNovo(o) { JOGO.usar(C.novo(o), true); },
+    usar(c, nova) { JOGO.estado = c; JOGO.batalha = null; JOGO.semana = null; JOGO.salvar(); MAPA.exercito = 0; MAPA.abrir(); if (nova) TELAS.abertura(() => JOGO.seguir()); else JOGO.seguir(); },
+    mudou() { JOGO.salvar(); MAPA.atualizar(); },
+    /* Resolve o que estiver pendente, uma coisa por vez */
+    seguir() {
+      const c = JOGO.estado; if (!c) return; const p = C.pendencia(c);
+      if (p === 'fim') { GUIA.esconder(); return UI.transicao(() => TELAS.fim()); } if (UI.topo() && UI.topo().fixo) return; if (p) UI.fecharTudo();
+      if (p === 'batalha') TELAS.preBatalha(); else if (p) TELAS[p](); else if (JOGO.semana) { const e = JOGO.semana; JOGO.semana = null; if (c.dia === e.dia) TELAS.semana(e.ev); }
+      GUIA.atualizar();
+    },
+    abrirBatalha(cfg) { JOGO.batalha = B.criar(cfg); return BATALHA_UI.abrir(JOGO.batalha, cfg, fim => { const rel = C.concluirBatalha(JOGO.estado, fim); JOGO.batalha = null; JOGO.salvar(); UI.transicao(() => { MAPA.abrir(); TELAS.resultado(rel, { aceitar: () => JOGO.depoisBatalha(rel) }); }); }); },
+    async depoisBatalha(rel) { JOGO.salvar(); if (JOGO.estado.fim) return JOGO.seguir(); const c = JOGO.estado; MAPA.atualizar(); ocupado = true; MAPA.travar(true); try { await MAPA.animar(rel.eventos.filter(e => e.t !== 'batalha')); } finally { ocupado = false; MAPA.travar(false); } if (JOGO.estado === c && MAPA.ativo) JOGO.seguir(); },
+    acoes: {
+      avancar: () => passar(1, false), avancarAte: () => passar(21, true),
+      async marchar(ex, no) { if (ocupado || !C.definirRota(JOGO.estado, ex, no)) return; MAPA.atualizar(); await passar(21, true, () => !JOGO.estado.exercitos[ex].rota.length); }
+    }
+  };
+  async function passar(vezes, seguido, chegou) {
+    const c = JOGO.estado; if (ocupado || !c) return; if (C.pendencia(c)) return JOGO.seguir(); ocupado = true; MAPA.travar(true); GUIA.esconder();
+    try {
+      for (let i = 0; i < vezes; i++) {
+        const ev = C.avancarDia(c); if (!ev) break; const sem = ev.find(e => e.t === 'semana'); if (sem) JOGO.semana = { dia: c.dia, ev: sem }; JOGO.salvar(); await MAPA.animar(ev, seguido); if (JOGO.estado !== c || !MAPA.ativo) return;
+        if (C.pendencia(c) || !seguido || C.interrompe(ev) || (chegou && chegou()) || c.incursoes.some(x => C.etaIncursao(c, x) === 1)) break;
+      }
+    } finally { ocupado = false; MAPA.travar(false); }
+    if (JOGO.estado === c) JOGO.seguir();
+  }
+
+  addEventListener('keydown', ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return; const p = UI.topo(), tecla = ev.key.toLowerCase();
+    if (tecla === 'escape') { if (p) { if (!p.fixo) p.fechar(); else if (p.el.classList.contains('cena')) p.el.querySelector('[data-id=seguir]').click(); } else if (BATALHA_UI.ativa) BATALHA_UI.tecla('escape'); else if (MAPA.ativo && !ocupado) TELAS.menu(); else if (UI.tela_ && UI.tela_.nome === 'mundo') UI.transicao(() => TELAS.titulo()); return; }
+    if (p || ev.target.matches('input,select,textarea')) return; if (BATALHA_UI.ativa) { if (BATALHA_UI.tecla(tecla)) ev.preventDefault(); return; } if (!MAPA.ativo || ocupado) return;
+    const noBotao = ev.target.matches('button,[role=button],summary') && ev.target.matches(':focus-visible');
+    const m = { c: () => TELAS.cidadela(), r: () => TELAS.recrutar(), e: () => TELAS.exercitos(), b: () => TELAS.bencaos(), d: () => TELAS.decretos(), j: () => TELAS.diario(), h: () => TELAS.ajuda(), ' ': () => noBotao || JOGO.acoes.avancar(), enter: () => noBotao || JOGO.acoes.avancarAte() }[tecla];
+    if (m) { if (!noBotao) ev.preventDefault(); m(); }
+  });
+
+  function iniciar() {
+    document.title = D.AMBIENTE.titulo; document.getElementById('carga').querySelector('b').textContent = D.AMBIENTE.logo; try { Object.assign(UI.pref, JSON.parse(le('pref') || '{}')); } catch (e) { /* preferências padrão */ }
+    SOM.volume('musica', UI.pref.musica); SOM.volume('efeitos', UI.pref.efeitos); UI.montar(); document.body.classList.toggle('reduz', UI.reduzido());
+    let volta = null; try { const q = window.claude && window.claude.hot; if (q && q.data && C.valido(q.data.estado)) volta = q.data.estado; if (q && q.dispose) q.dispose(d => { d.estado = JOGO.estado; }); } catch (e) { /* recarga a quente é opcional */ }
+    const f = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, UI.espera(1500)]) : Promise.resolve();
+    // só o que a primeira tela e o mapa usam; o resto entra quando a tela pede
+    const cz = Object.values(D.GENERAIS).map(g => g.casa), lista = D.AMBIENTE.pinturas.map(p => UI.arte(p)).concat(['ornamento-titulo', 'couro-noite', 'pergaminho', 'moldura-painel', 'moldura-cartao-lirio', 'moldura-cartao-ginkgo', 'botao', 'botao-hover', 'botao-ativo', 'botao-primario', 'botao-primario-hover', 'placa-nome', 'moldura-dica', 'tapete-cormyr'].map(n => UI.arte('ui/' + n)), UI.arte(D.MAPA.imagem), UI.arte(D.MAPA.sombra), UI.arte(D.MUNDO.arte.luz), UI.arte(D.MUNDO.arte.sombra), cz.map(c => UI.casa(c, 'lorde')), Object.keys(D.CASAS).map(c => UI.casa(c, 'emblema'))), cx = document.getElementById('carga'), barra = cx.querySelector('.k-barra');
+    Promise.all([f, UI.precarregar(lista, q => { barra.style.setProperty('--v', q); }, 20000)]).then(() => { if (volta) JOGO.usar(volta); else TELAS.titulo(); cx.classList.add('sai'); document.getElementById('cortina').classList.remove('ver'); setTimeout(() => cx.remove(), 700); });
+  }
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
