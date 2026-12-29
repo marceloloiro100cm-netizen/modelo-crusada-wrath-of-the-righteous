@@ -17,7 +17,7 @@
   }
   TELAS.brasas = brasas;
 
-  const logo = () => h('div', { class: 'k-logo' }, h('img', { src: UI.arte(A.ornamento), alt: '', width: 750, height: 172 }), h('h1', {}, A.logo), h('p', {}, A.sobre));
+  const logo = () => h('div', { class: 'k-logo curto' }, h('img', { src: UI.arte(A.ornamento), alt: '', width: 750, height: 172 }), h('h1', {}, A.logo), h('p', {}, A.sobre));
   TELAS.titulo = () => {
     const auto = JOGO.lerVaga('auto'), tem = auto || ['1', '2', '3'].some(v => JOGO.lerVaga(v)), cv = h('canvas', { class: 'brasas' });
     const nova = botao({ id: 'nova', texto: 'Nova campanha', cls: auto ? 'largo' : 'forte grande largo', acao: () => UI.transicao(() => TELAS.mundo()) });

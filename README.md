@@ -1,10 +1,12 @@
-# Stonelands: A Segunda Marcha
+# Crusada
+
+Primeira campanha: **Stonelands, A Segunda Marcha**.
 
 Jogo de estratégia para navegador, em português. Comande um exército nas Stonelands de Cormyr, em 1522 DR: marche pelo mapa, erga obras em Tilverton, recrute toda semana, assine decretos e vença batalhas por turnos em hexágonos.
 
 Inspirado no modo Cruzada de *Pathfinder: Wrath of the Righteous*. Regras, textos e código são próprios; nada foi copiado daquele jogo.
 
-**Em desenvolvimento.** O andamento está em `docs/progresso-programador.md`.
+**Primeira versão completa.** O andamento está em `docs/progresso-programador.md`.
 
 ## Jogar
 Abra `index.html` no navegador. Não precisa instalar nada.

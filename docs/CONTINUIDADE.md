@@ -1,6 +1,6 @@
 # Continuidade
 
-**Projeto:** "Stonelands: A Segunda Marcha", jogo de gerenciamento de exército inspirado no modo Cruzada de Pathfinder: Wrath of the Righteous, ambientado na Cormyr da campanha do autor (1522 DR).
+**Projeto:** "Crusada" (nome escolhido pelo autor; primeira campanha: "Stonelands: A Segunda Marcha"), jogo de gerenciamento de exército inspirado no modo Cruzada de Pathfinder: Wrath of the Righteous, ambientado na Cormyr da campanha do autor (1522 DR).
 
 ## Pedido
 - Só o modo de exércitos: simples, bonito e funcional.
@@ -13,6 +13,8 @@
 - Interface: `kit-ui.html`. Mapa: `mapa-stonelands.json`.
 
 ## Falta
-1. Terminar os "Próximos passos" de `progresso-programador.md`.
-2. Testes de regras e equilíbrio; testes de interface em computador e celular.
-3. Partida completa com avaliação de diversão e visual; correções.
+1. Ouvir os sons e testar em Firefox, Safari e celular de verdade.
+2. Comparar com capturas ou vídeos do modo original.
+3. Ajustar o Veterano, que ficou fácil para um jogador mediano.
+4. Confirmar os nomes em dúvida (`lore/canone.md`).
+5. Ideias para depois: obras em fortes conquistados, promoção de tropas, gnolls, novas regiões.

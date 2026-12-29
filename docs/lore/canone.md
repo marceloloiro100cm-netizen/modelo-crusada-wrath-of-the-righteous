@@ -1,4 +1,4 @@
-# Bloco de cânone: jogo "A Segunda Marcha" (Stonelands, 1522 DR)
+# Bloco de cânone: Crusada, campanha "A Segunda Marcha" (Stonelands, 1522 DR)
 
 **Conferido nos documentos da campanha:** Stonelands, Rowanmantle, Braelbane, Downshield, Hammerfalling, Helstallion, Indesm, Misrim, Sorndrake.
 
