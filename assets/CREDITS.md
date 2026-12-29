@@ -449,5 +449,7 @@ Same source and commit as above (The Battle for Wesnoth). Changes made (2026-12-
 | units/zhent-mago.webp | GPL-2.0-or-later | GNU GPL v2+ | (doofus-01), unknown | `data/core/images/units/undead-necromancers/`: dark-sorcerer.png, dark-sorcerer-magic-1.png, dark-sorcerer-magic-2.png, … 7 files, last dark-sorcerer-defend.png |
 | units/zhent-soldado.webp | GPL-3.0-or-later | CC BY-SA 4.0, GNU GPL v2+ | (Zoomo), (doofus-01), Marcus Rosén(sleepwalker), Vincent Langner(Vyncyn) | `data/core/images/units/human-loyalists/`: heavyinfantry.png, heavyinfantry-attack-1.png, heavyinfantry-attack-2.png, … 18 files, last heavyinfantry-defend-2.png |
 
+- `portraits/u-{lanceiro,arqueiro,cavaleiro,guarda-real,grifo}.webp`: tecido vermelho recolorido para púrpura neste projeto (mesma licença do original).
+
 ## Arte do dono do projeto (Cormyr)
 - `casas/*` (retratos, castelos, bandeiras) e os mapas-base de `map/stonelands*.webp` e `map/cormyr*.webp`: arte da campanha de Cormyr, fornecida pelo dono do projeto. **Não** está sob a licença do Battle for Wesnoth; todos os direitos ficam com quem a forneceu.
