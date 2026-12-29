@@ -9,9 +9,11 @@
 ## Equilíbrio (48 campanhas por célula, `node testes/campanha.js 16 <perfil>`)
 | Robô | Recruta | Veterano | Implacável |
 |---|---|---|---|
-| descuidado | 100%, 1,0 derrota | 44%, 4,6 | 0%, 8,4 |
-| médio | 100%, 0,1 | 100%, 1,2 | 75%, 5,1 |
-| bom | 100%, 0,0 | 98%, 1,5 | 23%, 6,8 |
+| descuidado | 100%, 1,0 derrota | 44%, 4,6 | 0%, 7,5 |
+| médio | 100%, 0,1 | 100%, 1,1 | 87%, 3,3 |
+| bom | 100%, 0,0 | 98%, 1,5 | 78%, 3,1 |
+
+Última mudança: incursões do Implacável de 1,65 para 1,35 do maior exército (o robô bom empacava) e Grinnsira de 900 para 1.500 PV (caía em um ou dois golpes). As células do Implacável e do médio foram medidas depois disso, com 15 a 18 campanhas; as outras, antes, com 48.
 
 Porcentagem = campanhas vencidas até o dia 160 (limite do robô; o jogo não tem limite). Quase todo o resto não terminou, em vez de perder. Com 16 campanhas por general, diferenças de até uns 25 pontos entre generais podem ser sorte.
 
@@ -22,7 +24,7 @@ Fora da meta: o médio vence mais que o pedido no Veterano e perde menos batalha
 2. Obras por forte conquistado e conselhos que promovem tropas (ideias de `comparacao-videos.md`).
 
 ## Defeitos conhecidos
-- Implacável pode empacar para quem só ataca com 90% de certeza: em 24 campanhas do robô bom, 7 seguiam sem fim no dia 320. As incursões crescem com o exército, então esperar não basta.
+- Implacável ainda pode demorar para quem só ataca com 90% de certeza: 4 de 18 campanhas do robô bom passaram do dia 160 sem terminar, nenhuma foi perdida.
 - Nenhum que impeça a partida. Raras batalhas (menos de 0,1%) passam de 12 rodadas.
 
 ## Como rodar
