@@ -28,7 +28,7 @@
     { marco: 'ruinas' },
     { marco: 'marco-gnoll-pass' },
     { marco: 'castelo-ruina' },
-    { marco: 'covil-de-ossos', artigo: 'o', aoTomar: ['wyrmFoge', 'wyrmFogeTexto'], resultado: { fundo: 'terrain/batalha-covil', tropa: 'ara' }, pedaco: { arte: 'map/covil-vidro', x: 585, y: 145, largura: 245, altura: 195 }, brilho: '96,180,255', semFumaca: true },
+    { marco: 'covil-de-ossos', artigo: 'o', aoTomar: ['wyrmFoge', 'wyrmFogeTexto'], resultado: { pintura: 'art/cena-dragao', foco: '52% 13%', fundo: 'terrain/batalha-covil', tropa: 'ara' }, pedaco: { arte: 'map/covil-vidro', x: 585, y: 145, largura: 245, altura: 195 }, brilho: '96,180,255', semFumaca: true },
     { marco: 'marco-wyvernwatch' },
     { marco: 'marco-portal-netherese', artigo: 'o' },
     { marco: 'marco-startop-peak' },

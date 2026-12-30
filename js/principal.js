@@ -34,7 +34,7 @@
     /* Troca a campanha da vez: traz os arquivos dela, se ainda não vieram, e as imagens do mapa */
     async escolher(id) { if (JOGOS.atual === id) return; await CARREGADOR.carregar(id); JOGO.estado = JOGO.batalha = null; document.title = D.AMBIENTE.titulo; grava(GERAL + 'campanha', id); avisa('campanha', { id }); await UI.precarregar(imagensDoMapa(), null, 8000); },
     iniciarNovo(o) { JOGO.usar(C.novo(o), true); avisa('novo', { campanha: D.ID, estado: JOGO.estado }); },
-    usar(c, nova) { JOGO.estado = c; JOGO.batalha = null; JOGO.salvar(); MAPA.exercito = 0; MAPA.abrir(); if (nova) TELAS.abertura(() => { SOM.tema('musica-deserto'); JOGO.assistir(() => MAPA.panorama()); }); else JOGO.seguir(); },
+    usar(c, nova) { corrida = null; JOGO.estado = c; JOGO.batalha = null; JOGO.salvar(); MAPA.exercito = 0; MAPA.abrir(); if (nova) TELAS.abertura(() => { SOM.tema('musica-deserto'); JOGO.assistir(() => MAPA.panorama()); }); else JOGO.seguir(); },
     mudou() { JOGO.salvar(); MAPA.atualizar(); },
     /* Resolve o que estiver pendente, uma coisa por vez */
     seguir() {
@@ -57,7 +57,7 @@
   /* ---------- O tempo ----------
      Só daqui sai um mês. O motor resolve o mês inteiro antes de a animação começar, então nada na tela precisa esperar por ela:
      "corrida" guarda o que está passando. Apertar de novo pula a animação e guarda um aperto; durante "Seguir", para no fim do mês. */
-  let corrida = null, avisados = { dia: -1, ex: [] };
+  let corrida = null, apertou = -1e4, avisados = { dia: -1, ex: [] };
   /* Isto pede decisão e interrompe "Seguir". Obra, reforço, leva, decreto encerrado e general recuperado só avisam */
   const PARA = ['batalha', 'carta', 'incursao', 'perdido', 'tomado', 'comboio', 'semVaga', 'chegada', 'captura', 'fim', 'moralZero', 'nivel', 'unica', 'unicaVolta', 'parada'];
   /* Alguém sem ordens? O primeiro aperto mostra quem; o segundo passa o mês assim mesmo */
@@ -67,8 +67,9 @@
   }
   async function passar(seguido) {
     const c = JOGO.estado; if (!c || !MAPA.ativo) return;
-    if (corrida) { if (performance.now() - corrida.desde < 400) return; /* clique duplo não vale por dois meses */ if (corrida.seguido) corrida.parar = true; else if (!corrida.fila) corrida.fila = seguido ? 2 : 1; MAPA.pular(); return; }
-    if (C.pendencia(c)) return JOGO.seguir(); if (faltaOrdem(c)) return; GUIA.esconder(); document.getElementById('avisos').replaceChildren(); /* o “Desfazer” é do mês que acabou, e cobriria a tira do mês novo */ ORDENS.largar(); const eu = corrida = { seguido, parar: false, fila: 0, desde: performance.now() }; MAPA.mostrar(seguido ? 'seguindo' : 'mes'); let vinha = false;
+    if (performance.now() - apertou < 400) return; /* clique duplo não vale por dois meses, nem quando o mês acaba na hora */
+    if (corrida) { if (corrida.seguido) corrida.parar = true; else if (!corrida.fila) corrida.fila = seguido ? 2 : 1; MAPA.pular(); return; }
+    if (C.pendencia(c)) return JOGO.seguir(); if (faltaOrdem(c)) return; GUIA.esconder(); document.getElementById('avisos').replaceChildren(); /* o “Desfazer” é do mês que acabou, e cobriria a tira do mês novo */ ORDENS.largar(); apertou = performance.now(); const eu = corrida = { seguido, parar: false, fila: 0 }; MAPA.mostrar(seguido ? 'seguindo' : 'mes'); let vinha = false;
     try {
       for (let i = 0; i < (seguido ? 24 : 1); i++) {
         ORDENS.antesDoMes(); const cava = c.exercitos.some(x => x.cava), ev = cava ? C.cavar(c) : C.avancarDia(c); if (!ev) break; ORDENS.depoisDoMes(); JOGO.salvar();

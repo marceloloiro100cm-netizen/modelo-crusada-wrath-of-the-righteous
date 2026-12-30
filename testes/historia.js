@@ -18,7 +18,7 @@ caso('fim: doze paradas, livro inteiro e títulos com qualquer marca, general, a
   for (const [m, a] of [[null, 'art/cena-copo'], ['choveu', 'art/cena-copo-chuva'], ['escrito', 'art/cena-copo-raspada']]) { const c = novo('odila'); if (m) c.marcas = [m]; c.fim = { venceu: true, geral: 'odila' }; assert.ok(C.montagem(c).some(t => t.pintura === a), a); }
   const c = novo('caio'); c.fim = { venceu: true, geral: 'caio' }; assert.match(C.montagem(c)[4].texto, /poço/i, 'com Rashid no comando, a parada do Pátio guarda o poço');
 });
-caso('páginas de 1522, conselhos, decretos, generais, falas e frases da interface', () => { D.NOS.forEach(n => { bom(n.texto, n.nome); if (n.depois) for (const g of GENS) bom(C.variante(novo(g), { texto: n.depois, geral: n.geral }), n.nome); if (n.casa1522) for (const g of GENS) bom(C.falaDaCasa(novo(g), n.casa1522), n.casa1522); }); for (const q in D.FALAS) for (const k in D.FALAS[q]) D.FALAS[q][k].falas.forEach(t => bom(t, `${q}.${k}`)); for (const k in D.TEXTOS) if (typeof D.TEXTOS[k] === 'string') bom(D.txt(k, { graca: '3 de Favor', dias: '3 meses', no: 'X', general: 'X', nivel: 2, v: 2, n: '3 Lanceiros', sede: 'X', parada: 8, chefe: 'X' }), 'TEXTOS.' + k); for (const g of GENS) for (const f in D.GENERAIS[g].falas) bom(D.GENERAIS[g].falas[f], g); });
+caso('páginas de 1522, conselhos, decretos, generais, falas e frases da interface', () => { D.NOS.forEach(n => { bom(n.texto, n.nome); if (n.depois) for (const g of GENS) bom(C.variante(novo(g), { texto: n.depois, geral: n.geral }), n.nome); if (n.casa1522) for (const g of GENS) bom(C.falaDaCasa(novo(g), n.casa1522), n.casa1522); }); for (const q in D.FALAS) for (const k in D.FALAS[q]) D.FALAS[q][k].falas.forEach(t => bom(t, `${q}.${k}`)); for (const k in D.TEXTOS) if (typeof D.TEXTOS[k] === 'string') bom(D.txt(k, { graca: '3 de Favor', dias: '3 meses', no: 'X', general: 'X', nivel: 2, v: 2, n: '3 Lanceiros', sede: 'X', parada: 8, chefe: 'X' }), 'TEXTOS.' + k); for (const g of GENS) for (const f in D.GENERAIS[g].falas) [].concat(D.GENERAIS[g].falas[f]).forEach(t => bom(t, g)); });
 
 /* Campanhas inteiras com escolhas ao acaso, olhando cada tela na hora em que ela aparece */
 const nasceram = new Set(), portas = new Set(), reg = { seguidas: 0, onde: '', semAgua: 0, agua: 0, contagens: {}, vit: 0, tot: 0 };
@@ -34,7 +34,10 @@ for (const dif of Object.keys(D.DIFICULDADES)) for (const general of GENS) caso(
     c.marcas.forEach(m => nasceram.add(m)); reg.tot++; if (r.venceu) { reg.vit++; const f = GARANTIDAS.filter(k => !c.cartasUsadas.includes(k)); assert.deepEqual(f, [], `cartas que faltaram, semente ${semente}`); assert.ok(c.capturada); assert.deepEqual(c.portas.slice().sort(), [1, 2, 3, 4, 5, 6]); assert.ok(C.montagem(c).every(t => !t.pessoas || t.pessoas.length), 'parada sem ninguém'); C.montagem(c).forEach((t, k) => tela(t, 'parada ' + (k + 1))); }
   }
 });
-caso('todas as marcas nascem em alguma campanha', () => assert.deepEqual([...DO_FIO].filter(m => !nasceram.has(m)), N >= 4 ? [] : [...DO_FIO].filter(m => !nasceram.has(m))));
+caso('todas as marcas nascem em alguma campanha', () => { // a que depende de sorte e não saiu na amostra: põe a carta na mesa e escolhe a opção dela, em várias sementes
+  const faltam = () => [...DO_FIO].filter(m => !nasceram.has(m)); for (const m of faltam()) for (const id in D.CARTAS) (D.CARTAS[id].opcoes || []).forEach((o, i) => { if (!JSON.stringify(o).includes(`"marca":"${m}"`)) return;
+    for (let s = 1; s < 40 && !nasceram.has(m); s++) { const c = novo(GENS[0]); c.rng = s * 7919; c.ouro = c.material = 2000; c.graca = 60; c.fila = [{ k: 'carta', id }]; if (!C.motivoOpcao(c, i)) { C.decidirCarta(c, i); c.marcas.forEach(x => nasceram.add(x)); } } });
+  assert.deepEqual(faltam(), []); });
 caso('nunca mais de cinco telas seguidas sem uma decisão', () => assert.ok(reg.seguidas <= 5, `${reg.seguidas} telas: ${reg.onde}`));
 console.log(`  ${reg.vit} vitórias em ${reg.tot}; ${lidos.size} textos lidos; no máximo ${reg.seguidas} telas seguidas (${reg.onde}); água ${reg.agua}, sem água ${reg.semAgua}; saltos nas portas ${[...portas].sort().join(', ')}`);
 fim('História');

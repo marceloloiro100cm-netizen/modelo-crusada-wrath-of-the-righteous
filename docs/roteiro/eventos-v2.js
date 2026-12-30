@@ -43,7 +43,7 @@ const EVENTOS = {
     retorno: 'Unidade Bilhete; linha no livro.', fonte: '[NOVO]' },
 
   lugar1: { titulo: 'À Direita da Rainha', comica: false,
-    faixa: 'Hawkhar, a mesa grande', costume: 'À moda de Suzail, todos os pratos vão à mesa de uma vez, e cada um come do que alcança. À direita de quem recebe senta o convidado de honra.', serie: 'lugar', arte: 'art/cena-interior', classe: 'encontro', quando: { ato: [1], depois: 1 }, data: { mes: 6, ano: 1455 },
+    faixa: 'Hawkhar, a mesa grande', costume: 'À moda de Suzail, todos os pratos vão à mesa de uma vez, e cada um come do que alcança. À direita de quem recebe senta o convidado de honra.', serie: 'lugar', arte: 'olivier/conselho-largo', classe: 'encontro', quando: { ato: [1], depois: 1 }, data: { mes: 6, ano: 1455 },
     texto: 'Jantar de gala em Hawkhar, à moda de Suzail, e Harun pede que você marque os lugares. Três querem a direita da Rainha: Sor Orlan Vayle, que trouxe cavalos, Regard Warblade, que trouxe machados, e o Emir Hassan, que conhece os poços.',
     geral: { caio: 'Jantar de gala em Hawkhar, à moda de Suzail, e Harun pede que você marque os lugares. Três querem a direita da Rainha: Sor Orlan Vayle, que trouxe cavalos, Regard Warblade, que trouxe machados, e o seu pai, que não pediu nada e olhou para você.' },
     opcoes: [
@@ -65,7 +65,7 @@ const EVENTOS = {
     retorno: 'Com sobrinho-recruta, Edric é um dos cinco da Barra (CINCO).', fonte: '[CANON] o Édito de Ferro e o mérito acima do sangue. [NOVO] Edric Vayle.' },
 
   lavadeiras1: { titulo: 'Duzentas Mil Meias', comica: true,
-    faixa: 'Hawkhar, o cais', costume: 'Antes do verão, as vilas lavam e remendam tudo o que têm. Andar remendado não é vergonha nenhuma. Andar sujo é.', serie: 'lavadeiras', arte: 'art/cena-interior', classe: 'encontro', quando: { ato: [1] }, data: { mes: 6, ano: 1455 },
+    faixa: 'Hawkhar, o cais', costume: 'Antes do verão, as vilas lavam e remendam tudo o que têm. Andar remendado não é vergonha nenhuma. Andar sujo é.', serie: 'lavadeiras', arte: 'casas/indesm-castelo', classe: 'encontro', quando: { ato: [1] }, data: { mes: 6, ano: 1455 },
     texto: 'Cem mil soldados são duzentas mil meias, e as lavadeiras do cais de Hawkhar cruzaram os braços. Nan Tolliver fala por elas: querem soldo de sapador e o nome da rua. Faz três dias que a coluna se cheira de longe.',
     opcoes: [
       { nome: 'Pagar soldo de sapador', ef: { ouro: -200, moral: 8 }, NOVA_MECANICA: { marca: 'lavadeiras-soldo' }, voz: { quem: 'nan', texto: 'A gente lava é a febre. A roupa vem junto.' }, volta: 'volta numa madrugada', eco: 'A rua ganhou placa, com erro de grafia. Nan mandou refazer e descontou do pintor.' },
@@ -74,7 +74,7 @@ const EVENTOS = {
     retorno: 'lavadeiras2: fogo no cais, meses depois.', fonte: '[NOVO]' },
 
   lavadeiras2: { titulo: 'Uma Jangada no Cais', comica: true,
-    faixa: 'Hawkhar, de madrugada', costume: 'Na fronteira se dorme cedo. Quando o sol some, fecha-se o portão, acende-se o fogo e alguém fica acordado pelos outros.', serie: 'lavadeiras', arte: 'art/cena-cisterna', classe: 'encontro', quando: { ato: [1, 2], marca: ['lavadeiras-soldo', 'lavadeiras-placa', 'lavadeiras-nao'], mesesDepois: { carta: 'lavadeiras1', n: 6 } },
+    faixa: 'Hawkhar, de madrugada', costume: 'Na fronteira se dorme cedo. Quando o sol some, fecha-se o portão, acende-se o fogo e alguém fica acordado pelos outros.', serie: 'lavadeiras', arte: 'casas/indesm-castelo', classe: 'encontro', quando: { ato: [1, 2], marca: ['lavadeiras-soldo', 'lavadeiras-placa', 'lavadeiras-nao'], mesesDepois: { carta: 'lavadeiras1', n: 6 } },
     texto: 'De madrugada, uma jangada de goblins encostou no cais de Hawkhar. Quando a guarda chegou, as lavadeiras já tinham acabado. Nan Tolliver torce o avental e diz que estavam em serviço, com soldo de sapador, como está escrito.',
     se: {
       'lavadeiras-placa': 'De madrugada, uma jangada de goblins encostou no cais e um armazém ardeu. As lavadeiras viram tudo da janela. Nan Tolliver diz que avisar é serviço, e que serviço tem soldo. Ainda dá tempo de combinar.',
@@ -94,7 +94,7 @@ const EVENTOS = {
     retorno: 'celeiro2, em Nightal.', fonte: '[CANON] o Juramento do Celeiro, na Colheita Alta. A cena nasceu no estudo de imersão desta rodada e foi ajustada. [NOVO] o menino.' },
 
   celeiro2: { titulo: 'O Menino Veio Conferir', comica: false,
-    faixa: 'Hawkhar, o celeiro', costume: 'Quem jurou na Colheita Alta mostra o celeiro a quem pedir, no inverno, sem perguntar por quê.', serie: 'celeiro', arte: 'art/cena-interior', classe: 'encontro', quando: { ato: [1, 2, 3], marca: ['juramento'], mesesDepois: { carta: 'celeiro1', n: 3 } },
+    faixa: 'Hawkhar, o celeiro', costume: 'Quem jurou na Colheita Alta mostra o celeiro a quem pedir, no inverno, sem perguntar por quê.', serie: 'celeiro', arte: 'art/decreto-celeiros', classe: 'encontro', quando: { ato: [1, 2, 3], marca: ['juramento'], mesesDepois: { carta: 'celeiro1', n: 3 } },
     texto: 'O menino das vilas veio conferir o seu juramento. Harun abriu o celeiro: há pão para a coluna até a primavera, ou para a coluna e as vilas, se alguém comprar a diferença. O menino olha o fundo e espera.', opcoes: [
       { nome: 'Comprar a diferença', ef: { ouro: -200, moral: 8, graca: 1 }, voz: { quem: 'harun', texto: 'Pão emprestado volta. O outro também.' }, eco: 'O pão deu até o último dia. O menino pediu para ver o fundo do celeiro outra vez, em Ches, e estava limpo.' },
       { nome: 'Meia ração para todos', ef: { moral: -4, graca: 3 }, voz: { quem: 'zaynab', texto: 'Metade do prato sustenta. A outra metade ensina.' }, eco: 'Comeu-se pouco, e igual. A Rainha mandou devolver o segundo prato que lhe serviram.' },
@@ -301,7 +301,7 @@ const EVENTOS = {
     retorno: 'Unidade Tio Oleg; as calças na estalagem de Griffon Hill.', fonte: '[CANON] os rashemitas na Marcha em 1458; kaeth é bebida de Cormyr. [NOVO] o tio.' },
 
   lampiao1: { titulo: 'Dez Passos por Dia', comica: false,
-    faixa: 'A estrada do Arco', costume: 'Na fronteira, quem anda de noite leva luz, para o guarda saber que é gente.', serie: 'lampiao', arte: 'art/cena-lanterna', classe: 'encontro', quando: { ato: [3], depois: 11 },
+    faixa: 'A estrada do Arco', costume: 'Na fronteira, quem anda de noite leva luz, para o guarda saber que é gente.', serie: 'lampiao', arte: 'portraits/u-lampiao', classe: 'encontro', quando: { ato: [3], depois: 11 },
     texto: 'Desde o Arco, uma gárgula nos segue. De dia é estátua, e a cada manhã está dez passos mais perto. Traz no pescoço o lampião que alguém da coluna pendurou nela por graça. O azeite acabou faz uma dezena.', opcoes: [
       { nome: 'Quebrá-la enquanto é estátua', ef: { material: 12, moral: -2 }, voz: { quem: 'regard', texto: 'De dia é pedra! Pedra eu resolvo!' }, eco: 'Virou cascalho antes do meio-dia. O lampião ficou inteiro, e ninguém o quis na tenda.' },
       { nome: 'Mandar encher o lampião', ef: { ouro: -60, moral: -5 }, NOVA_MECANICA: { marca: 'lampiao-aceso' }, voz: { quem: 'soldado', texto: 'Fui eu que pendurei, senhor. Posso encher, se for o caso.' }, volta: 'volta mais perto', eco: 'O recruta foi, encheu, acendeu e voltou andando. Contou depois que quis correr o caminho todo.' },
@@ -309,7 +309,7 @@ const EVENTOS = {
     retorno: 'lampiao2.', fonte: '[NOVO] Continua a nota das Gárgulas do Arco.' },
 
   lampiao2: { titulo: 'Dentro do Acampamento', comica: false,
-    faixa: 'A tenda dos feridos', costume: 'Em Hawkhar, a água quente é primeiro dos feridos. Depois vem lorde, se sobrar.', serie: 'lampiao', arte: 'art/cena-lanterna', classe: 'encontro', quando: { ato: [3], marca: ['lampiao-aceso'], mesesDepois: { carta: 'lampiao1', n: 2 } },
+    faixa: 'A tenda dos feridos', costume: 'Em Hawkhar, a água quente é primeiro dos feridos. Depois vem lorde, se sobrar.', serie: 'lampiao', arte: 'portraits/u-lampiao', classe: 'encontro', quando: { ato: [3], marca: ['lampiao-aceso'], mesesDepois: { carta: 'lampiao1', n: 2 } },
     texto: 'Hoje ela amanheceu dentro do acampamento, sentada diante da tenda dos feridos, com o lampião aceso. Três sentinelas juram que não dormiram. Dois feridos contam que, pela primeira vez em meses, dormiram.', opcoes: [
       { nome: 'Deixá-la com os feridos', ef: { moral: 11, ouro: -60 }, NOVA_MECANICA: { marca: 'lampiao-feridos' }, voz: { quem: 'zaynab', texto: 'Ela não dorme e não fala. É a melhor que já tive.' }, volta: 'volta no telhado dos Banhos', eco: 'Lady Zaynab pede azeite para ela na mesma lista das ataduras.' },
       { nome: 'Levá-la para a frente', ef: { moral: -6, ouro: -120 }, nota: 'Unidade única: A Gárgula do Lampião.', NOVA_MECANICA: { unidadeUnica: 'lampiao' }, voz: { quem: 'soldado', texto: 'Se ela for na frente, eu vou atrás com o azeite.' }, eco: 'De noite ela voa com o lampião aceso. Do chão parece uma estrela com pressa.' },

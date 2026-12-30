@@ -6,7 +6,7 @@
   let P, ATO1, ATOF; JOGOS.aoTrocar(() => { P = D.PESSOAS; const n = Object.keys(D.ATOS).map(Number).sort((a, b) => a - b); ATO1 = n[0]; ATOF = n[n.length - 1]; }); // o primeiro ato e o último
   const quemE = nome => nome ? Object.keys(P).find(k => nome.startsWith(P[k].nome) || (P[k].nome.split(' ').length > 1 && nome.includes(P[k].nome))) : null;
   /* Rosto de quem fala: retrato, emblema da casa ou iniciais */
-  function rosto(id, src) { const p = P[id]; if (!src && p && !p.rosto) return h('span', { class: 'k-retrato aliado lv-ini' }, h('b', {}, p.iniciais)); const a = p && p.rosto && (!src || /^portraits/.test(src)) ? p.rosto : src; return a ? h('span', { class: `k-retrato aliado ${/emblema/.test(a) ? 'emb' : ''}` }, h('img', { src: arte(a), alt: '', draggable: 'false' })) : null; }
+  function rosto(id, src) { const p = P[id]; if (!src && p && !p.rosto) return h('span', { class: 'k-retrato aliado lv-ini' }, /^(O|A|Um|Uma) /.test(p.nome) ? h('b', {}, ic('recrutas')) : h('b', {}, p.iniciais)) /* quem não tem nome próprio ganha um símbolo, não iniciais */; const a = p && p.rosto && (!src || /^portraits/.test(src)) ? p.rosto : src; return a ? h('span', { class: `k-retrato aliado ${/emblema/.test(a) ? 'emb' : ''}` }, h('img', { src: arte(a), alt: '', draggable: 'false' })) : null; }
   const fala = (nome, texto, src) => { const id = quemE(nome), r = rosto(id, src); return h('blockquote', { class: `lv-fala ${r ? '' : 'so'}` }, r, h('div', {}, h('cite', {}, nome), h('p', { class: 'k-fala' }, texto))); };
   TELAS.rosto = rosto;
 

@@ -251,6 +251,7 @@ CAMPANHAS.parte('marcha-de-ferro', {
     "muitasBaixas": ["{n}. Me dê um minuto antes de perguntar os nomes.","{n}. Esta lista eu mesma levo à Rainha."],
     "semBaixas": ["Estão todos aqui. Contei três vezes, porque não acreditei."],
     "derrota": ["Chegaram {n}. Vou ficar na estrada até escurecer, que sempre aparece mais um."],
+    "chefe": ["{n} de pé. Dos outros eu digo o nome, um por um, antes de comer.","{n}. Ninguém gritou viva. Vinham me procurar só para dizer: presente.","{n}, general. Esta conta eu fiz em voz alta, para a estrada ouvir."],
     "sozinho": ["Sobrou um, e eu. Sentei com ele até ele parar de tremer."],
     "ninguem": ["Ninguém. Vou ficar na estrada até amanhã, general. Deixe a luz acesa."],
     "semHolt": ["A conta veio num papel, com letra de escrivão: {m}."],
