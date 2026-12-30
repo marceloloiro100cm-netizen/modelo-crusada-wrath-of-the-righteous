@@ -85,4 +85,16 @@
 .faixa-mes { position: absolute; z-index: 9; left: 50%; top: 122px; translate: -50% 0; display: grid; gap: 1px; width: min(540px, calc(100vw - 580px)); min-width: 330px; padding: 9px 26px 11px; text-align: center; color: var(--k-tinta); background: url(../assets/ui/pergaminho.webp) 0 0 / 420px; border: 1.5px solid #A97B3C; border-radius: 3px; box-shadow: 0 0 0 1px rgba(43, 24, 10, .8), 0 8px 18px rgba(10, 4, 0, .5); animation: desenrola .25s ease-out; transition: opacity .3s; } .faixa-mes b { font: 700 17px/1.15 var(--k-titulo); color: var(--k-roxo-fundo); } .faixa-mes i { font: italic 500 17px/1.28 var(--k-texto); text-wrap: balance; } .faixa-mes.sai { opacity: 0; } .faixa-mes.festa { background: linear-gradient(#5C2A92, #3A1C5C); border-color: var(--k-ouro); color: #FFF1CC; } .faixa-mes.festa b { color: #F6D98E; } @keyframes desenrola { from { opacity: 0; clip-path: inset(0 0 100%); } to { clip-path: inset(0); } } .reduz .faixa-mes { animation: none; }
 @media (max-width: 899px) { .faixa-mes { top: 176px; width: calc(100vw - 24px); min-width: 0; padding: 7px 14px 9px; } } @media (max-height: 520px) { .faixa-mes { top: 62px; width: 420px; padding: 5px 16px 7px; } }
 @media (max-width: 899px) { .ordem .ex-acoes .k-botao[aria-disabled=true], .ordem:has(.st .xis) .ex-acoes :is([data-id=encontrar], [data-id=acampar]) { display: none; } }
-@media (max-height: 719px) and (min-width: 900px) { .vida { display: none; } .ben-arte { height: 116px; background-position: 50% 1%; } }
+@media (max-height: 719px) and (min-width: 900px) { .vida { display: none; } .ben-arte { height: 150px; background-position: 50% 3%; } }
+
+/* ---------- Em pé, telefone e tablet: a lista de obras rola sozinha, e o que se confirma fica sempre à vista ---------- */
+@media (max-width: 899px) and (min-height: 521px) {
+  .cidadela .painel-corpo, .cidadela .painel-corpo:has(.vida) { display: flex; flex-direction: column; gap: 10px; overflow: hidden; } .cidadela .painel-corpo > .patio-cx, .cidadela .painel-corpo > .vida { flex: none; } .cidadela .painel-corpo:has(.vida) > .cid-lado, .cidadela .cid-lado { flex: 1 1 0; min-height: 0; overflow: hidden auto; } .cidadela .cid-lado:has(.obras) { overflow: hidden; } .cidadela .obras { flex: 1 1 0; min-height: 0; overflow: auto; } .confirma { position: static; } .cidadela:has(.confirma, .det) .vida { display: none; }
+  .barra .variou { top: calc(100% - 3px); }
+}
+/* ---------- Tablet em pé: letra de monitor, e a pintura da escolha com o rosto inteiro ---------- */
+@media (min-width: 561px) and (max-width: 899px) and (min-height: 521px) {
+  .atalho .selo { font-size: 13.5px; } .gen-op .k-placa { font-size: 13.5px; } .mundo-capa { height: 14vh !important; } .tropas .nums { gap: 1px 5px; font-size: 14px; }
+}
+.palco, .marca-n, .marca-n .placa, .marca-n .alc { transition: none !important; } /* a placa é medida logo depois de movida: nem a transição mínima do modo sem movimento pode atrasar */
+@media (max-width: 899px) and (min-height: 521px) { body:has(.mapa.ficha-aberta) #avisos { top: 186px; bottom: auto; } } /* ficha de lugar aberta: o aviso sobe, para não cobrir os botões dela */

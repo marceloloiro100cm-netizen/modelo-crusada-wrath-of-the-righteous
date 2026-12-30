@@ -105,7 +105,8 @@
   /* A plaqueta fica embaixo do nome do lugar, ou em cima dele se não couber */
   function seguirCamera() {
     if (!placa || !placa.isConnected || !rasc || !placa.classList.contains('ver') || !largo()) { if (placa) placa.style.translate = ''; return; } const cam = MAPA.camera, p = MAPA.P(rasc.no), f = MAPA.livre(), w = placa.offsetWidth, a = placa.offsetHeight, inv = Math.min(2.4, Math.pow(1 / cam.z, 0.86)) * cam.z, x = cam.x + p.x * cam.z, y = cam.y + (p.y + D.NOS[rasc.no].rotulo) * cam.z, baixo = y + 40 * inv, cima = y - 92 * inv - a;
-    const px = Math.max(f.l + 6, Math.min(f.r - w - 6, x - w / 2)), py = baixo + a + 6 < f.b ? baixo : Math.max(f.t + 6, cima); placa.style.translate = `${Math.round(px)}px ${Math.round(py)}px`;
+    let px = Math.max(f.l + 6, Math.min(f.r - w - 6, x - w / 2)), py = baixo + a + 6 < f.b ? baixo : Math.max(f.t + 6, cima); const z = MAPA.partes().raiz.querySelector('.zoom'); // os botões de aproximar ficam livres: a plaqueta vai para o lado ou, sem espaço, para cima deles
+    if (z && z.offsetWidth && px + w > z.offsetLeft - 4 && px < z.offsetLeft + z.offsetWidth + 4 && py + a > z.offsetTop - 4 && py < z.offsetTop + z.offsetHeight + 4) { if (z.offsetLeft - w - 8 > f.l) px = z.offsetLeft - w - 8; else py = z.offsetTop - a - 8; } placa.style.translate = `${Math.round(px)}px ${Math.round(py)}px`;
   }
 
   /* ---------- Arrastar o exército até o lugar ---------- */

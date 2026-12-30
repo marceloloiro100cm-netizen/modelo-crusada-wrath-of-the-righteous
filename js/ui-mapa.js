@@ -276,14 +276,18 @@
   }
   function limites() { const f = livre(), w = f.r - f.l, a = f.b - f.t, toda = Math.min(w / MW, a / MH), cheia = Math.max(janela.clientWidth / MW, (janela.clientHeight - f.t) / MH); return { f, w, a, toda, cheia, max: Math.max(1.5, cheia * 1.9) }; }
   function prender(c, L) { const { f, w, a } = L || limites(), mw = MW * c.z, mh = MH * c.z; c.x = mw <= w ? f.l + (w - mw) / 2 : Math.min(f.l, Math.max(f.r - mw, c.x)); c.y = mh <= a ? f.t + (a - mh) / 2 : Math.min(f.t, Math.max(f.b - mh, c.y)); return c; }
-  function aplicar() { const inv = Math.min(2.4, Math.pow(1 / cam.z, 0.86)); palco.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; palco.style.setProperty('--inv', inv.toFixed(3)); ajeitarRotulos(inv * cam.z); ORDENS.seguirCamera(); clearTimeout(folga); folga = setTimeout(abrirEspaco, 140); }
-  /* Com o mapa parado: nome de rio ou estrada que cai em cima da placa de um lugar se apaga, e placa em cima de placa desce um pouco */
+  function aplicar() { const inv = Math.min(2.4, Math.pow(1 / cam.z, 0.86)); palco.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; palco.style.setProperty('--inv', inv.toFixed(3)); ajeitarRotulos(inv * cam.z); ORDENS.seguirCamera(); clearTimeout(folga); folga = setTimeout(abrirEspaco, UI.reduzido() ? 30 : 140); }
+  /* Com o mapa parado: nome de rio ou estrada que cai em cima da placa de um lugar se apaga, e placa em cima de placa cede o menor tanto que resolve */
   let folga = 0, desceu = [];
   function abrirEspaco() {
     if (!raiz || !raiz.isConnected || raiz.classList.contains('panorama')) return; const cx = e => e.getBoundingClientRect(), toca = (a, b) => a.width && b.width && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1, marcas = nosEl.map(e => e.querySelector('.marca-n'));
-    marcas.forEach((m, i) => { if (desceu[i]) m.style.marginTop = ''; }); desceu = []; const partes = nosEl.map(e => [...e.querySelectorAll('.placa, .alc.ver, .risco:not([class$=risco])')].map(cx));
+    marcas.forEach((m, i) => { if (desceu[i]) m.style.marginTop = m.style.marginLeft = ''; }); desceu = []; const partes = nosEl.map(e => [...e.querySelectorAll('.placa, .alc.ver, .risco:not([class$=risco])')].map(cx));
     const ordem = partes.map((p, i) => i).sort((a, b) => partes[a][0].top - partes[b][0].top); // de cima para baixo: quem está mais baixo cede
-    ordem.forEach((i, k) => { let q = 0; ordem.slice(0, k).forEach(j => partes[j].forEach(a => partes[i].forEach(b => { if (toca(a, b)) q = Math.max(q, a.bottom - b.top + 2); }))); if (q > 0 && q < 34) { desceu[i] = q; marcas[i].style.marginTop = (q / cam.z).toFixed(1) + 'px'; partes[i] = partes[i].map(r => new DOMRect(r.x, r.y + q, r.width, r.height)); } });
+    ordem.forEach((i, k) => {
+      const antes = ordem.slice(0, k).flatMap(j => partes[j]), vai = (x, y) => partes[i].map(r => new DOMRect(r.x + x, r.y + y, r.width, r.height)), livreEm = l => !l.some(b => antes.some(a => toca(a, b))); if (livreEm(partes[i])) return; let m = null;
+      for (let y = 0; y <= 40; y += 2) for (let x = -84; x <= 84; x += 4) { const custo = y + Math.abs(x) * 0.7; if ((!m || custo < m.custo) && livreEm(vai(x, y))) m = { x, y, custo }; }
+      if (m) { desceu[i] = m; marcas[i].style.marginTop = (m.y / cam.z).toFixed(1) + 'px'; marcas[i].style.marginLeft = (m.x / cam.z).toFixed(1) + 'px'; partes[i] = vai(m.x, m.y); }
+    });
     const todas = partes.flat(), esc = Math.min(2.4, Math.pow(1 / cam.z, 0.86)) * cam.z; // o nome é inclinado: olha ponto a ponto da linha dele, e não a caixa em volta
     palco.querySelectorAll('.geo').forEach(g => { const r = cx(g), an = parseFloat(g.style.getPropertyValue('--giro')) * Math.PI / 180 || 0, L = g.offsetWidth * esc / 2, a = g.offsetHeight * esc * 0.36, x = r.left + r.width / 2, y = r.top + r.height / 2; g.classList.toggle('sumiu', [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1].some(k => { const px = x + Math.cos(an) * L * k, py = y + Math.sin(an) * L * k; return todas.some(p => p.width && px > p.left - 3 && px < p.right + 3 && py > p.top - a && py < p.bottom + a); })); });
   }

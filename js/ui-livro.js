@@ -87,9 +87,14 @@
     abrir({ titulo: D.txt('livroTitulo'), moldura: 'papel', cls: 'enorme livro-todo', corpo: [...(c.fim && c.fim.venceu && D.VITORIA && D.VITORIA.texto ? [h('h3', { class: 'k-titulo' }, D.VITORIA.titulo), h('p', { class: 'lvi-terra' }, (F => F && (C.dataDe(c).ano > F.ano || (C.dataDe(c).ano === F.ano && C.dataDe(c).mes > F.mes)) && D.VITORIA.textoAtraso || D.VITORIA.texto)(D.EPILOGOS.fim))] : []), h('h3', { class: 'k-titulo' }, D.txt('livroLugares')), h('div', { class: 'lvi-l' }, L.lugares.map(lug)), h('h3', { class: 'k-titulo' }, 'O que você escolheu'), h('ol', { class: 'lvi-e' }, L.escolhas.map(e => h('li', {}, h('b', {}, `${e.de}. `), h('i', {}, e.nome + '. '), e.eco || ''))), L.pessoas.length ? h('h3', { class: 'k-titulo' }, 'As outras pessoas') : null, ...L.pessoas.map(t => h('p', { class: 'lvi-p' }, t))] });
   };
 
-  /* ---------- Fala solta: um balão com rosto, sobre o mapa ---------- */
+  /* ---------- Fala solta: um balão com rosto, sobre o mapa. Nunca cobre a ficha de um lugar nem a plaqueta de ordem: espera elas saírem e então aparece pelo tempo que falta ---------- */
+  let calarFala = null; const PASSO = 150;
+  const estorva = e => { const b = e.getBoundingClientRect(); return [...document.querySelectorAll('.no-cx.k-painel, .mapa .ordem')].some(q => { const r = q.getBoundingClientRect(), z = getComputedStyle(q); return r.width > 1 && r.height > 1 && z.visibility !== 'hidden' && +z.opacity > 0.05 && Math.min(r.right, b.right) - Math.max(r.left, b.left) > 2 && Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top) > 2; }); };
   TELAS.falar = (quem, texto) => {
-    document.querySelectorAll('.falador').forEach(e => e.remove()); const p = P[quem] || { nome: '' }, e = h('div', { class: 'falador k-painel papel', role: 'status' }, rosto(quem), h('span', {}, h('b', {}, p.nome), h('i', {}, texto))), t0 = performance.now(), tocou = () => { if (performance.now() - t0 > 2500) sai(); }, sai = () => { removeEventListener('pointerdown', tocou, true); e.classList.remove('ver'); setTimeout(() => e.remove(), 300); };
-    addEventListener('pointerdown', tocou, true); document.getElementById('app').append(e); requestAnimationFrame(() => e.classList.add('ver')); setTimeout(sai, 4200 + texto.length * 55);
+    if (calarFala) calarFala(); document.querySelectorAll('.falador').forEach(e => e.remove());
+    const p = P[quem] || { nome: '' }, e = h('div', { class: 'falador k-painel papel', role: 'status' }, rosto(quem), h('span', {}, h('b', {}, p.nome), h('i', {}, texto))), app = document.getElementById('app'), dura = 4200 + texto.length * 55, onde = UI.tela_; let visto = 0, passo = 0;
+    const sai = () => { clearInterval(passo); removeEventListener('pointerdown', tocou, true); calarFala = null; e.classList.remove('ver'); setTimeout(() => e.remove(), 300); }, tocou = () => { if (visto > 2500 && e.classList.contains('ver')) sai(); };
+    const bate = () => { if (UI.tela_ !== onde || visto >= dura) return sai(); if (!e.isConnected) { if (visto > 2500) return sai(); if (UI.topo()) return; app.append(e); } const pode = !UI.topo() && !estorva(e); e.classList.toggle('ver', pode); if (pode) visto += PASSO; };
+    calarFala = sai; addEventListener('pointerdown', tocou, true); app.append(e); passo = setInterval(bate, PASSO); requestAnimationFrame(bate);
   };
 })();
