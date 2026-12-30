@@ -39,3 +39,39 @@ for(const [estado,arte] of [[{},'arabel'],[{cerco:{}},'cerco'],[{cerco:null,dono
   assert.equal(X.lerCarta(s).arte,'helmlands/'+arte);
 }
 console.log('Evacuação, calendário, 11 finais, custos das cartas e quatro estados de Arabel conferidos.');
+const base = novo();
+base.fila = [];
+base.agenda = [];
+base.abertas = {};
+for (const id in D.FRENTE.CARTAS) base.vistas[id]=1;
+for (const f of Object.values(base.frentes)) f.fechada=true;
+base.colunas=[];
+base.comida=1000;
+base.material=1000;
+X.avancarDia(base);
+assert.equal(base.lugares.arabel.deposito,1);
+X.aplicar(base,{coluna:{em:'arabel',esq:[['ras',20]],alvo:'arabel'}},{},[]);
+base.colunas[0].em='arabel';
+X.avancarDia(base);
+assert.ok(base.lugares.arabel.cerco);
+assert.equal(base.lugares.arabel.deposito,0);
+const rico=JSON.parse(JSON.stringify(base)), pobre=JSON.parse(JSON.stringify(base));
+rico.material=10000;
+pobre.material=0;
+X.avancarDia(rico);
+X.avancarDia(pobre);
+assert.equal(rico.lugares.arabel.muro,pobre.lugares.arabel.muro);
+console.log('Depósito abastecido e consumido. O material do reino não atravessa o cerco.');
+const fs=require('node:fs'), path=require('node:path');
+const manifest=fs.readFileSync(path.join(__dirname,'../js/assets-data.js'),'utf8');
+for(const key of [...Object.values(D.GENERAIS).map(g=>g.retrato), ...Object.values(D.FRENTE.CARTAS).map(k=>k.arte), ...D.FRENTE.FINAIS.principais.map(f=>f.arte)]) {
+  assert.ok(manifest.includes('"'+key+'.webp"'),key);
+}
+const pago=novo();
+pago.ouro=150;
+pago.fila=[{carta:'wyvernwatch',ex:pago.exercitos[0].id,em:'wyvernwatch'}];
+const pagar=D.FRENTE.CARTAS.wyvernwatch.opcoes.findIndex(o=>o.id==='pagar');
+assert.ok(X.decidir(pago,pagar));
+assert.equal(pago.ouro,0);
+assert.ok(X.epilogo(pago).ecos.some(e=>e.id==='desbravadores'));
+console.log('Manifesto de arte e quitação dos Desbravadores conferidos.');
