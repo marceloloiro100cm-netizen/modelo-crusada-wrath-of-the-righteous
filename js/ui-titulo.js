@@ -34,7 +34,7 @@
   TELAS.poderes = (g, gg) => h('div', { class: 'poderes-l' }, UI.dica(h('span', { class: 'passiva' }, ic(g.icone), g.passiva.nome), dicaHTML(g.passiva.nome, g.passiva.texto, null, 'Sempre ativa')), g.poderes.map(p => UI.dica(h('span', {}, ic(D.PODERES[p].icone), D.PODERES[p].nome), dicaHTML(D.PODERES[p].nome, B.textoPoder(gg, p), [['Vigor', D.PODERES[p].vigor]], gg.nivel === 1 ? 'Valores do nível 1' : null))));
 
   TELAS.nova = aoVoltar => {
-    let gen = Object.keys(D.GENERAIS)[0], dif = 'veterano', guia = true; const lista = h('div', { class: 'gen-lista', role: 'radiogroup', 'aria-label': 'General' }), det = h('div', { class: 'gen-det' });
+    let gen = Object.keys(D.GENERAIS)[0], dif = D.DIFICULDADES[(CAMPANHAS.manifestoDe(D.ID) || {}).dificuldade] ? CAMPANHAS.manifestoDe(D.ID).dificuldade : 'veterano', guia = true; const lista = h('div', { class: 'gen-lista', role: 'radiogroup', 'aria-label': 'General' }), det = h('div', { class: 'gen-det' });
     const pintar = () => {
       lista.replaceChildren(...Object.keys(D.GENERAIS).map(id => { const g = D.GENERAIS[id]; return h('button', { type: 'button', role: 'radio', 'aria-checked': String(gen === id), class: `k-cartao ginkgo ilustrado gen-op ${gen === id ? 'sel' : ''}`, 'data-gen': id, 'aria-label': g.nome, onclick: () => { gen = id; SOM.tocar('selecionar', 0.6); pintar(); } }, h('span', { class: 'k-cartao-arte' }, h('img', { src: UI.retratoGeneral(id, 'lorde'), alt: '', draggable: 'false', style: { objectPosition: TELAS.focoGeral(id) } })), h('span', { class: 'k-placa' }, g.nome.split(' ')[0], h('span', { class: 'sobrenome' }, ' ' + g.nome.split(' ').slice(1).join(' ')))); }));
       const g = D.GENERAIS[gen], gg = { id: gen, nivel: 1, mods: g.passiva.mods };
@@ -43,7 +43,7 @@
     }; pintar();
     const g = h('input', { type: 'checkbox', id: 'guia-op' }); g.checked = true; g.addEventListener('change', () => { guia = g.checked; });
     const comeca = () => { UI.transicao(() => JOGO.iniciarNovo({ general: gen, dif, guia, semente: (Math.random() * 1e9) | 0 })); };
-    abrir({ titulo: D.txt('novaTitulo'), cls: 'largo nova', aoFechar: () => { if (aoVoltar && UI.tela_.nome === 'mundo') aoVoltar(); }, corpo: [lista, det], pe: [h('label', { class: 'marca', for: 'guia-op' }, g, h('i', {}, ic('confirmar')), 'Dicas nos primeiros meses'), botao({ id: 'assumir', texto: 'Assumir o comando', icone: 'bandeira', cls: 'forte', som: 'trompa-batalha', acao: () => { const auto = JOGO.lerVaga('auto'); if (auto && !auto.fim) UI.confirmar('Nova campanha', 'A campanha salva automaticamente será substituída. Os espaços manuais não mudam.', 'Começar', comeca, true); else comeca(); } })] });
+    abrir({ titulo: D.txt('novaTitulo'), cls: 'largo nova', aoFechar: () => { if (aoVoltar && UI.tela_.nome === 'mundo') aoVoltar(); }, corpo: [lista, det], pe: [h('label', { class: 'marca', for: 'guia-op' }, g, h('i', {}, ic('confirmar')), 'Dicas na primeira vez de cada coisa'), botao({ id: 'assumir', texto: 'Assumir o comando', icone: 'bandeira', cls: 'forte', som: 'trompa-batalha', acao: () => { const auto = JOGO.lerVaga('auto'); if (auto && !auto.fim) UI.confirmar('Nova campanha', 'A campanha salva automaticamente será substituída. Os espaços manuais não mudam.', 'Começar', comeca, true); else comeca(); } })] });
   };
 
   TELAS.menu = () => {

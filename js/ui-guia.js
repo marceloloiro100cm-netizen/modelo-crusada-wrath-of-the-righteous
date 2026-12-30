@@ -19,8 +19,20 @@
   }
   function pular() { if (JOGO.estado) { JOGO.estado.guia = -1; JOGO.salvar(); } esconder(); }
   const botaoId = id => [...document.querySelectorAll(`[data-id="${id}"]`)].pop();
+  /* Segunda parte: cada novidade ganha uma dica só, na primeira vez que aparece. `guia` guarda 16 mais um bit por dica já lida */
+  const TARDIAS = [
+    { bit: 1, k: 'incursao', el: () => document.querySelector('.ameaca'), texto: 'Uma incursão vem aí. Se não houver exército no caminho, a guarnição luta sozinha. Clique no aviso para ver onde ela chega e mande a coluna a tempo.' },
+    { bit: 2, k: 'segundo', el: c => c.exercitos.length > 1 && document.querySelector('.ex-card[data-ex="1"]'), texto: 'Agora são dois exércitos. Clique no cartão de cada um para dar a ordem dele: os dois andam juntos quando o mês acaba.' },
+    { bit: 4, k: 'decreto', el: c => !c.exercitos.some(e => e.ferido) && Object.keys(D.DECRETOS).some(id => !C.motivoDecreto(c, id)) && botaoId('decretos'), texto: 'Há um decreto pronto para assinar. Vale um por vez, por alguns meses. Escolha o que ajuda no que você vai fazer agora.' },
+    { bit: 8, k: 'pedido', el: c => Object.keys(D.BENCAOS).some(id => !C.motivoBencao(c, id)) && botaoId('bencaos'), texto: 'O Favor já paga um pedido. É um por mês, e serve melhor antes de uma batalha difícil ou quando falta alguma coisa.' }
+  ];
+  function tardia(c) {
+    const t = TARDIAS.find(x => !(c.guia & x.bit) && x.el(c)); if (!t) return esconder(); const el = t.el(c), lida = () => { if (JOGO.estado !== c || c.guia < 16) return; c.guia |= t.bit; if (c.guia === 31) c.guia = -1; JOGO.salvar(); esconder(); };
+    if (chave !== t.k) el.addEventListener('click', lida, { once: true }); mostrar(t.k, el, t.texto, { ok: 'Entendi', aoOk: lida });
+  }
   function atualizar() {
     const c = JOGO.estado; if (!c || c.guia < 0 || c.fim) return esconder(); if (BATALHA_UI.ativa) return; const p = UI.topo();
+    if (c.guia >= 16) return p || !MAPA.ativo ? esconder() : tardia(c);
     if (p) {
       const tem = k => p.el.classList.contains(k);
       if (tem('cidadela')) { if (c.obra || !D.EDIFICIOS.forja || C.temPredio(c, 'forja')) return esconder(); const l = p.el.querySelector('[data-slot="4"]'); return l && !l.classList.contains('sel') ? mostrar('lote', l, D.txt('guiaLote')) : mostrar('constroi', botaoId('construir'), D.txt('guiaObra')); }
@@ -31,7 +43,7 @@
     if (!v && c.exercitos[0].no === 0) return MAPA.selecionado !== perto ? mostrar('no', MAPA.no(perto), D.txt('guiaComeco', { no: D.NOS[perto].nome }).replace(/em (?=\S+[^.]*\.$)/, { o: 'no ', a: 'na ', os: 'nos ', as: 'nas ' }[D.NOS[perto].artigo.trim()] || 'em ')) : c.exercitos[0].rota.length ? mostrar('dia', botaoId('dia'), 'A ordem está dada, e ainda dá para mudar de ideia. Encerre o mês: só aí a coluna anda.') : mostrar('marchar', botaoId('marchar') || MAPA.no(perto), 'Dê a ordem. Nada anda até você encerrar o mês.');
     if (v && !c.obra && D.EDIFICIOS.forja && !C.temPredio(c, 'forja') && !C.motivoObra(c, 'forja')) return mostrar('cid', botaoId('cidadela'), `Há recursos para a primeira obra. Abra ${D.NOS[0].nome}.`);
     if (v && c.est.recrutas === 0 && c.ouro >= 12) return mostrar('rec', botaoId('recrutar'), 'A leva espera no pátio. Recrute para repor as baixas.');
-    if (v) return mostrar('fim', botaoId('ate'), 'Escolha o próximo lugar no mapa e dê a ordem. Depois, siga por aqui até algo acontecer. O botão de ajuda explica o resto. Boa sorte.', { ok: 'Entendi', aoOk: () => { c.guia = -1; JOGO.salvar(); } });
+    if (v) return mostrar('fim', botaoId('ate'), 'Escolha o próximo lugar no mapa e dê a ordem. Depois, siga por aqui até algo acontecer. O botão de ajuda explica o resto. Boa sorte.', { ok: 'Entendi', aoOk: () => { c.guia = 16; JOGO.salvar(); } });
     esconder();
   }
   window.GUIA = { atualizar, esconder, mostrar, pular, evento: () => atualizar(), get chave() { return chave; } };

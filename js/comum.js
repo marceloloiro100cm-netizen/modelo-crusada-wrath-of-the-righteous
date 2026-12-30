@@ -89,7 +89,7 @@
   const DIFICULDADES = {
     recruta: { icone: 'recrutas', milicia: 1, guarnicao: 0.85, crescimento: 0.03, fortaleza: 1, ataque: 0, ouro: 130, enfermaria: 55, incursaoRampa: [0.7, 0.85], incursaoMede: 0.4, incursaoPiso: 0.3, incursaoIntervalo: 9, parada: { dias: 12, moral: 1 }, retirada: 55 },
     veterano: { icone: 'medalha', milicia: 0.4, guarnicao: 1.55, crescimento: 0.03, fortaleza: 1, ataque: 0, ouro: 145, enfermaria: 45, incursaoRampa: [0.6, 0.8], incursaoMede: 1.35, incursaoVaria: 0.3, incursaoDesgaste: 3, folgaPasso: 0.15, incursaoPiso: 0.35, incursaoIntervalo: 7, parada: { dias: 7, moral: 2 }, retirada: 45 },
-    implacavel: { icone: 'caveira', milicia: 0.15, guarnicao: 1.55, crescimento: 0.05, fortaleza: 1, ataque: 3, ouro: 125, enfermaria: 35, incursaoRampa: [0.65, 0.85], incursaoMede: 1.65, incursaoTeto: 2, incursaoVaria: 0.4, incursaoDesgaste: 0, folgaPasso: 0.1, moralDerrota: -12, incursaoPiso: 0.5, incursaoIntervalo: 7, parada: { dias: 6, moral: 3, piso: 0 }, retirada: 35 }
+    implacavel: { icone: 'caveira', milicia: 0.3, guarnicao: 1.55, crescimento: 0.05, fortaleza: 1, ataque: 3, ouro: 125, enfermaria: 35, incursaoRampa: [0.65, 0.85], incursaoMede: 1.5, incursaoTeto: 2, incursaoVaria: 0.4, incursaoDesgaste: 0, folgaPasso: 0.1, moralDerrota: -12, incursaoPiso: 0.5, incursaoIntervalo: 7, parada: { dias: 6, moral: 3, piso: 0 }, retirada: 35 }
   };
 
   const RECURSOS = {

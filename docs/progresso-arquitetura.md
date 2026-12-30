@@ -84,3 +84,6 @@ Numa cópia com a interface nova, este motor e sem `js/ui-provisorio.js`: 187 te
 - Pinturas refeitas: todas ligadas (`APROVADAS` em `tools/gerar-eventos.js`, que agora confere se o arquivo existe e vale também para decreto).
 - A conta do site ainda não tem os nomes das únicas nem as frases dos eventos: `node tools/para-a-conta.js`.
 - Implacável é quase impossível para quem joga como o robô calmo (0 de 42), antes e depois desta rodada.
+
+- **Implacável suavizado (voto do designer):** `incursaoMede` 1,65 para 1,5 e `milicia` 0,15 para 0,3. Médio de cerca de 55% para 80% de vitórias, calmo de 0% para cerca de 10%. Referência regravada: só as campanhas do Implacável mudaram (16 de 25 idênticas antes de gravar).
+- **Guia do tutorial, segunda parte:** incursão, segundo exército, decreto e pedido, uma dica na primeira vez de cada um (`TARDIAS` em `js/ui-guia.js`). A dificuldade que vem marcada mora no manifesto (`dificuldade`).

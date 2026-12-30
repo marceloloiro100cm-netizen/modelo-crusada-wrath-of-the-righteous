@@ -49,6 +49,7 @@ CAMPANHAS.manifesto({
   texto: 'O parágrafo da escolha, com gosto da história.', fatos: ['Dois anos de estrada', '9 lugares'],
   etiqueta: 'Nova',               // opcional: caixinha vermelha embaixo da campanha (a Marcha usa 'Tutorial')
   botao: 'Iniciar campanha',      // opcional: é o texto padrão do botão roxo
+  dificuldade: 'veterano',        // opcional: a que vem marcada na escolha do general
   situacao: 'disponivel',         // ou 'em-breve', que mostra só o convite
   convite: 'Frase da região enquanto ela está fechada.',
   arquivos: ['mapa.js', 'textos.js', 'dados.js', 'arte.js'],
