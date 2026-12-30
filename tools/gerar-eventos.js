@@ -6,8 +6,11 @@
 const fs = require('fs'), path = require('path'), raiz = path.join(__dirname, '..'), E = require('../docs/roteiro/eventos-v2.js'); for (const f of ['registro', 'comum', 'comum-textos', 'mundo']) require('../js/' + f + '.js');
 const DEST = 'campanhas/marcha-de-ferro/eventos.js', COMUM = CAMPANHAS.comumMontado(), erros = [], FORA = ['retorno', 'fonte', 'arteFutura', 'arteNova', 'garantida', 'trocaPor'];
 /* NOVA_MECANICA sobe um nível, como em gerar-marcha.js, e as notas de trabalho saem */
-const limpa = x => { if (Array.isArray(x)) return x.map(limpa); if (!x || typeof x !== 'object') return x; const o = {}; for (const k in x) { if (FORA.includes(k)) continue; if (k === 'NOVA_MECANICA') { const n = limpa(x[k]); for (const q in n) o[q] = q === 'mods' ? n.mods : n[q]; } else if (!(k === 'mods' && x.NOVA_MECANICA && x.NOVA_MECANICA.mods)) o[k] = limpa(x[k]); } return o; };
+const limpa = x => { if (Array.isArray(x)) return x.map(limpa); if (!x || typeof x !== 'object') return x; const o = {}; for (const k in x) { if (FORA.includes(k)) continue; if (k === 'NOVA_MECANICA') { const n = limpa(x[k]); for (const q in n) o[q] = q === 'mods' ? n.mods : n[q]; } else if (k === 'nota' && /^Unidade única: /.test(x[k])) { const t = x[k].replace(/^Unidade única: [^.]*\.\s*/, ''); if (t) o[k] = t; } // a tela já mostra a ficha da criatura
+    else if (!(k === 'mods' && x.NOVA_MECANICA && x.NOVA_MECANICA.mods)) o[k] = limpa(x[k]); } return o; };
 const iniciais = nome => nome.replace(/,.*$/, '').split(' ').filter(p => /^[A-ZÀ-Ú]/.test(p) || nome.split(' ').length < 3).map(p => p[0]).slice(-2).join('').toUpperCase();
+/* Pinturas refeitas e já aprovadas: escreva aqui a chave da carta e "arteFutura" toma o lugar da reserva. Ex.: ['golem', 'condessa'] */
+const APROVADAS = [];
 /* "lugar 4 tomado", "terceira vala", "vitória": condições escritas em palavras */
 const quando = t => { if (typeof t !== 'string') return t; let m; if (/^in[ií]cio/.test(t)) return null; if ((m = /lugar (\d+) tomado/.exec(t))) return { depois: +m[1] }; if ((m = /(primeira|segunda|terceira|quarta|quinta|sexta) vala/.exec(t))) return { valas: ['primeira', 'segunda', 'terceira', 'quarta', 'quinta', 'sexta'].indexOf(m[1]) + 1 }; if (/^vit[oó]ria/.test(t)) return { venceu: true }; erros.push(`não entendi a condição "${t}"`); return null; };
 const sem = (o, ...k) => { const x = Object.assign({}, o); k.forEach(q => delete x[q]); return x; };
@@ -17,7 +20,7 @@ const VOZ = { marcha: null, inverno: { estacao: 'inverno' }, verao: { estacao: '
 for (const k in E.VOZES) if (!(k in VOZ)) erros.push(`VOZES.${k}: diga em tools/gerar-eventos.js quando ela cabe`);
 
 const documento = d => ({ arte: d.arte, formula: d.formula, texto: d.texto, dado: d.dado, arauto: d.arauto, reacao: d.reacao }), P = {
-  CARTAS: limpa(E.EVENTOS),
+  CARTAS: limpa(Object.fromEntries(Object.entries(E.EVENTOS).map(([id, k]) => [id, APROVADAS.includes(id) && k.arteFutura ? Object.assign({}, k, { arte: k.arteFutura }) : k]))),
   UNICAS: limpa(E.UNICAS),
   TRACOS: E.TRACOS_UNICOS,
   PESSOAS: Object.fromEntries(Object.entries(E.PESSOAS_NOVAS).map(([k, p]) => [k, p.rosto ? p : Object.assign({ iniciais: iniciais(p.nome) }, p)])),
@@ -29,7 +32,7 @@ const documento = d => ({ arte: d.arte, formula: d.formula, texto: d.texto, dado
   DECRETOS: Object.fromEntries(Object.entries(E.DECRETOS_NOVOS).map(([id, d]) => { const x = limpa(d); return [id, { nome: x.nome, icone: x.icone, no: x.no, dias: x.dias, custo: x.custo, texto: x.resumo, mods: x.mods }]; })),
   DOCUMENTOS: Object.assign(limpa(E.DOCUMENTOS), Object.fromEntries(Object.entries(E.DECRETOS_NOVOS).map(([id, d]) => [id, documento(d)]))),
   VITORIA: sem(E.VITORIA, 'fonte'),
-  MECANICA: { encontros: Object.assign(sem(E.ORDEM_ENCONTROS, 'naVespera'), { umPorAto: E.ORDEM_ENCONTROS.umPorAto || [['oleg', 'ninguem', 'martelos']] }) },
+  MECANICA: { encontros: Object.assign(sem(E.ORDEM_ENCONTROS, 'naVespera', 'comicasAntigas', 'umaPorAto'), { umPorAto: [E.ORDEM_ENCONTROS.umaPorAto] }) },
   /* As garantidas saem mesmo para quem corre: o golem antes do dragão, a pedra antes de Startop, e na véspera de Neidlig o que ainda faltava */
   PORTAS: { 3: { antes: ['golem'] }, 5: { antes: ['fragmento1'] }, 6: { antes: E.ORDEM_ENCONTROS.naVespera } }
 };
@@ -38,6 +41,7 @@ const documento = d => ({ arte: d.arte, formula: d.formula, texto: d.texto, dado
 /* Linhas a mais em telas que já existem, e no livro */
 const M = require('../docs/roteiro/textos.js'), ate = (n, i, x) => Array.from({ length: n }, (_, k) => (k === i ? x : {})), acha = (l, t) => { const i = l.findIndex(x => new RegExp(t).test(JSON.stringify(x))); if (i < 0) erros.push(`não achei a tela que fala de "${t}"`); return i; }, mais = e => (e.todos ? { mais: e.linhas, maisTodas: e.todos } : { mais: e.linhas }), X = E.ECOS;
 const saida = M.ATOS[3].saida, cinco = M.CARTAS.barra.cena, iT = acha(saida, 'tambores pararam'), iH = acha(saida, 'achamos a cabo Holt'), iC = acha(cinco, 'senhor daquele forte');
+for (const id of E.ORDEM_ENCONTROS.comicasAntigas) (P.CARTAS[id] = P.CARTAS[id] || {}).comica = true; // as cômicas da primeira leva contam na regra de tom
 P.CARTAS.barra = { cena: ate(cinco.length, iC, mais(X.cinco)) }; P.ATOS = { 3: { saida: saida.map((_, i) => (i === iT ? mais(X.neidlig) : i === iH ? mais(X.escada) : {})) } }; P.EPILOGOS = { ecos: X.livro.linhas };
 /* Notas de margem: a primeira apresenta quem escreve; as outras já estão no roteiro */
 const N = E.NOTAS_MARGEM.find(n => /^MOLDURA/.test(n.troca)); if (N) P.MOLDURA = { margem: N.texto, margemAssina: N.assina };

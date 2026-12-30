@@ -65,6 +65,22 @@ Medidor: `node testes/medir.js 14 medio,calmo` (14 por general, 42 por dificulda
   - Qualquer número lido por `regra(c, nome)` pode mudar por dificuldade.
   - `AJUSTE='{...}' node testes/medir.js` mede uma ideia antes de escrevê-la nos dados.
 - Junção com arte e textos: mudaram só frases (assinaturas por extenso). Provado com 27 campanhas idênticas antes e depois dela, sem olhar o texto. O rastro agora ignora texto, e a referência foi regravada depois da etapa A, antes do equilíbrio.
-- [ ] C. Eventos, festas, boatos, decretos, gente nova.
-- [ ] D. As quinze únicas, com traço, aviso e sobrevivência.
-- [ ] E. Vitória, Fragmento, contrato das conquistas, testes finais.
+- [x] C. Eventos. Tudo o que eles trouxeram de novo está no comum e no guia; o pacote só tem dados, em `campanhas/marcha-de-ferro/eventos.js`, gerado por `node tools/gerar-eventos.js` a partir de `docs/roteiro/eventos-v2.js`.
+  - Mecânica `encontros` (sorteio pela semente, garantidas, continuações, intervalo por ato, um do trio por ato). Regra de tom: carta `comica` nunca sai depois de outra, e as cômicas antigas (`cobrador`, `piada`, `brinde`) contam.
+  - Condições iguais para carta, boato, festa, dia, voz e estrofe (`serve`, em `js/campanha.js`). Efeito `guarnicaoInimiga`. Linhas a mais em telas e no livro. Faixa do mês.
+  - Rede de segurança: se nenhuma opção de uma carta cabe no bolso, abre a que falta menos. Caso em `testes/regras.js`.
+  - Três garantidas tinham de sair mesmo para quem corre: o golem sai antes da porta do dragão e a pedra antes da de Startop (`PORTAS[n].antes`).
+  - Pintura refeita e aprovada: escrever a chave da carta em `APROVADAS`, em `tools/gerar-eventos.js`, e gerar de novo.
+- [x] D. As quinze únicas: traços por código em `js/mecanicas.js`, lugar de honra, companhia que se recupera, veterana (+25% por chefe), moral -5 na perda, Bilhete e Tum com regra própria, aviso de perigo (`C.riscoDasUnicas`). Golem com 440 de vida em vez de 360 (`dados.js`), para passar da metade.
+- [x] E. Vitória, Fragmento, notas de margem e painel no pacote; `testes/conta.js` confere o contrato com a conta; `tools/para-a-conta.js` escreve o que falta nela.
+
+## Por que a referência foi regravada no fim desta rodada
+As 99 campanhas mudaram, de propósito: contra-ataque só com traço, recrutas todo mês, moral com peso, rendas, incursões, 34 eventos, 15 únicas e festas. O salvamento feito pelo código antigo (`testes/salvamento-antigo.json`) continua o mesmo e continua abrindo; só o desfecho esperado dele foi regravado, porque daí em diante valem as regras novas.
+
+## Prova das duas frentes juntas
+Numa cópia com a interface nova, este motor e sem `js/ui-provisorio.js`: 187 telas da Marcha e 55 do exemplo sem problema, 16 de 16 cliques, e duas campanhas inteiras no Recruta jogadas até a vitória (por clique em 1280x720, por toque em 390x844; 14 lugares, 0 erros de console). Achado: a mesa dos decretos não comporta dez decretos em 1280x720 (`docs/pedidos-entre-frentes.md`, item 13).
+
+## O que continua aberto
+- Pinturas em refação: quando aprovadas, `APROVADAS` em `tools/gerar-eventos.js`.
+- A conta do site ainda não tem os nomes das únicas nem as frases dos eventos: `node tools/para-a-conta.js`.
+- Implacável é quase impossível para quem joga como o robô calmo (0 de 42), antes e depois desta rodada.
