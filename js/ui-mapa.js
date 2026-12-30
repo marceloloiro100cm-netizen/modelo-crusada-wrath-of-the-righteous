@@ -318,12 +318,12 @@
       if (p.length < 2) { const dx = p[0][0] - base.x, dy = p[0][1] - base.y; if (!moveu && Math.hypot(dx, dy) < 7) return; moveu = solta = true; janela.classList.add('pega'); UI.esconderDica(); Object.assign(cam, prender({ x: base.cx + dx, y: base.cy + dy, z: cam.z })); aplicar(); }
       else { moveu = true; const L = limites(), z = Math.min(L.max, Math.max(L.toda, base.z * Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) / Math.max(1, base.d))), mx = (p[0][0] + p[1][0]) / 2, my = (p[0][1] + p[1][1]) / 2; Object.assign(cam, prender({ z, x: mx - (base.mx - base.cx) * z / base.z, y: my - (base.my - base.cy) * z / base.z }, L)); aplicar(); }
     };
-    const solta = e => { if (!pts.delete(e.pointerId)) return; if (pts.size) base = guarda(); else janela.classList.remove('pega'); };
-    addEventListener('pointermove', anda); addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
+    const larga = e => { if (!pts.delete(e.pointerId)) return; if (pts.size) base = guarda(); else janela.classList.remove('pega'); };
+    addEventListener('pointermove', anda); addEventListener('pointerup', larga); addEventListener('pointercancel', larga);
     janela.addEventListener('click', e => { if (moveu) { e.stopPropagation(); e.preventDefault(); moveu = false; } }, true);
     janela.addEventListener('contextmenu', e => { e.preventDefault(); if (moveu) return; const f = e.target.closest('.ficha[data-ex]'), n = e.target.closest('.no'); if (f) ORDENS.direito('ex', +f.dataset.ex); else if (n) ORDENS.direito('no', +n.dataset.no); });
     janela.addEventListener('wheel', e => { e.preventDefault(); const r = janela.getBoundingClientRect(); zoom((mira || cam).z * Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016)), e.clientX - r.left, e.clientY - r.top, false); }, { passive: false });
-    return () => { removeEventListener('pointermove', anda); removeEventListener('pointerup', solta); removeEventListener('pointercancel', solta); };
+    return () => { removeEventListener('pointermove', anda); removeEventListener('pointerup', larga); removeEventListener('pointercancel', larga); };
   }
   const passoZoom = f => { const L = limites(); zoom((mira || cam).z * f, (L.f.l + L.f.r) / 2, (L.f.t + L.f.b) / 2); };
 

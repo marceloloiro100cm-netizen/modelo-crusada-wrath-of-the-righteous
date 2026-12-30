@@ -110,12 +110,13 @@
 
   /* ---------- Contagem: alguém conta os de pé depois de cada batalha de um exército ----------
      exercito (índice), pessoa (o rosto), nomeAMais (soma na lista do fim). D.CONTAGEM: quem, primeira, normal, muitasBaixas, semBaixas, derrota,
+     sozinho e ninguem (se sobrou um, ou nenhum, além de quem conta; podem faltar),
      e, depois da captura, semHolt (uma vez) e depois. {m} são todos; {n}, todos menos quem conta */
   MECANICAS.registrar('contagem', X => ({
     aposBatalha(c, rel, ex, o) {
       if (!ex || ex.id !== (X.cfg.exercito || 0)) return; const P = X.D.CONTAGEM, m = ex.esq.reduce((t, e) => t + e[1], 0), diz = (k, quem) => { const l = P[k], g = Math.abs(c.contagem.giro[k] | 0); c.contagem.giro[k] = g + 1; return { texto: X.D.lacunas(l[g % l.length], { m, n: m - 1 }), quem }; };
       if (c.capturada) { rel.contagem = diz(c.contagem.papel ? 'depois' : 'semHolt', null); c.contagem.papel = true; }
-      else { const k = rel.venceu && !c.contagem.primeira ? 'primeira' : !rel.venceu ? 'derrota' : o.muito ? 'muitasBaixas' : !o.mortos ? 'semBaixas' : 'normal'; if (rel.venceu) c.contagem.primeira = true; rel.contagem = diz(k, P.quem); }
+      else { const k = rel.venceu && !c.contagem.primeira ? 'primeira' : !rel.venceu ? 'derrota' : o.muito ? 'muitasBaixas' : !o.mortos ? 'semBaixas' : 'normal'; if (rel.venceu) c.contagem.primeira = true; rel.contagem = diz(m === 2 && P.sozinho ? 'sozinho' : m < 2 && P.ninguem ? 'ninguem' : k, P.quem); }
     },
     nomesAMais: c => (c.fim && c.fim.venceu ? X.cfg.nomeAMais || 0 : 0)
   }));

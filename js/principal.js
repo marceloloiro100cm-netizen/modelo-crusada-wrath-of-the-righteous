@@ -67,8 +67,8 @@
   }
   async function passar(seguido) {
     const c = JOGO.estado; if (!c || !MAPA.ativo) return;
-    if (corrida) { if (corrida.seguido) corrida.parar = true; else if (!corrida.fila) corrida.fila = seguido ? 2 : 1; MAPA.pular(); return; }
-    if (C.pendencia(c)) return JOGO.seguir(); if (faltaOrdem(c)) return; GUIA.esconder(); document.getElementById('avisos').replaceChildren(); /* o “Desfazer” é do mês que acabou, e cobriria a tira do mês novo */ ORDENS.largar(); const eu = corrida = { seguido, parar: false, fila: 0 }; MAPA.mostrar(seguido ? 'seguindo' : 'mes'); let vinha = false;
+    if (corrida) { if (performance.now() - corrida.desde < 400) return; /* clique duplo não vale por dois meses */ if (corrida.seguido) corrida.parar = true; else if (!corrida.fila) corrida.fila = seguido ? 2 : 1; MAPA.pular(); return; }
+    if (C.pendencia(c)) return JOGO.seguir(); if (faltaOrdem(c)) return; GUIA.esconder(); document.getElementById('avisos').replaceChildren(); /* o “Desfazer” é do mês que acabou, e cobriria a tira do mês novo */ ORDENS.largar(); const eu = corrida = { seguido, parar: false, fila: 0, desde: performance.now() }; MAPA.mostrar(seguido ? 'seguindo' : 'mes'); let vinha = false;
     try {
       for (let i = 0; i < (seguido ? 24 : 1); i++) {
         ORDENS.antesDoMes(); const cava = c.exercitos.some(x => x.cava), ev = cava ? C.cavar(c) : C.avancarDia(c); if (!ev) break; ORDENS.depoisDoMes(); JOGO.salvar();

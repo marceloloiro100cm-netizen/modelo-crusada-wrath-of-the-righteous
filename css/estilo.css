@@ -145,3 +145,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px;
   .decisao .carta-t h2 { margin: 0; font-size: 20px; line-height: 1.1; } .decisao .carta-t .k-divisor { margin-block: 2px; } .decisao .carta-t > p { margin-block: 2px; font-size: 15.5px; line-height: 1.25; } .decisao .k-opcao { padding-block: 6px; min-height: 44px; } .decisao:not(.decretos) .k-opcoes { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0 12px; margin-top: 4px; } .decisao:not(.decretos) .k-opcao { padding-inline: 26px 4px; font-size: 16px; align-content: start; } .decisao:not(.decretos) .k-opcao::before { left: 6px; top: 12px; } .decisao:not(.decretos) .k-custo { white-space: normal; } .resultado.com-arte .res-esq { grid-template-columns: minmax(0, 1fr) !important; }
 }
 @media (min-aspect-ratio: 1/1) and (min-height: 521px) { .titulo-cx .k-logo { --l: min(820px, 108vh); } }
+
+/* ---------- Votos do testador: abas de dificuldade em tela baixa; quatro poderes em telefone estreito ---------- */
+.gen-det { grid-auto-rows: max-content; } .gen-det .k-abas { min-height: 65px; }
+@media (max-width: 370px) { .b-general.k-painel { grid-template-columns: 52px minmax(0, 1fr) auto; padding-inline: 8px; gap: 4px; } .b-general > .k-retrato { --t: 52px; } .k-botao.icone.poder { width: 41px; } }

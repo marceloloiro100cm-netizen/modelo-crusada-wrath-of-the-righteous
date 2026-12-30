@@ -767,7 +767,7 @@ const VITORIA = {
 const PAINEL = {
   app: 'Guerras Cormyrianas', campanha: 'A Marcha de Ferro', lugar: 'Stonelands', anos: '1455 a 1460 DR',
   texto: 'Um forte cercado, uma ponte no fundo do rio e uma rainha com pressa. Olivier Phelles leva cem mil soldados para a terra que Cormyr nunca conseguiu segurar. Os primeiros sessenta e três são seus.',
-  fatos: ['Cinco anos de marcha', '14 lugares, 3 generais', 'Um rei goblin que manda recibo'], botao: 'Marchar'
+  fatos: ['Cinco anos de marcha', '14 lugares, 3 generais', 'Um rei goblin que manda recibo']
 };
 
 /* ---------- Ordem dos encontros (regra completa em eventos-v2.md, 9.2) ---------- */
