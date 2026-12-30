@@ -46,7 +46,9 @@ CAMPANHAS.manifesto({
   era: 'Cormyr, 1480 DR', anos: '1480 a 1483 DR',
   resumo: 'Uma frase para a tela de escolha.',
   historia: 'Um parágrafo a mais, se quiser.',
-  texto: 'O parágrafo da escolha, com gosto da história.', fatos: ['Dois anos de estrada', '9 lugares'], botao: 'Marchar',
+  texto: 'O parágrafo da escolha, com gosto da história.', fatos: ['Dois anos de estrada', '9 lugares'],
+  etiqueta: 'Nova',               // opcional: caixinha vermelha embaixo da campanha (a Marcha usa 'Tutorial')
+  botao: 'Iniciar campanha',      // opcional: é o texto padrão do botão roxo
   situacao: 'disponivel',         // ou 'em-breve', que mostra só o convite
   convite: 'Frase da região enquanto ela está fechada.',
   arquivos: ['mapa.js', 'textos.js', 'dados.js', 'arte.js'],
@@ -54,7 +56,7 @@ CAMPANHAS.manifesto({
 });
 ```
 
-Depois, uma linha em `campanhas/indice.js`: `'campanhas/helmlands'`. O nome da campanha aparece só na tela de escolha, nunca na capa.
+Depois, uma linha em `campanhas/indice.js`: `'campanhas/helmlands'`. O nome da campanha aparece só na tela de escolha, nunca na capa. Nessa tela, clicar na região só mostra o texto ao lado; a campanha abre pelo botão roxo. Isso vale para todas e não precisa ser configurado.
 
 ### 2. O mapa
 `NOS` é a lista de lugares. O primeiro é a base (`tipo: 'capital'`). O que tiver o maior `chefe` encerra a campanha.

@@ -107,3 +107,9 @@
 .painel-pe > .veredito { flex: 1 0 100%; margin: 0 8px 2px; padding-top: 8px; } .painel.pre > .painel-pe { flex-wrap: wrap; } @media (max-width: 560px) { .pre-topo { padding-top: 8px; } .painel.pre .tropas-n { row-gap: 4px; } }
 @media (min-width: 900px) and (min-height: 521px) { body:has(.faixa-mes) #avisos { top: 216px; } }
 @media (max-height: 520px) { body:has(.faixa-mes) #avisos { top: 134px; } }
+
+/* ---------- Escolha da campanha: clicar na região só mostra o texto; a etiqueta vermelha ("Tutorial") vem do manifesto ---------- */
+.mundo-etiqueta { display: inline-block; padding: 4px 12px 5px; background: linear-gradient(#A3301F, #6E1A11); border: 1.5px solid var(--k-ouro); border-radius: 4px; box-shadow: 0 0 0 1.5px var(--k-tinta), 0 3px 8px rgba(0, 0, 0, .5); font: 700 14px/1.15 var(--k-sans); letter-spacing: .02em; color: #FFF0E4; text-shadow: none; white-space: nowrap; }
+.reg-n .mundo-etiqueta { position: absolute; top: calc(100% + 7px); left: 50%; transform: translateX(-50%); } .mundo-fita { display: flex; align-items: center; gap: 10px; }
+.reg-fechada.mira { fill: rgba(211, 180, 240, .12); stroke: rgba(211, 180, 240, .6); cursor: pointer; } .reg-aberta.foco { fill: rgba(255, 217, 120, .14); } .reg-n { cursor: pointer; } .reg-n.foco .k-selo, .reg-n.mira .k-selo { filter: brightness(1.25); }
+@media (max-width: 899px) { .reg-n .mundo-etiqueta { display: none; } } /* no telefone ela cobriria a região vizinha: fica só no painel, logo abaixo do mapa */

@@ -235,7 +235,7 @@ async function percorrer(p, medir) {
   /* Fora da campanha */
   await medir('título', { dicas: 1 }); for (const t of ['ajustes', 'creditos']) { await faz(t => TELAS[t](), t); await medir(t); await fecha(); }
   await faz(() => TELAS.ajuda(0)); const na = await p.$$eval('.aj-nav button', l => l.length); for (let i = 0; i < na; i++) { await faz(i => document.querySelectorAll('.aj-nav button')[i].click(), i); await medir(`ajuda ${i + 1}`); } await fecha();
-  await faz(() => TELAS.mundo()); await ms(150); await medir('escolha da campanha', { dicas: 1 }); await faz(() => { const r = Object.entries(DADOS.MUNDO.regioes).filter(x => !x[1].aberta).sort((a, b) => b[1].texto.length - a[1].texto.length)[0][0]; document.querySelector(`.reg-n[data-reg="${r}"]`).focus(); }); await medir('escolha da campanha, região fechada');
+  await faz(() => TELAS.mundo()); await ms(150); await medir('escolha da campanha', { dicas: 1 }); await faz(() => { const r = Object.entries(DADOS.MUNDO.regioes).filter(x => !x[1].aberta).sort((a, b) => b[1].texto.length - a[1].texto.length)[0][0]; document.querySelector(`.reg-n[data-reg="${r}"]`).click(); }); await medir('escolha da campanha, região fechada');
   await faz(() => TELAS.prologo(() => {})); await livro('prólogo'); for (const g of info.gerais) { await faz(g => { UI.fecharTudo(); TELAS.nova(); document.querySelector(`.gen-op[data-gen=${g}]`).click(); }, g); await medir(`escolha do general ${g}`, { dicas: 1 }); } await fecha();
   for (const g of info.gerais) { await faz(g => { UI.fecharTudo(); JOGO.usar(LEITURA.novo({ puro: 1, geral: g })); TELAS.abertura(() => {}); }, g); await livro(`abertura ${g}`); }
 
