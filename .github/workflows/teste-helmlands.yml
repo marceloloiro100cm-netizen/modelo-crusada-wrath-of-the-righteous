@@ -1,0 +1,21 @@
+name: Teste de interface Helmlands
+on:
+  push:
+    branches: [teste-helmlands-83]
+permissions:
+  contents: read
+jobs:
+  campanha:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        tela: ["1366 768", "390 844"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --prefix "$RUNNER_TEMP/tela" --ignore-scripts playwright@1.56.1
+      - run: "$RUNNER_TEMP/tela/node_modules/.bin/playwright install chromium"
+      - run: NODE_PATH="$RUNNER_TEMP/tela/node_modules" node testes/frente-telas.js ${{ matrix.tela }} 11 180
