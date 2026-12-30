@@ -18,7 +18,7 @@ const EVENTOS = {
   /* ===== Ato I, dentro de Hawkhar e antes de Halfhap ===== */
 
   sela1: { titulo: 'A Sela Vazia', comica: false,
-    faixa: 'Hawkhar, o pátio', costume: 'No correio alado, quem cuida do ninho não escolhe a montaria. Espera um ano e vê quem o bicho escolhe.', serie: 'sela', arte: 'art/cena-persuasao', classe: 'encontro', quando: { ato: [1] }, data: { mes: 5, ano: 1455 },
+    faixa: 'Hawkhar, o pátio', costume: 'No correio alado, quem cuida do ninho não escolhe a montaria. Espera um ano e vê quem o bicho escolhe.', serie: 'sela', arte: 'art/decreto-mensageiros', classe: 'encontro', quando: { ato: [1] }, data: { mes: 5, ano: 1455 },
     texto: 'O hipogrifo que trouxe o bilhete de Halfhap não deixa ninguém tirar a sela. Toda manhã voa para o norte, dá a volta no mesmo lugar e pousa no pátio sem comer. Quem o montava era a correio do forte, Merrit Dunn.', opcoes: [
       { nome: 'Tirar a sela à força', ef: { material: 15, moral: -5 }, NOVA_MECANICA: { marca: 'sela-fim' }, voz: { quem: 'intendente', texto: 'Falta braço no cais, general. Aquele tem quatro patas.' }, volta: 'volta com o vento norte', eco: 'Foram seis homens e uma noite inteira. Agora ele puxa carroça no cais e, quando o vento vira para o norte, para no meio da rua.' },
       { nome: 'Mandar gente atrás dele, a pé', ef: { tropas: { mil: -4 }, moral: 3 }, NOVA_MECANICA: { marca: 'sela-segue' }, voz: { quem: 'holt', texto: 'Ele sabe aonde vai. A gente é que não sabe.' }, volta: 'volta quando houver estrada', eco: 'Quatro milicianos saíram pela estrada dos Picos, seguindo a sombra dele nas pedras.' },
@@ -34,7 +34,7 @@ const EVENTOS = {
     retorno: 'sela3; a morte do Bilhete cita as rédeas cortadas.', fonte: '[NOVO]' },
 
   sela3: { titulo: 'Quem Ele Escolheu', comica: false,
-    faixa: 'Halfhap, o forno do forte', costume: 'Promessa feita na Noite Longa costuma virar noivado. Quem fica viúvo antes da festa guarda a fita do mesmo jeito.', serie: 'sela', arte: 'art/cena-persuasao', classe: 'encontro', quando: { ato: [2], depois: 4, marca: ['merrit-casa', 'merrit-pedra'], mesesDepois: { carta: 'sela2', n: 2 } },
+    faixa: 'Halfhap, o forno do forte', costume: 'Promessa feita na Noite Longa costuma virar noivado. Quem fica viúvo antes da festa guarda a fita do mesmo jeito.', serie: 'sela', arte: 'art/decreto-mensageiros', classe: 'encontro', quando: { ato: [2], depois: 4, marca: ['merrit-casa', 'merrit-pedra'], mesesDepois: { carta: 'sela2', n: 2 } },
     texto: 'O comandante de Halfhap quer o hipogrifo de volta. O bicho passou por ele, pelos cavaleiros e por Olvir Helstallion, que trazia carne crua, e foi encostar a cabeça no padeiro do forte. O padeiro ia se casar com Merrit Dunn.',
     opcoes: [
       { nome: 'Dar a sela ao padeiro', ef: { ouro: -150, graca: -1 }, nota: 'Unidade única: Bilhete.', NOVA_MECANICA: { unidadeUnica: 'bilhete', marca: 'padeiro' }, voz: { quem: 'padeiro', texto: 'Nunca subi nem em telhado, general. Ela ria disso.' }, eco: 'Caiu quatro vezes na primeira dezena. Na quinta, o hipogrifo o pegou no ar, antes do chão.' },
@@ -74,7 +74,7 @@ const EVENTOS = {
     retorno: 'lavadeiras2: fogo no cais, meses depois.', fonte: '[NOVO]' },
 
   lavadeiras2: { titulo: 'Uma Jangada no Cais', comica: true,
-    faixa: 'Hawkhar, de madrugada', costume: 'Na fronteira se dorme cedo. Quando o sol some, fecha-se o portão, acende-se o fogo e alguém fica acordado pelos outros.', serie: 'lavadeiras', arte: 'art/cena-noite', classe: 'encontro', quando: { ato: [1, 2], marca: ['lavadeiras-soldo', 'lavadeiras-placa', 'lavadeiras-nao'], mesesDepois: { carta: 'lavadeiras1', n: 6 } },
+    faixa: 'Hawkhar, de madrugada', costume: 'Na fronteira se dorme cedo. Quando o sol some, fecha-se o portão, acende-se o fogo e alguém fica acordado pelos outros.', serie: 'lavadeiras', arte: 'art/cena-cisterna', classe: 'encontro', quando: { ato: [1, 2], marca: ['lavadeiras-soldo', 'lavadeiras-placa', 'lavadeiras-nao'], mesesDepois: { carta: 'lavadeiras1', n: 6 } },
     texto: 'De madrugada, uma jangada de goblins encostou no cais de Hawkhar. Quando a guarda chegou, as lavadeiras já tinham acabado. Nan Tolliver torce o avental e diz que estavam em serviço, com soldo de sapador, como está escrito.',
     se: {
       'lavadeiras-placa': 'De madrugada, uma jangada de goblins encostou no cais e um armazém ardeu. As lavadeiras viram tudo da janela. Nan Tolliver diz que avisar é serviço, e que serviço tem soldo. Ainda dá tempo de combinar.',

@@ -176,7 +176,7 @@
   /* Dois botões passam o tempo, e mais nada: encerrar o mês, ou seguir até algo pedir decisão */
   function pintarAvancos() {
     const seg = andamento === 'seguindo', oc = andamento ? [] : ORDENS.ociosos(), nomes = oc.map(i => D.GENERAIS[est().exercitos[i].general].nome.split(' ')[0]), falta = oc.length ? `${nomes.join(' e ')} ${oc.length > 1 ? 'estão' : 'está'} sem ordens` : '', manda = ORDENS.temRascunho();
-    const dia = botao({ id: 'dia', icone: 'calendario', texto: 'Encerrar o mês', cls: `av grande largo ${manda || seg ? '' : 'forte'}`, dica: dicaHTML('', 'Os exércitos cumprem as ordens, as obras andam, a renda entra. Atalho: Espaço.', null, falta ? falta + '.' : andamento ? 'Apertar durante a marcha pula a animação.' : null), dicaTitulo: 'Encerrar o mês', acao: () => JOGO.acoes.avancar() });
+    const dia = botao({ id: 'dia', icone: 'calendario', texto: 'Encerrar o mês', cls: `av grande largo ${manda || seg ? '' : 'forte'}`, dica: dicaHTML('', 'Os exércitos cumprem as ordens, as obras andam, a renda entra. Atalho: Espaço.', null, falta ? falta + '.' : andamento ? 'Apertar durante a marcha pula a animação.' : null), dicaTitulo: 'Encerrar o mês', acao: () => JOGO.acoes.avancar() }); dia.addEventListener('click', e => { if (e.detail > 1) { e.stopImmediatePropagation(); e.preventDefault(); } }, true); // clique duplo é um clique só
     const k = [andamento, falta, manda].join(); if (hudAv.chave === k) return; hudAv.chave = k;
     hudAv.replaceChildren(h('button', { type: 'button', class: `falta ${falta ? 'ver' : ''}`, tabindex: falta ? null : '-1', onclick: () => ORDENS.proximo() }, falta), dia, botao({ id: 'ate', icone: seg ? 'esperar' : 'proximo', texto: seg ? 'Parar' : 'Seguir', extra: h('span', { class: 'longo', style: { marginLeft: '-3px' } }, seg ? 'neste mês' : 'até algo acontecer'), rotulo: seg ? 'Parar neste mês' : 'Seguir até algo acontecer', cls: `av largo ${seg ? 'forte' : ''}`, dica: 'Passa os meses um atrás do outro. Para em batalha, carta, chegada, incursão perto, lugar tomado ou perdido. Obra, reforço e leva só avisam. Atalho: Enter', dicaTitulo: 'Seguir', acao: () => JOGO.acoes.avancarAte() }));
   }
@@ -356,7 +356,7 @@
       else if (e.t === 'comboio') { SOM.tocar('besta', 0.6); raiz.classList.add('raio'); setTimeout(() => raiz && raiz.classList.remove('raio'), 700); UI.aviso(e.texto, 'voar', 'mau'); await pausa(500); }
       else if (e.t === 'ponte') { pintarNos(); UI.aviso(D.txt('ponteAberta'), 'bandeira', 'bom'); SOM.tocar('machado', 0.6); }
       else if (e.t === 'captura') UI.aviso(D.txt('capturaAviso', { n: e.n }), 'caveira', 'mau');
-      else if (e.t === 'unica') UI.aviso(`${D.UNIDADES[e.id].um} se junta ao exército.`, D.UNIDADES[e.id].icone, 'bom');
+      else if (e.t === 'unica') { const x = D.UNICAS[e.id] || {}; UI.aviso(`${D.UNIDADES[e.id].nome} ${x.n > 1 ? 'se juntam' : 'se junta'} ${e.onde === 'guarnicao' ? `à guarnição de ${D.NOS[0].nome}: o exército não tem vaga` : 'ao exército'}.`, D.UNIDADES[e.id].icone, 'bom'); }
       else if (e.t === 'moralZero' && e.dias > 0) UI.aviso(D.txt('moralFim', { dias: C.meses(e.dias) }), 'medo', 'mau');
     }
     if (!o.continua) assentar();
@@ -375,6 +375,7 @@
     const f = ev.find(e => e.t === 'festa'), r = ev.find(e => e.t === 'rumor' && !e.quem), im = C.infoMes(C.dataDe(c)), k = JOGOS.atual + im.nome; if (f) faixa(f.nome, f.texto, true); else if (r) faixa('Dizem por aí', r.texto); else if (im.texto && !lidos.has(k) && !ev.some(e => e.t === 'fala' || e.t === 'carta')) { lidos.add(k); faixa(C.nomeData(C.dataDe(c)), im.texto); }
     else if (!(c.dia % 3) && C.vozes && !ev.some(e => e.t === 'fala' || e.t === 'carta')) { const v = C.vozes(c); if (v.length) faixa('Ouvido na coluna', `“${v[(c.dia / 3) % Math.min(v.length, 12)]}”`); }
     for (const e of ev) {
+      if (e.t === 'semVaga' && D.UNIDADES[e.tipo].unica && ev.some(q => q.t === 'unica' && q.id === e.tipo)) continue; /* o aviso da chegada já diz onde ela ficou */
       if (e.t === 'semVaga') UI.aviso(D.txt('semVaga', { n: plural(e.n, D.UNIDADES[e.tipo].um, D.UNIDADES[e.tipo].nome) }), 'portao', 'mau');
       else if (e.t === 'incursaoDesfeita') UI.aviso(`A incursão que esperava em ${D.NOS[e.no].nome} se desfez.`, 'bandeira', 'bom');
       else if (e.t === 'rumor' && e.quem) TELAS.falar(e.quem, e.texto);

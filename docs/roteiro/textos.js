@@ -109,7 +109,7 @@ const GENERAIS = {
     nome: 'Amaury Downshield', titulo: 'Cavaleiro Real', casa: 'downshield', retrato: 'portraits/general-marechal', lema: 'Nunca quebramos.',
     sobre: 'Trinta e sete anos, cavaleiro real, neto de cavaleiros reais. Guardou portas alheias a vida toda. Defesa e ordem: perdoa erros de posição. Bom para a primeira campanha.',
     passiva: { nome: 'Linha Cerrada', texto: '+2 de Defesa para todo o exército.' },
-    falas: { escolha: 'Meu avô guardava a porta dos outros. Meu pai também. Diga qual é a porta.', vitoria: 'Ninguém largou o escudo. Anotem isso antes do resto.', derrota: 'Recuem de frente para eles. De frente.', nivel: 'Aprendi hoje. Preferia ter aprendido ontem.' },
+    falas: { escolha: 'Meu avô guardava a porta dos outros. Meu pai também. Diga qual é a porta.', vitoria: 'Ninguém largou o escudo. Anotem isso antes do resto.', derrota: 'Recuem de frente para eles. De frente.', nivel: ['Aprendi hoje. Preferia ter aprendido ontem.', 'Foi a tropa que me ensinou. Escreva isso.', 'Meu avô levou a vida toda para saber isto. Eu tive pressa.', 'Já sei o bastante para ter medo na hora certa.'] },
     melhorias: [
       [{ nome: 'Escudos Cerrados', texto: 'Milicianos, Lanceiros e Anões: +2 de Defesa.' }, { nome: 'Marcha Cantada', texto: 'Milicianos, Lanceiros e Anões: +1 de velocidade e +1 de iniciativa.' }],
       [{ nome: 'Provisões de Guerra', texto: '+10 de Vigor máximo.' }, { nome: 'Cirurgiões de Campo', texto: '+8 pontos de baixas recuperadas após vitórias.' }],
@@ -122,7 +122,7 @@ const GENERAIS = {
     nome: 'Rashid Braelbane', titulo: 'Guia do Deserto', casa: 'braelbane', retrato: 'portraits/general-espadachim-deserto', lema: 'O deserto não é inimigo. É juiz.',
     sobre: 'Dezoito anos, bedine, filho do Emir Hassan. No salão perguntam se ele trouxe as cabras. No campo perguntam por onde. Mobilidade e armadilhas: recompensa quem planeja a primeira rodada.',
     passiva: { nome: 'Trilhas Ocultas', texto: 'Anda 2 lugares por mês em terra já aberta e enxerga a composição exata das guarnições próximas.' },
-    falas: { escolha: 'As cabras ficaram com meu pai. Ele manda dizer que comem menos que os senhores.', vitoria: 'O vento virou a nosso favor. Eu pedi a ele ontem.', derrota: 'Pisem onde eu piso. Agora corram onde eu corro.', nivel: 'Meu pai diria que demorei.' },
+    falas: { escolha: 'As cabras ficaram com meu pai. Ele manda dizer que comem menos que os senhores.', vitoria: 'O vento virou a nosso favor. Eu pedi a ele ontem.', derrota: 'Pisem onde eu piso. Agora corram onde eu corro.', nivel: ['Meu pai diria que demorei.', 'O deserto ensina uma vez só. Prestei atenção.', 'Mandei contar ao meu pai. Ele perguntou das cabras.', 'Agora eu ouço o vento antes de ele falar.'] },
     melhorias: [
       [{ nome: 'Olho de Falcão', texto: 'Arqueiros: +2 de Ataque.' }, { nome: 'Pés Ligeiros', texto: 'Todo o exército: +1 de iniciativa. Purple Dragons: +1 de velocidade.' }],
       [{ nome: 'Saque Rápido', texto: '+30% de Ouro nos saques.' }, { nome: 'Provisões de Guerra', texto: '+10 de Vigor máximo.' }],
@@ -135,7 +135,7 @@ const GENERAIS = {
     nome: 'Marco Sorndrake', titulo: 'Caçador de Dragões', casa: 'sorndrake', retrato: 'portraits/general-arquimago', lema: 'O relâmpago se lembra de tudo.',
     sobre: 'Quarenta e sete anos, lorde sem terra da Shieldmark. Há trinta anota o mesmo dragão no mesmo caderno. Dano direto e controle: acerta o que as tropas não alcançam.',
     passiva: { nome: 'Foco', texto: '+5 de Vigor máximo.' },
-    falas: { escolha: 'O rapaz vem comigo. Ele carrega o cobre. Não perguntem a ele como funciona, se tiverem pressa.', vitoria: 'Página nova. Data, vento, erros. Os erros primeiro.', derrota: 'Tragam os feridos e o caderno. Nessa ordem.', nivel: 'Meu filho já tinha me explicado isto. Hoje eu ouvi.' },
+    falas: { escolha: 'O rapaz vem comigo. Ele carrega o cobre. Não perguntem a ele como funciona, se tiverem pressa.', vitoria: 'Página nova. Data, vento, erros. Os erros primeiro.', derrota: 'Tragam os feridos e o caderno. Nessa ordem.', nivel: ['Meu filho já tinha me explicado isto. Hoje eu ouvi.', 'Anotado. Com data, para eu não aprender de novo.', 'Quarenta páginas de erros. Esta linha é o acerto.', 'O caderno está acabando. Eu, ainda não.'] },
     melhorias: [
       [{ nome: 'Voto de Guarda', texto: 'Arqueiros, Clérigos e Magos de Guerra: +2 de Defesa.' }, { nome: 'Reservatório', texto: '+10 de Vigor máximo.' }],
       [{ nome: 'Bobina Dupla', texto: 'Bobina de Cobre absorve 40% mais dano.' }, { nome: 'Cirurgiões de Campo', texto: '+8 pontos de baixas recuperadas após vitórias.' }],

@@ -4,7 +4,7 @@
   const { h, botao } = UI, D = DADOS, C = CAMPANHA; let bolha = null, alvo = null, chave = '', laco = 0;
   function esconder() { if (bolha) bolha.remove(); bolha = alvo = null; chave = ''; clearInterval(laco); document.querySelectorAll('.guia-alvo').forEach(e => e.classList.remove('guia-alvo')); }
   function lugar() {
-    if (!bolha) return; if (alvo.isConnected === false) return esconder(); const r = alvo.getBoundingClientRect(), w = bolha.offsetWidth, a = bolha.offsetHeight, W = innerWidth, H = innerHeight;
+    if (!bolha) return; const topo = UI.topo(); if (alvo.isConnected === false || (topo && alvo.nodeType && !topo.el.contains(alvo))) return esconder(); /* nunca por cima de um painel que se abriu */ const r = alvo.getBoundingClientRect(), w = bolha.offsetWidth, a = bolha.offsetHeight, W = innerWidth, H = innerHeight;
     let x, y, s; if (W >= 900 && H > 520) { if (r.right + 16 + w < W && r.height < H * 0.7) { x = r.right + 14; y = r.top + r.height / 2 - a / 2; s = 'e'; } else if (r.left - 16 - w > 0) { x = r.left - w - 14; y = r.top + r.height / 2 - a / 2; s = 'd'; } else if (r.top - a - 14 > 0) { x = r.left + r.width / 2 - w / 2; y = r.top - a - 14; s = 'b'; } else { x = r.left + r.width / 2 - w / 2; y = r.bottom + 14; s = 'c'; } }
     else { // tela pequena: entre seis lugares, o que cobre menos botões e nunca o próprio alvo
       const bts = [...document.querySelectorAll('.k-botao, .ex-card, .lote, .k-opcao, .no .placa, .no-cx, .objetivo-cx')].filter(b => b !== alvo && !bolha.contains(b) && b.offsetParent && !b.closest('[inert]')).map(b => b.getBoundingClientRect()), cobre = (px, py, q) => Math.max(0, Math.min(px + w, q.right) - Math.max(px, q.left)) * Math.max(0, Math.min(py + a, q.bottom) - Math.max(py, q.top)), cx = r.left + r.width / 2 - w / 2, cy = r.top + r.height / 2 - a / 2;
@@ -23,7 +23,7 @@
   const TARDIAS = [
     { bit: 1, k: 'incursao', el: () => document.querySelector('.ameaca'), texto: 'Uma incursão vem aí. Se não houver exército no caminho, a guarnição luta sozinha. Clique no aviso para ver onde ela chega e mande a coluna a tempo.' },
     { bit: 2, k: 'segundo', el: c => c.exercitos.length > 1 && document.querySelector('.ex-card[data-ex="1"]'), texto: 'Agora são dois exércitos. Clique no cartão de cada um para dar a ordem dele: os dois andam juntos quando o mês acaba.' },
-    { bit: 4, k: 'decreto', el: c => !c.exercitos.some(e => e.ferido) && Object.keys(D.DECRETOS).some(id => !C.motivoDecreto(c, id)) && botaoId('decretos'), texto: 'Há um decreto pronto para assinar. Vale um por vez, por alguns meses. Escolha o que ajuda no que você vai fazer agora.' },
+    { bit: 4, k: 'decreto', el: c => !c.exercitos.some(e => c.generais[e.general].ferido) && Object.keys(D.DECRETOS).some(id => !C.motivoDecreto(c, id)) && botaoId('decretos'), texto: 'Há um decreto pronto para assinar. Vale um por vez, por alguns meses. Escolha o que ajuda no que você vai fazer agora.' },
     { bit: 8, k: 'pedido', el: c => Object.keys(D.BENCAOS).some(id => !C.motivoBencao(c, id)) && botaoId('bencaos'), texto: 'O Favor já paga um pedido. É um por mês, e serve melhor antes de uma batalha difícil ou quando falta alguma coisa.' }
   ];
   function tardia(c) {

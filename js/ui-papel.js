@@ -42,7 +42,7 @@
   /* ---------- Tropa única: só existe um ---------- */
   function unicaEl(id) {
     const u = U[id], q = Object.assign({}, u, D.UNICAS[id]), uma = !q.n || q.n === 1, tr = (u.tracos || []).filter(t => D.TRACOS[t]).map(t => D.traco(t)), rt = UI.retrato(id, 'quadrado'), pintura = rt.querySelector('img');
-    return h('div', { class: 'f-unico', 'data-unica': id }, h('figure', {}, pintura || rt), h('b', {}, q.nome), h('em', {}, `${q.papel}. ${uma ? 'Caso único.' : `São ${num(q.n)}, e não vem mais ninguém.`}`), h('p', {}, tr.map(t => h('span', {}, h('strong', {}, t.nome + '. '), t.texto + ' ')), uma ? 'Se cair, não volta, e o livro guarda o nome.' : 'Quem cair não volta.'));
+    return h('div', { class: 'f-unico', 'data-unica': id }, h('figure', {}, pintura || rt), h('b', {}, q.nome), h('em', {}, `${q.papel}. ${uma ? 'Caso único.' : `São ${num(q.n)}, e não vem mais ninguém.`}`), h('p', {}, tr.map(t => h('span', {}, h('strong', {}, t.nome + '. '), t.texto + ' ')), (u.tracos || []).some(t => (MECANICAS.tracos[t] || {}).volta || t === 'voltasozinho') ? '' : uma ? 'Se cair, não volta, e o livro guarda o nome.' : 'Parte dos feridos se recupera, mas não vêm outros no lugar.'));
   }
   TELAS.unicaEl = unicaEl;
 

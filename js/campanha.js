@@ -310,7 +310,7 @@
     MEC.cada('cfgBatalha', c, p, cfg); return cfg;
   }
   /* Estimativa para o painel do nó, sem precisar estar lá */
-  function cfgHipotetica(c, exId, no) { return cfgBatalha(c, { tipo: 'assalto', ex: exId, no, semente: 1000 + no * 31 + c.dia }); }
+  function cfgHipotetica(c, exId, no) { const q = c.incursoes.find(x => x.no === no && x.esq.length); if (q) return cfgContraIncursao(c, exId, q.id); /* quem chega luta primeiro com a incursão parada ali */ return cfgBatalha(c, { tipo: 'assalto', ex: exId, no, semente: 1000 + no * 31 + c.dia }); }
   /* As duas contas que decidem o que fazer com uma incursão: ir até ela com um exército, ou esperar na base com o que há lá hoje
      (e com o exército, se "comEx"). Cada uma é um cfg para BATALHA.simular */
   const cfgContraIncursao = (c, exId, incId) => { const i = c.incursoes.find(x => x.id === incId); return i ? cfgBatalha(c, { tipo: 'incursao', no: i.no, ex: exId, inc: i.id, semente: 1000 + c.dia }) : null; };
