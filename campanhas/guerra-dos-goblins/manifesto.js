@@ -11,7 +11,7 @@ CAMPANHAS.manifesto({
   texto: 'Uma carroça chega a Arabel antes da abertura do mercado: trigo negro, o arreio cortado e uma criança coberta por uma capa de patrulheiro. O rei Azoun IV confia a você uma frente inteira. Até seis exércitos, trinta e três lugares e nenhuma ordem de por onde começar.',
   fatos: ['Mundo aberto', '33 lugares, 6 generais', 'Muitos finais'],
   dificuldade: 'veterano',
-  situacao: 'em-breve',
+  situacao: 'disponivel', // volta a 'em-breve' na publicação enquanto não estiver aprovada
   convite: 'A Guerra dos Goblins, 1370 CV. Uma campanha longa, de mundo aberto, em preparação.',
-  arquivos: ['mapa.js', 'dados.js', 'ato1.js', 'ato2.js', 'ato3.js', 'ato4.js', 'ato5.js', 'finais.js']
+  arquivos: ['mapa.js', 'dados.js', 'ato1.js', 'ato2.js', 'ato3.js', 'ato4.js', 'ato5.js', 'finais.js', 'arte.js']
 });

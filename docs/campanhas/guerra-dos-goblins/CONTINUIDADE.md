@@ -7,8 +7,8 @@ Atualize este arquivo no fim de cada bloco. Quem pegar o trabalho no meio começ
 - **Bloco 2:** pronto. 33 lugares e 55 estradas em `tools/helmlands/rede.py` (fonte única), que gera `campanhas/guerra-dos-goblins/mapa.js`. Pintura em `assets/map/helmlands-1370.webp` (4800 x 3200) e `-p.webp` (1500 x 1000).
 - **Blocos 3 e 4:** prontos. `js/frente.js` (regras), `campanhas/guerra-dos-goblins/dados.js` (números), `testes/frente.js` e `testes/robo-frente.js`. `JOGOS.abrir('guerra-dos-goblins').X` é o motor.
 - **Blocos 6 e 7:** prontos. 77 acontecimentos em `ato1.js` a `ato5.js`; atos, 11 finais, 8 legados e 38 ecos em `finais.js`. `testes/frente-historia.js [partidas]` confere nomes, marcas, saídas livres e quais finais aparecem.
-- **Bloco 5:** em andamento. Telas em `js/ui-frente.js` e `css/frente.css`.
-- **Bloco 8:** depois. Equilíbrio fino, conquistas da campanha, revisão e ida ao site.
+- **Bloco 5:** pronto. `js/ui-frente.js` e `css/frente.css`. A função `ponteDeFrente` (fim de `js/frente.js`) faz o motor novo responder às telas comuns: título, salvamentos, conta, Hall e batalha. `testes/frente-telas.js [largura] [altura] [semente]` joga do título ao fim só com cliques.
+- **Bloco 8:** em andamento. Conquistas em `conquistas.js`, equilíbrio fino, revisão do texto e ida ao site.
 
 ### Equilíbrio medido com robô (Veterano)
 Cerca de 150 dias, 60 acontecimentos vistos de 77, 6 a 9 perdidos por prazo, Arabel cai em perto de 40% das partidas. `acaso` tira alguns acontecimentos de cada partida.
