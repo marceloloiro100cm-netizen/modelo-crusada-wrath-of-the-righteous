@@ -3,6 +3,7 @@
   'use strict';
   const { h, ic, num, sinal, plural, botao, abrir, dicaHTML, arte } = UI, D = DADOS, C = CAMPANHA, B = BATALHA;
   let U, RC; JOGOS.aoTrocar(() => { U = D.UNIDADES; RC = D.RECURSOS; TELAS.focos = D.FOCOS || {}; });
+  TELAS.focoGeral = id => D.GENERAIS[id].foco;
 
   /* Efeitos de uma escolha viram fichas com ícone */
   function fichasEf(ef) {
@@ -35,18 +36,8 @@
     const f = o.fala, corpoT = h('div', { class: 'carta-t' }, o.rot ? h('p', { class: 'k-sub' }, o.rot) : null, h('h2', { class: 'k-titulo' }, o.titulo), h('hr', { class: 'k-divisor' }), o.texto ? h('p', {}, o.texto) : null, o.lembra ? h('p', { class: 'lembra' }, o.lembra) : null, o.abriu ? h('div', { class: 'k-custos abriu' }, o.abriu) : null, f ? h('blockquote', { class: 'carta-fala' }, TELAS.rosto(f.quem), h('p', {}, h('i', {}, `“${f.texto}”`), h('cite', {}, D.PESSOAS[f.quem].nome))) : null, ops);
     const p = carta({ rotulo: o.titulo, fixo: !o.solta, cls: `decisao ${o.arte ? 'com-arte' : ''} ${o.cls || ''}`, corpo: [o.arte ? figura(o.arte, o.alt, o.foco) : null, corpoT], pe: [pe] }); return p;
   }
-  TELAS.carta = () => {
-    const c = JOGO.estado, k = C.lerCarta(c); SOM.tocar('bau', 0.6);
-    decisao({ arte: k.arte, rot: C.nomeData(k.data), titulo: k.titulo, texto: k.texto, lembra: k.lembra, fala: k.fala, abriu: k.abriu ? fichasEf(k.abriu) : null, botao: 'Selar a decisão', opcoes: k.opcoes.map(o => ({ nome: o.nome, ef: o.ef, efeitos: fichasEf(o.ef), nota: o.nota, motivo: o.motivo })),
-      acao: i => { const q = C.decidirCarta(c, i); JOGO.salvar(); MAPA.atualizar(); return q; }, fim: q => { if (!q) C.passarCena(c); JOGO.mudou(); JOGO.assistir(() => MAPA.animar(q ? q.ev : [])); } });
-  };
-  /* Decretos: um por vez, à escolha do jogador */
-  TELAS.decretos = () => {
-    const c = JOGO.estado, at = C.decretoAtivo(c);
-    decisao({ solta: true, cls: 'decretos', arte: D.AMBIENTE.conselho, alt: 132, rot: at ? `Em vigor: ${at.d.nome}, por mais ${C.meses(at.dias)}` : 'Um por vez', titulo: 'Decretos', botao: 'Assinar o decreto', som: 'fanfarra', opcoes: Object.entries(D.DECRETOS).map(([id, d]) => ({ id, icone: d.icone, nome: d.nome, texto: d.texto, efeitos: Object.entries(d.custo).map(([r, v]) => UI.dica(UI.custo(RC[r].icone, `−${v} de ${r === 'moral' ? 'moral' : RC[r].nome}`, c[r] < v ? 'perda' : ''), `Custa ${v} de ${RC[r].nome}`)).concat(UI.custo('calendario', `vale ${C.meses(d.dias)}`)), motivo: C.motivoDecreto(c, id) })), acao: i => { C.decretar(c, Object.keys(D.DECRETOS)[i]); JOGO.mudou(); } });
-  };
-  TELAS.conselho = () => { const c = JOGO.estado, k = D.CONSELHOS[c.fila[0].n]; decisao({ arte: D.AMBIENTE.conselho, rot: 'Conselho', titulo: k.titulo, texto: k.texto, botao: 'Decidir', som: 'fanfarra', opcoes: k.opcoes, acao: i => { C.escolherConselho(c, k.opcoes[i].id); JOGO.mudou(); }, fim: () => JOGO.seguir() }); };
-  TELAS.nivel = () => { const c = JOGO.estado, p = C.melhoriaPendente(c), g = D.GENERAIS[p.general], v = D.NIVEIS.vagas; decisao({ cls: 'nivel', arte: g.retrato, alt: 210, foco: g.foco, fala: null, rot: `Nível ${p.nivel}`, titulo: g.nome, texto: `+1 de Ataque e +1 de Defesa para o exército.${v[p.nivel - 1] > v[p.nivel - 2] ? ' Abre mais uma vaga de esquadrão.' : ''} Escolha uma melhoria:`, lembra: `“${g.falas.nivel}”`, botao: 'Aprender', som: 'fanfarra', opcoes: p.opcoes, acao: i => { C.escolherMelhoria(c, i); JOGO.mudou(); }, fim: () => JOGO.seguir() }); };
+  TELAS.fichasEf = fichasEf; TELAS.decisao = decisao; // decretos, eventos e conselhos: js/ui-papel.js
+  TELAS.nivel = () => { const c = JOGO.estado, p = C.melhoriaPendente(c), g = D.GENERAIS[p.general], v = D.NIVEIS.vagas; decisao({ cls: 'nivel', arte: g.retrato, alt: 210, foco: TELAS.focoGeral(p.general), fala: null, rot: `Nível ${p.nivel}`, titulo: g.nome, texto: `+1 de Ataque e +1 de Defesa para o exército.${v[p.nivel - 1] > v[p.nivel - 2] ? ' Abre mais uma vaga de esquadrão.' : ''} Escolha uma melhoria:`, lembra: `“${g.falas.nivel}”`, botao: 'Aprender', som: 'fanfarra', opcoes: p.opcoes, acao: i => { C.escolherMelhoria(c, i); JOGO.mudou(); }, fim: () => JOGO.seguir() }); };
   TELAS.segundo = () => {
     const c = JOGO.estado, ids = Object.keys(D.GENERAIS).filter(id => !c.generais[id]);
     const p = abrir({ fixo: true, moldura: 'noite', veu: 'escuro', cls: 'segundo', titulo: D.txt('segundoTitulo'), corpo: [h('p', { class: 'texto' }, D.txt('segundoTexto')), h('div', { class: 'dupla' }, ids.map(id => { const g = D.GENERAIS[id]; return h('article', { class: 'k-cartao ginkgo' }, figura(g.retrato, 210, g.foco), h('div', { class: 'sobre-arte' }, h('span', { class: 'k-placa' }, g.nome)), h('p', { class: 'k-sub' }, g.titulo), h('p', { class: 'lema' }, `“${g.falas.escolha}”`), h('p', {}, h('b', {}, `${g.passiva.nome}. `), g.passiva.texto), h('div', { class: 'k-cartao-rodape' }, botao({ id: 'dar-' + id, texto: 'Dar o comando', som: 'fanfarra', acao: () => { p.fechar(); C.escolherSegundo(c, id); JOGO.mudou(); JOGO.seguir(); } }))); }))] });

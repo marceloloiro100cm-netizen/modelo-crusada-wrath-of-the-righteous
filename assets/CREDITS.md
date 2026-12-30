@@ -585,3 +585,6 @@ Recoloured, cropped and partly repainted. Script: `tools/arte/retratos.py`.
 | File | Licence | Author |
 |---|---|---|
 | tipos/*.webp (17 banners) | **All rights reserved**, used with the owner's permission. Not covered by the GPL, not to be merged with GPL art in one picture | owner of the Cormyr project, sheet "Tipos de unidades militares"; cut out by `tools/arte/estandartes.py` |
+
+## Selos, assinatura e medalha da segunda versão
+`ui/selo-roxo.webp`, `ui/selo-rubro.webp`, `ui/selo-negro.webp`, `ui/selo-ouro.webp`, `ui/medalha.webp` e a assinatura da Rainha (desenhada em `js/ui-papel.js`): arte original deste projeto, feita por código em SVG. O selo leva as armas da casa Phelles, criação do autor da campanha.

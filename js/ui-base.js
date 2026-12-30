@@ -79,9 +79,9 @@
   /* Trava: o segundo toque de um clique duplo, ou um Enter a mais, não pode valer na tela que acabou de aparecer nem no mapa que acabou de voltar */
   const TRAVA = 350; let mudouEm = -1e4; const cedo = () => performance.now() - mudouEm < TRAVA, marcarTroca = () => { mudouEm = performance.now(); };
   addEventListener('click', e => { if (e.isTrusted && cedo() && e.target.closest && e.target.closest('.veu, .k-hud, .atalhos, .avancos, .no-acoes')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
-  const pilha = [], MOLDURAS = { noite: 'k-painel', papel: 'k-painel papel', cartao: 'k-cartao', ginkgo: 'k-cartao ginkgo', cena: 'k-cena' };
+  const pilha = [], MOLDURAS = { noite: 'k-painel', papel: 'k-painel papel', cartao: 'k-cartao', ginkgo: 'k-cartao ginkgo', cena: 'k-cena', nua: 'nua' };
   function abrir(o) {
-    const fechar = () => { const i = pilha.indexOf(p); if (i < 0) return; pilha.splice(i, 1); marcarTroca(); v.classList.remove('ver'); v.inert = true; prender(); calar(); setTimeout(() => v.remove(), reduzido() ? 0 : 220); if (o.aoFechar) o.aoFechar(); const q = pilha[pilha.length - 1]; if (q) q.foco(); };
+    const fechar = () => { const i = pilha.indexOf(p); if (i < 0) return; pilha.splice(i, 1); marcarTroca(); v.classList.remove('ver'); v.inert = true; prender(); calar(); setTimeout(() => v.remove(), reduzido() ? 0 : 220); if (o.aoFechar) o.aoFechar(); const q = pilha[pilha.length - 1]; if (q) q.foco(); else setTimeout(() => { if (!pilha.length && livre) { const f = livre; livre = null; f(); } }, 0); };
     const cx = h('div', { class: `painel ${MOLDURAS[o.moldura || 'noite']} ${o.cls || ''} ${o.pe ? 'com-pe' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': o.titulo || o.rotulo || 'Painel', tabindex: '-1' });
     if (o.titulo) cx.append(h('header', { class: 'painel-topo' }, h('h2', { class: 'k-titulo' }, o.icone ? ic(o.icone) : null, o.titulo), o.topo || null, o.fixo ? null : botao({ icone: 'cancelar', cls: 'redondo fechar', rotulo: 'Fechar', dica: 'Atalho: Esc', acao: fechar })));
     const corpo = h('div', { class: 'painel-corpo' }); cx.append(corpo); if (o.pe) cx.append(h('footer', { class: /^(cartao|ginkgo)$/.test(o.moldura) ? 'painel-pe k-cartao-rodape' : 'painel-pe' }, o.pe)); corpo.append(...[o.corpo].flat(Infinity).filter(Boolean)); // listas dentro de listas também servem
@@ -98,6 +98,8 @@
     }, pedir = () => { if (!marcado) marcado = requestAnimationFrame(medir); };
     corpo.addEventListener('scroll', pedir, { capture: true, passive: true }); cx.addEventListener('click', pedir); if (window.ResizeObserver) { const o = new ResizeObserver(pedir); o.observe(corpo); [...corpo.children].forEach(f => o.observe(f)); } setTimeout(pedir, 260);
   }
+  /* Faz f assim que o último painel fechar */
+  let livre = null; const quandoLivre = f => { livre = f; };
   const topo = () => pilha[pilha.length - 1] || null;
   function prender() { const t = topo(), app = document.getElementById('app'); [...app.children].forEach(f => { f.inert = t ? f !== t.veu : !!f.classList.contains('veu'); }); } // só a janela de cima recebe foco e clique
   const fecharTudo = () => pilha.slice().forEach(p => p.fechar());
@@ -105,9 +107,10 @@
   function confirmar(titulo, texto, sim, acao, apaga) { const p = abrir({ titulo, moldura: 'papel', cls: 'estreito confirma-p', corpo: h('p', { class: 'texto' }, texto), pe: [botao({ id: 'voltar', texto: 'Voltar', cls: apaga ? 'forte' : '', acao: () => p.fechar() }), botao({ id: 'sim', texto: sim, cls: apaga ? '' : 'forte', acao: () => { p.fechar(); acao(); } })] }); return p; }
 
   /* ---------- Avisos ---------- */
-  function aviso(texto, icone, cls) {
-    const lugar = document.getElementById('avisos'); const e = h('div', { class: `aviso k-dica ${cls || ''}`, role: 'status' }, ic(icone || 'informacao'), h('span', {}, texto)); lugar.append(e); while (lugar.children.length > 4) lugar.firstChild.remove();
-    requestAnimationFrame(() => e.classList.add('ver')); setTimeout(() => { e.classList.remove('ver'); setTimeout(() => e.remove(), 400); }, 3600);
+  /* o: { rotulo, acao, tempo }: um botão dentro do aviso */
+  function aviso(texto, icone, cls, o) {
+    const lugar = document.getElementById('avisos'); const e = h('div', { class: `aviso k-dica ${cls || ''}`, role: 'status' }, ic(icone || 'informacao'), h('span', {}, texto), o && o.acao ? h('button', { type: 'button', class: 'aviso-b', onclick: () => { e.remove(); o.acao(); } }, o.rotulo) : null); if (o && o.acao) { e.classList.add('com-acao'); lugar.querySelectorAll('.com-acao').forEach(x => x.remove()); } lugar.append(e); while (lugar.children.length > 4) lugar.firstChild.remove();
+    requestAnimationFrame(() => e.classList.add('ver')); setTimeout(() => { e.classList.remove('ver'); setTimeout(() => e.remove(), 400); }, (o && o.tempo) || 3600);
   }
 
   /* ---------- Imagens e sprites ---------- */
@@ -119,7 +122,7 @@
   });
   function simbolosDaCampanha(s) { const v = document.getElementById('simbolos-c'); if (v) v.remove(); if (s && document.body) document.body.insertAdjacentHTML('afterbegin', `<svg id="simbolos-c" width="0" height="0" style="position:absolute" aria-hidden="true">${s}</svg>`); }
   /* Caminho da primeira candidata que existe em assets/ ('map/x', 'casas/y'), ou null */
-  const arte = l => { for (const n of [].concat(l || [])) if (existe[n]) return existe[n]; return null; };
+  const reservas = window.RESERVAS || {}, arte = l => { for (const n of [].concat(l || [])) { const r = reservas[n] || n; if (existe[r]) return existe[r]; } return null; };
   const casa = (id, parte) => arte(`casas/${id}-${parte}`) || (parte === 'castelo' ? arte(DADOS.AMBIENTE.cidadela) : null), retratoGeneral = (id, parte) => arte(parte === 'lorde' ? DADOS.GENERAIS[id].retrato : DADOS.GENERAIS[id].rosto);
   /* Fundo da batalha; no inverno, ravina e campo ganham neve */
   const fundoDe = (no, inverno) => { const n = DADOS.NOS[no]; return arte((n.fundo || []).concat(DADOS.REGIOES[n.regiao].fundo).map(f => 'terrain/' + (inverno && /ravinas|campo/.test(f) ? 'batalha-neve' : f))); };
@@ -158,5 +161,5 @@
   function tela(nome, el, aoSair) { const app = document.getElementById('app'); if (telaAtual) { if (telaAtual.sair) telaAtual.sair(); telaAtual.el.remove(); } fecharTudo(); calar(); el.classList.add('tela', `tela-${nome}`); app.prepend(el); telaAtual = { nome, el, sair: aoSair }; prender(); app.dataset.tela = nome; }
   async function transicao(f) { const c = document.getElementById('cortina'); if (reduzido()) return f(); c.classList.add('ver'); try { await espera(260); await f(); await espera(60); } finally { c.classList.remove('ver'); } }
 
-  window.UI = { h, ic, num, sinal, plural, espera, reduzido, dica, dicaHTML, mostrarDica, esconderDica, calar, posicionarDica, botao, abas, barra, custo, moldura, contado, abrir, topo, fecharTudo, cedo, marcarTroca, confirmar, aviso, imagem, precarregar, arte, casa, retratoGeneral, fundoDe, folhaDe, quadro, spriteEl, retrato, fichaUnidade, montar, tela, transicao, pref, get tela_() { return telaAtual; }, get toque() { return toque; } };
+  window.UI = { h, ic, num, sinal, plural, espera, reduzido, dica, dicaHTML, mostrarDica, esconderDica, calar, posicionarDica, botao, abas, barra, custo, moldura, contado, avisarMais, quandoLivre, abrir, topo, fecharTudo, cedo, marcarTroca, confirmar, aviso, imagem, precarregar, arte, casa, retratoGeneral, fundoDe, folhaDe, quadro, spriteEl, retrato, fichaUnidade, montar, tela, transicao, pref, get tela_() { return telaAtual; }, get toque() { return toque; } };
 })();

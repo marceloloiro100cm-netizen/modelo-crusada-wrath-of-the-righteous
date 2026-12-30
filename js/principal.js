@@ -3,7 +3,7 @@
    Salvamento = estado do motor, que leva "campanha" e "pacote" (a versão), mais "ficha", o resumo que a lista mostra sem carregar a campanha. */
 (function () {
   'use strict';
-  const D = DADOS, C = CAMPANHA, B = BATALHA, CP = CAMPANHAS, GERAL = 'guerras-cormyrianas:', chave = (v, id) => (id || JOGOS.atual) + ':' + v; let armazem = null, ocupado = false;
+  const D = DADOS, C = CAMPANHA, B = BATALHA, CP = CAMPANHAS, GERAL = 'guerras-cormyrianas:', chave = (v, id) => (id || JOGOS.atual) + ':' + v; let armazem = null;
   try { const k = GERAL + 'teste'; localStorage.setItem(k, '1'); localStorage.removeItem(k); armazem = localStorage; } catch (e) { armazem = null; }
   const memoria = {}, le = k => { if (memoria[k] !== undefined) return memoria[k]; try { return armazem ? armazem.getItem(k) : null; } catch (e) { return null; } }; // o que está na memória é sempre o mais novo
   let avisou = false; const avisar = () => { if (avisou || !UI.tela_ || UI.tela_.nome === 'titulo') return; avisou = true; UI.aviso(armazem ? 'O navegador está sem espaço para salvar. A campanha segue nesta aba, mas se perde ao fechar.' : 'Este navegador não deixa salvar. A campanha se perde ao fechar a aba.', 'alerta', 'mau'); };
@@ -19,6 +19,8 @@
     lerVaga(v) { try { const c = cru(v); if (c) delete c.ficha; return C.restaurar(c); } catch (e) { return null; } },
     /* O que a lista mostra: { general, data, dif, lugares }. Serve a qualquer campanha, mesmo sem os arquivos dela */
     ficha: c => { const b = C.balanco(c); return { general: D.GENERAIS[c.exercitos[0].general].nome, data: C.nomeData(C.dataDe(c)), dif: D.DIFICULDADES[c.dif].nome, lugares: `${b.nos} de ${b.total}` }; },
+    /* O resumo do salvamento automático de uma campanha, sem abrir os arquivos dela */
+    fichaAuto: id => { const c = cru('auto', id) || (id === 'marcha-de-ferro' && id === JOGOS.atual ? JOGO.lerVaga('auto') : null); return c && !c.fim ? c.ficha || JOGO.ficha(c) : null; },
     /* Vagas ocupadas de todas as campanhas instaladas, menos a da vez: [{ campanha, vaga, ficha }] */
     outrasVagas: () => CP.lista().filter(m => m.id !== JOGOS.atual && m.situacao === 'disponivel').flatMap(m => VAGAS.map(v => ({ campanha: m.id, vaga: v, ficha: (cru(v, m.id) || {}).ficha })).filter(x => x.ficha)),
     salvar(v) { const c = JOGO.estado; if (!c || (c.fim && v && v !== 'auto')) return false; // o fim também fica no automático: recarregar volta a ele, e não à última batalha
@@ -37,42 +39,57 @@
     /* Resolve o que estiver pendente, uma coisa por vez */
     seguir() {
       const c = JOGO.estado; if (!c) return; const p = C.pendencia(c);
-      if (p === 'fim') { if (!c.avisouFim) { c.avisouFim = true; JOGO.salvar(); avisa('fim', { campanha: D.ID, resumo: C.resumoFinal(c), conquistas: C.conquistas(c), estado: c }); } GUIA.esconder(); return UI.transicao(() => TELAS.fim()); } if (UI.topo() && UI.topo().fixo) return; if (p) UI.fecharTudo();
-      if (p === 'batalha') TELAS.preBatalha(); else if (p) TELAS[p](); else if (c.resumo) { const e = c.resumo; if (c.dia === e.dia) TELAS.leva(e.ev); else delete c.resumo; }
+      if (p === 'fim') { if (!c.avisouFim) { c.avisouFim = true; JOGO.salvar(); avisa('fim', { campanha: D.ID, resumo: C.resumoFinal(c), conquistas: C.conquistas(c), estado: c }); } GUIA.esconder(); return UI.transicao(() => TELAS.fim()); } if (UI.topo()) { if (!UI.topo().fixo && p) UI.quandoLivre(() => { if (JOGO.estado === c && MAPA.ativo && !corrida) JOGO.seguir(); }); return; } // quem está recrutando ou lendo termina primeiro
+      if (corrida) return;
+      if (p === 'batalha') TELAS.preBatalha(); else if (p) TELAS[p](); else if (c.resumo) delete c.resumo; // a leva agora é um aviso que não para a marcha
       else if (!c.nota && D.TEXTOS.notaMapa) { c.nota = true; JOGO.salvar(); TELAS.falar(D.NARRADOR, D.txt('notaMapa')); }
       GUIA.atualizar();
     },
     abrirBatalha(cfg) { JOGO.batalha = B.criar(cfg); JOGO.estado.est.batalhasAMao = (JOGO.estado.est.batalhasAMao || 0) + 1; return BATALHA_UI.abrir(JOGO.batalha, cfg, fim => { const rel = C.concluirBatalha(JOGO.estado, fim); JOGO.batalha = null; JOGO.salvar(); UI.transicao(() => { MAPA.abrir(); TELAS.resultado(rel, { aceitar: () => JOGO.depoisBatalha(rel) }); }); }); },
     async depoisBatalha(rel) { JOGO.salvar(); if (JOGO.estado.fim) return JOGO.seguir(); MAPA.atualizar(); return JOGO.assistir(() => MAPA.animar(rel.eventos.filter(e => e.t !== 'batalha'))); },
-    /* Cena no mapa: trava os comandos até acabar, depois resolve o que estiver pendente */
-    async assistir(f) { const c = JOGO.estado; ocupado = true; MAPA.travar(true); try { await f(); } finally { ocupado = false; MAPA.travar(false); } if (JOGO.estado === c && MAPA.ativo) JOGO.seguir(); },
-    acoes: {
-      avancar: () => passar(1, false), avancarAte: () => passar(21, true),
-      async cavar() { const c = JOGO.estado; if (ocupado) return; ocupado = true; MAPA.travar(true); GUIA.esconder(); try { const ev = C.cavar(c); if (ev) { const l = ev.find(e => e.t === 'leva'); if (l) c.resumo = { dia: c.dia, ev: l }; JOGO.salvar(); await MAPA.animar(ev, true); } } finally { ocupado = false; MAPA.travar(false); } if (JOGO.estado === c && MAPA.ativo) JOGO.seguir(); },
-      async marchar(ex, no) { if (ocupado || !C.definirRota(JOGO.estado, ex, no)) return; MAPA.atualizar(); await passar(21, true, () => !JOGO.estado.exercitos[ex].rota.length); }
-    }
+    /* Cena no mapa (um lugar que muda de cor, uma tropa que chega): passa sozinha, e apertar o botão do mês pula. Nada fica travado */
+    async assistir(f) { const c = JOGO.estado, eu = corrida = { cena: true }; MAPA.mostrar('cena'); try { await f(); } finally { if (corrida === eu) { corrida = null; MAPA.mostrar(null); } } if (JOGO.estado === c && MAPA.ativo && !corrida) JOGO.seguir(); if (JOGO.estado === c && eu.fila && !C.pendencia(c) && !UI.topo()) passar(eu.fila > 1); },
+    /* Uma ordem nova no meio de "Seguir" encerra a sequência no fim deste mês */
+    ordenou() { if (corrida && corrida.seguido) corrida.parar = true; },
+    acoes: { avancar: () => passar(false), avancarAte: () => passar(true) }
   };
-  async function passar(vezes, seguido, chegou) {
-    const c = JOGO.estado; if (ocupado || !c) return; if (C.pendencia(c)) return JOGO.seguir(); ocupado = true; MAPA.travar(true); GUIA.esconder();
+
+  /* ---------- O tempo ----------
+     Só daqui sai um mês. O motor resolve o mês inteiro antes de a animação começar, então nada na tela precisa esperar por ela:
+     "corrida" guarda o que está passando. Apertar de novo pula a animação e guarda um aperto; durante "Seguir", para no fim do mês. */
+  let corrida = null, avisados = { dia: -1, ex: [] };
+  /* Isto pede decisão e interrompe "Seguir". Obra, reforço, leva, decreto encerrado e general recuperado só avisam */
+  const PARA = ['batalha', 'carta', 'incursao', 'perdido', 'tomado', 'comboio', 'semVaga', 'chegada', 'captura', 'fim', 'moralZero', 'nivel', 'unica', 'parada'];
+  /* Alguém sem ordens? O primeiro aperto mostra quem; o segundo passa o mês assim mesmo */
+  function faltaOrdem(c) {
+    if (avisados.dia !== c.dia || avisados.c !== c) avisados = { dia: c.dia, c, ex: [] }; const l = ORDENS.ociosos().filter(i => !avisados.ex.includes(i)); if (!l.length) return false; avisados.ex.push(...l); ORDENS.focar(l[0]); l.forEach(ORDENS.pulsar);
+    UI.aviso(`${l.map(i => D.GENERAIS[c.exercitos[i].general].nome.split(' ')[0]).join(' e ')} ${l.length > 1 ? 'estão' : 'está'} sem ordens. Aperte de novo para encerrar o mês assim mesmo.`, 'esperar', '', { rotulo: l.length > 1 ? 'Acampar os dois' : 'Acampar', tempo: 6000, acao: () => l.forEach(i => ORDENS.acampar(i, true)) }); return true;
+  }
+  async function passar(seguido) {
+    const c = JOGO.estado; if (!c || !MAPA.ativo) return;
+    if (corrida) { if (corrida.seguido) corrida.parar = true; else if (!corrida.fila) corrida.fila = seguido ? 2 : 1; MAPA.pular(); return; }
+    if (C.pendencia(c)) return JOGO.seguir(); if (faltaOrdem(c)) return; GUIA.esconder(); ORDENS.largar(); const eu = corrida = { seguido, parar: false, fila: 0 }; MAPA.mostrar(seguido ? 'seguindo' : 'mes'); let vinha = false;
     try {
-      for (let i = 0; i < vezes; i++) {
-        const ev = C.avancarDia(c); if (!ev) break; const sem = ev.find(e => e.t === 'leva'); if (sem) c.resumo = { dia: c.dia, ev: sem }; JOGO.salvar(); await MAPA.animar(ev, seguido); if (JOGO.estado !== c || !MAPA.ativo) return;
-        if (C.pendencia(c) || !seguido || C.interrompe(ev) || (chegou && chegou()) || c.incursoes.some(x => C.etaIncursao(c, x) === 1)) break;
+      for (let i = 0; i < (seguido ? 24 : 1); i++) {
+        ORDENS.antesDoMes(); const cava = c.exercitos.some(x => x.cava), ev = cava ? C.cavar(c) : C.avancarDia(c); if (!ev) break; ORDENS.depoisDoMes(); JOGO.salvar();
+        const para = !seguido || eu.parar || !!C.pendencia(c) || ev.some(e => PARA.includes(e.t)) || c.incursoes.some(x => C.etaIncursao(c, x) === 1) || (i && ORDENS.ociosos().length > 0 && !c.exercitos.some(x => x.rota.length));
+        await MAPA.animar(ev, { vinha, continua: !para }); if (JOGO.estado !== c || !MAPA.ativo) return; vinha = !para; if (para || eu.parar) break;
       }
-    } finally { ocupado = false; MAPA.travar(false); }
-    if (JOGO.estado === c) JOGO.seguir();
+    } finally { if (corrida === eu) { corrida = null; if (JOGO.estado === c && MAPA.ativo) { MAPA.assentar(); MAPA.mostrar(null); } } }
+    if (JOGO.estado !== c) return; JOGO.seguir(); if (eu.fila && !C.pendencia(c) && !UI.topo()) passar(eu.fila > 1);
   }
 
   /* Um Enter ou Espaço a mais, logo depois de uma tela trocar, não vale (UI.cedo) */
   addEventListener('keydown', ev => {
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return; if (ev.isTrusted && UI.cedo() && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); return; } const p = UI.topo(), tecla = ev.key.toLowerCase();
-    if (tecla === 'escape') { if (p) { if (!p.fixo) p.fechar(); else if (p.el.classList.contains('cena')) p.el.querySelector('[data-id=seguir]').click(); } else if (BATALHA_UI.ativa) BATALHA_UI.tecla('escape'); else if (MAPA.ativo && !ocupado) TELAS.menu(); else if (UI.tela_ && UI.tela_.nome === 'mundo') UI.transicao(() => TELAS.titulo()); return; }
+    if (tecla === 'escape') { if (p) { if (!p.fixo) p.fechar(); else if (p.el.classList.contains('cena')) p.el.querySelector('[data-id=seguir]').click(); } else if (BATALHA_UI.ativa) BATALHA_UI.tecla('escape'); else if (MAPA.ativo) { if (!ORDENS.tecla('escape')) TELAS.menu(); } else if (UI.tela_ && UI.tela_.nome === 'mundo') UI.transicao(() => TELAS.titulo()); return; }
     if (p) { // Enter aceita quando só há um botão principal
       if (tecla === 'enter' && !ev.repeat && !ev.target.matches('button,a,summary,input,select,textarea')) { const f = [...p.el.querySelectorAll('.k-botao.primario:not([aria-disabled=true])')]; if (f.length === 1) { ev.preventDefault(); f[0].click(); } } return;
     }
-    if (ev.target.matches('input,select,textarea')) return; if (BATALHA_UI.ativa) { if (BATALHA_UI.tecla(tecla, ev)) ev.preventDefault(); return; } if (!MAPA.ativo || ocupado) return;
+    if (ev.target.matches('input,select,textarea')) return; if (BATALHA_UI.ativa) { if (BATALHA_UI.tecla(tecla, ev)) ev.preventDefault(); return; } if (!MAPA.ativo) return;
     const noBotao = ev.target.matches('button,[role=button],summary') && ev.target.matches(':focus-visible');
-    const m = { c: () => TELAS.cidadela(), r: () => TELAS.recrutar(), e: () => TELAS.exercitos(), b: () => TELAS.bencaos(), d: () => TELAS.decretos(), j: () => TELAS.diario(), h: () => TELAS.ajuda(), ' ': () => noBotao || JOGO.acoes.avancar(), enter: () => noBotao || JOGO.acoes.avancarAte() }[tecla];
+    const m = { c: () => TELAS.cidadela(), r: () => TELAS.recrutar(), e: () => TELAS.exercitos(), b: () => TELAS.bencaos(), d: () => TELAS.decretos(), j: () => TELAS.diario(), h: () => TELAS.ajuda(), ' ': () => noBotao || JOGO.acoes.avancar(), enter: () => noBotao || ORDENS.tecla('enter') || JOGO.acoes.avancarAte() }[tecla];
+    if (!m && ORDENS.tecla(tecla)) { ev.preventDefault(); return; }
     if (m) { if (!noBotao) ev.preventDefault(); m(); }
   });
 
