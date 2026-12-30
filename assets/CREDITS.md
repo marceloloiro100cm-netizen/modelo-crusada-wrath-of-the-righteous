@@ -516,7 +516,7 @@ Released with the game under GPL-3.0-or-later. Author: the project (drawn by cod
 | art/decreto-cisternas.webp | `tools/arte/cenas3d/decreto-cisternas.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
 | art/decreto-ronda.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image; engraved sky by `tools/arte/gravura.py`) |
 | art/decreto-mensageiros.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image; engraved sky by `tools/arte/gravura.py`) |
-| art/cena-golem.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
+| art/cena-golem.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image; worn word on the forehead set in Alegreya Sans, SIL OFL 1.1) |
 | art/cena-condessa.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
 | art/cena-armaduras.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
 | art/cena-opiniao.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
@@ -530,12 +530,11 @@ Released with the game under GPL-3.0-or-later. Author: the project (drawn by cod
 | art/cena-ovos.webp | `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
 | art/cena-corda.webp | `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
 | art/cena-tunel.webp | `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
-| portraits/u-golem-ferro.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image; word engraved with the font Cinzel, SIL OFL 1.1) |
+| portraits/u-golem-ferro.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image; word engraved with the font Alegreya Sans, SIL OFL 1.1) |
 | portraits/u-condessa.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
 | portraits/u-armaduras.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
 | portraits/u-opiniao.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
 | portraits/u-lampiao.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
-| portraits/u-lavadeiras.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
 | units/opiniao.webp | `tools/arte/cenas3d/figura-opiniao.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
 
 ### Unidades únicas: folhas de quadros adaptadas do Wesnoth
@@ -573,6 +572,7 @@ Recoloured, cropped and partly repainted. Script: `tools/arte/retratos.py`.
 |---|---|---|---|---|
 | portraits/u-bilhete.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/portraits/monsters/`: gryphon.webp |
 | portraits/u-cachorro.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | `data/core/images/portraits/wolves/`: wolf-dark.webp; the worn blue ribbon was painted in this project by `tools/arte/pinturas_eventos.py` |
+| portraits/u-lavadeiras.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/campaigns/Eastern_Invasion/images/units/townsfolk/`: madame.png; the battle figure `units/lavadeiras.webp`, enlarged by `tools/arte/pinturas_eventos.py` |
 | portraits/u-carvalho.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/portraits/woses/`: ancient-wose.png |
 | portraits/u-colher.webp | GPL-2.0-or-later | GNU GPL v2+ | Justin Nichols(JustinOperable) | `data/core/images/portraits/monsters/`: ogre.webp; apron and ladle painted in this project by `tools/arte/pinturas_eventos.py` |
 | portraits/u-ninguem.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | `data/core/images/portraits/humans/`: cavalier.webp |

@@ -200,9 +200,9 @@ def grava(a, nome, q=88, tam=None):
     f = os.path.join(SAIDA, nome + '.webp'); im.save(f, quality=q, method=6); im.save(os.path.join(TRAB, nome + '-final.png')); print(f, im.size, os.path.getsize(f) // 1024, 'KB', flush=True); return im
 
 # ------------------------------------------------------------------ peças comuns aos poços
-def letras(txt, alt, passo, peso=720, espaco=.16):
+def letras(txt, alt, passo, peso=720, espaco=.16, fnt='cinzel-var'):
     """Profundidade de um entalhe em V para um texto; devolve a imagem (linhas = altura) e as medidas em metros"""
-    e = 4; f = fonte('cinzel-var', int(alt / passo * e / .7), peso); xs = 0; ps = []
+    e = 4; f = fonte(fnt, int(alt / passo * e / .7), peso); xs = 0; ps = []
     for c in txt: ps.append(xs); xs += f.getlength(c) + espaco * alt / passo * e
     w = int(xs + 80 * e); h = int(alt / passo * e * 1.7); im = Image.new('L', (w, h)); d = ImageDraw.Draw(im); b = f.getbbox('H')
     for c, x in zip(txt, ps): d.text((40 * e + x, h / 2 - (b[1] + b[3]) / 2), c, 255, font=f)
