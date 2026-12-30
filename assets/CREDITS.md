@@ -501,3 +501,87 @@ Cropped from the portraits above by `tools/arte/rostos.py`, over a plain purple 
   - `map/covil-vidro.webp`: o covil sem o dragão, com a areia virada em vidro.
   - `map/estandarte-phelles.webp`: o estandarte de Cormyr com o emblema da casa Phelles.
   - `map/estandarte-livre.webp`: o mesmo pano em cor crua, com uma torre desenhada por script, para Tilverton.
+
+## Segunda rodada: marca, pinturas em três dimensões, unidades únicas e insígnias
+
+Two kinds of file live here and are never mixed in one picture: (1) **our own drawings**, made by the scripts in this repository without any third-party image; (2) **adaptations of Battle for Wesnoth art**, at the commit cited above.
+
+### Our own drawings (no third-party image)
+
+Released with the game under GPL-3.0-or-later. Author: the project (drawn by code with Claude, for the owner of the Cormyr project). The only outside ingredient is the outline of the letters from Cinzel (SIL OFL 1.1), turned into paths, in the logo, in the word DEFENDE and in the social image.
+
+| File | Made by |
+|---|---|
+| marca/* (logo, emblem, favicons, social image) | `tools/arte/logo.py`, `tools/arte/logo/*.svg`, `tools/arte/logo-exporta.js`, `tools/arte/oficio.py` |
+| insignias/patente-*.svg, insignias/medalha-*.svg | `tools/arte/insignias.py` |
+| art/cena-pedra-netherese.webp | `tools/arte/cenas3d/pedra-netherese.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/fragmento.webp | `tools/arte/cenas3d/fragmento.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/fragmento-ceu.webp | `tools/arte/cenas3d/fragmento-ceu.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/decreto-celeiros.webp | `tools/arte/cenas3d/decreto-celeiros.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/decreto-turno.webp | `tools/arte/cenas3d/decreto-turno.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/decreto-pedagio.webp | `tools/arte/cenas3d/decreto-pedagio.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/decreto-cisternas.webp | `tools/arte/cenas3d/decreto-cisternas.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/decreto-ronda.webp | `tools/arte/cenas3d/decreto-ronda.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/decreto-mensageiros.webp | `tools/arte/cenas3d/decreto-mensageiros.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/cena-golem.webp | `tools/arte/cenas3d/golem.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/cena-condessa.webp | `tools/arte/cenas3d/condessa.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/cena-armaduras.webp | `tools/arte/cenas3d/armaduras.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/cena-opiniao.webp | `tools/arte/cenas3d/opiniao.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/cena-colher.webp | `tools/arte/cenas3d/colher.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/cena-carvalho.webp | `tools/arte/cenas3d/carvalho.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/cena-oleg.webp | `tools/arte/cenas3d/oleg.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| portraits/u-golem-ferro.webp | `tools/arte/cenas3d/golem.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| portraits/u-condessa.webp | `tools/arte/cenas3d/condessa.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| portraits/u-armaduras.webp | `tools/arte/cenas3d/armaduras.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| portraits/u-opiniao.webp | `tools/arte/cenas3d/opiniao.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| portraits/u-lampiao.webp | `tools/arte/cenas3d/lampiao.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| portraits/u-lavadeiras.webp | `tools/arte/cenas3d/lavadeiras.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| units/opiniao.webp | `tools/arte/cenas3d/figura-opiniao.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+
+### Unidades únicas: folhas de quadros adaptadas do Wesnoth
+
+Team colour and materials recoloured, small additions drawn pixel by pixel (ears and load of the mule, ribbon, stars, apron, lantern, washing paddle, light in the visor), frames joined, enlarged 2x with xBRZ. Script: `tools/arte/unidades.py`.
+
+| File | Licence for this file | Source licences | Authors | Source files |
+|---|---|---|---|---|
+| units/alquimista.webp | GPL-2.0-or-later | GNU GPL v2+ | (Maksiu), (dalas) | `data/campaigns/Heir_To_The_Throne/images/units/alchemist/`: alchemist.png, alchemist-throw1.png, alchemist-throw2.png, … 7 files, last alchemist-defend2.png |
+| units/armadura-animada.webp | GPL-2.0-or-later | GNU GPL v2+ | (doofus-01), Marcus Rosén(sleepwalker), Vincent Langner(Vyncyn) | `data/core/images/units/human-loyalists/`: siegetrooper.png, siegetrooper-attack-1.png, siegetrooper-attack-2.png, … 9 files, last siegetrooper-defend-2.png |
+| units/bilhete.webp | GPL-2.0-or-later | GNU GPL v2+ | (doofus-01), unknown | `data/core/images/units/dwarves/`: gryphon-rider-flying-1.png, gryphon-rider-flying-2.png, gryphon-rider-flying-3.png, … 8 files, last gryphon-rider-flying-8.png |
+| units/cachorro.webp | GPL-2.0-or-later | GNU GPL v2+ | (doofus-01), unknown | `data/core/images/units/monsters/`: direwolf.png, direwolf-idle-1.png, direwolf-idle-2.png, … 9 files, last direwolf-defend-2.png |
+| units/cavaleiro-dourado.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/campaigns/Eastern_Invasion/images/units/terraent/`: terraent.png, terraent1.png, terraent2.png, … 9 files, last terraent-se-defend2.png |
+| units/colher.webp | GPL-2.0-or-later | GNU GPL v2+ | (doofus-01), Erkki Lonkainen(Eternal), Richard Kettering(Jetrel) | `data/core/images/units/ogres/`: ogre.png, ogre-attack1.png, ogre-attack2.png, … 7 files, last ogre-defend.png |
+| units/condessa.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | `data/core/images/units/monsters/horse/`: horse.png, horse-attack1.png, horse-attack2.png, … 10 files, last horse-defend-2.png |
+| units/credores.webp | GPL-3.0-or-later | CC BY-SA 4.0, GNU GPL v2+ | (doofus-01), unknown | `data/core/images/units/orcs/`: warrior.png, warrior-breeze-1.png, warrior-breeze-2.png, … 15 files, last warrior-defend-2.png |
+| units/elemental-fogo.webp | GPL-2.0-or-later | GNU GPL v2+ | (Neoriceisgood), (doofus-01) | `data/core/images/units/monsters/fireghost/`: fireghost-s1.png, fireghost-s4.png, fireghost-s7.png, … 20 files, last fireghost-death6.png |
+| units/ente.webp | GPL-2.0-or-later | GNU GPL v2+ | (NeoRiceIsGood), (doofus-01), EEL(EELuminatus), Richard Kettering(Jetrel) | `data/core/images/units/woses/`: wose-ancient.png, wose-ancient-attack-1.png, wose-ancient-attack-2.png, … 19 files, last wose-ancient-die-fall-15.png |
+| units/genio.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | `data/core/images/units/monsters/jinn/`: jinn.png, jinn-attack-1.png, jinn-attack-2.png, … 12 files, last jinn-defend2.png |
+| units/golem-ferro.webp | GPL-2.0-or-later | GNU GPL v2+ | (Eagle_11), (dalas) | `data/campaigns/Heir_To_The_Throne/images/units/mechanical/`: granite-golem.png, granite-golem-attack1.png, granite-golem-attack2.png, … 6 files, last granite-golem-attack5.png |
+| units/granadeiro-anao.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (dalas), (doofus-01) | `data/campaigns/The_Hammer_of_Thursagan/images/units/`: grenadier.png, grenadier-blade1.png, grenadier-blade2.png, … 16 files, last grenadier-defend2.png |
+| units/lampiao.webp | GPL-2.0-or-later | GNU GPL v2+ | (Zoomo), (doofus-01), Charles Dang(Vultraz) | `data/core/images/units/undead/`: soulless-drake.png, soulless-drake-attack.png, soulless-drake-defend.png, … 7 files, last soulless-drake-die-4.png |
+| units/lavadeiras.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/campaigns/Eastern_Invasion/images/units/townsfolk/`: madame.png |
+| units/ninguem.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/campaigns/Eastern_Invasion/images/units/terraent/`: terraent.png, terraent1.png, terraent2.png, … 9 files, last terraent-se-defend2.png |
+| units/penn.webp | GPL-3.0-or-later | CC BY-SA 4.0, GNU GPL v2+ | (doofus-01), Lari Nieminen(zookeeper), Richard Kettering(Jetrel), unknown | `data/core/images/units/human-loyalists/`: sergeant.png, sergeant-attack-sword-1.png, sergeant-attack-sword-2.png, … 7 files, last sergeant-defend-2.png |
+| units/roca.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | `data/core/images/units/monsters/`: roc-soar1.png, roc-soar2.png, roc-soar3.png, … 10 files, last roc-defend2.png |
+| units/tum.webp | GPL-2.0-or-later | GNU GPL v2+ | (doofus-01), Phil Barber(thespaceinvader) | `data/core/images/units/trolls/`: troll-hero.png, troll-hero-attack-se-1.png, troll-hero-attack-se-2.png, … 9 files, last troll-hero-defend-2.png |
+| units/urso.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | `data/core/images/units/monsters/bear/`: bear.png, bear-claws1.png, bear-claws2.png, … 15 files, last bear-defend2.png |
+
+### Unidades únicas: retratos adaptados do Wesnoth
+
+Recoloured, cropped and partly repainted. Script: `tools/arte/retratos.py`.
+
+| File | Licence for this file | Source licences | Authors | Source files |
+|---|---|---|---|---|
+| portraits/u-bilhete.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/portraits/monsters/`: gryphon.webp |
+| portraits/u-cachorro.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | `data/core/images/portraits/wolves/`: wolf-dark.webp |
+| portraits/u-carvalho.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/portraits/woses/`: ancient-wose.png |
+| portraits/u-colher.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | `data/core/images/portraits/monsters/`: young-ogre.webp |
+| portraits/u-ninguem.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | `data/core/images/portraits/humans/`: cavalier.webp |
+| portraits/u-oleg.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | `data/core/images/portraits/monsters/`: bear-alt.webp |
+| portraits/u-penn.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | `data/core/images/portraits/humans/`: sergeant.webp |
+| portraits/u-tum.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/portraits/trolls/`: troll.png |
+
+### Estandartes de tipo de tropa (arte do dono do projeto)
+
+| File | Licence | Author |
+|---|---|---|
+| tipos/*.webp (17 banners) | **All rights reserved**, used with the owner's permission. Not covered by the GPL, not to be merged with GPL art in one picture | owner of the Cormyr project, sheet "Tipos de unidades militares"; cut out by `tools/arte/estandartes.py` |
