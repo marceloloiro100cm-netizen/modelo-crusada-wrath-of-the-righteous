@@ -14,14 +14,15 @@ O andamento está em `docs/progresso-programador.md`. A campanha anterior, de 15
 Abra `index.html` no navegador. Não precisa instalar nada.
 
 ## Pastas
-- `js/`: dados, motor de batalha, motor da campanha e telas
+- `js/`: o que é comum a todas as campanhas: tropas, regras, motores e telas
+- `campanhas/`: uma pasta por campanha, só com dados. Para criar outra: `docs/COMO-CRIAR-CAMPANHA.md`
 - `css/`: `kit.css` (visual), `estilo.css` (arrumação) e `livro.css` (cenas, cartas e a carta de 1455)
 - `assets/`: arte, mapas, sons, fontes e ícones, com créditos em `assets/CREDITS.md`
 - `docs/`: análise do modo original, ambientação, continuidade e, em `docs/roteiro/`, o roteiro da campanha e os seus textos
-- `testes/` e `tools/`: robôs de teste e geradores de dados
+- `testes/` e `tools/`: robôs de teste, geradores de dados e o validador de campanhas
 
 ## Mudar um texto da história
-Os textos moram em `docs/roteiro/textos.js`. Depois de mudar, rode `node tools/gerar-marcha.js`, que confere tudo e refaz `js/dados-marcha.js`. As regras exatas estão na parte 11 de `docs/roteiro/roteiro.md`.
+Os textos moram em `docs/roteiro/textos.js`. Depois de mudar, rode `node tools/gerar-marcha.js`, que confere tudo e refaz `campanhas/marcha-de-ferro/textos.js`. As regras exatas estão na parte 11 de `docs/roteiro/roteiro.md`.
 
 ## Testes
 Com Node.js, sem instalar nada: `node testes/tudo.js rapido` (regras, batalhas, salvamento, a história inteira com todas as variantes, e campanhas jogadas por robôs). Sem `rapido`, também joga pela interface, e para isso precisa do pacote `playwright`.

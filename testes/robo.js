@@ -1,9 +1,10 @@
-/* Robôs que jogam a campanha pelas mesmas funções da interface. Não é um teste, é usado pelos testes.
+/* Robôs que jogam qualquer campanha pelas mesmas funções da interface: require('./robo.js')({ D, B, C }) devolve { jogar, PERFIS }. Não é um teste, é usado pelos testes.
    descuidado: ataca no olho, erra um quarto das jogadas, compra ao acaso e ignora metade dos avisos.
    medio: consulta a previsão, erra algumas jogadas, constrói numa ordem razoável.
    bom: só ataca com vantagem clara, não erra, usa tudo. */
 'use strict';
-const D = require('../js/dados.js'), B = require('../js/batalha.js'), C = require('../js/campanha.js'), U = D.UNIDADES;
+module.exports = ({ D, B, C }) => {
+const U = D.UNIDADES;
 const SLOT = { forja: 4, mercado: 0, ermida: 6, torre: 8, estrebaria: 2, enfermaria: 7, grifos: 1, salao: 1, vigia: 2 }, OBRAS = Object.keys(D.EDIFICIOS).filter(e => !D.EDIFICIOS[e].inicial);
 const PERFIS = {
   descuidado: { olha: 0.5, sims: 4, erro: 0.25, perda: 1, ordem: null, incursao: 0.35, bencao: 0, decreto: 0, compra: 0.6, segundo: 0 },
@@ -43,16 +44,16 @@ function jogar(o) {
     if (p === 'carta') {
       const id = c.fila[0].id, ops = D.CARTAS[id].opcoes, ok = ops.map((_, i) => i).filter(i => !C.motivoOpcao(c, i)); if (!ok.length) throw new Error('carta sem saída: ' + id); reg.cartas.push([c.dia, id]); let i = r.de(ok);
       const nota = e => (e.ouro || 0) / 40 + (e.material || 0) + (e.graca || 0) * 5 + (e.moral || 0) * (c.moral < 45 ? 1.6 : 0.7) + (e.tropas ? Object.entries(e.tropas).reduce((t, [k, n]) => t + n * U[k].ouro / 40, 0) : 0) + (e.def ? 7 : 0) + (e.atq ? 5 : 0) + (e.atqPerm ? 20 : 0) + (e.vigorMax ? 9 : 0) - (e.parar || 0) * 5 - (e.baixas ? 8 : 0) + (e.emboscada ? 4 : 0) + (e.obraMetade ? 3 : 0) + (e.moralFixa ? 90 : 0);
-      if (!ruim && (bom || r() >= 0.25)) i = ok.sort((a, b) => nota(ops[b].ef) - nota(ops[a].ef))[0]; if (o.decide && ok.includes(o.decide(id))) i = o.decide(id); C.decidirCarta(c, i); continue;
+      const vale = o => nota(o.ef) + (o.unidadeUnica ? 30 : 0); if (!ruim && (bom || r() >= 0.25)) i = ok.sort((a, b) => vale(ops[b]) - vale(ops[a]))[0]; if (o.decide && ok.includes(o.decide(id))) i = o.decide(id); C.decidirCarta(c, i); continue;
     }
-    const e0 = c.exercitos[0], prox = pf.ordem && pf.ordem.find(id => !C.temPredio(c, id)), ergue = (id, s) => { if (s !== undefined && !C.motivoObra(c, id) && C.construir(c, id, s)) reg.obras.push([c.dia, id]); };
+    const e0 = c.exercitos[0], prox = pf.ordem && pf.ordem.find(id => D.EDIFICIOS[id] && !C.temPredio(c, id)), ergue = (id, s) => { if (s !== undefined && !C.motivoObra(c, id) && C.construir(c, id, s)) reg.obras.push([c.dia, id]); };
     // obras
     if (!c.obra && so) { const e = Object.keys(D.EDIFICIOS).find(k => D.EDIFICIOS[k].tropas.includes(so)); for (const id of [...(D.EDIFICIOS[e].exige || []), e, 'mercado', 'enfermaria', 'ermida']) if (!c.obra && !D.EDIFICIOS[id].inicial && !C.temPredio(c, id)) ergue(id, [0, 1, 2, 4, 6, 7, 8].find(i => !c.predios[i])); const i = c.predios.findIndex(x => x && x.id === e); if (i >= 0) C.melhorar(c, i); }
     else if (!c.obra && !pf.ordem) { if (r() < 0.25) { const l = OBRAS.filter(id => !C.motivoObra(c, id)), v = [0, 1, 2, 4, 6, 7, 8].filter(i => !c.predios[i]); if (l.length && v.length) ergue(r.de(l), r.de(v)); else C.melhorar(c, r.i(0, 8)); } } // sem terreno livre, melhora o que tiver
     else if (!c.obra) { if (prox) ergue(prox, [SLOT[prox], 1, 2, 0, 7, 8, 6].find(i => !c.predios[i])); else for (const s of [4, 2, 8, 6, 1, 5, 3]) if (c.predios[s] && C.melhorar(c, s)) break; }
     // pedidos e decretos
     if (pf.bencao && c.graca >= 3 && c.moral < 30) C.bencao(c, 'moral', 0); else if (pf.bencao && c.graca >= 6 && !so) C.bencao(c, 'sentinelas', 0);
-    if (r() < pf.decreto && !C.decretoAtivo(c) && c.ouro > 350) { const d = ['mensageiros', 'pedagio', 'cisternas', 'turno', 'ronda', 'celeiros'].find(id => !C.motivoDecreto(c, id) && !(id === 'pedagio' && c.moral < 50) && !(id === 'turno' && c.obra)); if (d) C.decretar(c, d); }
+    if (r() < pf.decreto && !C.decretoAtivo(c) && c.ouro > 350) { const d = ['mensageiros', 'pedagio', 'cisternas', 'turno', 'ronda', 'celeiros'].concat(Object.keys(D.DECRETOS)).find(id => D.DECRETOS[id] && !C.motivoDecreto(c, id) && !(id === 'pedagio' && c.moral < 50) && !(id === 'turno' && c.obra)); if (d) C.decretar(c, d); }
     // tropas
     const meta = prox && !c.obra && !so ? C.custoObra(c, prox) : null, guarda = bom && meta && c.material + 6 >= meta.material ? meta.ouro : 0;
     if (r() < pf.compra && c.ouro > guarda + 100) {
@@ -69,7 +70,7 @@ function jogar(o) {
       if (inc && r() < pf.incursao && C.valorDe(inc.esq) < val(ex) * 0.95) { if (inc.no !== inc.origem && C.definirRota(c, 0, inc.no)) continue; if (C.etaIncursao(c, inc) <= C.distNos(c, ex.no, 0) + 1 && ex.no !== 0 && !c.exercitos[1] && C.definirRota(c, 0, 0)) continue; }
       if (medo[ex.id] && c.dia - medo[ex.id] < 3) continue; const alvos = D.NOS.map((_, i) => i).filter(i => c.nos[i].dono === 1 && C.rotaAte(c, ex, i)).sort((a, b) => C.valorDe(c.nos[a].tropa) - C.valorDe(c.nos[b].tropa));
       if (ruim) { const a = alvos[0]; if (a !== undefined && val(ex) > C.valorDe(c.nos[a].tropa) * (0.75 + 0.5 * r())) C.definirRota(c, 0, a); continue; }
-      if (alvos.length === 1 && alvos[0] === D.FINAL && !C.motivoCavar(c) && (!c.cerco || c.cerco.valas < 6)) { const s = B.simular(C.cfgHipotetica(c, ex.id, D.FINAL), pf.sims); if (s.vitoria < pf.olha || s.perdaMed >= pf.perda) { cavou = true; break; } }
+      if (alvos.length === 1 && alvos[0] === D.FINAL && !C.motivoCavar(c) && (!c.cerco || c.cerco.valas < D.MECANICA.cerco.maximo)) { const s = B.simular(C.cfgHipotetica(c, ex.id, D.FINAL), pf.sims); if (s.vitoria < pf.olha || s.perdaMed >= pf.perda) { cavou = true; break; } }
       let foi = false; for (const a of alvos) { const s = B.simular(C.cfgHipotetica(c, ex.id, a), pf.sims); if (s.vitoria >= pf.olha && s.perdaMed < pf.perda) { C.definirRota(c, ex.id, a); foi = true; break; } }
       if (!foi && !C.temRecruta(c, ex.no) && val(ex) < 1500) C.definirRota(c, 0, 0);
     }
@@ -78,4 +79,5 @@ function jogar(o) {
   }
   return { c, reg, venceu: !!(c.fim && c.fim.venceu) };
 }
-module.exports = { jogar, PERFIS };
+return { jogar, PERFIS };
+};

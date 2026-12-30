@@ -1,11 +1,11 @@
 """Refaz, a partir do mapa pintado de 1522, a carta que o jogador vê em 1455, o covil depois da batalha e os estandartes da Marcha.
-Uso: python3 tools/arte/mapa-1455.py    (precisa de Pillow e numpy; lê a geometria de js/dados.js com node)
+Uso: python3 tools/arte/mapa-1455.py    (precisa de Pillow e numpy; lê a geometria da Marcha com node)
 Escreve em assets/map: stonelands-1455, covil-vidro, estandarte-phelles, estandarte-livre."""
 import json, os, re, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); MAPA = os.path.join(RAIZ, 'assets', 'map')
-js = "const D=require(%s);console.log(JSON.stringify({n:D.NOS.map(n=>[n.centro,n.area]),t:D.MAPA.terra,w:D.MAPA.largura,h:D.MAPA.altura}))" % json.dumps(os.path.join(RAIZ, 'js', 'dados.js'))
+js = "const D=require(%s).abrir('marcha-de-ferro').D;console.log(JSON.stringify({n:D.NOS.map(n=>[n.centro,n.area]),t:D.MAPA.terra,w:D.MAPA.largura,h:D.MAPA.altura}))" % json.dumps(os.path.join(RAIZ, 'js', 'jogo.js'))
 G = json.loads(subprocess.check_output(['node', '-e', js])); base = Image.open(os.path.join(MAPA, 'stonelands.webp')).convert('RGB'); W, H = base.size; K = W / G['w']
 rnd = np.random.default_rng(1455)
 arr = lambda im: np.asarray(im).astype(np.float32) / 255

@@ -17,20 +17,26 @@ Base de design: `docs/analise-modo-cruzada.md`, parte B. Em conflito, este arqui
 
 ## Arquivos
 ```
-index.html            esqueleto, meta, ordem dos scripts
-css/kit.css, estilo.css, livro.css, batalha.css
-js/assets-data.js     gerado por tools/gerar-assets.js
-js/dados-marcha.js    textos da campanha, gerado por tools/gerar-marcha.js a partir de docs/roteiro/textos.js
-js/dados-mapa.js      geometria do mapa, gerada por tools/gerar-mapa.js
-js/dados.js           unidades, generais, edifícios, nós, cartas, dificuldades (só dados)
-js/batalha.js         motor PURO de batalha + IA (sem DOM), RNG com semente
-js/campanha.js        motor PURO da campanha (sem DOM): estado JSON serializável
-js/audio.js
-js/ui-*.js            telas: título, mundo, mapa, cidadela, exército/recrutar, carta, livro (cenas e fim), batalha, guia
-js/principal.js       inicialização, navegação, salvar/carregar
-testes/               `node testes/*.js`, sem dependências
+index.html               esqueleto e ordem dos scripts do núcleo; nenhuma campanha fixa
+css/                     kit, estilo, livro, batalha, fontes
+js/registro.js           CAMPANHAS: manifestos, camadas e junção dos dados
+js/comum.js              tropas de Cormyr, bestiário, poderes, obras, dificuldades, regras (números e arte)
+js/comum-textos.js       frases comuns
+js/mundo.js              contorno das regiões do reino, gerado por tools/gerar-mapa.js
+js/mecanicas.js          mecânicas opcionais e traços por código
+js/batalha.js            motorDeBatalha(D): motor PURO de batalha e IA, sem DOM, com semente
+js/campanha.js           motorDeCampanha(D, B): motor PURO da campanha, estado em JSON
+js/jogo.js               JOGOS.abrir(id) devolve { D, B, C }; no Node, traz tudo sozinho
+js/carregador.js         traz os manifestos e, na escolha, os arquivos de uma campanha
+js/assets-data.js        catálogo da arte comum, gerado por tools/gerar-assets.js
+js/audio.js, ui-*.js     som e telas
+js/principal.js          começo, navegação, salvar e carregar, avisos para a conta (JOGO.ouvir)
+campanhas/indice.js      as campanhas instaladas
+campanhas/<id>/          manifesto.js, mapa.js, textos.js, dados.js, arte.js
+tools/                   geradores e validar-campanha.js
+testes/                  `node testes/*.js`, sem dependências
 ```
-`batalha.js`, `campanha.js` e `dados.js` exportam também para Node (`if (typeof module!=='undefined') module.exports=...`).
+No navegador, `DADOS`, `BATALHA` e `CAMPANHA` são sempre os mesmos objetos: o conteúdo troca com a campanha (`JOGOS.usar`), e quem guarda uma parte numa variável refaz a conta em `JOGOS.aoTrocar`. Como criar uma campanha: `docs/COMO-CRIAR-CAMPANHA.md`.
 
 - Um único motor: batalha manual, automática e previsão usam as mesmas funções. A previsão usa a mesma fórmula do dano real.
 - Toda aleatoriedade passa pelo RNG com semente guardada no estado.

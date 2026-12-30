@@ -1,7 +1,8 @@
 /* Cidadela 3x3 com linhas de adjacência. */
 (function () {
   'use strict';
-  const { h, ic, num, plural, botao, abrir, dicaHTML } = UI, D = DADOS, C = CAMPANHA, ED = D.EDIFICIOS;
+  const { h, ic, num, plural, botao, abrir, dicaHTML } = UI, D = DADOS, C = CAMPANHA;
+  let ED; JOGOS.aoTrocar(() => { ED = D.EDIFICIOS; });
   let pn = null, slot = null, id = null, patio, lado, rec;
   const centro = i => [(i % 3) * 100 / 3 + 100 / 6, Math.floor(i / 3) * 100 / 3 + 100 / 6];
   const pred = k => UI.arte('map/' + ED[k].arte);
@@ -49,7 +50,7 @@
   }
   TELAS.cidadela = () => {
     if (pn) return; slot = null; id = null; const c = JOGO.estado; patio = h('div', { class: 'patio' }); lado = h('div', { class: 'cid-lado' }); rec = h('div', { class: 'k-custos' });
-    if (!c.obra && !C.temPredio(c, 'forja') && c.guia >= 0) id = 'forja'; pintar();
+    if (!c.obra && ED.forja && !C.temPredio(c, 'forja') && c.guia >= 0) id = 'forja'; pintar();
     pn = abrir({ titulo: D.txt('cidadela'), topo: rec, cls: 'enorme cidadela', corpo: [h('div', { class: 'patio-cx', style: { '--fundo': `url(${document.baseURI ? new URL(UI.arte(D.AMBIENTE.cidadela), document.baseURI).href : UI.arte(D.AMBIENTE.cidadela)})` } }, patio), lado], aoFechar: () => { pn = null; GUIA.atualizar(); } }); GUIA.atualizar();
   };
 })();

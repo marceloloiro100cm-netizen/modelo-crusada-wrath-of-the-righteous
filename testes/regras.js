@@ -1,6 +1,6 @@
 /* Regras da campanha, uma a uma. Uso: node testes/regras.js */
 'use strict';
-const { assert, caso, fim, copia } = require('./apoio.js'), fs = require('fs'), path = require('path'), D = require('../js/dados.js'), B = require('../js/batalha.js'), C = require('../js/campanha.js'), U = D.UNIDADES;
+const { assert, caso, fim, copia, D, B, C } = require('./apoio.js'), fs = require('fs'), path = require('path'), U = D.UNIDADES;
 const novo = o => C.novo(Object.assign({ semente: 11, general: 'odila', dif: 'veterano', guia: false }, o)), rico = o => { const c = novo(o); c.ouro = 9999; c.material = 999; c.graca = 99; return c; };
 /* Campanha sem história: nenhuma carta, porta ou cena interrompe a regra que está sendo testada */
 const quieto = c => { c.cartasUsadas = Object.keys(D.CARTAS); c.portas = [1, 2, 3, 4, 5, 6]; c.fila = []; c.agenda = []; c.moldura = true; return c; }, calado = o => quieto(rico(o)), nosso = (c, ...l) => { l.forEach(k => { Object.assign(c.nos[k], { dono: 0, tropa: [], jaTomado: true, tomadoEm: c.dia }); }); return c; }, limpar = c => { while (c.fila.length || C.pendencia(c) === 'nivel') { const p = C.pendencia(c); if (p === 'nivel') C.escolherMelhoria(c, 0); else if (p === 'conselho') C.escolherConselho(c, D.CONSELHOS[c.fila[0].n].opcoes[0].id); else if (p === 'segundo') C.escolherSegundo(c, Object.keys(D.GENERAIS).find(g => !c.generais[g])); else if (p === 'carta' && !c.fila[0].zero) C.decidirCarta(c, D.CARTAS[c.fila[0].id].opcoes.findIndex((_, i) => !C.motivoOpcao(c, i))); else C.passarCena(c); } };

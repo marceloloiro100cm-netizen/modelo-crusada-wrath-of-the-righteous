@@ -1,8 +1,9 @@
 /* Mapa estratégico: carta pintada, estradas, poeira da horda, bandeiras, medalhões de exército, HUD. */
 (function () {
   'use strict';
-  const { h, ic, num, sinal, plural, botao, dicaHTML } = UI, D = DADOS, C = CAMPANHA, RC = D.RECURSOS, MP = D.MAPA, MW = MP.largura, MH = MP.altura, P = i => ({ x: D.NOS[i].x / 100 * MW, y: D.NOS[i].y / 100 * MH });
-  const NW = 512, NH = Math.round(NW * MH / MW), NOMES = { ouro: RC.ouro.nome, material: RC.material.nome, graca: RC.graca.nome, moral: RC.moral.nome };
+  const { h, ic, num, sinal, plural, botao, dicaHTML } = UI, D = DADOS, C = CAMPANHA, NW = 512, P = i => ({ x: D.NOS[i].x / 100 * MW, y: D.NOS[i].y / 100 * MH });
+  let RC, MP, MW, MH, NH, NOMES, ICO; // o mapa e os recursos da campanha em jogo
+  JOGOS.aoTrocar(() => { RC = D.RECURSOS; MP = D.MAPA; MW = MP.largura; MH = MP.altura; NH = Math.round(NW * MH / MW); const de = k => Object.fromEntries(Object.keys(RC).map(r => [r, RC[r][k]])); NOMES = de('nome'); ICO = de('icone'); terra = null; exSel = 0; });
   let raiz = null, palco, janela, fog, svg, nosEl = [], fumos = [], abrindo = {}, fichas = {}, sel = null, exSel = 0, quadroId = 0, luzes = null, tile = null, ocupado = false, relogio = 0;
   const cam = { x: 0, y: 0, z: 1 }; let mira = null; // câmera e destino da câmera
   const est = () => JOGO.estado;
@@ -15,17 +16,16 @@
   const TIRAS = 9;
   function pano(src) { const im = `url(${src})`; return h('span', { class: 'pano' }, h('b', { style: { backgroundImage: im } }), Array.from({ length: TIRAS }, (_, k) => h('i', { style: { backgroundImage: im, '--k': k } }))); }
 
-  /* A carta de 1522 aparece aos pedaços: um recorte macio por lugar livre, e outro para a ponte de Hawkhar */
-  const PONTE_XY = [830, 775, 92, 74];
+  /* A carta do fim aparece aos pedaços: um recorte macio por lugar livre, e outro para a ponte, se houver. Um lugar pode ter desenho próprio (NOS[i].pedaco) */
   function pedaco(x, y, rx, ry, cls) { const e = h('span', { class: `pedaco ${cls || ''}`, style: { left: x - rx + 'px', top: y - ry + 'px', width: 2 * rx + 'px', height: 2 * ry + 'px' } }, h('i', { style: { backgroundImage: `url(${UI.arte(MP.imagem)})`, backgroundSize: `${MW}px ${MH}px`, backgroundPosition: `${rx - x}px ${ry - y}px` } })); return e; }
   let peds = [], pedPonte = null;
   function pedacos() {
-    peds = D.NOS.map((n, i) => { if (!i) return null; const e = pedaco(n.centro[0] / 100 * MW, n.centro[1] / 100 * MH, n.area[0] / 100 * MW * 1.62, n.area[1] / 100 * MH * 1.66); if (n.chefe === 2) { e.firstChild.style.cssText = `background:url(${UI.arte('map/covil-vidro')}) ${585 - parseFloat(e.style.left)}px ${145 - parseFloat(e.style.top)}px / 245px 195px no-repeat`; } return e; });
-    pedPonte = pedaco(...PONTE_XY, 'ponte'); return peds.filter(Boolean).concat(pedPonte);
+    peds = D.NOS.map((n, i) => { if (!i) return null; const e = pedaco(n.centro[0] / 100 * MW, n.centro[1] / 100 * MH, n.area[0] / 100 * MW * 1.62, n.area[1] / 100 * MH * 1.66); const q = n.pedaco; if (q) { e.firstChild.style.cssText = `background:url(${UI.arte(q.arte)}) ${q.x - parseFloat(e.style.left)}px ${q.y - parseFloat(e.style.top)}px / ${q.largura}px ${q.altura}px no-repeat`; } return e; });
+    const pt = (D.MECANICA.ponte || {}).pedaco; pedPonte = pt ? pedaco(...pt, 'ponte') : null; return peds.concat(pedPonte).filter(Boolean);
   }
-  /* Miniatura para a montagem final: a carta de 1455 que vai ganhando cor */
+  /* Miniatura para a montagem final: a carta do começo que vai ganhando cor */
   function miniatura() {
-    const cx = h('div', { class: 'mini-mapa', style: { aspectRatio: `${MW} / ${MH}` } }, h('img', { src: UI.arte(MP.antes), alt: 'As Stonelands, em 1455' })); D.NOS.forEach((n, i) => { const w = n.area[0] * 3.3, a = n.area[1] * 3.4, x = n.centro[0] - w / 2, y = n.centro[1] - a / 2; cx.append(h('span', { class: 'pedaco', 'data-p': i, style: { left: x + '%', top: y + '%', width: w + '%', height: a + '%' } }, h('i', { style: n.chefe === 2 ? { backgroundImage: `url(${UI.arte('map/covil-vidro')})`, backgroundSize: '100% 100%' } : { backgroundImage: `url(${UI.arte(MP.imagem)})`, backgroundSize: `${10000 / w}% ${10000 / a}%`, backgroundPosition: `${x / (100 - w) * 100}% ${y / (100 - a) * 100}%` } }))); }); return cx;
+    const cx = h('div', { class: 'mini-mapa', style: { aspectRatio: `${MW} / ${MH}` } }, h('img', { src: UI.arte(MP.antes), alt: MP.alt || '' })); D.NOS.forEach((n, i) => { const w = n.area[0] * 3.3, a = n.area[1] * 3.4, x = n.centro[0] - w / 2, y = n.centro[1] - a / 2; cx.append(h('span', { class: 'pedaco', 'data-p': i, style: { left: x + '%', top: y + '%', width: w + '%', height: a + '%' } }, h('i', { style: n.pedaco ? { backgroundImage: `url(${UI.arte(n.pedaco.arte)})`, backgroundSize: '100% 100%' } : { backgroundImage: `url(${UI.arte(MP.imagem)})`, backgroundSize: `${10000 / w}% ${10000 / a}%`, backgroundPosition: `${x / (100 - w) * 100}% ${y / (100 - a) * 100}%` } }))); }); return cx;
   }
   const acender = (cx, i) => cx.querySelector(`[data-p="${i}"]`).classList.add('ver');
 
@@ -59,9 +59,9 @@
     const t = document.createElement('canvas'); t.width = t.height = 256; const x = t.getContext('2d'); let s = 77; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < 64; i++) { const px = r() * 256, py = r() * 256, rr = 20 + r() * 50, c = ['24,12,26', '58,22,20', '96,40,26'][i % 3]; for (const dx of [-256, 0, 256]) for (const dy of [-256, 0, 256]) { const g = x.createRadialGradient(px + dx, py + dy, 0, px + dx, py + dy, rr); g.addColorStop(0, `rgba(${c},.2)`); g.addColorStop(1, `rgba(${c},0)`); x.fillStyle = g; x.fillRect(px + dx - rr, py + dy - rr, rr * 2, rr * 2); } } return t;
   }
-  const livreNaTela = i => est().nos[i].dono === 0 && !est().fila.some(f => f.k === 'pagina' && f.no === i && !f.revelada); // o lugar só muda de cor depois da página de 1522
-  /* A casa que mora ali em 1522, se a página dela já abriu */
-  const larDe = i => { const k = D.NOS[i].casa1522, a = k && D.CASAS[k].aguarda; return k && livreNaTela(i) && !(a && !est().cartasUsadas.includes(a)) ? k : null; };
+  const livreNaTela = i => est().nos[i].dono === 0 && !est().fila.some(f => f.k === 'pagina' && f.no === i && !f.revelada); // o lugar só muda de cor depois da página do futuro
+  /* A casa que mora ali no futuro, se a página dela já abriu */
+  const larDe = i => { const k = D.NOS[i].casaDepois, a = k && D.CASAS[k].aguarda; return k && livreNaTela(i) && !(a && !est().cartasUsadas.includes(a)) ? k : null; };
   const luzDe = i => (livreNaTela(i) ? Math.max(170, D.NOS[i].area[0] / 100 * MW * 1.75) : 0); let terra = null, noite = 0;
   function desenharNevoa(t) {
     const x = fog.getContext('2d'), k = NW / MW, w = NW, a = NH; tile = tile || criarTile(); if (!terra) { terra = new Path2D(); MP.terra.forEach(d => terra.addPath(new Path2D(d))); }
@@ -69,7 +69,7 @@
     x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, w, a); x.setTransform(k, 0, 0, k, 0, 0); x.fillStyle = `rgba(34,16,34,${noite})`; x.fill(terra); if (C.inverno(C.dataDe(est()))) { x.fillStyle = 'rgba(226,234,250,.30)'; x.fill(terra); } x.setTransform(1, 0, 0, 1, 0, 0);
     x.globalCompositeOperation = 'source-atop'; x.setTransform(1.1, 0, 0, 0.75, (t / 70) % 282 - 282, (t / 260) % 192 - 192); x.fillStyle = x.createPattern(tile, 'repeat'); x.globalAlpha = 0.42; x.fillRect(0, 0, 1200, 1200); x.globalAlpha = 1; x.setTransform(1, 0, 0, 1, 0, 0);
     x.globalCompositeOperation = 'destination-out'; D.NOS.forEach((n, i) => { const ab = abrindo[i]; if (ab) { const z = Math.min(1, (performance.now() - ab) / 1200); luzes[i] = luzDe(i) * (1 - Math.pow(1 - z, 3)); if (z >= 1) delete abrindo[i]; } else luzes[i] += (luzDe(i) - luzes[i]) * q; const r = luzes[i] * k; if (r < 2) return; const px = n.centro[0] / 100 * w, py = n.centro[1] / 100 * a, g = x.createRadialGradient(px, py, r * 0.45, px, py, r); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(px - r, py - r, r * 2, r * 2); });
-    x.globalCompositeOperation = 'source-over'; D.NOS.forEach((n, i) => { if (!n.chefe || est().nos[i].dono === 0) return; const px = n.centro[0] / 100 * w, py = n.centro[1] / 100 * a, r = (n.chefe === 3 ? 190 : 150) * k, g = x.createRadialGradient(px, py, 0, px, py, r), f = 0.22 + 0.1 * Math.sin(t / 620 + i); const cor = n.chefe === 2 ? '96,180,255' : '255,84,30'; g.addColorStop(0, `rgba(${cor},${f})`); g.addColorStop(1, `rgba(${cor},0)`); x.fillStyle = g; x.fillRect(px - r, py - r, r * 2, r * 2); });
+    x.globalCompositeOperation = 'source-over'; D.NOS.forEach((n, i) => { if (!n.chefe || est().nos[i].dono === 0) return; const px = n.centro[0] / 100 * w, py = n.centro[1] / 100 * a, r = (i === D.FINAL ? 190 : 150) * k, g = x.createRadialGradient(px, py, 0, px, py, r), f = 0.22 + 0.1 * Math.sin(t / 620 + i); const cor = n.brilho || '255,84,30'; g.addColorStop(0, `rgba(${cor},${f})`); g.addColorStop(1, `rgba(${cor},0)`); x.fillStyle = g; x.fillRect(px - r, py - r, r * 2, r * 2); });
   }
   let ultimo = 0;
   function laco(t) {
@@ -93,7 +93,7 @@
     const c = est(), r = C.renda(c), f = C.faixaMoral(c), par = C.marchaParada(c), tab = l => l.map(x => [x[0], '+' + x[1]]);
     hudRec.replaceChildren(
       recurso('ouro', 'ouro', c.ouro, `+${num(r.ouro)} por mês`, dicaHTML('Ouro', 'Paga tropas e obras.', tab(r.itens.ouro).concat([['<b>Por mês</b>', `<b>+${r.ouro}</b>`]]), 'Tropas não cobram manutenção.')),
-      recurso('material', 'materiais', c.material, `+${num(r.material)} por mês`, dicaHTML('Material', 'Pedra e madeira para as obras de Hawkhar.', tab(r.itens.material).concat([['<b>Por mês</b>', `<b>+${r.material}</b>`]]))),
+      recurso('material', 'materiais', c.material, `+${num(r.material)} por mês`, dicaHTML('Material', `Pedra e madeira para as obras de ${D.NOS[0].nome}.`, tab(r.itens.material).concat([['<b>Por mês</b>', `<b>+${r.material}</b>`]]))),
       recurso('graca', RC.graca.icone, c.graca, RC.graca.nome, dicaHTML(RC.graca.nome, `${RC.graca.dica} Próxima leva em ${C.meses(D.REGRAS.gracaDias - c.contaGraca)}.`, tab(r.itens.graca).concat([['<b>A cada 3 meses</b>', `<b>+${r.graca}</b>`]]))),
       h('li', {}, UI.dica(h('button', { type: 'button', class: 'k-recurso rec-moral' }, ic('moral'), h('b', { 'data-v': 'moral' }, num(c.moral)), h('small', { class: f.id === 'abatida' ? 'perda' : f.id === 'inspirada' ? 'ganho' : '' }, f.nome)),
         dicaHTML('Moral', `Sobe com vitórias, cai com derrotas e lugares perdidos. Volta aos poucos para 50. ${par.perda ? `<b class="perda">Marcha parada há ${C.meses(par.dias)}: −${par.perda} por mês.</b>` : `Sem tomar um lugar em ${C.meses(par.falta + 1)}, começa a cair.`}<span class="faixas-m">${[['abatida', 'Abatida', '0 a 24', 'recrutas −20%<br>combate −1'], ['firme', 'Firme', '25 a 74', 'sem efeito'], ['inspirada', 'Inspirada', '75 a 100', 'recrutas +15%<br>combate +1']].map(q => `<span class="fx ${q[0]} ${f.id === q[0] ? 'at' : ''}"><b>${q[1]}</b><i>${q[2]}</i>${q[3]}</span>`).join('')}</span>`, null, 'Moral 0 por 3 meses seguidos encerra a campanha.'))));
@@ -109,12 +109,12 @@
       const g = D.GENERAIS[ex.general], gs = c.generais[ex.general], vm = C.vigorMax(c, ex.general), dest = ex.rota[ex.rota.length - 1];
       const st = gs.ferido ? `Ferido: ${C.meses(gs.ferido)}` : ex.parado ? `Parado: ${C.meses(ex.parado)}` : dest !== undefined ? `Rumo a ${D.NOS[dest].nome}: ${C.meses(C.diasRota(c, ex))}` : `Em ${D.NOS[ex.no].nome}`;
       const b = h('div', { class: `ex-card k-painel ${i === exSel ? 'sel' : ''}`, style: { '--cor': g.cor }, role: 'button', tabindex: '0', 'data-ex': i, onclick: () => { exSel = i; SOM.tocar('selecionar', 0.5); centrar(ex.no); pintarHud(); }, onkeydown: e => { if (e.key === 'Enter') e.currentTarget.click(); } },
-        h('div', { class: 'ex-ret' }, UI.moldura(UI.retratoGeneral(ex.general), 'aliado', null, g.nome), UI.dica(h('em', {}, gs.nivel), dicaHTML(`Nível ${gs.nivel}`, `+${gs.nivel - 1} de Ataque e Defesa para o exército.`, [['Experiência', gs.nivel < 6 ? `${num(gs.xp)} de ${num(D.NIVEIS.xp[gs.nivel])}` : 'nível máximo'], ['Vagas de esquadrão', C.vagas(c, ex.general)]]))),
+        h('div', { class: 'ex-ret' }, UI.moldura(UI.retratoGeneral(ex.general), 'aliado', null, g.nome), UI.dica(h('em', {}, gs.nivel), dicaHTML(`Nível ${gs.nivel}`, `+${gs.nivel - 1} de Ataque e Defesa para o exército.`, [['Experiência', gs.nivel < D.NIVEIS.max ? `${num(gs.xp)} de ${num(D.NIVEIS.xp[gs.nivel])}` : 'nível máximo'], ['Vagas de esquadrão', C.vagas(c, ex.general)]]))),
         h('div', { class: 'ex-inf' }, h('b', {}, g.nome.split(' ')[0], h('small', {}, `Exército ${i ? 'II' : 'I'}`)), UI.dica(UI.barra(gs.vigor, vm, 'vigor'), dicaHTML('Vigor', 'Paga os poderes do general em batalha.', [['Recupera por mês', '+5'], [D.txt('noForteVigor'), 'recupera tudo']])), h('small', { class: 'st' }, st)),
         h('div', { class: 'ex-tropas' }, ex.esq.map(e => UI.dica(UI.contado(e[0], e[1]), () => UI.fichaUnidade(e[0]))), c.comboios.filter(k => k.ex === i).map(k => UI.dica(UI.contado(k.tipo, '+' + k.n, 'indo'), dicaHTML('Reforço a caminho', `${plural(k.n, D.UNIDADES[k.tipo].um, D.UNIDADES[k.tipo].nome)} em ${C.meses(k.dias)}.`)))));
       return b;
     });
-    if (cards.length < 2) cards.push(UI.dica(h('div', { class: 'ex-card vazio k-painel' }, h('small', {}, D.txt('segundoBloqueado'))), dicaHTML('Segundo exército', D.txt('segundoDica'))));
+    if (cards.length < 2 && Object.values(D.ATOS).some(a => (a.aoVencer || {}).segundo)) cards.push(UI.dica(h('div', { class: 'ex-card vazio k-painel' }, h('small', {}, D.txt('segundoBloqueado'))), dicaHTML('Segundo exército', D.txt('segundoDica'))));
     hudExs.replaceChildren(...cards);
   }
   function pintarObjetivo() { const c = est(), o = C.objetivo(c); hudObj.className = 'objetivo-cx k-painel' + (o.perigo ? ' perigo' : ''); hudObj.replaceChildren(h('p', { class: 'k-sub' }, o.perigo ? 'Perigo' : 'Próximo objetivo'), h('button', { type: 'button', class: 'objetivo', onclick: () => { if (o.no !== undefined) { selecionar(o.no); centrar(o.no); } } }, ic(o.perigo ? 'medo' : 'objetivo'), h('span', {}, o.texto))); }
@@ -123,7 +123,7 @@
     hudNo.replaceChildren(); hudNo.classList.toggle('ver', sel !== null); if (sel === null) { hudNo.append(h('p', { class: 'vazio-no' }, 'Escolha um lugar no mapa para ver quem o ocupa e marchar.')); return; }
     const c = est(), i = sel, n = D.NOS[i], s = c.nos[i], v = C.visao(c, i), ex = c.exercitos[exSel] || c.exercitos[0], meu = s.dono === 0, inc = c.incursoes.filter(x => x.no === i), lar = i ? larDe(i) : n.casa;
     const cx = h('div', { class: 'no-ficha' }), itens = [];
-    itens.push(h('header', { class: `no-topo ${meu ? 'nosso' : 'deles'} ${lar ? '' : 'sem-casa'}`, style: { backgroundImage: `url(${lar ? UI.casa(lar, 'castelo') : UI.fundoDe(i)})` } }, h('i', { class: 'veuzinho' }), lar ? h('img', { class: 'no-emb', src: UI.casa(lar, 'emblema'), alt: `Casa ${D.CASAS[lar].nome}` }) : h('img', { class: 'no-marco', src: UI.arte('map/' + n.marco), alt: '' }), h('div', {}, h('h3', { class: 'k-titulo' }, n.nome), h('small', {}, `${lar ? `Casa ${D.CASAS[lar].nome}` : n.tipoNome || D.TIPOS_NO[n.tipo]}, ${n.livre && meu ? 'cidade livre' : D.txt(meu ? 'noMeu' : 'noInimigo')}`)), botao({ id: 'fechar-lugar', icone: 'cancelar', cls: 'redondo mini-t', rotulo: 'Fechar', acao: () => selecionar(null) })), h('p', { class: 'fala' }, n.texto));
+    itens.push(h('header', { class: `no-topo ${meu ? 'nosso' : 'deles'} ${lar ? '' : 'sem-casa'}`, style: { backgroundImage: `url(${lar ? UI.casa(lar, 'castelo') : UI.fundoDe(i)})` } }, h('i', { class: 'veuzinho' }), lar && UI.casa(lar, 'emblema') ? h('img', { class: 'no-emb', src: UI.casa(lar, 'emblema'), alt: `Casa ${D.CASAS[lar].nome}` }) : n.marco ? h('img', { class: 'no-marco', src: UI.arte('map/' + n.marco), alt: '' }) : null, h('div', {}, h('h3', { class: 'k-titulo' }, n.nome), h('small', {}, `${lar ? `Casa ${D.CASAS[lar].nome}` : n.tipoNome || D.TIPOS_NO[n.tipo]}, ${n.livre && meu ? 'cidade livre' : D.txt(meu ? 'noMeu' : 'noInimigo')}`)), botao({ id: 'fechar-lugar', icone: 'cancelar', cls: 'redondo mini-t', rotulo: 'Fechar', acao: () => selecionar(null) })), h('p', { class: 'fala' }, n.texto));
     if (!meu) {
       if (!s.tropa.length) itens.push(h('p', { class: 'nota' }, 'Abandonado pela incursão. Basta chegar para retomar.'));
       else if (!v) itens.push(h('p', { class: 'nota' }, 'Os batedores ainda não chegam perto. Tome um lugar vizinho para ver a guarnição.'));
@@ -131,23 +131,22 @@
       const cm = C.comandante(c, i); if (cm) itens.push(UI.dica(h('p', { class: 'comando' }, UI.retrato(cm.tipo, 'redondo'), h('span', {}, h('b', {}, cm.nome), h('small', {}, `${cm.passiva}: ${cm.texto}`))), dicaHTML(cm.nome, `Comanda a guarnição. ${cm.texto}`, null, 'O efeito acaba se o comandante cair.')));
       const fu = C.furia(i), fa = fu + C.dif(c).ataque; if (fa && v) itens.push(UI.dica(h('p', { class: 'furia' }, ic('demonio'), `${D.txt('furia')}: +${fa} de Ataque${fu ? `, +${fu} de Defesa` : ''}`), dicaHTML(D.txt('furia'), D.txt('furiaDica'), [['Dificuldade ' + C.dif(c).nome, `+${C.dif(c).ataque} de Ataque`]].concat(fu ? [['Região', `+${fu} de Ataque e Defesa`]] : []))));
       const sq = s.jaTomado ? [] : Object.entries(n.saque), rd = Object.entries(n.renda);
-      if (sq.length || rd.length) itens.push(h('ul', { class: 'ganhos' }, sq.length ? h('li', {}, h('small', {}, 'Saque'), sq.map(([k, x]) => h('span', {}, ic(ICO[k]), `${num(x)} de ${NOMES[k]}`))) : null, rd.length ? h('li', {}, h('small', {}, 'Renda'), rd.map(([k, x]) => h('span', {}, ic(ICO[k]), `+${x} de ${NOMES[k]} ${k === 'graca' ? 'a cada 3 meses' : 'por mês'}`))) : null, n.recruta ? h('li', {}, h('small', {}, 'Além disso'), 'recrutas se juntam aqui na hora') : null, n.chefe && n.chefe < 3 ? h('li', {}, h('small', {}, 'Além disso'), n.chefe === 1 ? 'conselho e segundo exército' : 'conselho') : null));
+      if (sq.length || rd.length) itens.push(h('ul', { class: 'ganhos' }, sq.length ? h('li', {}, h('small', {}, 'Saque'), sq.map(([k, x]) => h('span', {}, ic(ICO[k]), `${num(x)} de ${NOMES[k]}`))) : null, rd.length ? h('li', {}, h('small', {}, 'Renda'), rd.map(([k, x]) => h('span', {}, ic(ICO[k]), `+${x} de ${NOMES[k]} ${k === 'graca' ? 'a cada 3 meses' : 'por mês'}`))) : null, n.recruta ? h('li', {}, h('small', {}, 'Além disso'), 'recrutas se juntam aqui na hora') : null, (l => l.length ? h('li', {}, h('small', {}, 'Além disso'), l.join(' e ')) : null)([n.chefe && i !== D.FINAL && D.CONSELHOS[n.chefe] ? 'conselho' : '', n.chefe && ((D.ATOS[n.chefe] || {}).aoVencer || {}).segundo ? 'segundo exército' : ''].filter(Boolean))));
     } else {
       const rd = Object.entries(n.renda || {}); if (rd.length) itens.push(h('ul', { class: 'ganhos' }, h('li', {}, h('small', {}, 'Rende'), rd.map(([k, x]) => h('span', {}, ic(ICO[k]), `+${x} de ${NOMES[k]} ${k === 'graca' ? 'a cada 3 meses' : 'por mês'}`)))));
-      if (i === 0) { const df = C.defensoresCapital(c); itens.push(h('p', { class: 'k-sub' }, 'Guarnição de Hawkhar'), h('div', { class: 'guarn' }, df.map(e => UI.dica(h('span', { class: 'tropa-n' }, UI.contado(e[0], e[1]), h('small', {}, e[2].origem === 'milicia' ? 'Milícia' : D.UNIDADES[e[0]].nome)), () => UI.fichaUnidade(e[0]))))); }
+      if (i === 0) { const df = C.defensoresCapital(c); itens.push(h('p', { class: 'k-sub' }, `Guarnição de ${n.nome}`), h('div', { class: 'guarn' }, df.map(e => UI.dica(h('span', { class: 'tropa-n' }, UI.contado(e[0], e[1]), h('small', {}, e[2].origem === 'milicia' ? 'Milícia' : D.UNIDADES[e[0]].nome)), () => UI.fichaUnidade(e[0]))))); }
     }
-    inc.forEach(x => itens.push(h('div', { class: 'guarn inc' }, h('p', { class: 'k-sub' }, `Incursão rumo a Hawkhar: ${C.meses(C.etaIncursao(c, x))}`), x.esq.map(e => UI.dica(h('span', { class: 'tropa-n' }, UI.contado(e[0], e[1]), h('small', {}, D.UNIDADES[e[0]].nome)), () => UI.fichaUnidade(e[0]))))));
+    inc.forEach(x => itens.push(h('div', { class: 'guarn inc' }, h('p', { class: 'k-sub' }, `Incursão rumo a ${D.NOS[0].nome}: ${C.meses(C.etaIncursao(c, x))}`), x.esq.map(e => UI.dica(h('span', { class: 'tropa-n' }, UI.contado(e[0], e[1]), h('small', {}, D.UNIDADES[e[0]].nome)), () => UI.fichaUnidade(e[0]))))));
     const mot = C.motivoMarchar(c, ex, i), luta = !meu && s.tropa.length > 0, dias = mot ? 0 : C.diasPara(c, ex, i); let prev = null;
     if (luta && v && !mot) { const sim = BATALHA.simular(C.cfgHipotetica(c, exSel, i), 12), f = forca(sim); prev = UI.dica(h('p', { class: `previsao ${f[1]}` }, h('small', {}, `Para ${D.GENERAIS[ex.general].nome.split(' ')[0]}`), h('b', {}, f[0])), dicaHTML('Estimativa dos batedores', '12 batalhas simuladas com as mesmas regras do combate e o exército como está agora.', v === 2 ? [['Vitórias', `${Math.round(sim.vitoria * 12)} de 12`], ['Perdas típicas', sim.vitoria ? `${Math.round(sim.perdaMin * 100)} a ${Math.round(sim.perdaMax * 100)}%` : 'totais']] : [])); }
-    const mc = i === D.FINAL && !meu ? C.motivoCavar(c) : null, ck = D.MECANICA.cerco, vl = c.cerco ? c.cerco.valas : 0, sitia = i === D.FINAL && !meu && (vl || !mc);
-    if (sitia) itens.splice(1, 1, UI.dica(h('div', { class: 'cerco-cx' }, h('p', { class: 'k-sub' }, `Cerco: vala ${vl} de ${ck.maximo}`), h('span', { class: 'valas' }, Array.from({ length: ck.maximo }, (_, k) => h('i', { class: k < vl ? 'foi' : '' }))), h('p', { class: 'nota' }, vl < ck.maximo ? `Cada vala: guarnição −${Math.round(C.perdaDaVala(c) * 100)}%, moral ${sinal(C.moralDaVala(c))}` : 'As seis valas estão prontas.')), dicaHTML('O cerco', D.CERCO.dica)));
+    const alvoC = i === D.FINAL && !meu && C.comMecanica('cerco'), mc = alvoC ? C.motivoCavar(c) : null, ck = D.MECANICA.cerco, vl = c.cerco ? c.cerco.valas : 0, sitia = alvoC && (vl || !mc);
+    if (sitia) itens.splice(1, 1, UI.dica(h('div', { class: 'cerco-cx' }, h('p', { class: 'k-sub' }, `Cerco: vala ${vl} de ${ck.maximo}`), h('span', { class: 'valas' }, Array.from({ length: ck.maximo }, (_, k) => h('i', { class: k < vl ? 'foi' : '' }))), h('p', { class: 'nota' }, vl < ck.maximo ? `Cada vala: guarnição −${Math.round(C.perdaDaVala(c) * 100)}%, moral ${sinal(C.moralDaVala(c))}` : D.txt('cercoPronto'))), dicaHTML('O cerco', D.CERCO.dica)));
     cx.append(...itens.filter(Boolean)); const pe = h('div', { class: 'no-acoes' });
     if (sitia) pe.append(botao({ id: 'cavar', icone: 'oficina', texto: D.CERCO.botao.split(' ')[0], extra: h('span', { class: 'longo', style: { marginLeft: '-3px' } }, D.CERCO.botao.split(' ').slice(1).join(' ')), rotulo: D.CERCO.botao, motivo: ocupado ? 'Aguarde.' : mc, dicaTitulo: D.CERCO.botao, dica: `Passa um mês. A guarnição perde ${Math.round(C.perdaDaVala(c) * 100)}%, o rei não. Moral ${sinal(C.moralDaVala(c))}.`, som: 'pedra-arremesso', acao: () => JOGO.acoes.cavar() }));
     if (i === 0) pe.append(botao({ icone: 'castelo', texto: `Abrir ${D.NOS[0].nome}`, cls: ex.no === 0 ? 'forte' : '', acao: () => TELAS.cidadela() }));
-    if (i !== ex.no || luta) pe.append(botao({ id: 'marchar', icone: luta ? 'combate' : 'bota', texto: mot ? 'Marchar' : `${luta ? 'Atacar' : 'Marchar'} (${C.meses(dias)})`, cls: 'forte', motivo: ocupado ? 'Aguarde.' : mot, dica: 'Traça a rota e avança até chegar ou algo acontecer.', som: 'cavalo-galope', acao: () => JOGO.acoes.marchar(exSel, i) }), botao({ icone: 'marcador', cls: 'redondo', rotulo: 'Só traçar a rota', dica: 'Define o destino sem passar o mês.', motivo: mot, acao: () => { C.definirRota(c, exSel, i); atualizar(); } }));
+    if (i !== ex.no || luta) pe.append(botao({ id: 'marchar', icone: luta ? 'combate' : 'bota', texto: mot ? 'Marchar' : `${luta ? 'Atacar' : 'Marchar'} (${C.meses(dias)})`, cls: 'forte', motivo: ocupado ? 'Aguarde.' : mot, dica: 'Traça a rota e avança até chegar ou algo acontecer.', som: 'cavalo-galope', acao: () => JOGO.acoes.marchar(exSel, i) }), botao({ icone: 'marcador', cls: 'redondo', rotulo: 'Só traçar a rota', dica: 'Define o destino sem passar o mês.', motivo: mot, acao: () => { C.definirRota(c, exSel, i); JOGO.mudou(); } }));
     hudNo.append(...[cx, prev, pe].filter(Boolean));
   }
-  const ICO = { ouro: RC.ouro.icone, material: RC.material.icone, graca: RC.graca.icone, moral: RC.moral.icone };
   function pintarAvancos() {
     const c = est(), al = c.exercitos.some(e => e.rota.length), m = ocupado ? 'O mês está passando.' : null;
     hudAv.replaceChildren(botao({ id: 'dia', icone: 'avancar', texto: 'Avançar 1 mês', cls: 'av largo', motivo: m, dica: `Renda, obras, marchas e incursões andam um mês.${al ? '' : ' Nenhum exército tem rota.'} Atalho: Espaço`, dicaTitulo: 'Avançar 1 mês', acao: () => JOGO.acoes.avancar() }), botao({ id: 'ate', icone: 'proximo', texto: 'Até algo acontecer', cls: 'av forte grande largo', motivo: m, dica: 'Para em chegada, obra pronta, carta, incursão, reforço ou nova leva. Atalho: Enter', dicaTitulo: 'Avançar até algo acontecer', acao: () => JOGO.acoes.avancarAte() }));
@@ -157,12 +156,12 @@
   function pintarNos() {
     const c = est(), obj = C.objetivo(c).no; c.nos.forEach((s, i) => {
       const n = D.NOS[i], e = nosEl[i], meu = livreNaTela(i), viz = !meu && C.viz(c, i).some(v => c.nos[v].dono === 0), lp = e.querySelector('.lugar-pano'), casa = i ? larDe(i) : null, bras = e.querySelector('.casa-n'), bd = UI.arte(meu ? n.livre ? D.AMBIENTE.estandarteLivre : D.AMBIENTE.estandarte : D.AMBIENTE.estandarteInimigo);
-      if (peds[i]) peds[i].classList.toggle('ver', meu); bras.classList.toggle('ver', !!casa); if (casa && !bras.src) bras.src = UI.casa(casa, 'emblema'); // o brasão de quem mora ali em 1522
+      if (peds[i]) peds[i].classList.toggle('ver', meu); bras.classList.toggle('ver', !!casa); if (casa && !bras.src) bras.src = UI.casa(casa, 'emblema'); // o brasão de quem mora ali no futuro
       if (lp.dataset.src !== bd) { lp.dataset.src = bd; lp.replaceChildren(pano(bd)); }
-      e.classList.toggle('meu', meu); e.classList.toggle('breu', !meu); fumos[i].classList.toggle('ver', !meu && n.chefe !== 2); e.classList.toggle('viz', viz); e.classList.toggle('longe', !meu && !viz); e.classList.toggle('sel', sel === i); e.classList.toggle('obj', obj === i && !meu); e.classList.toggle('chefe', !!n.chefe);
+      e.classList.toggle('meu', meu); e.classList.toggle('breu', !meu); fumos[i].classList.toggle('ver', !meu && !n.semFumaca); e.classList.toggle('viz', viz); e.classList.toggle('longe', !meu && !viz); e.classList.toggle('sel', sel === i); e.classList.toggle('obj', obj === i && !meu); e.classList.toggle('chefe', !!n.chefe);
     });
-    pesarRiscos(); const pt = C.ponteAberta(c); pedPonte.classList.toggle('ver', pt);
-    D.ESTRADAS.forEach((e, i) => svg.querySelectorAll(`[data-e="${i}"]`).forEach(p => { const a = c.nos[e[0]].dono === 0, b = c.nos[e[1]].dono === 0; p.classList.toggle('livre', a && b); p.classList.toggle('frente', a !== b); p.classList.toggle('partida', !pt && D.naPonte(e[0], e[1])); }));
+    pesarRiscos(); const pt = C.ponteAberta(c); if (pedPonte) pedPonte.classList.toggle('ver', pt);
+    D.ESTRADAS.forEach((e, i) => svg.querySelectorAll(`[data-e="${i}"]`).forEach(p => { const a = c.nos[e[0]].dono === 0, b = c.nos[e[1]].dono === 0; p.classList.toggle('livre', a && b); p.classList.toggle('frente', a !== b); p.classList.toggle('partida', !pt && C.naPonte(e[0], e[1])); }));
     const g = svg.rotas; g.replaceChildren(); const risca = (de, rota, cls) => { let a = de; rota.forEach(b => { const k = estrada(a, b); if (k >= 0) { const d = svg.querySelector('#est' + k).getAttribute('d'), v = D.ESTRADAS[k][0] === a ? '' : 'volta'; g.append(svgEl('path', { d, class: `rota-f ${cls}` }), svgEl('path', { d, class: `rota ${cls} ${v}` })); } a = b; }); };
     c.incursoes.forEach(x => risca(x.no, C.rotaIncursao(c, x), 'r-breu')); c.exercitos.forEach((x, i) => risca(x.no, x.rota, 'r-vig' + (i === exSel ? ' at' : '')));
   }
@@ -197,7 +196,7 @@
       const p = lugar(tipo, i, no); if (!f.andando) { f.el.style.left = p.x + 'px'; f.el.style.top = p.y + 'px'; } return f;
     };
     c.exercitos.forEach((x, i) => { const g = D.GENERAIS[x.general], f = faz('ex' + i, UI.moldura(UI.retratoGeneral(x.general), 'aliado', null, g.nome), 'f-vig', x.no, 'ex', i); f.el.querySelector('.eti').textContent = i ? 'II' : 'I'; f.el.classList.toggle('sel', i === exSel); f.el.classList.toggle('ferido', c.generais[x.general].ferido > 0); UI.dica(f.el, () => dicaHTML(g.nome, `Exército ${i ? 'II' : 'I'}, em ${D.NOS[est().exercitos[i].no].nome}.`, est().exercitos[i].esq.map(e => [D.UNIDADES[e[0]].nome, num(e[1])]))); });
-    c.incursoes.forEach(x => { const m = x.esq.slice().sort((a, b) => b[1] * D.UNIDADES[b[0]].ouro - a[1] * D.UNIDADES[a[0]].ouro)[0], f = faz('inc' + x.id, UI.retrato(m[0], 'redondo'), 'f-breu', x.no, 'inc', 0), d = C.etaIncursao(c, x); f.el.querySelector('.eti').textContent = d + 'm'; UI.dica(f.el, dicaHTML(D.txt('incursao'), D.txt('incursaoDica', { dias: C.meses(d) }), x.esq.map(e => [D.UNIDADES[e[0]].nome, num(e[1])]), 'Leve um exército até ela para interceptar.')); });
+    c.incursoes.filter(x => x.esq.length).forEach(x => { const m = x.esq.slice().sort((a, b) => b[1] * D.UNIDADES[b[0]].ouro - a[1] * D.UNIDADES[a[0]].ouro)[0], f = faz('inc' + x.id, UI.retrato(m[0], 'redondo'), 'f-breu', x.no, 'inc', 0), d = C.etaIncursao(c, x); f.el.querySelector('.eti').textContent = d + 'm'; UI.dica(f.el, dicaHTML(D.txt('incursao'), D.txt('incursaoDica', { dias: C.meses(d) }), x.esq.map(e => [D.UNIDADES[e[0]].nome, num(e[1])]), 'Leve um exército até ela para interceptar.')); });
     for (const k in fichas) if (!vivas.has(k)) { fichas[k].el.remove(); delete fichas[k]; }
   }
   /* Anda com a ficha pelas estradas: sai de onde está, segue o traçado e para ao lado do destino */
@@ -278,7 +277,12 @@
       else if (e.t === 'fala') TELAS.falar(e.quem, e.texto);
       else if (e.t === 'comboio') { SOM.tocar('besta', 0.6); raiz.classList.add('raio'); setTimeout(() => raiz && raiz.classList.remove('raio'), 700); UI.aviso(e.texto, 'voar', 'mau'); await UI.espera(UI.reduzido() ? 0 : 500); }
       else if (e.t === 'ponte') { pintarNos(); UI.aviso(D.txt('ponteAberta'), 'bandeira', 'bom'); SOM.tocar('machado', 0.6); }
-      else if (e.t === 'captura') UI.aviso(`${e.n} dos nossos não voltaram da cisterna.`, 'caveira', 'mau');
+      else if (e.t === 'captura') UI.aviso(D.txt('capturaAviso', { n: e.n }), 'caveira', 'mau');
+      else if (e.t === 'semVaga') UI.aviso(D.txt('semVaga', { n: plural(e.n, D.UNIDADES[e.tipo].um, D.UNIDADES[e.tipo].nome) }), 'portao', 'mau');
+      else if (e.t === 'incursaoDesfeita') UI.aviso(`A incursão que esperava em ${D.NOS[e.no].nome} se desfez.`, 'bandeira', 'bom');
+      else if (e.t === 'unica') UI.aviso(`${D.UNIDADES[e.id].um} se junta ao exército.`, D.UNIDADES[e.id].icone, 'bom');
+      else if (e.t === 'festa') UI.aviso(`${e.nome}. ${e.texto}`, 'calendario', 'bom');
+      else if (e.t === 'rumor') { if (e.quem) TELAS.falar(e.quem, e.texto); else UI.aviso(e.texto, 'pergaminho'); }
       else if (e.t === 'obra') { UI.aviso(`${D.EDIFICIOS[e.id].nome}: ${e.melhoria ? 'melhoria concluída' : 'obra concluída'}.`, D.EDIFICIOS[e.id].icone, 'bom'); SOM.tocar('machado', 0.6); }
       else if (e.t === 'reforco') UI.aviso(`${plural(e.n, D.UNIDADES[e.tipo].um, D.UNIDADES[e.tipo].nome)} ${e.n === 1 ? 'chegou' : 'chegaram'} ao Exército ${e.ex ? 'II' : 'I'}.`, 'recrutas', 'bom');
       else if (e.t === 'recuperado') UI.aviso(`${D.GENERAIS[e.general].nome} volta ao comando.`, 'general', 'bom');

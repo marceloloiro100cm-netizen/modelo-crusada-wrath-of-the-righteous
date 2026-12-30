@@ -3,8 +3,8 @@
    Perfis: descuidado, medio, bom (ver robo.js).
    Sem argumentos roda 3 por combinação em menos de um minuto e confere os limites; com mais campanhas, serve para medir o equilíbrio. */
 'use strict';
-const { Worker, isMainThread, parentPort, workerData } = require('worker_threads'), os = require('os'), D = require('../js/dados.js');
-const { jogar, PERFIS } = require('./robo.js');
+const { Worker, isMainThread, parentPort, workerData } = require('worker_threads'), os = require('os'), { J, D } = require('./apoio.js');
+const { jogar, PERFIS } = require('./robo.js')(J);
 if (!isMainThread) {
   parentPort.on('message', t => {
     let r; try { const { c, reg, venceu } = jogar({ semente: 3000 + t.i, general: t.general, dif: t.dif, perfil: t.perfil }); r = { venceu, dia: c.dia, fim: c.fim ? c.fim.motivo || 'vitoria' : 'limite', derrotas: c.est.derrotas, batalhas: reg.batalhas.length, rodadas: reg.batalhas.map(b => b.rodadas) }; } catch (e) { r = { erro: String(e.stack || e).slice(0, 500) }; }

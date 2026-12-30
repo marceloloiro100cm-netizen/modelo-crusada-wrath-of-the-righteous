@@ -1,6 +1,6 @@
 /* Salvar e carregar: o jogo restaurado segue idêntico, e estado estragado é recusado. Uso: node testes/salvar.js */
 'use strict';
-const { assert, caso, fim, copia } = require('./apoio.js'), C = require('../js/campanha.js'), D = require('../js/dados.js'), { jogar } = require('./robo.js');
+const { assert, caso, fim, copia, J, C, D } = require('./apoio.js'), { jogar } = require('./robo.js')(J);
 for (const [general, dif, semente] of [['odila', 'recruta', 77], ['caio', 'veterano', 77], ['ysolda', 'implacavel', 78]]) caso(`${general}, ${dif}: salvar e recarregar todo mês não muda a campanha`, () => {
   const o = { semente, general, dif, perfil: 'medio', limite: 45 }, a = jogar(o), b = jogar(Object.assign({ recarregar: x => { const t = JSON.stringify(x), y = JSON.parse(t); assert.ok(C.valido(y), 'mês ' + x.dia); return y; } }, o));
   assert.ok(a.c.dia > 20, 'campanha curta demais para o teste: troque a semente'); assert.equal(JSON.stringify(b.c), JSON.stringify(a.c));
@@ -9,7 +9,7 @@ caso('decreto, obra, comboio, incursão e batalha pendente sobrevivem', () => { 
 caso('salvamento sem os campos mais novos ainda abre e anda; o da campanha de 1522 é ignorado', () => { const v1 = C.novo({ semente: 5, guia: false }); v1.v = 1; assert.equal(C.restaurar(v1), null); const c = C.novo({ semente: 5, general: 'odila', dif: 'veterano', guia: false }); for (const k of ['avanco', 'decreto', 'erguidos', 'agenda', 'contagem']) delete c[k]; assert.equal(C.valido(c), false); assert.equal(C.restaurar(c), c); c.cartasUsadas = Object.keys(D.CARTAS); for (let i = 0; i < 8; i++) assert.ok(C.avancarDia(c), 'mês ' + c.dia); assert.ok(Number.isFinite(c.moral)); });
 caso('estado estragado é recusado', () => { const b = C.novo({ semente: 5, general: 'odila', dif: 'veterano' }); for (const f of [() => null, () => ({}), () => 'x', c => { c.v = 9; return c; }, c => { c.nos.pop(); return c; }, c => { c.ouro = null; return c; }, c => { c.dif = 'nenhuma'; return c; }, c => { c.exercitos = []; return c; }, c => { c.exercitos[0].esq = [['xyz', 3]]; return c; }, c => { delete c.est; return c; }, c => { c.fila = [{ k: 'carta', id: 'nada' }]; return c; }, c => { c.fila = [{ k: 'telas', ref: 'ATOS.9.x' }]; return c; }, c => { c.cerco = { valas: 9, base: [] }; return c; }, c => { delete c.comboios; return c; }, c => { c.moral = 400; return c; }, c => { c.exercitos[0].rota = [99]; return c; }]) assert.equal(!!C.valido(f(copia(b))), false, String(f)); });
 caso('300 estados com um campo apagado ou trocado: recusa, ou completa e joga sem quebrar', () => {
-  const { sorte } = require('../js/batalha.js'), rng = { rng: 41 }, r = l => l[Math.floor(sorte(rng) * l.length)], base = []; let recusou = 0, seguiu = 0;
+  const { sorte } = J.B, rng = { rng: 41 }, r = l => l[Math.floor(sorte(rng) * l.length)], base = []; let recusou = 0, seguiu = 0;
   jogar({ semente: 9, general: 'caio', dif: 'veterano', perfil: 'medio', limite: 30, recarregar: x => { if (x.dia % 6 === 0) base.push(JSON.stringify(x)); return x; } });
   for (let i = 0; i < 300; i++) {
     const c = JSON.parse(r(base)); let alvo = c, k = r(Object.keys(alvo)); while (alvo[k] && typeof alvo[k] === 'object' && Object.keys(alvo[k]).length && sorte(rng) < 0.6) { alvo = alvo[k]; k = r(Object.keys(alvo)); } const v = r([undefined, null, 'x', -5, {}, []]); if (v === undefined) delete alvo[k]; else alvo[k] = v;

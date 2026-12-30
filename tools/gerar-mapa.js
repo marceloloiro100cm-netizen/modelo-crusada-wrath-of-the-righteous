@@ -1,4 +1,5 @@
-/* Gera js/dados-mapa.js a partir de docs/mapa-stonelands.json: posições, estradas, contornos e rótulos.
+/* Gera, a partir de docs/mapa-stonelands.json, o desenho do mapa da Marcha (campanhas/marcha-de-ferro/mapa.js: posições, estradas, contornos e rótulos)
+   e o contorno das regiões do reino, comum a todas as campanhas (js/mundo.js).
    Rodar de novo sempre que o desenho do mapa mudar: node tools/gerar-mapa.js */
 'use strict';
 const fs = require('fs'), path = require('path'), raiz = path.join(__dirname, '..'), M = JSON.parse(fs.readFileSync(path.join(raiz, 'docs/mapa-stonelands.json'), 'utf8'));
@@ -13,23 +14,25 @@ const G = {
   novas: { '8-9': NOVA_COVIL },
   terra: [M.contorno, ...M.chifres].map(caminho),
   vizinhas: M.bloqueadas.map(b => ({ id: b.id, nome: b.nome, x: b.x, y: b.y, giro: b.angulo, d: caminho(b.d) })),
-  rotulos: M.rotulos.filter(t => !M.bloqueadas.some(b => b.nome === t.texto)).map(t => ({ texto: t.texto, x: t.x, y: t.y, giro: t.angulo, tam: r(t.tamanho * K), cls: t.tipo })),
-  mundo: { largura: M.mundo.w, altura: M.mundo.h, regioes: Object.fromEntries(M.mundo.regioes.map(t => [t.id, { x: t.x, y: t.y, giro: t.angulo, d: t.d }])) }
+  rotulos: M.rotulos.filter(t => !M.bloqueadas.some(b => b.nome === t.texto)).map(t => ({ texto: t.texto, x: t.x, y: t.y, giro: t.angulo, tam: r(t.tamanho * K), cls: t.tipo }))
 };
+require('../js/registro.js'); require('../js/comum-textos.js'); const NOMES = CAMPANHAS.comumMontado().MUNDO.regioes; // só as que têm nome e convite
+const MUNDO = { largura: M.mundo.w, altura: M.mundo.h, regioes: Object.fromEntries(M.mundo.regioes.filter(t => NOMES[t.id]).map(t => [t.id, { x: t.x, y: t.y, giro: t.angulo, d: t.d }])) };
 const lista = o => (Array.isArray(o) ? '[\n    ' + o.map(x => JSON.stringify(x)).join(',\n    ') + '\n  ]' : '{\n    ' + Object.entries(o).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n    ') + '\n  }');
-fs.writeFileSync(path.join(raiz, 'js/dados-mapa.js'), `/* GERADO por tools/gerar-mapa.js a partir de docs/mapa-stonelands.json. Não editar à mão.
+fs.writeFileSync(path.join(raiz, 'campanhas/marcha-de-ferro/mapa.js'), `/* GERADO por tools/gerar-mapa.js a partir de docs/mapa-stonelands.json. Não editar à mão.
    x, y, area e centro em % do mapa; caminhos e rótulos em pontos de ${G.largura} x ${G.altura}. */
-(function (raiz) {
-  const GEO = { largura: ${G.largura}, altura: ${G.altura},
+CAMPANHAS.parte('marcha-de-ferro', { GEO: {
+  largura: ${G.largura}, altura: ${G.altura},
   nos: ${lista(G.nos)},
   estradas: ${lista(G.estradas)},
   novas: ${lista(G.novas)},
   terra: ${lista(G.terra)},
   vizinhas: ${lista(G.vizinhas)},
-  rotulos: ${lista(G.rotulos)},
-  mundo: { largura: ${G.mundo.largura}, altura: ${G.mundo.altura}, regioes: ${lista(G.mundo.regioes)} }
-  };
-  if (typeof module !== 'undefined' && module.exports) module.exports = GEO; else raiz.GEO = GEO;
-})(typeof window !== 'undefined' ? window : globalThis);
+  rotulos: ${lista(G.rotulos)}
+} });
 `);
-console.log(`${G.nos.length} lugares, ${Object.keys(G.estradas).length} estradas, ${G.vizinhas.length} terras vizinhas, ${Object.keys(G.mundo.regioes).length} regiões`);
+fs.writeFileSync(path.join(raiz, 'js/mundo.js'), `/* GERADO por tools/gerar-mapa.js a partir de docs/mapa-stonelands.json. Não editar à mão.
+   O contorno das regiões de Cormyr no mapa de escolha, em pontos de ${MUNDO.largura} x ${MUNDO.altura}. Nomes e convites: js/comum-textos.js. */
+(typeof CAMPANHAS !== 'undefined' ? CAMPANHAS : require('./registro.js')).comum({ MUNDO: { largura: ${MUNDO.largura}, altura: ${MUNDO.altura}, regioes: ${lista(MUNDO.regioes)} } });
+`);
+console.log(`${G.nos.length} lugares, ${Object.keys(G.estradas).length} estradas, ${G.vizinhas.length} terras vizinhas, ${Object.keys(MUNDO.regioes).length} regiões`);

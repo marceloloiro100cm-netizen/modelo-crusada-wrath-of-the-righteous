@@ -19,13 +19,13 @@
     const c = JOGO.estado; if (!c || c.guia < 0 || c.fim) return esconder(); if (BATALHA_UI.ativa) return; const p = UI.topo();
     if (p) {
       const tem = k => p.el.classList.contains(k);
-      if (tem('cidadela')) { if (c.obra || C.temPredio(c, 'forja')) return esconder(); const l = p.el.querySelector('[data-slot="4"]'); return l && !l.classList.contains('sel') ? mostrar('lote', l, D.txt('guiaLote')) : mostrar('constroi', botaoId('construir'), D.txt('guiaObra')); }
+      if (tem('cidadela')) { if (c.obra || !D.EDIFICIOS.forja || C.temPredio(c, 'forja')) return esconder(); const l = p.el.querySelector('[data-slot="4"]'); return l && !l.classList.contains('sel') ? mostrar('lote', l, D.txt('guiaLote')) : mostrar('constroi', botaoId('construir'), D.txt('guiaObra')); }
       if (tem('recrutar') && c.est.recrutas === 0) return mostrar('tudo', botaoId('tudo'), 'O jeito rápido: recruta do mais valioso ao mais simples. Para escolher, use os controles de cada tropa.');
       if (tem('pre') && c.est.batalhas === 0) return mostrar('lutar', botaoId('lutar'), 'A vantagem é sua. Lute esta à mão para aprender; depois, o automático usa as mesmas regras.'); return esconder();
     }
     if (!MAPA.ativo) return esconder(); const v = c.est.vitorias, perto = C.viz(c, 0)[0];
-    if (!v && c.exercitos[0].no === 0) return MAPA.selecionado !== perto ? mostrar('no', MAPA.no(perto), D.txt('guiaComeco', { no: D.NOS[perto].nome }).replace(/em (?=Picos)/, 'nos ')) : mostrar('marchar', botaoId('marchar'), 'A marcha leva um mês. A batalha começa na chegada.');
-    if (v && !c.obra && !C.temPredio(c, 'forja') && !C.motivoObra(c, 'forja')) return mostrar('cid', botaoId('cidadela'), 'Há recursos para a primeira obra. Abra Hawkhar.');
+    if (!v && c.exercitos[0].no === 0) return MAPA.selecionado !== perto ? mostrar('no', MAPA.no(perto), D.txt('guiaComeco', { no: D.NOS[perto].nome }).replace(/em (?=\S+[^.]*\.$)/, { o: 'no ', a: 'na ', os: 'nos ', as: 'nas ' }[D.NOS[perto].artigo.trim()] || 'em ')) : mostrar('marchar', botaoId('marchar'), 'A marcha leva um mês. A batalha começa na chegada.');
+    if (v && !c.obra && D.EDIFICIOS.forja && !C.temPredio(c, 'forja') && !C.motivoObra(c, 'forja')) return mostrar('cid', botaoId('cidadela'), `Há recursos para a primeira obra. Abra ${D.NOS[0].nome}.`);
     if (v && c.est.recrutas === 0 && c.ouro >= 12) return mostrar('rec', botaoId('recrutar'), 'A leva espera no pátio. Recrute para repor as baixas.');
     if (v) return mostrar('fim', botaoId('ate'), 'Escolha o próximo lugar no mapa, ou passe os meses por aqui. O botão de ajuda explica o resto. Boa sorte.', { ok: 'Entendi', aoOk: () => { c.guia = -1; JOGO.salvar(); } });
     esconder();

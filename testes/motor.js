@@ -1,6 +1,6 @@
 /* Motor de batalha: dano, retaliação, traços, poderes, previsão e término. Uso: node testes/motor.js */
 'use strict';
-const { assert, caso, fim, copia } = require('./apoio.js'), D = require('../js/dados.js'), B = require('../js/batalha.js'), U = D.UNIDADES, R = D.REGRAS;
+const { assert, caso, fim, copia, D, B } = require('./apoio.js'), U = D.UNIDADES, R = D.REGRAS;
 const lado = (esq, o) => Object.assign({ esq, atq: 0, def: 0 }, o), cfg = (a, b, o) => Object.assign({ semente: 7, atacante: 0, regiao: 1, lados: [a, b] }, o);
 const general = (id, nivel, o) => Object.assign({ id, nivel, vigor: 60, vigorMax: 60, mods: {} }, o);
 /* Campo limpo com os esquadrões onde o caso pede, na vez do primeiro */

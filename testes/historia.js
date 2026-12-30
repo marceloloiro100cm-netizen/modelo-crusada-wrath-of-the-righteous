@@ -1,7 +1,7 @@
 /* A história inteira, sem interface: todo texto que o jogador pode ler, em todas as marcas, variantes e portas.
    Uso: node testes/historia.js [campanhas por general e dificuldade]   Confere que nenhuma tela fica vazia, que nenhuma chave {assim} escapa, que as catorze cartas garantidas saem sempre e que as cenas não se empilham. */
 'use strict';
-const { assert, caso, fim, copia } = require('./apoio.js'), D = require('../js/dados.js'), C = require('../js/campanha.js'), { jogar } = require('./robo.js'), N = +process.argv[2] || 4, GENS = Object.keys(D.GENERAIS);
+const { assert, caso, fim, copia, J, D, C } = require('./apoio.js'), { jogar } = require('./robo.js')(J), N = +process.argv[2] || 4, GENS = Object.keys(D.GENERAIS);
 const GARANTIDAS = ['desertor', 'poco', 'cobrador', 'familias', 'escravos', 'fortalezas', 'isca', 'nomes', 'brinde', 'linha', 'carta', 'barra', 'cerca', 'proposta'], MARCAS = [...new Set(JSON.stringify(D.CARTAS).match(/"marca":"([\w-]+)"/g).map(x => x.slice(9, -1)))];
 const lidos = new Set(), bom = (t, onde) => { assert.ok(typeof t === 'string' && t.trim().length > 1, `texto vazio: ${onde}`); assert.ok(!/[{}]|undefined|NaN|null|—|\[object/.test(t), `texto quebrado: ${onde}: ${t}`); lidos.add(t); return t; };
 const tela = (t, onde) => { const algo = [].concat(t.texto || [], t.pessoas || []); algo.forEach(x => bom(x, onde)); if (t.fala) { bom(t.fala, onde + ' fala'); bom(t.quem, onde + ' quem fala'); } if (t.margem) bom(t.margem, onde + ' margem'); if (t.antes) bom(t.antes, onde + ' antes'); assert.ok(algo.length || t.fala || t.mapa, `tela sem nada: ${onde}`); };
