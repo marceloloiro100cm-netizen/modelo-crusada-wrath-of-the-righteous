@@ -8,7 +8,7 @@ CAMPANHAS.manifesto({
   anos: '1370 a 1371 CV',
   motor: 'frente', // js/frente.js: dias, seis exércitos e mundo aberto
   resumo: 'Sete estradas saem de Arabel. Em todas elas, alguém deixou de responder.',
-  texto: 'Na primavera de 1370 CV, as patrulhas de Cormyr ainda registravam os ataques do norte como roubos de estrada. Então desapareceram os mensageiros. Em Arabel, Myrmeen Lhal mandou comparar os últimos despachos. Na mesma madrugada, a léguas de distância, sete patrulhas haviam pedido reforços. Ao amanhecer, uma única carroça chegou ao portão leste.',
+  texto: 'Na primavera de 1370 CV, as patrulhas de Cormyr ainda registravam os ataques do norte como roubos de estrada. Então desapareceram os mensageiros. Em Arabel, Myrmeen Lhal mandou comparar os últimos despachos. Sete patrulhas, separadas por dezenas de quilômetros, haviam pedido reforços na mesma madrugada. Ao amanhecer, uma única carroça chegou ao portão leste.',
   fatos: ['Mundo aberto', '33 lugares, 6 generais', 'Muitos finais'],
   dificuldade: 'veterano',
   situacao: 'disponivel', // volta a 'em-breve' na publicação enquanto não estiver aprovada
