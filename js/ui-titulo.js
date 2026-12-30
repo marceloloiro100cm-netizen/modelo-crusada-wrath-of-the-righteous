@@ -17,7 +17,7 @@
   }
   TELAS.brasas = brasas;
 
-  const logo = () => h('div', { class: 'k-logo duas' }, h('img', { src: UI.arte(A.ornamento), alt: '', width: 750, height: 172 }), h('h1', { 'aria-label': A.logo }, A.linhas.map(l => h('span', {}, l + ' '))), h('p', {}, A.sobre));
+  const logo = () => h('div', { class: 'k-logo duas' }, h('img', { src: UI.arte(A.ornamento), alt: '', width: 750, height: 172 }), h('h1', { 'aria-label': A.logo }, A.linhas.map(l => h('span', {}, l + ' '))));
   TELAS.titulo = () => {
     const auto = JOGO.lerVaga('auto'), tem = auto || ['1', '2', '3'].some(v => JOGO.lerVaga(v)), cv = h('canvas', { class: 'brasas neve' });
     const nova = botao({ id: 'nova', texto: 'Nova campanha', cls: auto ? 'largo' : 'forte grande largo', acao: () => UI.transicao(() => TELAS.mundo()) });
