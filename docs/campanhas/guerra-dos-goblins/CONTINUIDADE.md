@@ -8,7 +8,14 @@ Atualize este arquivo no fim de cada bloco. Quem pegar o trabalho no meio começ
 - **Blocos 3 e 4:** prontos. `js/frente.js` (regras), `campanhas/guerra-dos-goblins/dados.js` (números), `testes/frente.js` e `testes/robo-frente.js`. `JOGOS.abrir('guerra-dos-goblins').X` é o motor.
 - **Blocos 6 e 7:** prontos. 77 acontecimentos em `ato1.js` a `ato5.js`; atos, 11 finais, 8 legados e 38 ecos em `finais.js`. `testes/frente-historia.js [partidas]` confere nomes, marcas, saídas livres e quais finais aparecem.
 - **Bloco 5:** pronto. `js/ui-frente.js` e `css/frente.css`. A função `ponteDeFrente` (fim de `js/frente.js`) faz o motor novo responder às telas comuns: título, salvamentos, conta, Hall e batalha. `testes/frente-telas.js [largura] [altura] [semente]` joga do título ao fim só com cliques.
-- **Bloco 8:** em andamento. Conquistas em `conquistas.js`, equilíbrio fino, revisão do texto e ida ao site.
+- **Bloco 8:** jogável e testada. Oito conquistas em `conquistas.js`; 90 de 90 resultados de robô aceitos pelo contrato do site. **Falta:** o autor jogar e aprovar, e só então publicar no site.
+
+### Próximos passos possíveis
+1. Ouvir o autor depois da primeira partida: ritmo, dificuldade e textos.
+2. Pinturas próprias: hoje os acontecimentos usam as pinturas do tutorial. Trocar é mudar `arte` na carta.
+3. Retratos próprios para os seis generais (hoje são recortes de figuras que o jogo já tinha).
+4. Dicas de primeira vez no mapa novo (o guia do tutorial não vale aqui; existe só a tela "Como jogar").
+5. Publicar: no repositório do site, `npm run jogo -- <pasta do jogo>`, testes, commit e envio.
 
 ### Equilíbrio medido com robô (Veterano)
 Cerca de 150 dias, 60 acontecimentos vistos de 77, 6 a 9 perdidos por prazo, Arabel cai em perto de 40% das partidas. `acaso` tira alguns acontecimentos de cada partida.
