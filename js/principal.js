@@ -20,7 +20,7 @@
     /* O que a lista mostra: { general, data, dif, lugares }. Serve a qualquer campanha, mesmo sem os arquivos dela */
     ficha: c => { const b = C.balanco(c); return { general: D.GENERAIS[c.exercitos[0].general].nome, data: C.nomeData(C.dataDe(c)), dif: D.DIFICULDADES[c.dif].nome, lugares: `${b.nos} de ${b.total}` }; },
     /* O resumo do salvamento automático de uma campanha, sem abrir os arquivos dela */
-    fichaAuto: id => { const c = cru('auto', id) || (id === 'marcha-de-ferro' && id === JOGOS.atual ? JOGO.lerVaga('auto') : null); return c && !c.fim ? c.ficha || JOGO.ficha(c) : null; },
+    fichaAuto: id => { const c = cru('auto', id) || ((CAMPANHAS.manifestoDe(id) || {}).legado && id === JOGOS.atual ? JOGO.lerVaga('auto') : null); return c && !c.fim ? c.ficha || JOGO.ficha(c) : null; },
     /* Vagas ocupadas de todas as campanhas instaladas, menos a da vez: [{ campanha, vaga, ficha }] */
     outrasVagas: () => CP.lista().filter(m => m.id !== JOGOS.atual && m.situacao === 'disponivel').flatMap(m => VAGAS.map(v => ({ campanha: m.id, vaga: v, ficha: (cru(v, m.id) || {}).ficha })).filter(x => x.ficha)),
     salvar(v) { const c = JOGO.estado; if (!c || (c.fim && v && v !== 'auto')) return false; // o fim também fica no automático: recarregar volta a ele, e não à última batalha
@@ -59,7 +59,7 @@
      "corrida" guarda o que está passando. Apertar de novo pula a animação e guarda um aperto; durante "Seguir", para no fim do mês. */
   let corrida = null, avisados = { dia: -1, ex: [] };
   /* Isto pede decisão e interrompe "Seguir". Obra, reforço, leva, decreto encerrado e general recuperado só avisam */
-  const PARA = ['batalha', 'carta', 'incursao', 'perdido', 'tomado', 'comboio', 'semVaga', 'chegada', 'captura', 'fim', 'moralZero', 'nivel', 'unica', 'parada'];
+  const PARA = ['batalha', 'carta', 'incursao', 'perdido', 'tomado', 'comboio', 'semVaga', 'chegada', 'captura', 'fim', 'moralZero', 'nivel', 'unica', 'unicaVolta', 'parada'];
   /* Alguém sem ordens? O primeiro aperto mostra quem; o segundo passa o mês assim mesmo */
   function faltaOrdem(c) {
     if (avisados.dia !== c.dia || avisados.c !== c) avisados = { dia: c.dia, c, ex: [] }; const l = ORDENS.ociosos().filter(i => !avisados.ex.includes(i)); if (!l.length) return false; avisados.ex.push(...l); ORDENS.focar(l[0]); l.forEach(ORDENS.pulsar);
@@ -68,7 +68,7 @@
   async function passar(seguido) {
     const c = JOGO.estado; if (!c || !MAPA.ativo) return;
     if (corrida) { if (corrida.seguido) corrida.parar = true; else if (!corrida.fila) corrida.fila = seguido ? 2 : 1; MAPA.pular(); return; }
-    if (C.pendencia(c)) return JOGO.seguir(); if (faltaOrdem(c)) return; GUIA.esconder(); ORDENS.largar(); const eu = corrida = { seguido, parar: false, fila: 0 }; MAPA.mostrar(seguido ? 'seguindo' : 'mes'); let vinha = false;
+    if (C.pendencia(c)) return JOGO.seguir(); if (faltaOrdem(c)) return; GUIA.esconder(); document.getElementById('avisos').replaceChildren(); /* o “Desfazer” é do mês que acabou, e cobriria a tira do mês novo */ ORDENS.largar(); const eu = corrida = { seguido, parar: false, fila: 0 }; MAPA.mostrar(seguido ? 'seguindo' : 'mes'); let vinha = false;
     try {
       for (let i = 0; i < (seguido ? 24 : 1); i++) {
         ORDENS.antesDoMes(); const cava = c.exercitos.some(x => x.cava), ev = cava ? C.cavar(c) : C.avancarDia(c); if (!ev) break; ORDENS.depoisDoMes(); JOGO.salvar();

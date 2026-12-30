@@ -132,7 +132,7 @@
   /* ---------- Incursões: quando chega e como a luta deve acabar ---------- */
   const contas = {};
   function simular(p) { const c = est(), cfg = C.cfgBatalha(c, Object.assign({ semente: 700 + c.dia }, p)), k = JSON.stringify([p.tipo, p.no, cfg.lados]); return contas[k] || (contas[k] = BATALHA.simular(cfg, 12)); }
-  /* A base contra ela, com quem estiver em Hawkhar no dia; e cada exército, se for ao encontro */
+  /* A base contra ela, com quem estiver lá no dia; e cada exército, se for ao encontro */
   function previsaoDa(x) {
     const c = est(), casa = c.exercitos.findIndex(e => e.no === 0 && e.esq.length), l = [{ nome: `Defesa de ${D.NOS[0].nome}`, sim: simular({ tipo: 'capital', no: 0, ex: casa < 0 ? null : casa, inc: x.id }) }];
     c.exercitos.forEach((e, i) => { if (e.esq.length && !c.generais[e.general].ferido) l.push({ nome: `${D.GENERAIS[e.general].nome.split(' ')[0]} contra ela`, sim: simular({ tipo: 'incursao', no: x.no, ex: i, inc: x.id }), ex: i }); }); return l;
@@ -171,6 +171,7 @@
     if (sitia) pe.append(botao({ id: 'cavar', icone: 'oficina', texto: D.CERCO.botao.split(' ')[0], extra: h('span', { class: 'longo', style: { marginLeft: '-3px' } }, D.CERCO.botao.split(' ').slice(1).join(' ')), rotulo: D.CERCO.botao, cls: ORDENS.cavando() ? 'sel' : '', motivo: ORDENS.cavando() ? null : mc, dicaTitulo: D.CERCO.botao, dica: `Uma ordem, como marchar: vale quando o mês encerrar. A guarnição perde ${Math.round(C.perdaDaVala(c) * 100)}% por vala, o rei não. Moral ${sinal(C.moralDaVala(c))}.`, som: 'pedra-arremesso', acao: () => ORDENS.cavar() }));
     if (i === 0) pe.append(botao({ icone: 'castelo', texto: `Abrir ${D.NOS[0].nome}`, cls: ex.no === 0 ? 'forte' : '', acao: () => TELAS.cidadela() }));
     hudNo.append(...[cx, prev, pe].filter(Boolean)); UI.avisarMais(hudNo, hudNo);
+    if (prev && D.UNICAS && ex.esq.some(e => D.UNICAS[e[0]])) { const vez = prev, a = exSel; setTimeout(() => { if (!vez.isConnected || sel !== i || exSel !== a) return; const p = TELAS.perigoDasUnicas(C.cfgHipotetica(c, a, i)); if (p) vez.after(p); }, 120); } // a conta leva até 110 ms: vem depois da ficha
   }
   /* Dois botões passam o tempo, e mais nada: encerrar o mês, ou seguir até algo pedir decisão */
   function pintarAvancos() {
@@ -372,6 +373,7 @@
   /* Notícia que não pede decisão: passa no alto e a marcha segue */
   function noticias(ev, c) {
     const f = ev.find(e => e.t === 'festa'), r = ev.find(e => e.t === 'rumor' && !e.quem), im = C.infoMes(C.dataDe(c)), k = JOGOS.atual + im.nome; if (f) faixa(f.nome, f.texto, true); else if (r) faixa('Dizem por aí', r.texto); else if (im.texto && !lidos.has(k) && !ev.some(e => e.t === 'fala' || e.t === 'carta')) { lidos.add(k); faixa(C.nomeData(C.dataDe(c)), im.texto); }
+    else if (!(c.dia % 3) && C.vozes && !ev.some(e => e.t === 'fala' || e.t === 'carta')) { const v = C.vozes(c); if (v.length) faixa('Ouvido na coluna', `“${v[(c.dia / 3) % Math.min(v.length, 12)]}”`); }
     for (const e of ev) {
       if (e.t === 'semVaga') UI.aviso(D.txt('semVaga', { n: plural(e.n, D.UNIDADES[e.tipo].um, D.UNIDADES[e.tipo].nome) }), 'portao', 'mau');
       else if (e.t === 'incursaoDesfeita') UI.aviso(`A incursão que esperava em ${D.NOS[e.no].nome} se desfez.`, 'bandeira', 'bom');
@@ -380,6 +382,7 @@
       else if (e.t === 'reforco') UI.aviso(`${plural(e.n, D.UNIDADES[e.tipo].um, D.UNIDADES[e.tipo].nome)} ${e.n === 1 ? 'chegou' : 'chegaram'} ao Exército ${e.ex ? 'II' : 'I'}.`, 'recrutas', 'bom');
       else if (e.t === 'recuperado') UI.aviso(`${D.GENERAIS[e.general].nome} volta ao comando.`, 'general', 'bom');
       else if (e.t === 'revelado') UI.aviso(`Guarnição revelada: ${D.NOS[e.no].nome}.`, 'espiar', 'bom');
+      else if (e.t === 'unicaVolta') UI.aviso(`${D.UNIDADES[e.id].nome} voltou para ${D.NOS[0].nome} e espera na guarnição.`, 'recrutas', 'bom');
       else if (e.t === 'decretoFim') UI.aviso(`${D.DECRETOS[e.id].nome}: o decreto terminou.`, 'pergaminho');
       else if (e.t === 'parada') UI.aviso(D.txt('parada', { v: e.perda }), 'medo', 'mau');
       else if (e.t === 'leva') { const n = Object.values(e.novos).reduce((a, b) => a + b, 0), l = { dia: c.dia, ev: e }; UI.aviso(n ? `Chegou a leva: ${num(n)} recrutas esperam no pátio.` : 'A leva veio vazia.', 'recrutas', 'bom', n ? { rotulo: 'Ver', tempo: 7000, acao: () => { if (c.dia === l.dia && JOGO.estado === c) TELAS.leva(l.ev); else TELAS.recrutar(); } } : null); }

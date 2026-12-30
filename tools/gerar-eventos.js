@@ -9,8 +9,8 @@ const DEST = 'campanhas/marcha-de-ferro/eventos.js', COMUM = CAMPANHAS.comumMont
 const limpa = x => { if (Array.isArray(x)) return x.map(limpa); if (!x || typeof x !== 'object') return x; const o = {}; for (const k in x) { if (FORA.includes(k)) continue; if (k === 'NOVA_MECANICA') { const n = limpa(x[k]); for (const q in n) o[q] = q === 'mods' ? n.mods : n[q]; } else if (k === 'nota' && /^Unidade única: /.test(x[k])) { const t = x[k].replace(/^Unidade única: [^.]*\.\s*/, ''); if (t) o[k] = t; } // a tela já mostra a ficha da criatura
     else if (!(k === 'mods' && x.NOVA_MECANICA && x.NOVA_MECANICA.mods)) o[k] = limpa(x[k]); } return o; };
 const iniciais = nome => nome.replace(/,.*$/, '').split(' ').filter(p => /^[A-ZÀ-Ú]/.test(p) || nome.split(' ').length < 3).map(p => p[0]).slice(-2).join('').toUpperCase();
-/* Pinturas refeitas e já aprovadas: escreva aqui a chave da carta e "arteFutura" toma o lugar da reserva. Ex.: ['golem', 'condessa'] */
-const APROVADAS = [];
+/* Pinturas refeitas e já aprovadas: escreva aqui a chave da carta e "arteFutura" toma o lugar da reserva. Vale também para decreto. Ex.: ['golem', 'condessa'] */
+const APROVADAS = ['carvalho', 'golem', 'condessa', 'martelos', 'armaduras', 'oleg', 'mensageiros'], pronta = (id, k) => (APROVADAS.includes(id) && k.arteFutura ? Object.assign({}, k, { arte: k.arteFutura }) : k);
 /* "lugar 4 tomado", "terceira vala", "vitória": condições escritas em palavras */
 const quando = t => { if (typeof t !== 'string') return t; let m; if (/^in[ií]cio/.test(t)) return null; if ((m = /lugar (\d+) tomado/.exec(t))) return { depois: +m[1] }; if ((m = /(primeira|segunda|terceira|quarta|quinta|sexta) vala/.exec(t))) return { valas: ['primeira', 'segunda', 'terceira', 'quarta', 'quinta', 'sexta'].indexOf(m[1]) + 1 }; if (/^vit[oó]ria/.test(t)) return { venceu: true }; erros.push(`não entendi a condição "${t}"`); return null; };
 const sem = (o, ...k) => { const x = Object.assign({}, o); k.forEach(q => delete x[q]); return x; };
@@ -20,7 +20,7 @@ const VOZ = { marcha: null, inverno: { estacao: 'inverno' }, verao: { estacao: '
 for (const k in E.VOZES) if (!(k in VOZ)) erros.push(`VOZES.${k}: diga em tools/gerar-eventos.js quando ela cabe`);
 
 const documento = d => ({ arte: d.arte, formula: d.formula, texto: d.texto, dado: d.dado, arauto: d.arauto, reacao: d.reacao }), P = {
-  CARTAS: limpa(Object.fromEntries(Object.entries(E.EVENTOS).map(([id, k]) => [id, APROVADAS.includes(id) && k.arteFutura ? Object.assign({}, k, { arte: k.arteFutura }) : k]))),
+  CARTAS: limpa(Object.fromEntries(Object.entries(E.EVENTOS).map(([id, k]) => [id, pronta(id, k)]))),
   UNICAS: limpa(E.UNICAS),
   TRACOS: E.TRACOS_UNICOS,
   PESSOAS: Object.fromEntries(Object.entries(E.PESSOAS_NOVAS).map(([k, p]) => [k, p.rosto ? p : Object.assign({ iniciais: iniciais(p.nome) }, p)])),
@@ -30,7 +30,7 @@ const documento = d => ({ arte: d.arte, formula: d.formula, texto: d.texto, dado
   VIDA_HAWKHAR: E.VIDA_HAWKHAR, COSTUME_DO_LUGAR: E.COSTUME_DO_LUGAR, CANCAO: Object.assign({}, E.CANCAO, { estrofes: E.CANCAO.estrofes.map(e => { const q = quando(e.quando); return q ? { quando: q, versos: e.versos } : { versos: e.versos }; }) }), CHANCELARIA: E.CHANCELARIA,
   /* O decreto novo: "resumo" é o efeito, para a lista; o texto por extenso é o documento */
   DECRETOS: Object.fromEntries(Object.entries(E.DECRETOS_NOVOS).map(([id, d]) => { const x = limpa(d); return [id, { nome: x.nome, icone: x.icone, no: x.no, dias: x.dias, custo: x.custo, texto: x.resumo, mods: x.mods }]; })),
-  DOCUMENTOS: Object.assign(limpa(E.DOCUMENTOS), Object.fromEntries(Object.entries(E.DECRETOS_NOVOS).map(([id, d]) => [id, documento(d)]))),
+  DOCUMENTOS: Object.assign(limpa(Object.fromEntries(Object.entries(E.DOCUMENTOS).map(([id, d]) => [id, pronta(id, d)]))), Object.fromEntries(Object.entries(E.DECRETOS_NOVOS).map(([id, d]) => [id, documento(pronta(id, d))]))),
   VITORIA: sem(E.VITORIA, 'fonte'),
   MECANICA: { encontros: Object.assign(sem(E.ORDEM_ENCONTROS, 'naVespera', 'comicasAntigas', 'umaPorAto'), { umPorAto: [E.ORDEM_ENCONTROS.umaPorAto] }) },
   /* As garantidas saem mesmo para quem corre: o golem antes do dragão, a pedra antes de Startop, e na véspera de Neidlig o que ainda faltava */
@@ -49,6 +49,7 @@ const N = E.NOTAS_MARGEM.find(n => /^MOLDURA/.test(n.troca)); if (N) P.MOLDURA =
 /* ---------- Conferências ---------- */
 (function anda(x, onde) { if (typeof x === 'string') { if (/\u2014/.test(x)) erros.push(`travessão em ${onde}`); } else if (x && typeof x === 'object') for (const k in x) anda(x[k], `${onde}.${k}`); })(P, '');
 const MAN = (require('../campanhas/marcha-de-ferro/manifesto.js'), CAMPANHAS.manifestoDe('marcha-de-ferro')); if (MAN.texto !== E.PAINEL.texto || JSON.stringify(MAN.fatos) !== JSON.stringify(E.PAINEL.fatos) || MAN.botao !== E.PAINEL.botao) console.log('Aviso: PAINEL no roteiro difere de campanhas/marcha-de-ferro/manifesto.js (texto, fatos ou botao).');
+for (const id of APROVADAS) { const k = E.EVENTOS[id] || E.DOCUMENTOS[id] || E.DECRETOS_NOVOS[id]; if (!k || !k.arteFutura || !fs.existsSync(path.join(raiz, 'assets', k.arteFutura + '.webp'))) erros.push(`APROVADAS: ${id} não tem pintura pronta em assets/`); }
 if (erros.length) { console.error(erros.join('\n')); process.exit(1); }
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b), obj = x => x && typeof x === 'object' && !Array.isArray(x), sobra = (a, b) => { if (!obj(a) || !obj(b)) return igual(a, b) ? undefined : a; const o = {}; let n = 0; for (const k in a) { const v = sobra(a[k], b[k]); if (v !== undefined) { o[k] = v; n++; } } return n ? o : undefined; };
 for (const k in P) { const v = sobra(P[k], COMUM[k]); if (v === undefined) delete P[k]; else P[k] = v; }

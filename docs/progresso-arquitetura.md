@@ -81,6 +81,6 @@ As 99 campanhas mudaram, de propósito: contra-ataque só com traço, recrutas t
 Numa cópia com a interface nova, este motor e sem `js/ui-provisorio.js`: 187 telas da Marcha e 55 do exemplo sem problema, 16 de 16 cliques, e duas campanhas inteiras no Recruta jogadas até a vitória (por clique em 1280x720, por toque em 390x844; 14 lugares, 0 erros de console). Achado: a mesa dos decretos não comporta dez decretos em 1280x720 (`docs/pedidos-entre-frentes.md`, item 13).
 
 ## O que continua aberto
-- Pinturas em refação: quando aprovadas, `APROVADAS` em `tools/gerar-eventos.js`.
+- Pinturas refeitas: todas ligadas (`APROVADAS` em `tools/gerar-eventos.js`, que agora confere se o arquivo existe e vale também para decreto).
 - A conta do site ainda não tem os nomes das únicas nem as frases dos eventos: `node tools/para-a-conta.js`.
 - Implacável é quase impossível para quem joga como o robô calmo (0 de 42), antes e depois desta rodada.

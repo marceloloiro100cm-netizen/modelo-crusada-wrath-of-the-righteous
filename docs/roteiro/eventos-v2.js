@@ -129,7 +129,7 @@ const EVENTOS = {
 
   golem: { titulo: 'Sete Letras', comica: false,
     faixa: 'Estrada de Tilverton', costume: 'No sete de Eleint se festeja a riqueza que a magia traz. Alquimista costuma passar o dia trancado, por causa dos credores.', arte: 'art/cena-comboio', arteFutura: 'art/cena-golem', classe: 'encontro', garantida: true, quando: { ato: [1, 2], depois: 2 },
-    texto: 'Um alquimista de Tilverton fugiu dos credores com um golem de ferro numa carroça de feno. A palavra na testa se apagou, e o golem parou no meio da estrada. Edvin Sallow pede um buril emprestado. Na testa cabem sete letras.',
+    texto: 'Um alquimista de Tilverton fugiu dos credores com um golem de ferro numa carroça de feno. A palavra na testa gastou até quase sumir, e o golem parou no meio da estrada. Edvin Sallow pede um buril emprestado. Na testa cabem sete letras.',
     opcoes: [
       { nome: 'Gravar DEFENDE', ef: { ouro: -200, material: -10 }, nota: 'Unidade única: Golem de Ferro.', NOVA_MECANICA: { unidadeUnica: 'golem' }, voz: { quem: 'sallow', texto: 'Escreva com calma. Ele leva tudo ao pé da letra.' }, eco: 'Ele não deixou ninguém chegar perto das carroças, nem o cozinheiro, até Sallow apontar um por um quem era nosso.' },
       { nome: 'Gravar CARREGA', ef: { obraMetade: 1, material: 15, ouro: -100 }, NOVA_MECANICA: { marca: 'golem-sentado' }, voz: { quem: 'intendente', texto: 'Um braço desses vale quarenta. E não janta.' }, volta: 'volta no cais', eco: 'Levou a carroça, a mula e o carroceiro. Em Hawkhar largou tudo no lugar da obra, sentou no cais e não se levantou mais.' },
@@ -337,7 +337,7 @@ const UNICAS = {
     nota: 'Recolhia aluguel para os gigantes e queria saber o que havia para o jantar. Briga com uma concha de ferro e não deixa ninguém mexer na panela.',
     morte: 'Naquela noite ninguém quis fazer a sopa. O cozinheiro velho pendurou a concha de ferro acima do fogo e tempera tudo como ele ensinou, com alho demais.',
     vivo: 'A receita está na parede da cozinha de Hawkhar, em letra de ogro. Manda provar, fazer careta e pôr mais alho.', morto: 'A concha do ogro continua pendurada na cozinha de Hawkhar. Quem entra bate nela com a colher, uma vez.',
-    arte: { sprite: ['colher'], retrato: ['u-ogro'] }, arteNova: 'Retrato próprio, com avental e concha, está sendo refeito (u-colher).' },
+    arte: { sprite: ['colher'], retrato: ['u-colher'] }, arteNova: 'Retrato próprio, com avental e concha, está sendo refeito (u-colher).' },
   lavadeiras: { nome: 'Lavadeiras do Cais', um: 'Lavadeira do Cais', lado: 0, unica: true, n: 12, atq: 9, def: 9, min: 5, max: 8, pv: 28, vel: 4, inic: 9, ouro: 32, escala: 1.02, icone: 'infantaria', papel: 'Companhia de doze', tracos: ['sabao'],
     nota: 'Têm braço de quem torce lona molhada desde menina. O soldo é de sapador, e o recibo também.',
     morte: 'Voltou o estandarte, dobrado. Por uma dezena ninguém estendeu roupa na Rua das Lavadeiras, e Hawkhar inteira andou de camisa suja.',
@@ -357,7 +357,7 @@ const UNICAS = {
     nota: 'Comandou sozinha a retirada de nove carroças. Escoiceia para a frente e para trás com a mesma boa vontade.',
     morte: 'Os carroceiros pararam os comboios um dia inteiro, sem pedir licença a ninguém. Nenhuma outra mula quis passar pelo lugar, e a estrada hoje faz uma curva ali.',
     vivo: 'Morreu de velha em 1474, mordendo. Há em Hawkhar um bebedouro com o nome dela, e cavalo de lorde espera a vez.', morto: 'A estrada do norte faz uma curva sem motivo. Perguntei a um carroceiro, e ele tirou o chapéu.',
-    arte: { sprite: ['condessa'], retrato: [] }, arteNova: 'Retrato em refação (u-condessa). Até lá, a figura ampliada.' },
+    arte: { sprite: ['condessa'], retrato: ['u-condessa'] }, arteNova: 'Retrato em refação (u-condessa). Até lá, a figura ampliada.' },
   bilhete: { nome: 'Bilhete', um: 'Bilhete, o Hipogrifo', lado: 0, unica: true, n: 1, atq: 13, def: 11, min: 28, max: 36, pv: 210, vel: 9, inic: 13, ouro: 430, escala: 1.36, icone: 'voar', papel: 'Correio de Halfhap', voa: true, tracos: ['voo', 'voltasozinho'],
     nota: 'Trouxe o papel que pôs cem mil soldados na estrada. Voa com um padeiro em cima e cheira a pão.',
     morte: 'Desta vez a sela não voltou. Achamos os dois juntos. O padeiro tinha cortado as rédeas, para o hipogrifo seguir sem ele, e o hipogrifo não quis ir.',
@@ -377,12 +377,12 @@ const UNICAS = {
     nota: 'É um worg. O menino jura que é cachorro, e ninguém da coluna quis ter essa conversa com ele.',
     morte: 'Levamos a fita azul de volta a Darkenshield. O menino leu a lista outra vez, em voz alta, e perguntou se a gente tinha chamado baixo.',
     vivo: 'No fim da Marcha voltou para o menino, com um dente a menos. Os netos dele guardam metade dos portões da fronteira, e nenhum livro de raça os aceita.', morto: 'Em Darkenshield há um menino de setenta anos que cria cães. Nenhum deles se chama Cachorro.',
-    arte: { sprite: ['cachorro'], retrato: [] }, arteNova: 'Retrato em refação (u-cachorro): o mesmo lobo, sem o laço colado. Até lá, a figura ampliada.' },
+    arte: { sprite: ['cachorro'], retrato: ['u-cachorro'] }, arteNova: 'Retrato em refação (u-cachorro): o mesmo lobo, sem o laço colado. Até lá, a figura ampliada.' },
   armaduras: { nome: 'A Companhia Vazia', um: 'Armadura Vazia', lado: 0, unica: true, n: 6, atq: 13, def: 15, min: 11, max: 15, pv: 60, vel: 4, inic: 6, ouro: 105, escala: 1.1, icone: 'armadura', papel: 'Companhia de seis', tracos: ['vazia'],
     nota: 'Morreram em 1430 e continuam de serviço. Batem continência para Ottilie Marsh e para mais ninguém.',
     morte: 'Havia seis elmos no campo e nada para enterrar. Levamos à estalagem. Às seis em ponto, Ottilie Marsh pôs a mesa para uma pessoa.',
     vivo: 'A estalagem de Ottilie Marsh ainda abre na trilha. Ela morreu em 1471, e as seis continuam servindo. O jantar é às seis, e convém não atrasar.', morto: 'Os seis elmos estão na parede da estalagem, cada um acima da sua cadeira. Eu jantei lá. A comida é boa e ninguém levanta a voz.',
-    arte: { sprite: ['armadura-animada'], retrato: [] }, arteNova: 'Retrato em refação (u-armaduras). Até lá, a figura ampliada.' },
+    arte: { sprite: ['armadura-animada'], retrato: ['u-armaduras'] }, arteNova: 'Retrato em refação (u-armaduras). Até lá, a figura ampliada.' },
   penn: { nome: 'Sargento Penn', um: 'Sargento Penn', lado: 0, unica: true, n: 1, atq: 14, def: 15, min: 28, max: 37, pv: 230, vel: 4, inic: 8, ouro: 440, escala: 1.1, brilho: '#cfe3ff', icone: 'escudo-magico', papel: 'O fim da coluna', tracos: ['vontade', 'fica'],
     nota: 'Marchou cento e poucos anos porque ninguém mandou parar. Responde presente antes de o nome dele ser chamado.',
     morte: 'No lugar dele ficaram um elmo antigo, uma espada limpa e a marca de dois pés que não deram um passo para trás. Pusemos o nome na lista, com a data de 1352.',
@@ -407,7 +407,7 @@ const UNICAS = {
     nota: 'Seguiu a coluna desde o Arco por causa de um lampião. Aceita azeite, não aceita elogio.',
     morte: 'Caiu em pedra, como tinha vivido. Juntamos os cacos numa carroça sem saber para quê. O lampião ficou aceso mais três noites, sem azeite.',
     vivo: 'Está no telhado dos Banhos de Hawkhar, sentada, de frente para o rio. Toda tarde alguém sobe com azeite, e nunca se perguntou de quem é a vez.', morto: 'Os cacos dela estão no jardim dos Banhos de Hawkhar, arrumados por alguém com paciência. O lampião fica aceso no meio.',
-    arte: { sprite: ['lampiao'], retrato: [] }, arteNova: 'Retrato em refação (u-lampiao). Até lá, a figura ampliada.' }
+    arte: { sprite: ['lampiao'], retrato: ['u-lampiao'] }, arteNova: 'Retrato em refação (u-lampiao). Até lá, a figura ampliada.' }
 };
 
 /* Um traço próprio para cada uma. Regras exatas em eventos-v2.md, parte 9.4. */

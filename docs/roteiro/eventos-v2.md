@@ -252,7 +252,7 @@ Ao abrir: com `lavadeiras-placa`, −120 Ouro; com `lavadeiras-nao`, −200 Ouro
 ### 13. Sete Letras (`golem`)
 **Fita:** Estrada de Tilverton. **Quando:** ato I ou II, com Black Crater já tomado. [NOVO] Parte do exemplo do dono: ajudar um alquimista e ganhar UM golem de ferro. O caso, os nomes, a causa (dívida, não acidente) e o desfecho (a palavra escolhida) são nossos.
 
-> Um alquimista de Tilverton fugiu dos credores com um golem de ferro numa carroça de feno. A palavra na testa se apagou, e o golem parou no meio da estrada. Edvin Sallow pede um buril emprestado. Na testa cabem sete letras.
+> Um alquimista de Tilverton fugiu dos credores com um golem de ferro numa carroça de feno. A palavra na testa gastou até quase sumir, e o golem parou no meio da estrada. Edvin Sallow pede um buril emprestado. Na testa cabem sete letras.
 
 - **Gravar DEFENDE** −200 Ouro, −10 Material, **ganha Golem de Ferro**
   Edvin Sallow, alquimista: "Escreva com calma. Ele leva tudo ao pé da letra."

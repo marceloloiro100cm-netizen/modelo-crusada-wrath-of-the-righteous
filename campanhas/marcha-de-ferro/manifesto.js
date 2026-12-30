@@ -12,5 +12,6 @@ CAMPANHAS.manifesto({
   botao: 'Marchar',
   capa: 'olivier/muralha-largo',
   arquivos: ['mapa.js', 'textos.js', 'eventos.js', 'dados.js', 'arte.js'], // a ordem é a da precedência: o último manda
+  conta: 'conquistas.js', // conquistas e o que a conta do jogador mostra desta campanha
   legado: true // abre os salvamentos feitos antes de existirem campanhas
 });

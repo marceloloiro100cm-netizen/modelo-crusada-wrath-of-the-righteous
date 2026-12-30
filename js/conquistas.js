@@ -73,7 +73,7 @@
   function resumir(c, id) {
     const s = c.est || {}, n = v => Number.isFinite(v) ? Math.max(0, Math.round(v)) : 0, f = c.fim || {}, nos = Array.isArray(c.nos) ? c.nos : [], ex = Array.isArray(c.exercitos) ? c.exercitos : [], o = {};
     CAMPOS.numero.forEach(k => { o[k] = n(s[k]); }); CAMPOS.lista.forEach(k => { o[k] = Array.isArray(c[k]) ? c[k].filter(x => typeof x === 'string') : []; });
-    return Object.assign(o, { campanha: id || c.campanha || 'marcha-de-ferro', versao: n(c.versao) || 1, geral: f.geral || (ex[0] && ex[0].general) || null, dif: c.dif || null, venceu: !!f.venceu, motivo: f.motivo || null, titulo: null, meses: n(c.dia), lugares: nos.filter((x, i) => i && x && x.jaTomado).length, lugaresTotal: Math.max(0, nos.length - 1) });
+    return Object.assign(o, { campanha: id || c.campanha || Object.keys(CAMPANHAS)[0] || null, versao: n(c.versao) || 1, geral: f.geral || (ex[0] && ex[0].general) || null, dif: c.dif || null, venceu: !!f.venceu, motivo: f.motivo || null, titulo: null, meses: n(c.dia), lugares: nos.filter((x, i) => i && x && x.jaTomado).length, lugaresTotal: Math.max(0, nos.length - 1) });
   }
 
   /* ---------- Comuns: valem em qualquer campanha ----------

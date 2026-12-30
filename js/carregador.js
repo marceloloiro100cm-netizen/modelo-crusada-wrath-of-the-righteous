@@ -6,7 +6,9 @@
   const script = src => new Promise((ok, ruim) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = () => ok(); s.onerror = () => { s.remove(); ruim(new Error(`Arquivo não encontrado: ${src}`)); }; document.head.append(s); });
   /* Lê os manifestos de campanhas/indice.js, um por vez. Uma pasta quebrada não derruba as outras */
   async function manifestos(pastas) {
-    for (const p of pastas || CP.indice) { CP.lendo = p; try { await script(p + '/manifesto.js'); } catch (e) { console.warn(e.message); } finally { CP.lendo = null; } } return CP.lista();
+    for (const p of pastas || CP.indice) { CP.lendo = p; try { await script(p + '/manifesto.js'); } catch (e) { console.warn(e.message); } finally { CP.lendo = null; } }
+    for (const m of CP.lista()) if (m.conta && window.CONQUISTAS) await script(m.pasta + '/' + m.conta).catch(e => console.warn(e.message)); // conquistas da campanha: a conta precisa delas já no título
+    return CP.lista();
   }
   /* Traz os arquivos do pacote, na ordem da precedência, e faz dele a campanha da vez */
   function carregar(id) {

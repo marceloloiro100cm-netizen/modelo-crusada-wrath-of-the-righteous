@@ -49,7 +49,8 @@ CAMPANHAS.manifesto({
   texto: 'O parágrafo da escolha, com gosto da história.', fatos: ['Dois anos de estrada', '9 lugares'], botao: 'Marchar',
   situacao: 'disponivel',         // ou 'em-breve', que mostra só o convite
   convite: 'Frase da região enquanto ela está fechada.',
-  arquivos: ['mapa.js', 'textos.js', 'dados.js', 'arte.js']
+  arquivos: ['mapa.js', 'textos.js', 'dados.js', 'arte.js'],
+  conta: 'conquistas.js'          // se houver: conquistas da campanha, lidas já no título
 });
 ```
 

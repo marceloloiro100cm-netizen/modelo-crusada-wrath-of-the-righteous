@@ -122,7 +122,7 @@
   });
   function simbolosDaCampanha(s) { const v = document.getElementById('simbolos-c'); if (v) v.remove(); if (s && document.body) document.body.insertAdjacentHTML('afterbegin', `<svg id="simbolos-c" width="0" height="0" style="position:absolute" aria-hidden="true">${s}</svg>`); }
   /* Caminho da primeira candidata que existe em assets/ ('map/x', 'casas/y'), ou null */
-  const reservas = window.RESERVAS || {}, arte = l => { for (const n of [].concat(l || [])) { const r = reservas[n] || n; if (existe[r]) return existe[r]; } return null; };
+  const arte = l => { for (const n of [].concat(l || [])) if (existe[n]) return existe[n]; return null; };
   const casa = (id, parte) => arte(`casas/${id}-${parte}`) || (parte === 'castelo' ? arte(DADOS.AMBIENTE.cidadela) : null), retratoGeneral = (id, parte) => arte(parte === 'lorde' ? DADOS.GENERAIS[id].retrato : DADOS.GENERAIS[id].rosto);
   /* Fundo da batalha; no inverno, ravina e campo ganham neve */
   const fundoDe = (no, inverno) => { const n = DADOS.NOS[no]; return arte((n.fundo || []).concat(DADOS.REGIOES[n.regiao].fundo).map(f => 'terrain/' + (inverno && /ravinas|campo/.test(f) ? 'batalha-neve' : f))); };
