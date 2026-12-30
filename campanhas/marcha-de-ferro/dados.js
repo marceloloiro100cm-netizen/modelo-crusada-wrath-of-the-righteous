@@ -92,7 +92,7 @@
   const EPILOGOS = { fim: { mes: 11, ano: 1460 }, nomesPorNoite: 120, noLivro: ['unais', 'regard', 'kront', 'rashemen', 'voz', 'debor'] };
 
   /* ---------- Frases que o roteiro não lista ---------- */
-  const TEXTOS = { capitalFica: 'Hawkhar não pode ser abandonada.', cercoNosso: 'A cidadela já é nossa.', cercoPronto: 'As seis valas estão prontas.', capturaAviso: 'Doze dos nossos foram levados na estrada.', diarioTitulo: 'Diário da Marcha', livroTitulo: 'O livro da Marcha', livroLugares: 'Os lugares, em 1522' };
+  const TEXTOS = { margemAssina: 'Nota de Lady Margareth Rowanmantle na margem do livro, 1522', capitalFica: 'Hawkhar não pode ser abandonada.', cercoNosso: 'A cidadela já é nossa.', cercoPronto: 'As seis valas estão prontas.', capturaAviso: 'Doze dos nossos foram levados na estrada.', diarioTitulo: 'Diário da Marcha', livroTitulo: 'O livro da Marcha', livroLugares: 'Os lugares, em 1522' };
 
   /* ---------- Arte ---------- */
   const AMBIENTE = { pinturaVitoria: 'olivier/conselho-largo', pinturaDerrota: 'art/cena-campo', cenaRetrato: 'casas/braelbane-castelo' }; // as versões largas mostram o rosto ao lado do cartão

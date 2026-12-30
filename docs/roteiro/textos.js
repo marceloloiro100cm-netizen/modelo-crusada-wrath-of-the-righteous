@@ -517,12 +517,12 @@ const ATOS = {
     saida: [
       { texto: 'Rompemos o cerco de madrugada e contamos os vivos na muralha. Eram mais do que a água permitia. A cisterna estava cheia, e ninguém ali queria falar de água.', quem: 'Rainha Olivier Phelles', fala: 'Então não perguntem. Bebam. E anotem que eu quero saber a quem devo.' },
       { pintura: 'art/cena-sapador', texto: 'Com o cerco rompido, ninguém mais pagava os gigantes, e eles foram embora. O sargento Garrick pôs a ponte de pé em vinte dias. Tinha passado o ano inteiro cortando as vigas e numerando cada uma.', quem: 'Sargento Garrick', fala: 'Podem passar.' },
-      { pintura: 'olivier/mapa', texto: 'Halfhap estava salvo, e Sor Orlan Vayle perguntou que dia voltávamos para casa. A Rainha encostou a ponta da espada no mapa, em Halfhap, e foi riscando o papel até Neidlig, do outro lado.', quem: 'Rainha Olivier Phelles', fala: 'Faz cem anos que a gente vem, ganha e volta. Desta vez, ficamos. Mandem lenha para Black Crater. Todo mês.', margem: 'A lenha chega até hoje. Quem assina o pedido sou eu. M.R.' }] },
+      { pintura: 'olivier/mapa', texto: 'Halfhap estava salvo, e Sor Orlan Vayle perguntou que dia voltávamos para casa. A Rainha encostou a ponta da espada no mapa, em Halfhap, e foi riscando o papel até Neidlig, do outro lado.', quem: 'Rainha Olivier Phelles', fala: 'Faz cem anos que a gente vem, ganha e volta. Desta vez, ficamos. Mandem lenha para Black Crater. Todo mês.', margem: 'A lenha chega até hoje. Quem assina o pedido sou eu.' }] },
   2: { nome: 'O Céu', titulo: 'Ato II: O Céu', regiao: 2, chefe: 9, pintura: 'casas/sorndrake-castelo',
     entrada: [
       { pintura: 'art/cena-caderno', texto: 'Com a ponte de pé, os comboios voltaram a andar. Vista de cima, uma fila de carroças parece um colar, e Ghondalaath gostava de colares. Meu pai caçava aquele dragão num caderno, havia trinta anos.' },
       { pintura: 'olivier/conselho-largo', quem: 'Rainha Olivier Phelles', fala: 'Lugar tomado e vazio a gente perde de novo. Arranjem quem queira morar lá.' }],
-    virada: { no: 8, pintura: 'olivier/mapa', texto: 'A Rainha espalhou os caçadores da Shieldmark num círculo em volta do covil: Ambrival, Blackwyrm, Wintercoat, Muscalian, Orthwood. Sobrou um pedaço estreito, bem na porta, e ficou conosco.', margem: 'Não sobrou. Um dia eu explico. M.R.', margemGeral: { ysolda: 'O rapaz dormiu mal aquela dezena inteira. Eu soube por carta. M.R.' } },
+    virada: { no: 8, pintura: 'olivier/mapa', texto: 'A Rainha espalhou os caçadores da Shieldmark num círculo em volta do covil: Ambrival, Blackwyrm, Wintercoat, Muscalian, Orthwood. Sobrou um pedaço estreito, bem na porta, e ficou conosco.', margem: 'Não sobrou. Um dia eu explico.', margemGeral: { ysolda: 'O rapaz dormiu mal aquela dezena inteira. Eu soube por carta.' } },
     antesChefe: [
       { pintura: 'art/cena-mastros', texto: 'Fincamos dezesseis mastros de cobre na porta do covil, sentamos atrás deles e esperamos a nuvem. Quem vai à casa do dragão não precisa procurar por ele. A isca éramos nós.', seSem: 'bobinas', textoSem: 'Fincamos na porta do covil as três bobinas que havia, sentamos atrás delas e esperamos a nuvem. Quem vai à casa do dragão não precisa procurar por ele. A isca éramos nós.' },
       { pintura: 'olivier/muralha-largo', quem: 'Rainha Olivier Phelles', fala: 'O pedaço fraco é este. Por isso estou nele.' }],
@@ -538,7 +538,7 @@ const ATOS = {
     entrada: [
       { pintura: 'art/cena-noite', texto: 'A Rainha pagou a aposta e fez a ronda no lugar da cabo Holt. Na noite seguinte, a cabo voltou ao posto dela, na estrada. Foi a noite em que Srubaash mandou cobrar. Levaram doze.', NOVA_MECANICA: { efeito: { captura: 12, moral: -6 } } },
       { quem: 'Rei Srubaash, por carta', pintura: 'art/cena-rei', retrato: 'portraits/rosto-rei-goblin', fala: 'Doze soldados, por conta do pedágio em atraso. Estão bem e comem do meu pão. Segue o recibo de cada um.', falaSe: { recibo: 'O senhor está em dia. A sua Rainha, não. Doze soldados por conta. Comem do meu pão, e segue o recibo de cada um.' } },
-      { quem: 'Rainha Olivier Phelles', pintura: 'olivier/mapa', texto: 'O resgate não era ouro. Era uma assinatura: Cormyr reconhecendo o pedágio dele, para sempre.', fala: 'Não me digam doze. Digam os nomes.', margem: 'Mandaram-me os doze nomes, para eu negociar. Ainda sei todos. M.R.' }],
+      { quem: 'Rainha Olivier Phelles', pintura: 'olivier/mapa', texto: 'O resgate não era ouro. Era uma assinatura: Cormyr reconhecendo o pedágio dele, para sempre.', fala: 'Não me digam doze. Digam os nomes.', margem: 'Mandaram-me os doze nomes, para eu negociar. Ainda sei todos.' }],
     virada: { no: 12, pintura: 'casas/braelbane-castelo', texto: 'Hassan Braelbane abriu a primeira vala a quinhentos passos da muralha. Os goblins subiram para olhar, com as crianças nos ombros. Dali em diante, eles também iam contar os meses.' },
     antesChefe: [
       { pintura: 'art/cena-vespera', texto: 'Na véspera, encostamos o ouvido na pedra. Lá embaixo alguém batia: onze batidas, uma pausa, onze outra vez. O rei tinha levado doze.', quem: 'Rainha Olivier Phelles', fala: 'Onze. Ela nunca se conta. Os doze estão vivos.',
@@ -746,7 +746,7 @@ const FIOS = {
 /* ---------- Textos de interface ---------- */
 const TEXTOS = {
   abertura: 'Halfhap está cercado e tem água até Mirtul. A ponte do Immerflow caiu, e o inimigo guarda a outra margem. A Rainha lhe entrega sessenta e três soldados e um mapa. O resto do exército vem atrás.',
-  notaMapa: 'Este mapa é de 1522, e me mandaram conferir. Mostra castelos onde havia buracos e pinta de vermelho um dragão que era azul. Eu avisei o pintor. Ele tinha tinta vermelha sobrando. K.S.',
+  notaMapa: 'Este mapa é de 1522, e me mandaram conferir. Mostra castelos onde havia buracos e pinta de vermelho um dragão que era azul. Eu avisei o pintor. Ele tinha tinta vermelha sobrando.',
   novaTitulo: 'Quem leva a primeira coluna?',
   inicioDiario: 'A primeira coluna deixa {capital} pela estrada dos Picos.',
   renda0: 'Impostos de Arabel',
@@ -804,7 +804,7 @@ const TEXTOS = {
   titulos: { quase: 'À Vista de Neidlig', brasa: 'Fogueira Teimosa', nome: 'Nome na Lista', limpa: 'Marechal sem Recuo', rapida: 'Mais Rápido que o Pão', nomes: 'Guardião dos Nomes', media: 'Comando da Marcha de Ferro', longa: 'O Último a Dobrar a Tenda' },
   casaLibertada: '1522, sessenta anos depois: {sede}',
   casaBotao: 'Virar a página',
-  casaGuardada: 'Esta página eu guardo por enquanto. K.S.',
+  casaGuardada: 'Esta página eu guardo por enquanto.',
   casaRevelada: 'Esta é a página que eu guardei: o forte de Halfhap, sessenta anos depois. O povo do véu mora aqui, de porta aberta, e a cidade se chama Everflow.',
   guiaLote: 'A linha dourada marca um bônus. A Forja ao lado do Pátio dá +1 de Ataque à infantaria. Escolha este terreno.',
   guiaObra: 'Confirme a obra. Leva 3 meses e libera os Anões de Goldblade.',

@@ -17,7 +17,7 @@
 
 **Moldura e narrador.** A abertura é toda de 1455. Depois da primeira vitória, o jogo vira a primeira página de "sessenta anos depois", e aí aparece quem está virando: Korlys Sorndrake, 82 anos, que em 1455 carregava cobre para o pai. Lady Margareth Rowanmantle, de 94, mandou o livro da Marcha para ele conferir e anota na margem, com letra melhor que a dele. No livro ele não põe o motivo da linha em branco. A você, ele conta.
 
-**O mapa pintado.** A arte mostra os castelos como são em 1522. É o mapa que Korlys está conferindo, e na primeira vez que ele abre há um bilhete preso: "Este mapa é de 1522, e me mandaram conferir. Mostra castelos onde havia buracos e pinta de vermelho um dragão que era azul. Eu avisei o pintor. Ele tinha tinta vermelha sobrando. K.S."
+**O mapa pintado.** A arte mostra os castelos como são em 1522. É o mapa que Korlys está conferindo, e na primeira vez que ele abre há um bilhete preso: "Este mapa é de 1522, e me mandaram conferir. Mostra castelos onde havia buracos e pinta de vermelho um dragão que era azul. Eu avisei o pintor. Ele tinha tinta vermelha sobrando."
 
 **Quem é o jogador.** O general da primeira coluna: Amaury Downshield, Rashid Braelbane ou Marco Sorndrake. A Rainha está no acampamento, decide a estratégia, luta na frente quando precisa e pede a sua opinião. Você responde pela sua gente.
 
@@ -145,7 +145,7 @@ Idade em 1455. Retrato: o arquivo que já serve no jogo. "Quer" é o desejo; "ar
 - **Quer:** Tilverton em Cormyr, por vontade de Tilverton. Sabe que leva uma vida.
 - **Arco:** é a única conquista que não cabe em cinco anos. Aparece em quatro notas de margem, em página obrigatória, e a última delas fecha a história.
 - "Tilverton aceita a sua ajuda, o seu ouro e o seu vinho. A sua bandeira, eu guardo aqui na gaveta."
-- "A lenha chega até hoje. Quem assina o pedido sou eu. M.R."
+- "A lenha chega até hoje. Quem assina o pedido sou eu."
 
 **Sheikh Harun Indesm**, 39, e **Lady Zaynab al-Qadir**, 34 [CANON]. Senhores de Hawkhar. Harun conta luzes no horizonte e serve o jantar. Zaynab entrega os banhos quentes aos feridos.
 - Harun: "Há uma luz a mais na terceira colina. Jante depressa."
@@ -508,7 +508,7 @@ Em quem escolher: "Quem leva a primeira coluna?" Depois da escolha, uma fala do 
 >
 > **Rainha Olivier Phelles:** "Faz cem anos que a gente vem, ganha e volta. Desta vez, ficamos. Mandem lenha para Black Crater. Todo mês."
 >
-> *Na margem:* A lenha chega até hoje. Quem assina o pedido sou eu. M.R.
+> *Na margem:* A lenha chega até hoje. Quem assina o pedido sou eu.
 
 ## Ato II: O Céu
 
@@ -524,9 +524,9 @@ Em quem escolher: "Quem leva a primeira coluna?" Depois da escolha, uma fala do 
 
 > A Rainha espalhou os caçadores da Shieldmark num círculo em volta do covil: Ambrival, Blackwyrm, Wintercoat, Muscalian, Orthwood. Sobrou um pedaço estreito, bem na porta, e ficou conosco.
 >
-> *Na margem:* Não sobrou. Um dia eu explico. M.R.
+> *Na margem:* Não sobrou. Um dia eu explico.
 >
-> *Na margem, se o general é Marco:* O rapaz dormiu mal aquela dezena inteira. Eu soube por carta. M.R.
+> *Na margem, se o general é Marco:* O rapaz dormiu mal aquela dezena inteira. Eu soube por carta.
 
 **Antes do chefe** (porta 3, Eleint de 1457 ou depois)
 
@@ -577,7 +577,7 @@ Em quem escolher: "Quem leva a primeira coluna?" Depois da escolha, uma fala do 
 >
 > **Rainha Olivier Phelles:** "Não me digam doze. Digam os nomes."
 >
-> *Na margem:* Mandaram-me os doze nomes, para eu negociar. Ainda sei todos. M.R.
+> *Na margem:* Mandaram-me os doze nomes, para eu negociar. Ainda sei todos.
 
 **Virada** (ao tomar Startop Peak)
 
