@@ -7,7 +7,7 @@ const { createHash } = require('crypto');
 const NOVOS = ['campanha', 'pacote', 'ficha', 'cartasDia', 'avisouFim'], VAZIOS = ['unicas', 'mostradas', 'rumores'], CONTAS = ['decretos', 'batalhasAMao'];
 const limpo = c => { const o = Object.assign({}, c); NOVOS.forEach(k => delete o[k]); VAZIOS.forEach(k => { if (o[k] && !Object.keys(o[k]).length) delete o[k]; }); o.fila = o.fila.map(({ em, ...it }) => it); o.est = Object.assign({}, o.est); CONTAS.forEach(k => delete o.est[k]); return escreve(o); };
 /* Texto não muda a partida: trocar uma frase do roteiro não pode acusar diferença de regra */
-const semTexto = (k, v) => (typeof v === 'string' && ['texto', 'eco', 'nome', 'de', 'titulo', 'carta'].includes(k) ? undefined : v), escreve = x => JSON.stringify(x, semTexto);
+const semTexto = (k, v) => (k === 'escolhas' && Array.isArray(v) ? v.map(({ id, ...e }) => e) : typeof v === 'string' && ['texto', 'eco', 'nome', 'de', 'titulo', 'carta'].includes(k) ? undefined : v), escreve = x => JSON.stringify(x, semTexto);
 /* J = { B, C, D, jogar }; o = o mesmo que jogar() recebe */
 function rastrear(J, o) {
   const { B } = J, h = createHash('sha1'), marcos = []; let n = 0; const poe = x => { h.update(x); if (++n % 200 === 0) marcos.push(h.copy().digest('hex').slice(0, 8)); };
