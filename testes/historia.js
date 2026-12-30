@@ -9,10 +9,21 @@ const novo = (general, dif) => C.novo({ semente: 9, general, dif: dif || 'vetera
 const REFS = ['MOLDURA', 'CERCO.agua', 'CERCO.semAgua', 'CARTAS.barra.cena'].concat(...Object.keys(D.ATOS).map(n => ['entrada', 'virada', 'antesChefe', 'saida'].filter(k => D.ATOS[n][k]).map(k => `ATOS.${n}.${k}`)));
 
 const DO_FIO = new Set(Object.keys(D.CARTAS).filter(k => D.CARTAS[k].classe !== 'encontro').flatMap(k => JSON.stringify(D.CARTAS[k]).match(/"marca":"([\w-]+)"/g) || []).map(x => x.slice(9, -1)));
-caso('33 marcas do roteiro e as dos eventos, cada uma nasce de uma escolha', () => { assert.equal(DO_FIO.size, 33); assert.ok(MARCAS.length > 80); });
+caso('36 marcas do roteiro e as dos eventos, cada uma nasce de uma escolha', () => { assert.equal(DO_FIO.size, 36); assert.ok(MARCAS.length > 80); });
 caso('cenas: toda tela tem texto com qualquer marca, general, estação e campanha sem baixas', () => { for (const g of GENS) for (const m of [null, ...MARCAS]) for (const [salto, baixas] of [[0, 0], [9, 7], [40, 900]]) { const c = novo(g); c.salto = salto; c.est.baixas = baixas; if (m) c.marcas = [m]; for (const ref of REFS) for (const outro of GENS) { const l = C.telasDe(c, { ref, geral: outro }); assert.ok(l.length, ref); l.forEach((t, i) => tela(t, `${ref}[${i}] ${g} ${m}`)); } } });
 caso('cartas: texto, lembrança, fala, opções e eco com qualquer marca e general', () => { for (const id in D.CARTAS) for (const g of GENS) for (const m of [null, ...MARCAS]) { const c = novo(g); c.ouro = 5000; c.material = 300; c.graca = 40; if (m) c.marcas = [m]; c.exercitos[0].esq = ['mil', 'lan', 'arq', 'cav', 'gua'].map(t => [t, 40]); c.fila = [{ k: 'carta', id }]; const k = carta(c, `${id} ${g} ${m}`); if (!m) k.opcoes.forEach((o, i) => { for (const rng of [1, 77777, 999999999]) { const d = copia(c); d.rng = rng; const q = C.decidirCarta(d, i); bom(q.eco, `${id} opção ${i}`); assert.ok(C.valido(d), id); } }); } const c = novo('odila'); c.fila = [{ k: 'carta', id: 'nomes', zero: true }]; carta(c, 'nomes sem baixas'); C.passarCena(c); assert.equal(c.fila.length, 0); });
 caso('cerco: as seis valas têm texto, com e sem a água de Mahin', () => { for (const m of [null, 'escrito', 'sapadores', 'emenda']) for (let n = 1; n <= 6; n++) { const c = novo('caio'); if (m) c.marcas = [m]; C.textosDaVala(c, n).forEach(t => bom(t, 'vala ' + n)); const f = C.falaDaVala(c, n); if (f) bom(f.texto, 'vala ' + n); } });
+caso("memorial inclui Holt uma única vez e preserva a data histórica", () => {
+  for (const baixas of [0, 1, 120]) {
+    const c = novo("odila"); c.est.baixas = baixas; c.fim = { venceu: true, geral: "odila" }; c.salto = 100;
+    const p = C.montagem(c);
+    assert.equal(C.balanco(c).nomes, baixas + 1);
+    assert.ok(p[1].texto.includes(`${baixas + 1} nome`));
+    assert.equal(p.at(-1).data, "1522");
+    assert.ok(!p[0].data.includes("1460"));
+    assert.ok(!D.CARTAS.proposta.opcoes[0].ef.tropas);
+  }
+});
 caso('fim: doze paradas, livro inteiro e títulos com qualquer marca, general, atraso e lugar que faltou', () => {
   for (const g of GENS) for (const geral of GENS) for (const m of [null, ...MARCAS]) for (const [falta, baixas, salto] of [[[], 0, 60], [[6, 7, 11], 1, 60], [[], 640, 90]]) { const c = novo(g); c.salto = salto; c.est.baixas = baixas; if (m) c.marcas = [m]; c.cartasUsadas = GARANTIDAS.slice(); c.nos.forEach((n, i) => { if (!falta.includes(i)) Object.assign(n, { dono: 0, jaTomado: true, tropa: [] }); }); c.fim = { venceu: true, geral }; const p = C.montagem(c); assert.equal(p.length, 12); p.forEach((t, i) => { if (t.pessoas && !t.pessoas.length) return; tela(t, `parada ${i + 1} ${m}`); bom(t.data, 'data ' + i); }); const L = C.livro(c); assert.equal(L.lugares.length, 14); L.lugares.forEach(l => { bom(l.nome, 'lugar'); bom(l.texto, 'lugar'); if (l.casa) { bom(l.lorde, l.casa); bom(l.fala, l.casa); } }); L.pessoas.forEach(t => bom(t, 'livro')); bom(C.balanco(c).titulo, 'título'); }
   for (const [m, a] of [[null, 'art/cena-copo'], ['choveu', 'art/cena-copo-chuva'], ['escrito', 'art/cena-copo-raspada']]) { const c = novo('odila'); if (m) c.marcas = [m]; c.fim = { venceu: true, geral: 'odila' }; assert.ok(C.montagem(c).some(t => t.pintura === a), a); }

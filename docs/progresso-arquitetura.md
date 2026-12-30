@@ -87,3 +87,9 @@ Numa cópia com a interface nova, este motor e sem `js/ui-provisorio.js`: 187 te
 
 - **Implacável suavizado (voto do designer):** `incursaoMede` 1,65 para 1,5 e `milicia` 0,15 para 0,3. Médio de cerca de 55% para 80% de vitórias, calmo de 0% para cerca de 10%. Referência regravada: só as campanhas do Implacável mudaram (16 de 25 idênticas antes de gravar).
 - **Guia do tutorial, segunda parte:** incursão, segundo exército, decreto e pedido, uma dica na primeira vez de cada um (`TARDIAS` em `js/ui-guia.js`). A dificuldade que vem marcada mora no manifesto (`dificuldade`).
+
+## A Marcha de Ferro • 30/12/2026
+
+A patrulha de Holt é independente dos esquadrões. A captura preserva a moral prevista e deixa de retirar até doze combatentes. A emenda traz os onze guardas ao posto sem recrutar lanceiros. A opção `captura.patrulha` só vale para a Marcha. Partidas antigas mantêm os efetivos gravados, pois o formato antigo não registrava quais unidades saíram. A montagem identifica o total do memorial e a escolha de isca tem três marcas com leitura padrão para partidas anteriores.
+
+Essas alterações afetam o estado de referência de 95 das 99 campanhas de `testes/igual.js gravar`. Sete desfechos mudaram e as vitórias passaram de 76 para 78. A referência e a continuação do salvamento antigo foram recalculadas. O estado de entrada foi preservado.

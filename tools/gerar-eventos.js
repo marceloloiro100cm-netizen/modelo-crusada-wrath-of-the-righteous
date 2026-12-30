@@ -40,7 +40,7 @@ const documento = d => ({ arte: d.arte, formula: d.formula, texto: d.texto, dado
 
 /* Linhas a mais em telas que já existem, e no livro */
 const M = require('../docs/roteiro/textos.js'), ate = (n, i, x) => Array.from({ length: n }, (_, k) => (k === i ? x : {})), acha = (l, t) => { const i = l.findIndex(x => new RegExp(t).test(JSON.stringify(x))); if (i < 0) erros.push(`não achei a tela que fala de "${t}"`); return i; }, mais = e => (e.todos ? { mais: e.linhas, maisTodas: e.todos } : { mais: e.linhas }), X = E.ECOS;
-const saida = M.ATOS[3].saida, cinco = M.CARTAS.barra.cena, iT = acha(saida, 'tambores pararam'), iH = acha(saida, 'achamos a cabo Holt'), iC = acha(cinco, 'senhor daquele forte');
+const saida = M.ATOS[3].saida, cinco = M.CARTAS.barra.cena, iT = acha(saida, 'tambores pararam'), iH = acha(saida, 'corpo da cabo Wenna Holt'), iC = acha(cinco, 'senhor daquele forte');
 for (const id of E.ORDEM_ENCONTROS.comicasAntigas) (P.CARTAS[id] = P.CARTAS[id] || {}).comica = true; // as cômicas da primeira leva contam na regra de tom
 P.CARTAS.barra = { cena: ate(cinco.length, iC, mais(X.cinco)) }; P.ATOS = { 3: { saida: saida.map((_, i) => (i === iT ? mais(X.neidlig) : i === iH ? mais(X.escada) : {})) } }; P.EPILOGOS = { ecos: X.livro.linhas };
 /* Notas de margem: a primeira apresenta quem escreve; as outras já estão no roteiro */

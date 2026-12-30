@@ -19,7 +19,7 @@ const EVENTOS = {
 
   sela1: { titulo: 'A Sela Vazia', comica: false,
     faixa: 'Hawkhar, o pátio', costume: 'No correio alado, quem cuida do ninho não escolhe a montaria. Espera um ano e vê quem o bicho escolhe.', serie: 'sela', arte: 'art/decreto-mensageiros', classe: 'encontro', quando: { ato: [1] }, data: { mes: 5, ano: 1455 },
-    texto: 'O hipogrifo que trouxe o bilhete de Halfhap não deixa ninguém tirar a sela. Toda manhã voa para o norte, dá a volta no mesmo lugar e pousa no pátio sem comer. Quem o montava era a correio do forte, Merrit Dunn.', opcoes: [
+    texto: 'O hipogrifo que trouxe o bilhete de Halfhap não deixa ninguém tirar a sela. Toda manhã voa para o norte, dá a volta no mesmo lugar e pousa no pátio sem comer. Merrit Dunn, a mensageira do forte, partiu com ele. Só a montaria voltou.', opcoes: [
       { nome: 'Tirar a sela à força', ef: { material: 15, moral: -5 }, NOVA_MECANICA: { marca: 'sela-fim' }, voz: { quem: 'intendente', texto: 'Falta braço no cais, general. Aquele tem quatro patas.' }, volta: 'volta com o vento norte', eco: 'Foram seis homens e uma noite inteira. Agora ele puxa carroça no cais e, quando o vento vira para o norte, para no meio da rua.' },
       { nome: 'Mandar gente atrás dele, a pé', ef: { tropas: { mil: -4 }, moral: 3 }, NOVA_MECANICA: { marca: 'sela-segue' }, voz: { quem: 'holt', texto: 'Ele sabe aonde vai. A gente é que não sabe.' }, volta: 'volta quando houver estrada', eco: 'Quatro milicianos saíram pela estrada dos Picos, seguindo a sombra dele nas pedras.' },
       { nome: 'Deixá-lo voar', ef: { ouro: -40, moral: 2 }, NOVA_MECANICA: { marca: 'sela-segue' }, voz: { quem: 'zaynab', texto: 'Deixe. Também tenho gente assim na enfermaria.' }, volta: 'volta quando houver estrada', eco: 'A cabo Holt guarda uma maçã por dia para ele e anota os dias em que ele não aceita.' }],
@@ -27,7 +27,7 @@ const EVENTOS = {
 
   sela2: { titulo: 'O Lugar da Volta', comica: false,
     faixa: 'Perto de Black Crater', costume: 'Quem serviu a Helm vai para a terra com as armas, como quem continua de guarda.', serie: 'sela', arte: 'art/cena-picos', classe: 'encontro', quando: { ato: [1, 2], depois: 2, marca: ['sela-segue'], mesesDepois: { carta: 'sela1', n: 3 } },
-    texto: 'Achamos o lugar onde o hipogrifo dá a volta. Merrit Dunn está sentada contra uma pedra, de frente para Halfhap, com uma flecha no lado e as rédeas cortadas na mão. Foi ela que cortou, para ele seguir sem ela.', opcoes: [
+    texto: 'No ponto em que o hipogrifo sempre dá meia-volta, encontramos o corpo da mensageira Merrit Dunn encostado numa pedra, de frente para Halfhap, com uma flecha no lado e as rédeas cortadas na mão. Foi ela que cortou, para ele seguir sem ela.', opcoes: [
       { nome: 'Levá-la para a casa do pai, em Arabel', ef: { ouro: -120, moral: 8 }, NOVA_MECANICA: { marca: 'merrit-casa' }, voz: { quem: 'garrick', texto: 'Tem pai vivo. Pai vivo recebe a filha em casa.' }, volta: 'volta em Halfhap', eco: 'O pai ficou com a espada e as botas. Devolveu as rédeas, porque eram do bicho.' },
       { nome: 'Enterrá-la ali, de frente para o forte', ef: { parar: 1, moral: 6 }, NOVA_MECANICA: { marca: 'merrit-pedra' }, voz: { quem: 'hassan', texto: 'Ela escolheu para onde olhar. Eu não mudaria.' }, volta: 'volta em Halfhap', eco: 'O hipogrifo pousou ao lado da pedra e deixou, pela primeira vez, que lhe tirassem a sela.' },
       { nome: 'Ficar com o mapa do alforje e seguir', ef: { revelar: 2, moral: -8 }, NOVA_MECANICA: { marca: 'sela-parou' }, voz: { quem: 'vayle', texto: 'Ela morreu por esse mapa. Usemos o mapa.' }, eco: 'O mapa mostra duas guarnições que ninguém conhecia. As últimas notas estão em letra tremida. O hipogrifo não voltou ao pátio.' }],
@@ -44,8 +44,8 @@ const EVENTOS = {
 
   lugar1: { titulo: 'À Direita da Rainha', comica: false,
     faixa: 'Hawkhar, a mesa grande', costume: 'À moda de Suzail, todos os pratos vão à mesa de uma vez, e cada um come do que alcança. À direita de quem recebe senta o convidado de honra.', serie: 'lugar', arte: 'olivier/conselho-largo', classe: 'encontro', quando: { ato: [1], depois: 1 }, data: { mes: 6, ano: 1455 },
-    texto: 'Jantar de gala em Hawkhar, à moda de Suzail, e Harun pede que você marque os lugares. Três querem a direita da Rainha: Sor Orlan Vayle, que trouxe cavalos, Regard Warblade, que trouxe machados, e o Emir Hassan, que conhece os poços.',
-    geral: { caio: 'Jantar de gala em Hawkhar, à moda de Suzail, e Harun pede que você marque os lugares. Três querem a direita da Rainha: Sor Orlan Vayle, que trouxe cavalos, Regard Warblade, que trouxe machados, e o seu pai, que não pediu nada e olhou para você.' },
+    texto: 'Jantar de gala em Hawkhar, à moda de Suzail, e Harun pede que você marque os lugares. Sentar-se à direita da Rainha é sinal público de seu favor. Três disputam esse lugar: Sor Orlan Vayle, que trouxe cavalos, Regard Warblade, que trouxe machados, e o Emir Hassan, que conhece os poços.',
+    geral: { caio: 'Jantar de gala em Hawkhar, à moda de Suzail, e Harun pede que você marque os lugares. Sentar-se à direita da Rainha é sinal público de seu favor. Três disputam esse lugar: Sor Orlan Vayle, que trouxe cavalos, Regard Warblade, que trouxe machados, e o seu pai, que não pediu nada e olhou para você.' },
     opcoes: [
       { nome: 'Vayle', ef: { ouro: 200, moral: -6 }, NOVA_MECANICA: { marca: 'lugar-vayle' }, voz: { quem: 'vayle', texto: 'Metade da cavalaria come do meu cocho. Só lembro.' }, volta: 'volta com a conta', eco: 'Vayle falou dos cavalos e do preço dos cavalos. Regard comeu de pé, e Hassan foi embora antes do doce, com toda a educação.' },
       { nome: 'Regard Warblade', ef: { material: 15, graca: -1 }, NOVA_MECANICA: { marca: 'lugar-regard' }, voz: { quem: 'regard', texto: 'Quatro mil machados, e me dão o canto?' }, volta: 'volta com a conta', eco: 'Ele contou a história de um primo e uma mina até tarde. Havia uma truta assada na outra ponta da mesa, e a Rainha nunca soube dela.' },
@@ -75,7 +75,7 @@ const EVENTOS = {
 
   lavadeiras2: { titulo: 'Uma Jangada no Cais', comica: true,
     faixa: 'Hawkhar, de madrugada', costume: 'Na fronteira se dorme cedo. Quando o sol some, fecha-se o portão, acende-se o fogo e alguém fica acordado pelos outros.', serie: 'lavadeiras', arte: 'casas/indesm-castelo', classe: 'encontro', quando: { ato: [1, 2], marca: ['lavadeiras-soldo', 'lavadeiras-placa', 'lavadeiras-nao'], mesesDepois: { carta: 'lavadeiras1', n: 6 } },
-    texto: 'De madrugada, uma jangada de goblins encostou no cais de Hawkhar. Quando a guarda chegou, as lavadeiras já tinham acabado. Nan Tolliver torce o avental e diz que estavam em serviço, com soldo de sapador, como está escrito.',
+    texto: 'De madrugada, uma jangada de goblins encostou no cais de Hawkhar. As lavadeiras defenderam o cais com as varas de bater roupa. Quando a guarda chegou, os invasores já fugiam rio abaixo. Nan Tolliver torce o avental e diz que estavam em serviço, com soldo de sapador, como está escrito.',
     se: {
       'lavadeiras-placa': 'De madrugada, uma jangada de goblins encostou no cais e um armazém ardeu. As lavadeiras viram tudo da janela. Nan Tolliver diz que avisar é serviço, e que serviço tem soldo. Ainda dá tempo de combinar.',
       'lavadeiras-nao': 'De madrugada, uma jangada de goblins encostou no cais e dois armazéns arderam. As lavadeiras viram tudo da janela. Nan Tolliver diz que avisar é serviço, e que serviço tem soldo. Ainda dá tempo de combinar.' },
@@ -87,7 +87,7 @@ const EVENTOS = {
 
   celeiro1: { titulo: 'O Juramento do Celeiro', comica: false,
     faixa: 'Colheita Alta', costume: 'Na Colheita Alta, quem manda jura em público que ninguém passa fome no inverno. Chamam de Juramento do Celeiro. Quebrar é pior que perder batalha.', serie: 'celeiro', arte: 'art/cena-colheita', classe: 'encontro', quando: { ato: [1, 2], mes: [9] },
-    texto: 'Quem comanda sobe num saco de grão e jura. A Rainha jurou ontem. Harun já separou um para você, o mais alto, e três mil pessoas esperam em silêncio. Na frente há um menino das vilas, contando os sacos.', opcoes: [
+    texto: 'Quem comanda sobe num saco de grão e jura proteger os estoques e garantir pão às vilas durante o inverno. A Rainha jurou ontem. Harun já separou um para você, o mais alto, e três mil pessoas esperam em silêncio. Na frente há um menino das vilas, contando os sacos.', opcoes: [
       { nome: 'Jurar por todos, soldados e vilas', ef: { ouro: -150, moral: 12 }, NOVA_MECANICA: { marca: 'juramento' }, voz: { quem: 'harun', texto: 'Jure alto. Quem está no fundo também come.' }, volta: 'volta em Nightal', eco: 'Você jurou até o fundo do pátio. O menino perguntou quando podia vir conferir, e Harun respondeu: em Nightal.' },
       { nome: 'Jurar só pela coluna', ef: { ouro: -60, moral: 5 }, voz: { quem: 'garrick', texto: 'Promessa curta a gente cumpre.' }, eco: 'Bateram palma os da coluna. Os outros foram para casa contar os próprios sacos.' },
       { nome: 'Descer do saco sem jurar', ef: { graca: 1, moral: -8 }, voz: { quem: 'holt', texto: 'Honesto. Vou anotar que foi honesto.' }, eco: 'Você desceu. O saco ficou lá, e ninguém quis sentar nele o dia inteiro.' }],
@@ -174,7 +174,7 @@ const EVENTOS = {
 
   perrin1: { titulo: 'Cartas de Perrin Vale', comica: false,
     faixa: 'A tenda da cabo Holt', costume: 'Muita vila tem uma pessoa só que sabe ler. A carta chega, junta gente em volta, e quem lê escolhe o tom.', serie: 'perrin', arte: 'art/cena-caderno', classe: 'encontro', quando: { ato: [1, 2], depois: 1, baixas: true },
-    texto: 'Perrin Vale, tanoeiro, morreu nos Picos. A mãe dele escreve de Arabel todo mês, e todo mês chega resposta. A cabo Holt começou para dar a notícia aos poucos. A coragem foi acabando, e as cartas não.', opcoes: [
+    texto: 'Perrin Vale, tanoeiro, morreu nos Picos. A mãe dele escreve de Arabel todo mês, e todo mês chega resposta. A cabo Holt responde em nome de Perrin. Queria preparar a mãe para a notícia, mas ainda não teve coragem de contar que o filho morreu.', opcoes: [
       { nome: 'Mandar contar a verdade', ef: { graca: 2, moral: -6 }, NOVA_MECANICA: { marca: 'perrin-verdade' }, voz: { quem: 'garrick', texto: 'Mãe aguenta. O que ela não aguenta é descobrir.' }, volta: 'volta no ano que vem', eco: 'Holt levou quatro dias para escrever meia página. Depois lavou a pena e guardou.' },
       { nome: 'Deixar que continue', ef: { moral: 4 }, NOVA_MECANICA: { marca: 'perrin-cartas' }, voz: { quem: 'holt', texto: 'Só mais uma, general. Ela perguntou do casaco.' }, volta: 'volta no ano que vem', eco: 'Perrin foi promovido em Kythorn, pegou um resfriado em Eleint e manda dizer que o casaco serviu.' },
       { nome: 'Escrever você mesmo', ef: { ouro: -120, graca: 1 }, NOVA_MECANICA: { marca: 'perrin-general' }, voz: { quem: 'olivier', texto: 'Carta às famílias é de quem comanda.' }, volta: 'volta no ano que vem', eco: 'Você assinou com o posto inteiro e mandou a pensão. A resposta veio curta: obrigada, general, e a cabo escreve melhor.' }],
@@ -190,7 +190,7 @@ const EVENTOS = {
 
   tabuleiro1: { titulo: 'O Gambito da Rainha', comica: false,
     faixa: 'O Gambito da Rainha', costume: 'No Gambito da Rainha, o clero da Cavaleira Vermelha descansa e joga lanceboard o dia inteiro. Quem ganha às vezes sai promovido.', serie: 'tabuleiro', arte: 'art/cena-cobrador', classe: 'encontro', quando: { ato: [2], mes: [4], depois: 4 },
-    texto: 'Primeiro de Tarsakh, dia de descanso e de lanceboard. Um corvo trouxe de Neidlig um tabuleiro com a primeira jogada feita. Srubaash joga com as pretas, abriu assim mesmo e deseja boa festa. A Rainha pergunta o que você jogaria.', opcoes: [
+    texto: 'No primeiro dia de Tarsakh joga-se lanceboard, um jogo de estratégia em que cada peça representa uma tropa e cada casa, uma posição no campo de batalha. Um corvo trouxe de Neidlig um tabuleiro com a primeira jogada feita. Srubaash joga com as pretas, abriu assim mesmo e deseja boa festa. A Rainha pergunta o que você jogaria.', opcoes: [
       { nome: 'Avançar os peões', ef: { def: { v: 1, dias: 8 }, moral: -4 }, NOVA_MECANICA: { marca: 'jogo' }, voz: { quem: 'holt', texto: 'Peão eu conheço, general. A gente anda junto.' }, volta: 'volta no lance dele', eco: 'Ele respondeu em nove dias. “Gente pequena na frente. Eu também começo assim.”' },
       { nome: 'Sair com o cavalo', ef: { atq: { v: 1, dias: 8 }, incursaoMaior: 20 }, NOVA_MECANICA: { marca: 'jogo' }, voz: { quem: 'vayle', texto: 'O cavalo salta. Ele não vai esperar isso.' }, volta: 'volta no lance dele', eco: 'Ele respondeu em nove dias, com um elogio ao cavalo e mais goblins na estrada.' },
       { nome: 'Devolver sem jogar', ef: { graca: 2, moral: -2 }, NOVA_MECANICA: { marca: 'jogo-nao' }, voz: { quem: 'garrick', texto: 'Não jogo com quem segura o outro lado da corda.' }, eco: 'Voltou com um bilhete: o tabuleiro era presente, e a cortesia também.' }],
@@ -226,7 +226,7 @@ const EVENTOS = {
 
   espada2: { titulo: 'O Fim da Coluna', comica: false,
     faixa: 'Estrada de Darkenshield', costume: 'Na Festa da Lua se diz que os mortos não vêm assombrar, vêm olhar. Por isso todos se comportam.', serie: 'espada', arte: 'art/cena-noite', classe: 'encontro', quando: { ato: [2, 3], marca: ['espada-levou', 'espada-vela', 'espada-coroa'], mesesDepois: { carta: 'espada1', n: 12 } },
-    texto: 'Neblina, passos de ferro na estrada. Um sargento das Starburst Swords, pálido demais, para diante de você. Os companheiros tiveram descanso em 1369. Ele vinha no fim da coluna e chegou agora. Pergunta se é aqui que se para.',
+    texto: 'Neblina, passos de ferro na estrada. O espectro de um sargento das Starburst Swords para diante de você. No peito, a mesma estrela da espada no altar de Darkenshield. Os companheiros tiveram descanso em 1369. Ele vinha no fim da coluna e chegou agora. Pergunta se é aqui que se para.',
     ecoMarca: { 'tum-livre': 'Conta as insígnias que o troll devolveu. São oitenta e três, e ele era o oitenta e quatro.', 'espada-levou': 'Olha para a sua cintura e espera.', 'espada-vela': 'Traz na mão um toco de vela de sebo.', 'espada-coroa': 'Já está com a espada. Ninguém perguntou como.' },
     opcoes: [
       { nome: '“É aqui. Entre em forma.”', ef: { moral: -6 }, nota: 'Unidade única: Sargento Penn.', NOVA_MECANICA: { unidadeUnica: 'penn' }, voz: { quem: 'penn', texto: 'Mandaram seguir em frente, e eu segui. Queria ficar.' }, eco: 'Ele entrou na fila e respondeu presente. Ninguém tinha feito a chamada, e o cão do cozinheiro mudou de lado.' },
@@ -236,7 +236,7 @@ const EVENTOS = {
 
   tabuleiro2: { titulo: 'O Peão na Caixa', comica: false,
     faixa: 'A tenda da Rainha', costume: 'Jogo por carta pede dois tabuleiros. Mexer na peça do outro é a única falta sem perdão.', serie: 'tabuleiro', arte: 'art/cena-caderno', classe: 'encontro', quando: { ato: [2, 3], marca: ['jogo'], mesesDepois: { carta: 'tabuleiro1', n: 9 } },
-    texto: 'O rei tomou um peão nosso e mandou a peça de volta numa caixa, com recibo. Foi o jovem Korlys quem pôs o tabuleiro em cima do mapa: a casa do peão é o nosso depósito do rio, que pegou fogo ontem. A vez é nossa.', opcoes: [
+    texto: 'Na partida de lanceboard, Srubaash tomou um dos nossos peões e mandou a peça de volta numa caixa, com recibo. Foi o jovem Korlys quem pôs o tabuleiro em cima do mapa: a casa do peão é o nosso depósito do rio, que pegou fogo ontem. A vez é nossa.', opcoes: [
       { nome: 'Oferecer o bispo', ef: { tropas: { lan: -6 }, emboscada: 1 }, voz: { quem: 'garrick', texto: 'Lona, corda e seis lanceiros calados. Está feito.' }, volta: 'volta no lance dele', eco: 'O bispo era um comboio vazio, com lanceiros debaixo da lona. Ele escreveu dando os parabéns.' },
       { nome: 'Fechar a defesa em volta do rei', ef: { ouro: -180, def: { v: 1, dias: 8 } }, voz: { quem: 'harun', texto: 'Tranque a porta e deixe luz na janela.' }, volta: 'volta no lance dele', eco: 'Dobramos a guarda dos depósitos. Ele escreveu que esperava mais ousadia e agradeceu os meses tranquilos.' },
       { nome: 'Virar o tabuleiro', ef: { moral: 10, incursaoMaior: 25 }, voz: { quem: 'regard', texto: 'Vira a mesa, general! Sempre funcionou lá em casa!' }, volta: 'volta no lance dele', eco: 'A tropa adorou. O rei mandou outro, com a partida montada de memória, e cobrou o primeiro.' }],
@@ -244,7 +244,7 @@ const EVENTOS = {
 
   tabuleiro3: { titulo: 'A Dama', comica: false,
     faixa: 'A tenda da Rainha', costume: 'Em Midwinter os nobres trocam presentes, e cada presente é um recado. Quem não entende agradece duas vezes.', serie: 'tabuleiro', arte: 'olivier/conselho-largo', classe: 'encontro', quando: { ato: [3], marca: ['jogo'], cartaAntes: 'tabuleiro2', depois: 10, mesesDepois: { carta: 'tabuleiro2', n: 8 } },
-    texto: 'Srubaash propõe empate, por escrito, e observa que os dois reis continuam de pé. A Rainha tem uma linha que ganha em quatro lances e perde a dama no segundo. Ela já sabe o que faria. Quer ouvir você primeiro.',
+    texto: 'Srubaash propõe empate, por escrito, e observa que os dois reis continuam de pé. Olivier pode vencer em quatro jogadas, mas terá de sacrificar a dama, a peça mais poderosa do nosso exército. Ela já sabe o que faria. Quer ouvir você primeiro.',
     opcoes: [
       { nome: 'Entregar a dama e ganhar', ef: { atq: { v: 2, dias: 5 }, moral: -8 }, NOVA_MECANICA: { marca: 'jogo-ganho' }, voz: { quem: 'olivier', texto: 'É só uma peça. Diga em voz alta e veja como soa.' }, volta: 'volta em Neidlig', eco: 'Ele tomou a dama, agradeceu e não escreveu mais. A Rainha guardou o rei preto e deixou a dama em cima da mesa.' },
       { nome: 'Aceitar o empate', ef: { ouro: 250, moral: -6 }, NOVA_MECANICA: { marca: 'jogo-empate' }, voz: { quem: 'margareth', texto: 'Empate também se assina. Eu vivo disso.' }, volta: 'volta em Neidlig', eco: 'Veio metade da aposta, contada, e um bilhete: são raros os que sabem parar.' },
@@ -274,7 +274,7 @@ const EVENTOS = {
 
   fragmento1: { titulo: 'O Fragmento', comica: false,
     faixa: 'O fundo do covil', costume: 'Dizem aqui que as pedras tortas caíram do céu, com castelo e tudo. Por isso ninguém ergue pedra grande sem olhar para cima.', serie: 'fragmento', arte: 'art/fragmento', classe: 'encontro', garantida: true, quando: { ato: [3], depois: 9 },
-    texto: 'No fundo do covil há uma pedra presa por corrente. É negra, do tamanho de um barril, com letra de Netheril em volta, e flutua a um palmo do chão, puxando para cima. O dragão dormia em cima dela. Quando troveja, ela responde.', opcoes: [
+    texto: 'No fundo do covil há uma pedra presa por corrente. É negra, do tamanho de um barril, com letra de Netheril em volta, e flutua a um palmo do chão, puxando para cima. O dragão dormia em cima dela. A cada trovão, a pedra sobe mais um pouco. Se o elo partir, ela levará consigo tudo que estiver preso à corrente.', opcoes: [
       { nome: 'Levá-la na carroça, com corrente e tudo', ef: { material: 25, moral: -6 }, NOVA_MECANICA: { marca: 'pedra-carroca' }, voz: { quem: 'korlys', texto: 'Se puxa para cima, a carroça pesa menos. Eu testei.' }, volta: 'volta antes de Neidlig', eco: 'A carroça ficou tão leve que uma mula dá conta. O carroceiro amarrou também o chapéu e dorme do outro lado do fogo.' },
       { nome: 'Entregá-la a Lady Margareth', ef: { graca: 4, ouro: -80 }, NOVA_MECANICA: { marca: 'pedra-tilver' }, voz: { quem: 'margareth', texto: 'Mandem para mim. Tenho uma caixa e pouca curiosidade.' }, volta: 'volta antes de Neidlig', eco: 'Veio buscá-la um sacerdote, um mago e uma caixa de chumbo. No recibo, Lady Margareth escreveu: por enquanto.' },
       { nome: 'Cortar a corrente', ef: { moral: 7 }, NOVA_MECANICA: { marca: 'pedra-solta' }, voz: { quem: 'regard', texto: 'Pedra que não quer ficar no chão não é pedra honesta!' }, volta: 'volta antes de Neidlig', eco: 'Subiu sem pressa até virar um ponto. Um mago chorou, um goblin preso bateu palmas, e jantamos cedo.' }],
@@ -289,11 +289,11 @@ const EVENTOS = {
       { nome: 'Largá-la sobre Neidlig', ef: { graca: -3, moral: -4 }, nota: 'Neidlig perde 10% da guarnição.', NOVA_MECANICA: { marca: 'pedra-caiu', guarnicaoInimiga: { no: 13, pct: -10 } }, voz: { quem: 'korlys', texto: 'Só cai uma vez. Posso dizer onde. Não queria dizer.' }, volta: 'volta em Neidlig', eco: 'Caiu sem barulho, e o barulho veio depois. Onde era a torre sul há um buraco redondo, e ninguém dos nossos deu viva.' },
       { nome: 'Cobri-la de pedras, em Startop Peak', ef: { material: -20, moral: 8 }, NOVA_MECANICA: { marca: 'pedra-monte' }, voz: { quem: 'garrick', texto: 'Peso por cima e gente em volta. Conheço o serviço.' }, volta: 'volta em Startop Peak', eco: 'Cada soldado pôs uma pedra em cima, até ela sossegar. Quem passa por lá foi pegando o costume.' },
       { nome: 'Levá-la ao Arco Netherese', ef: { parar: 1, graca: 4 }, NOVA_MECANICA: { marca: 'pedra-arco' }, voz: { quem: 'hassan', texto: 'Devolvam a pedra à casa dela. O deserto não pede juros.' }, volta: 'volta no Arco', eco: 'Ao pé do arco ela desceu até o chão, pela primeira vez, e ficou. Os magos apagaram as lanternas e foram embora de costas.' }],
-    retorno: 'ECOS.livro: em 1522 o monte de Startop Peak ainda cresce, ou o buraco redondo de Neidling virou cisterna.', fonte: '[NOVO] O monte de pedras de Startop Peak já está no roteiro aprovado (EPILOGOS.lugares[12]); esta carta diz por que começou.' },
+    retorno: 'ECOS.livro: em 1522 o monte de Startop Peak ainda cresce, ou o buraco redondo de Neidlig virou cisterna.', fonte: '[NOVO] O monte de pedras de Startop Peak já está no roteiro aprovado (EPILOGOS.lugares[12]); esta carta diz por que começou.' },
 
   oleg: { titulo: 'O Tio de Yurislav', comica: true,
     faixa: 'O campo de tiro', costume: 'Kaeth vem de longe e custa caro. Em Cormyr, quem oferece uma xícara está para pedir alguma coisa.', arte: 'art/cena-pasto', arteFutura: 'art/cena-oleg', classe: 'encontro', quando: { ato: [3], cartaAntes: 'brinde', mesesDepois: { carta: 'brinde', n: 3 } },
-    texto: 'Os rashemitas chamam o urso manso de tio, e a gente achava que era carinho. Hoje, depois de três noites sem lua, um homem enorme acordou nu no campo de tiro e pediu kaeth e calças. Os capitães já querem apostar quem o derruba.',
+    texto: 'Os rashemitas chamam o urso manso de tio, e a gente achava que era carinho. Hoje, depois de três noites sem lua, um homem enorme acordou nu no campo de tiro e pediu kaeth e calças. Era Oleg, tio de Yurislav. Agora sabemos que ele pode assumir a forma de urso. Os capitães querem apostar quem o derruba.',
     opcoes: [
       { nome: 'Oferecer soldo ao tio', ef: { ouro: -280 }, nota: 'Unidade única: Tio Oleg.', NOVA_MECANICA: { unidadeUnica: 'oleg' }, voz: { quem: 'yurislav', texto: 'Eu disse tio no primeiro dia. Vocês é que riram.' }, eco: 'Recebe como homem e come como urso. O intendente pergunta qual dos dois assina o recibo.' },
       { nome: 'Apostar no tio', ef: { ouro: 320, moral: -7 }, voz: { quem: 'garrick', texto: 'Dez cobres no pelado.' }, eco: 'Derrubou onze capitães e um anão. Você ficou com o soldo deles, e eles ficaram sabendo.' },
@@ -310,7 +310,7 @@ const EVENTOS = {
 
   lampiao2: { titulo: 'Dentro do Acampamento', comica: false,
     faixa: 'A tenda dos feridos', costume: 'Em Hawkhar, a água quente é primeiro dos feridos. Depois vem lorde, se sobrar.', serie: 'lampiao', arte: 'portraits/u-lampiao', classe: 'encontro', quando: { ato: [3], marca: ['lampiao-aceso'], mesesDepois: { carta: 'lampiao1', n: 2 } },
-    texto: 'Hoje ela amanheceu dentro do acampamento, sentada diante da tenda dos feridos, com o lampião aceso. Três sentinelas juram que não dormiram. Dois feridos contam que, pela primeira vez em meses, dormiram.', opcoes: [
+    texto: 'Hoje a gárgula do Arco amanheceu dentro do acampamento, sentada diante da tenda dos feridos, com o lampião aceso. Três sentinelas juram que não dormiram. Dois feridos contam que, pela primeira vez em meses, dormiram.', opcoes: [
       { nome: 'Deixá-la com os feridos', ef: { moral: 11, ouro: -60 }, NOVA_MECANICA: { marca: 'lampiao-feridos' }, voz: { quem: 'zaynab', texto: 'Ela não dorme e não fala. É a melhor que já tive.' }, volta: 'volta no telhado dos Banhos', eco: 'Lady Zaynab pede azeite para ela na mesma lista das ataduras.' },
       { nome: 'Levá-la para a frente', ef: { moral: -6, ouro: -120 }, nota: 'Unidade única: A Gárgula do Lampião.', NOVA_MECANICA: { unidadeUnica: 'lampiao' }, voz: { quem: 'soldado', texto: 'Se ela for na frente, eu vou atrás com o azeite.' }, eco: 'De noite ela voa com o lampião aceso. Do chão parece uma estrela com pressa.' },
       { nome: 'Mandá-la de volta ao Arco', ef: { graca: 3, moral: -3 }, voz: { quem: 'mago', texto: 'No Arco ela era só um número. Que volte a ser.' }, eco: 'Voltou, a dez passos por dia. Os Magos de Guerra calculam sete anos de viagem e já escalaram alguém para esperar.' }],
@@ -318,7 +318,7 @@ const EVENTOS = {
 
   perrin2: { titulo: 'A Mãe de Perrin', comica: false,
     faixa: 'O portão do quartel', costume: 'Mãe que bate à porta do quartel é recebida de pé, seja o oficial quem for.', serie: 'perrin', arte: 'art/cena-corda', classe: 'encontro', quando: { ato: [3], marca: ['perrin-verdade', 'perrin-cartas', 'perrin-general'], mesesDepois: { carta: 'perrin1', n: 12 } },
-    texto: 'Agna Vale veio a pé de Arabel com um maço de cartas e um casaco de lã. Sabia desde a primeira, porque Perrin nunca aprendeu a escrever. Quer conhecer quem respondia. A cabo Holt está presa em Neidlig.',
+    texto: 'Agna Vale veio a pé de Arabel com um maço de cartas e um casaco de lã. Desde a primeira carta, sabia que outra pessoa respondia em nome do filho. Perrin nunca aprendeu a escrever. Quer conhecer quem respondia. A cabo Holt está presa em Neidlig.',
     se: { 'perrin-verdade': 'Agna Vale veio a pé de Arabel com um maço de cartas e um casaco de lã. Já sabia antes da última, porque Perrin nunca aprendeu a escrever. Quer agradecer a quem escreveu todas. A cabo Holt está presa em Neidlig.' }, opcoes: [
       { nome: 'Mandar o casaco a Neidlig', ef: { graca: -2, moral: 9 }, NOVA_MECANICA: { marca: 'casaco' }, voz: { quem: 'agna', texto: 'É grande para ela, eu sei. Fiz para ele.' }, volta: 'volta em Neidlig', eco: 'Foi com bandeira branca. Srubaash devolveu recibo: um casaco, de lã, entregue à cabo, que mandou dizer que serviu.' },
       { nome: 'Dar a Agna a mesa da cabo Holt', ef: { ouro: -120, moral: 6, graca: 1 }, NOVA_MECANICA: { marca: 'agna' }, voz: { quem: 'olivier', texto: 'A mesa está vazia. Dê-lhe a cadeira.' }, volta: 'volta na torre, à noite', eco: 'Agora é ela quem responde às mães. Em cada carta vão o nome, o dia e uma coisa boa que alguém lembra dele.' },
@@ -454,7 +454,7 @@ const ECOS = {
   escada: { onde: 'ATOS[3].saida, a tela em que acham a cabo Holt', linhas: { 'casaco': 'Vestia um casaco de lã dois números maior que ela, abotoado até em cima.' } },
   livro: { onde: 'EPILOGOS.pessoas, em Ler o livro inteiro', linhas: {
     'pedra-monte': 'O monte de Startop Peak tem embaixo uma pedra que não quer ficar. Por isso a gente põe outra em cima. Ao cartógrafo eu só disse que é costume.',
-    'pedra-caiu': 'O buraco redondo de Neidling virou cisterna. Os guardas da cidadela dizem que a água, ali, não encosta no fundo.',
+    'pedra-caiu': 'O buraco redondo de Neidlig virou cisterna. Os guardas da cidadela dizem que a água, ali, não encosta no fundo.',
     'pedra-arco': 'Ao pé do Arco há uma pedra negra encostada no chão. Uma vez por ano um mago tenta passar um papel por baixo. Por enquanto, o papel não passa.',
     'lenhador': 'Duas vigas da ponte de Hawkhar ainda dão folha na primavera. Garrick nunca deixou podar e nunca disse por quê.',
     'golem-sentado': 'O golem de Sallow continua sentado no cais de Hawkhar. Três gerações de namorados marcaram encontro no colo dele.',
@@ -469,7 +469,7 @@ const ECOS = {
     'jogo-empate': 'O papel do empate está comigo. Assinam dois reis, e um deles escreveu: ao colega.',
     'jogo-aberto': 'O tabuleiro foi com a Rainha para Suzail, montado, numa carroça só para ele. Ela reinou até 1505 e nunca mexeu na peça.',
     'agna': 'Agna Vale respondeu a quatro mil cartas de mães. Quem ficou no lugar dela aprendeu primeiro a ouvir e só depois a escrever.',
-    'casaco': 'O casaco de lã está em Neidling, dobrado, com os Braelbane. Agna Vale nunca o pediu de volta.',
+    'casaco': 'O casaco de lã está em Neidlig, dobrado, com os Braelbane. Agna Vale nunca o pediu de volta.',
     'tum-livre': 'As oitenta e três insígnias estão no santuário de Tyr, em Darkenshield. Alguém acrescentou uma, de ferro velho, muito gasta.' } }
 };
 
@@ -756,18 +756,18 @@ const VITORIA = {
     'Quando a Marcha acabou, a Rainha repartiu a terra entre as casas que marcharam e mandou pintá-la no mapa com a tinta de Cormyr. O escrivão perguntou que nome pôr. A tropa já tinha um.',
     'Anos depois, a primeira caravana foi e voltou inteira. O resto foi gente que ficou, cavou poço e aprendeu a chamar aquilo de casa.'],
   /* o texto longo fica em Ler o livro inteiro */
-  texto: 'O nome é mais velho que o reino. Vem das pedras tortas da planície, que, segundo a lenda, caíram do céu com os castelos que voavam por aqui. Por séculos, quem dizia Stonelands em Suzail queria dizer: dali para cima, não. Em Nightal de 1460, a Rainha repartiu a terra entre as casas que marcharam e mandou pintá-la no mapa com a mesma tinta do resto de Cormyr. O escrivão perguntou que nome devia pôr. Ela perguntou à tropa, e a tropa já tinha um. Em 1461, seis fortalezas acenderam fogo na fronteira. Em 1463, a primeira caravana foi e voltou inteira. A anexação coube numa folha. O resto foi gente que ficou, cavou poço, plantou cevada e aprendeu a chamar aquilo de casa.',
+  texto: 'O nome é mais velho que o reino. Vem das pedras tortas da planície, que, segundo a lenda, caíram do céu com os castelos que voavam por aqui. Durante séculos, Cormyr conseguiu enviar tropas ao norte, mas nunca manteve as estradas abertas nem as guarnições abastecidas por muito tempo. Em Nightal de 1460, a Rainha repartiu a terra entre as casas que marcharam e mandou pintá-la no mapa com a mesma tinta do resto de Cormyr. O escrivão perguntou que nome devia pôr. Ela perguntou à tropa, e a tropa já tinha um. Em 1461, seis fortalezas acenderam fogo na fronteira. Em 1463, a primeira caravana foi e voltou inteira. A anexação coube numa folha. O resto foi gente que ficou, cavou poço, plantou cevada e aprendeu a chamar aquilo de casa.',
   /* o longo, sem os anos */
-  textoAtraso: 'O nome é mais velho que o reino. Vem das pedras tortas da planície, que, segundo a lenda, caíram do céu com os castelos que voavam por aqui. Por séculos, quem dizia Stonelands em Suzail queria dizer: dali para cima, não. Quando a Marcha acabou, a Rainha repartiu a terra entre as casas que marcharam e mandou pintá-la no mapa com a mesma tinta do resto de Cormyr. O escrivão perguntou que nome devia pôr. Ela perguntou à tropa, e a tropa já tinha um. Seis fortalezas acenderam fogo na fronteira, e um dia a primeira caravana foi e voltou inteira. A anexação coube numa folha. O resto foi gente que ficou, cavou poço, plantou cevada e aprendeu a chamar aquilo de casa.',
-  curto: 'Stonelands é o nome das pedras que, segundo a lenda, caíram do céu com castelo e tudo, e em Suzail queria dizer: dali para cima, não. No fim da Marcha a Rainha repartiu a terra e mandou pintá-la no mapa com a tinta de Cormyr, e o nome ficou.',
+  textoAtraso: 'O nome é mais velho que o reino. Vem das pedras tortas da planície, que, segundo a lenda, caíram do céu com os castelos que voavam por aqui. Durante séculos, Cormyr conseguiu enviar tropas ao norte, mas nunca manteve as estradas abertas nem as guarnições abastecidas por muito tempo. Quando a Marcha acabou, a Rainha repartiu a terra entre as casas que marcharam e mandou pintá-la no mapa com a mesma tinta do resto de Cormyr. O escrivão perguntou que nome devia pôr. Ela perguntou à tropa, e a tropa já tinha um. Seis fortalezas acenderam fogo na fronteira, e um dia a primeira caravana foi e voltou inteira. A anexação coube numa folha. O resto foi gente que ficou, cavou poço, plantou cevada e aprendeu a chamar aquilo de casa.',
+  curto: 'Stonelands é o nome das pedras que, segundo a lenda, caíram do céu com castelo e tudo, e marca a fronteira que Cormyr por séculos não conseguiu manter. No fim da Marcha a Rainha repartiu a terra e mandou pintá-la no mapa com a tinta de Cormyr, e o nome ficou.',
   fonte: '[CANON] a origem do nome (castelos suspensos que caíram numa guerra, por volta de -200 DR), a Marcha de 1455 a 1460, as seis fortalezas de 1461, as primeiras rotas seguras de 1463. [NOVO] o escrivão, a tinta e a pergunta à tropa. Junta a versão do estudo de imersão com a desta frente.'
 };
 
 /* ---------- Painel da escolha de campanha ---------- */
 const PAINEL = {
-  app: 'Guerras Cormyrianas', campanha: 'A Marcha de Ferro', lugar: 'Stonelands', anos: '1455 a 1460 DR',
-  texto: 'Um forte cercado, uma ponte no fundo do rio e uma rainha com pressa. Olivier Phelles leva cem mil soldados para a terra que Cormyr nunca conseguiu segurar. Os primeiros sessenta e três são seus.',
-  fatos: ['Cinco anos de marcha', '14 lugares, 3 generais', 'Um rei goblin que manda recibo']
+  app: 'Guerras Cormyrianas', campanha: 'A Marcha de Ferro', lugar: 'Stonelands', anos: '1455 a 1460 CV',
+  texto: 'A ponte caiu e Halfhap está cercada. A rainha Olivier Phelles mobilizou cem mil soldados de Cormyr. Sua coluna começa com 63. Abra caminho pelos Picos de Urlspur e assegure a passagem dos comboios.',
+  fatos: ['Cinco anos de marcha', '14 lugares, 3 generais', 'Tutorial']
 };
 
 /* ---------- Ordem dos encontros (regra completa em eventos-v2.md, 9.2) ---------- */

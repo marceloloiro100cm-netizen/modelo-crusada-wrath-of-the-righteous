@@ -30,7 +30,7 @@ for (const k in M) { const v = sobra(M[k], COMUM[k]); if (v === undefined) delet
 const linha = v => JSON.stringify(v), bloco = v => (v && typeof v === 'object' && Object.keys(v).length > 1 ? (Array.isArray(v) ? '[\n    ' + v.map(linha).join(',\n    ') + '\n  ]' : '{\n    ' + Object.entries(v).map(([k, x]) => `${linha(k)}: ${linha(x)}`).join(',\n    ') + '\n  }') : linha(v));
 const DEST = 'campanhas/marcha-de-ferro/textos.js';
 fs.writeFileSync(path.join(raiz, DEST), `/* GERADO por tools/gerar-marcha.js a partir de docs/roteiro/textos.js. Não editar à mão.
-   Textos e regras da campanha "A Marcha de Ferro" (Stonelands, 1455 a 1460 DR). O que é igual ao comum fica em js/comum-textos.js. */
+   Textos e regras da campanha "A Marcha de Ferro" (Stonelands, 1455 a 1460 CV). O que é igual ao comum fica em js/comum-textos.js. */
 CAMPANHAS.parte('marcha-de-ferro', {
   ${Object.entries(M).map(([k, v]) => `${k}: ${bloco(v)}`).join(',\n  ')}
 });

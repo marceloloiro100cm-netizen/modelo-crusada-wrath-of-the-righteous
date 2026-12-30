@@ -28,7 +28,7 @@ const AMBIENTE = {
 const ABERTURA = [
   { ano: 1455, pintura: 'casas/indesm-castelo', quem: 'Hawkhar, mês de Ches', texto: 'Um hipogrifo pousou no pátio sem cavaleiro. Dentro da sela, costurado no forro, havia um bilhete do forte de Halfhap: cercados desde Nightal, com água até Mirtul. Faltavam dois meses.' },
   { ano: 1455, pintura: 'olivier/mapa', quem: 'Rainha Olivier Phelles', texto: 'São quatro dias até Halfhap, com ponte. A rede negra derrubou a ponte e paga gigantes para apedrejar quem encostar viga ou barco na outra margem. A Rainha leu o bilhete duas vezes e pediu o mapa.', fala: 'Se estão mortos, vamos enterrá-los. Se não estão, temos pressa.' },
-  { ano: 1455, pintura: 'art/cena-picos', quem: 'A ordem', texto: 'Resta dar a volta: subir os Picos de Urlspur, passar por Black Crater e chegar a Halfhap por trás, onde não há rio. A conta da água e a conta da estrada não fecham. Cem mil soldados vão marchar. Os primeiros sessenta e três são seus.' }
+  { ano: 1455, pintura: 'art/cena-picos', quem: 'A ordem', texto: 'Resta dar a volta: subir os Picos de Urlspur, passar por Black Crater e chegar a Halfhap por trás, onde não há rio. A conta da água e a conta da estrada não fecham. Dos cem mil soldados mobilizados por Cormyr, 63 estão sob seu comando. Leve a coluna até Halfhap e rompa o cerco.' }
 ];
 
 /* Uma tela só, logo depois da primeira vitória, antes da primeira página de 1522. */
@@ -178,7 +178,7 @@ const NOS = [
   { nome: 'Black Crater', slug: 'black-crater', geo: 1, tipo: 'vila', tipoNome: 'Posto abandonado', regiao: 1, fundo: ['batalha-ravinas'],
     arte: ['marco-black-crater', 'moinho'], artePerdida: ['marco-black-crater-perdido', 'marco-black-crater', 'moinho-abandonado'],
     guarnicao: [['ras', 18], ['cus', 10], ['ogr', 2]], saque: { ouro: 200 }, renda: { ouro: 35 },
-    texto: 'Posto dos Purple Dragons que ninguém rende desde 1430. Quem mora lá usa o nosso uniforme, mas só a parte de cima.',
+    texto: 'Do alto de Black Crater avista-se a estrada de Halfhap. O posto dos Dragões Púrpura ficou sem rendição em 1430. Agora o inimigo vigia a nossa passagem.',
     depois: 'Achamos o livro do posto. A última linha pede lenha. A data é de 1430.' },
   { nome: 'Tilverton', slug: 'tilverton', geo: 0, tipo: 'vila', tipoNome: 'Cidade livre', regiao: 1, opcional: true, casa1522: 'rowanmantle', fundo: ['batalha-campo'],
     guarnicao: [['ras', 25], ['cus', 12], ['ogr', 2]], saque: { ouro: 250 }, renda: { ouro: 50 }, NOVA_MECANICA: { livre: true },
@@ -203,7 +203,7 @@ const NOS = [
     arte: ['marco-gnoll-pass', 'vila-2'], artePerdida: ['marco-gnoll-pass-perdido', 'marco-gnoll-pass', 'vila-queimada-2'], obst: [[3, 0], [4, 0], [5, 0], [3, 6], [4, 6], [5, 6]],
     guarnicao: [['mas', 26], ['cus', 34], ['car', 15], ['tro', 3]], saque: { ouro: 400 }, renda: { ouro: 50 },
     texto: 'A boca norte do passo. Faz trinta anos que não se vê um gnoll aqui. O nome ficou, e os lobos ficaram com o resto.',
-    depois: 'Castle Crag abriu o portão norte pela primeira vez em anos. A dobradiça gritou tanto que alguém bateu palmas para ela.' },
+    depois: 'Os sapadores abriram o antigo portão norte de Gnoll Pass. Pela primeira vez em anos, uma carroça pôde atravessar o passo.' },
   { nome: 'Teerac-on-Water', slug: 'teerac', geo: 8, tipo: 'forte', tipoNome: 'Vila goblin', regiao: 2, casa1522: 'sorndrake', recruta: true, fundo: ['batalha-ravinas'],
     guarnicao: [['ras', 84], ['cus', 30], ['mid', 26], ['tro', 7]], saque: { ouro: 400, material: 15 }, renda: { ouro: 60 },
     texto: 'Uma vila goblin numa ilha, dentro de uma cratera. Tem cais, horta e ferreiro. Tem também um mercado de escravos.',
@@ -239,7 +239,7 @@ const NOS = [
 ];
 
 /* Mesmo formato de dados.js. O desenho de cada estrada vem de DESENHO_ESTRADAS: chave nova, chave antiga em js/dados-mapa.js.
-   Só 8-9 (Teerac ao covil) precisa ser desenhada. A antiga 8-9 (Teerac a Neidling) deixa de existir. */
+   Só 8-9 (Teerac ao covil) precisa ser desenhada. A antiga 8-9 (Teerac a Neidlig) deixa de existir. */
 const ESTRADAS = [[0, 1], [1, 2], [2, 3], [2, 4], [0, 4], [0, 5], [5, 6], [5, 7], [6, 8], [7, 8], [8, 9], [9, 10], [10, 11], [10, 12], [11, 12], [12, 13]];
 const DESENHO_ESTRADAS = { '0-1': '3-4', '1-2': '1-3', '2-3': '0-1', '2-4': '1-2', '0-4': '2-4', '0-5': '4-5', '5-6': '5-6', '5-7': '5-7', '6-8': '6-8', '7-8': '7-8', '8-9': null, '9-10': '12-13', '10-11': '11-12', '10-12': '10-12', '11-12': '10-11', '12-13': '9-10' };
 const PONTE = { estradas: ['0-4', '0-5'], abreComLugar: 4 };
@@ -341,13 +341,13 @@ const CARTAS = {
       { nome: 'Abandonar as obras', ef: { material: 15, moral: -10 }, eco: 'Levamos a pedra que prestava. Os pedreiros levaram os deles.' }] },
 
   isca: { titulo: 'A Posição Mais Fraca', arte: 'olivier/mapa', classe: 'porta', porta: 3, quando: { ato: [2], depois: 8, antes: 9, cartaAntes: 'fortalezas' },
-    texto: 'Um escrivão vende nossas rotas ao dragão. A Rainha sabia e esperou para ver quem comprava, e nisso caíram as duas fortalezas. Agora vai deixá-lo vender mais uma: a do pedaço fraco do cerco, o de Marco Sorndrake.',
-    geral: { ysolda: 'Um escrivão vende nossas rotas ao dragão. A Rainha sabia e esperou para ver quem comprava, e nisso caíram as duas fortalezas. Agora vai deixá-lo vender mais uma: a do pedaço fraco do cerco, que é o seu.' }, opcoes: [
-      { nome: 'Contar à tropa', ef: { moral: -6, def: { v: 1, dias: 8 } }, eco: 'Dois pediram papel para escrever para casa. Os outros pediram emprestado.' },
-      { nome: 'Contar só a Marco', ef: { graca: 3, moral: -3 }, eco: 'Marco ouviu até o fim. Fez um pedido só, e quis que não ficasse anotado.' },
-      { nome: 'Reforçar a linha às escondidas', ef: { ouro: -200, tropas: { gua: 6 }, moral: -4 }, eco: 'Chegaram de noite e cavaram sem tocha. O dragão estranhou, esperou mais uma lua e queimou outra coisa.' }],
+    texto: 'A Rainha descobriu que um escrivão vendia nossas rotas a Ghondalaath. Enquanto ela investigava, perdemos duas fortalezas. Agora Olivier quer atrair o dragão para os mastros de cobre. Vai deixar o espião revelar o trecho mais exposto do cerco, o de Marco Sorndrake.',
+    geral: { ysolda: 'A Rainha descobriu que um escrivão vendia nossas rotas a Ghondalaath. Enquanto ela investigava, perdemos duas fortalezas. Agora Olivier quer atrair o dragão para os mastros de cobre. Vai deixar o espião revelar o trecho mais exposto do cerco, que é o seu.' }, opcoes: [
+      { nome: 'Contar à tropa', NOVA_MECANICA: { marca: 'isca-tropa' }, ef: { moral: -6, def: { v: 1, dias: 8 } }, eco: 'Dois pediram papel para escrever para casa. Os outros pediram emprestado.' },
+      { nome: 'Contar só a Marco', NOVA_MECANICA: { marca: 'isca-segredo' }, ef: { graca: 3, moral: -3 }, eco: 'Marco ouviu a ordem em silêncio. Pediu que a conversa ficasse entre nós.' },
+      { nome: 'Reforçar a linha às escondidas', NOVA_MECANICA: { marca: 'isca-reforco' }, ef: { ouro: -200, tropas: { gua: 6 }, moral: -4 }, eco: 'Chegaram de noite e cavaram sem tocha. Ao amanhecer, seis guardas já ocupavam as trincheiras de Marco.' }],
     nomeGeral: { ysolda: [null, 'Não contar a ninguém', null] },
-    ecoGeral: { ysolda: [null, 'Você ouviu até o fim. Fez um pedido só, e quis que não ficasse anotado.', null] } },
+    ecoGeral: { ysolda: [null, 'Você guardou a ordem da Rainha. Nem seu filho, Korlys, soube por que a linha ficou exposta.', null] } },
 
   piada: { titulo: 'Quantos Goblins', arte: 'art/cena-piada', classe: 'solta', quando: { ato: [2, 3] },
     texto: 'Quantos goblins são precisos para atravessar uma muralha? Cem: noventa e nove para o óleo fervente e um para cavar por baixo. O acampamento ri. O goblin preso também, e depois pede para contar a dele.', opcoes: [
@@ -417,7 +417,7 @@ const CARTAS = {
 
   proposta: { titulo: 'Os Termos do Rei', arte: 'art/cena-rei', classe: 'porta', porta: 6, quando: { ato: [3], depois: 12, antes: 13 },
     texto: 'Srubaash escreve em cormyriano correto. Fica com Neidlig, abre a estrada e devolve os doze. Os escravos dele ficam. Junto vem a conta do que a cabo Holt comeu. A Rainha pergunta o que você faria.', opcoes: [
-      { nome: 'Aceitar, com uma emenda: os escravos também', ef: { tropas: { lan: 11 }, moral: -4 }, NOVA_MECANICA: { marca: 'emenda' }, eco: 'Ele riscou a emenda e, por cortesia, devolveu onze. A cabo Holt mandou dizer que a conta dela fechava.' },
+      { nome: 'Aceitar, com uma emenda: os escravos também', ef: { moral: -4 }, NOVA_MECANICA: { marca: 'emenda' }, eco: 'Srubaash recusou libertar os escravizados. Onze guardas voltaram ao posto. Ele reteve a cabo Holt como garantia.' },
       { nome: 'Recusar: todos ou nenhum', ef: { moral: 5, incursaoMaior: 20 }, eco: 'Ele lamentou por escrito e pôs os doze para cavar. À noite, do acampamento, dava para ouvir as picaretas.' },
       { nome: 'Negociar para ganhar tempo', ef: { emboscada: 1, moral: -6 }, NOVA_MECANICA: { marca: 'enganou' }, eco: 'Enquanto os escribas discutiam vírgulas, abrimos mais uma vala. Às famílias dos doze, dissemos que a conversa ia bem.' }],
     ecoMarca: { recibo: 'Só a você ele chama de senhor.', 'cobrador-preso': 'O rei pergunta se o velho do livro-caixa está comendo.' } },
@@ -450,14 +450,14 @@ const PORTAS = {
    O parágrafo de 1522 (EPILOGOS.lugares) vai para a ficha do lugar, no mapa.
    aguarda: a página de Halfhap só abre depois da carta "linha". seGeneral: quando o avô ou o pai desse lorde comanda. */
 const CASAS = {
-  indesm: { nome: 'Indesm', lorde: 'Sereth Indesm', sede: 'Castelo Hawkhar', lema: 'We Watch Through Storms', fala: 'Esta casa deu de comer a um exército. Ainda chegam cartas de agradecimento. E algumas dívidas.' },
-  hammerfalling: { nome: 'Hammerfalling', lorde: 'Dain Hammerfalling', sede: 'Bottomstone Keep', lema: 'Crafting Our Destiny', fala: 'Cavamos onde os outros só viam pedra. Achamos pedra. Boa pedra.' },
-  rowanmantle: { nome: 'Rowanmantle', lorde: 'Eleno Rowanmantle', sede: 'Castelo Whitepetal', lema: 'True to the End', fala: 'Minha avó diz que cidade se ganha com jantares. Ela jantou muito.' },
-  misrim: { nome: 'Misrim', lorde: 'Zahira Misrim', sede: 'Halfhap', lema: 'We Endure the Time', fala: 'Os seus avós chegaram com sede. Os meus acharam melhor não fazer perguntas.', NOVA_MECANICA: { aguarda: 'linha' } },
-  downshield: { nome: 'Downshield', lorde: 'Farid Downshield', sede: 'Castelo de Darkenshield', lema: 'We Never Break', fala: 'A tranca do portão ainda é a do meu avô. Nunca precisou ser trocada.', seGeneral: 'Meu avô tomou esta torre e não soube mais ir embora. Eu também não.' },
-  helstallion: { nome: 'Helstallion', lorde: 'Aric Helstallion', sede: 'Griffon Roost', lema: 'Born to the Heights', fala: 'Meu pai chamava o grifo dele de senhor. O grifo achava justo.' },
-  sorndrake: { nome: 'Sorndrake', lorde: 'Korlys Sorndrake', sede: 'Stormwatch Keep', lema: 'Lightning Remembers All', fala: 'Derrubei a vila e fiquei com um barco. A xamã sabia o que fazia. Não encostem no cobre.', seGeneral: 'Meu pai ganhou esta ilha. Passou a vida dizendo que era úmida.' },
-  braelbane: { nome: 'Braelbane', lorde: 'Saahir al-Ghani Braelbane', sede: 'Sandwatch', lema: 'Steel and Blood, Sand and Wind', fala: 'Meu pai entrou aqui com vinte e três anos. Dizia que o deserto julgou. Nunca disse a favor de quem.', seGeneral: 'Meu pai comandou neste pátio. Em casa, ele só falava de um poço.' }
+  indesm: { nome: 'Indesm', lorde: 'Sereth Indesm', sede: 'Castelo Hawkhar', lema: 'We Watch Through Storms', fala: 'Do cais de Hawkhar saíam as provisões da Marcha. Ainda aquecemos os banhos para quem desembarca depois de uma longa viagem.' },
+  hammerfalling: { nome: 'Hammerfalling', lorde: 'Dain Hammerfalling', sede: 'Bottomstone Keep', lema: 'Crafting Our Destiny', fala: 'A água movia a roda e a montanha nos dava minério. Foi junto às primeiras minas que fundamos Bottomstone.' },
+  rowanmantle: { nome: 'Rowanmantle', lorde: 'Eleno Rowanmantle', sede: 'Castelo Whitepetal', lema: 'True to the End', fala: 'Minha avó negociou por quarenta anos até Tilverton aceitar a união com Cormyr. Ainda guardamos as duas propostas.' },
+  misrim: { nome: 'Misrim', lorde: 'Zahira Misrim', sede: 'Halfhap', lema: 'We Endure the Time', fala: 'Minha mãe, Debor, levou água à coluna. Hoje cuidamos das fontes de Everflow, onde antes ficava o forte de Halfhap.', NOVA_MECANICA: { aguarda: 'linha' } },
+  downshield: { nome: 'Downshield', lorde: 'Farid Downshield', sede: 'Castelo de Darkenshield', lema: 'We Never Break', fala: 'Reconstruímos Darkenshield para guardar a fronteira. A tranca do velho portão ainda serve na muralha nova.', seGeneral: 'Meu avô tomou esta torre e não soube mais ir embora. Eu também não.' },
+  helstallion: { nome: 'Helstallion', lorde: 'Aric Helstallion', sede: 'Griffon Roost', lema: 'Born to the Heights', fala: 'Os pastores de Griffon Hill conhecem cada ninho nas encostas. Sem eles, pouco valeria o nosso criadouro de grifos.' },
+  sorndrake: { nome: 'Sorndrake', lorde: 'Korlys Sorndrake', sede: 'Stormwatch Keep', lema: 'Lightning Remembers All', fala: 'Em Teerac, o lago guarda as muralhas da ilha. Contra Ghondalaath, tivemos de aprender a defender também o céu.', seGeneral: 'Meu pai ganhou esta ilha. Passou a vida dizendo que era úmida.' },
+  braelbane: { nome: 'Braelbane', lorde: 'Saahir al-Ghani Braelbane', sede: 'Sandwatch', lema: 'Steel and Blood, Sand and Wind', fala: 'As caravanas param nos poços de Neidlig. Meu pai atravessou o deserto para tomar esta cidadela. Hoje mantemos o caminho aberto.', seGeneral: 'Meu pai comandou neste pátio. Em casa, ele só falava de um poço.' }
 };
 
 /* ---------- Comandantes inimigos ---------- */
@@ -498,7 +498,7 @@ const DECRETOS = {
   celeiros: { nome: 'Mesa Posta', icone: 'moral', no: 0, dias: 7, custo: { ouro: 150 }, texto: '+3 de moral por mês. Harun abre a cozinha para a tropa.', mods: { moral: 3 } },
   turno: { nome: 'Turno dos Anões', icone: 'oficina', no: 1, dias: 7, custo: { ouro: 100 }, texto: 'Obras custam 30% menos e ficam prontas 1 mês antes, com o barulho incluído no preço.', mods: { obra: 0.7, obraMeses: -1 } },
   pedagio: { nome: 'Feira dos Currais', icone: 'ouro', no: 3, dias: 10, custo: { moral: 8 }, texto: '+40% de renda de Ouro. Tilverton vende para nós, ao preço de quem não nos deve nada.', mods: { ouro: 40 } },
-  cisternas: { nome: 'Água de Halfhap', icone: 'hospital', no: 4, dias: 7, custo: { graca: 2 }, texto: 'Mais 15% das baixas voltam depois de cada vitória, e general ferido fica fora 1 mês em vez de 3. Ninguém pergunta quem enche a cisterna.', mods: { enfermaria: 15, ferido: -2 }, NOVA_MECANICA: { travaMarca: 'escrito', motivo: 'Os poços já não estavam lá.' } },
+  cisternas: { nome: 'Água de Halfhap', icone: 'hospital', no: 4, dias: 7, custo: { graca: 2 }, texto: 'Após a vitória, a taxa de recuperação aumenta 15 pontos percentuais, até 85%. O general ferido fica fora por 1 mês em vez de 3.', mods: { enfermaria: 15, ferido: -2 }, NOVA_MECANICA: { travaMarca: 'escrito', motivo: 'Os poços já não estavam lá.' } },
   ronda: { nome: 'Vigília da Torre Negra', icone: 'escudo-magico', no: 5, dias: 7, custo: { ouro: 250 }, texto: '+2 de Defesa em todas as batalhas. Desta vez, quem passar por perto tem ordem de parar.', mods: { def: 2 } },
   mensageiros: { nome: 'Correio de Hipogrifos', icone: 'recrutas', no: 6, dias: 10, custo: { graca: 3 }, texto: 'Na hora, até 300 de Ouro em recrutas da reserva entram de graça. E +20% de recrutas em cada leva.', mods: { recrutas: 20 }, ef: { recrutasOuro: 300 } }
 };
@@ -537,7 +537,7 @@ const ATOS = {
   3: { nome: 'A Conta', titulo: 'Ato III: A Conta', regiao: 3, chefe: 13, pintura: 'casas/braelbane-castelo',
     /* "efeito" é aplicado quando a primeira tela fecha */
     entrada: [
-      { pintura: 'art/cena-noite', texto: 'A Rainha pagou a aposta e fez a ronda no lugar da cabo Holt. Na noite seguinte, a cabo voltou ao posto dela, na estrada. Foi a noite em que Srubaash mandou cobrar. Levaram doze.', NOVA_MECANICA: { efeito: { captura: 12, moral: -6 } } },
+      { pintura: 'art/cena-noite', texto: 'A Rainha pagou a aposta e fez a ronda no lugar da cabo Holt. Na noite seguinte, os goblins capturaram a patrulha da estrada. Levaram a cabo Holt e onze guardas do posto. A patrulha servia à parte da sua coluna.', NOVA_MECANICA: { efeito: { captura: 12, moral: -6 } } },
       { quem: 'Rei Srubaash, por carta', pintura: 'art/cena-rei', retrato: 'portraits/rosto-rei-goblin', fala: 'Doze soldados, por conta do pedágio em atraso. Estão bem e comem do meu pão. Segue o recibo de cada um.', falaSe: { recibo: 'O senhor está em dia. A sua Rainha, não. Doze soldados por conta. Comem do meu pão, e segue o recibo de cada um.' } },
       { quem: 'Rainha Olivier Phelles', pintura: 'olivier/mapa', texto: 'O resgate não era ouro. Era uma assinatura: Cormyr reconhecendo o pedágio dele, para sempre.', fala: 'Não me digam doze. Digam os nomes.', margem: 'Mandaram-me os doze nomes, para eu negociar. Ainda sei todos.' }],
     virada: { no: 12, pintura: 'casas/braelbane-castelo', texto: 'Hassan Braelbane abriu a primeira vala a quinhentos passos da muralha. Os goblins subiram para olhar, com as crianças nos ombros. Dali em diante, eles também iam contar os meses.' },
@@ -551,7 +551,7 @@ const ATOS = {
       { pintura: 'art/cena-interior', texto: 'Onze dos nossos saíram do poço fundo, cobertos de terra. A galeria tinha cedido com a batalha em cima. Disseram que a cabo Holt contou os onze na escada, um por um, e mandou subir.', se: { emenda: 'As batidas tinham parado. A galeria do poço fundo cedeu com a batalha em cima, e a cabo Holt ainda estava do lado de lá. Os onze que o rei devolvera foram os primeiros a pegar a pá.' } },
       { quem: 'Emir Hassan Braelbane', pintura: 'art/titulo-estandartes', texto: 'Hassan achou o rastro do rei antes de todo mundo. Eram três cavalos e um pônei, com meia hora de vantagem, e ele pediu ordem para seguir. Só a gente dele sabia escorar aquela areia.', fala: 'Se eu sair agora, trago o rei até a noite.' },
       { pintura: 'olivier/rosto-ira', quem: 'Rainha Olivier Phelles', fala: 'Cavem aqui. O rei que fuja.' },
-      { pintura: 'art/cena-corda', texto: 'A Rainha tirou as luvas e cavou conosco a noite inteira, e o rei teve a noite inteira de estrada. De manhã achamos a cabo Holt. Estava com a corda de contar na mão, e a corda tinha onze nós.' }] }
+      { pintura: 'art/cena-corda', texto: 'A Rainha tirou as luvas e cavou conosco a noite inteira, e o rei teve a noite inteira de estrada. Ao amanhecer encontramos o corpo da cabo Wenna Holt sob a galeria desabada. Na mão fechada, a corda com onze nós, um por companheiro salvo.' }] }
 };
 
 /* ---------- A contagem da cabo Holt ----------
@@ -633,7 +633,7 @@ const CALENDARIO = {
 
 /* ---------- Cerco de Neidlig ---------- */
 const CERCO = {
-  botao: 'Cavar mais um mês', dica: 'Cada mês de vala enfraquece a guarnição e cansa a tropa. O assalto pode ser dado a qualquer momento.',
+  botao: 'Cavar mais um mês', dica: 'Até seis valas, uma por mês. A perda é calculada sobre a força inicial de cada unidade e arredondada para cima. Resta pelo menos um combatente por unidade. O rei fica ileso. Você pode atacar a qualquer momento.',
   comandante: 'O cerco é dos Braelbane: Hassan manda nas valas, e a sua coluna entra pelo portão.',
   meses: [
     { texto: 'Primeira vala. Srubaash mandou um bilhete elogiando o prumo e lembrando que falta só a assinatura.', se: { emenda: 'Primeira vala. Srubaash mandou um bilhete elogiando o prumo e avisando que a cabo Holt tem boa letra e anda corrigindo as contas dele.' } },
@@ -650,33 +650,33 @@ const CERCO = {
 
 /* ---------- Epílogo ---------- */
 const EPILOGOS = {
-  titulo: 'Sessenta anos depois',
+  titulo: 'Crônicas de 1522',
   /* A linha de cada lugar em 1522. Aparece na ficha do lugar, no mapa, depois de tomado, e em "Ler o livro inteiro". */
   lugares: {
     0: { nome: 'Hawkhar', casa: 'indesm', texto: 'Cidade de porto e de conversa. Sereth Indesm recebe bem, escuta melhor e mantém os banhos quentes como no tempo da guerra.' },
     1: { nome: 'Bottomstone', casa: 'hammerfalling', texto: 'Os anões Hammerfalling chegaram em 1490 e cavaram a cidade que o pintor mostra. Em 1455 havia só a água caindo. Ela continua, e eles puseram uma roda embaixo.' },
-    2: { nome: 'Black Crater', casa: null, texto: 'Três sentinelas, um sino e a melhor vista da estrada. Quem vem render a guarda traz lenha. Mandei conferir.' },
+    2: { nome: 'Black Crater', casa: null, texto: 'Black Crater foi retomado durante a Marcha de Ferro. Em 1522, três sentinelas vigiam a estrada de Halfhap e mantêm um sino de alerta. A Coroa envia lenha todos os meses.' },
     3: { nome: 'Tilverton', casa: 'rowanmantle', texto: 'Cormyr levou quarenta anos para ouvir um sim. Lady Margareth estava na sala nas duas vezes, quando disseram não e quando disseram sim.' },
     4: { nome: 'Everflow', casa: 'misrim', texto: 'Em volta do velho forte cresceu uma cidade de fontes e pátios verdes. Os Misrim governam aqui, de porta aberta. Em 1455 já estavam por perto, e quem bebeu sabe.', NOVA_MECANICA: { aguarda: 'linha' } },
     5: { nome: 'Darkenshield', casa: 'downshield', texto: 'Reerguida pedra por pedra. Todo senhor novo passa uma noite sozinho na torre velha, e de manhã só lhe perguntam se dormiu.' },
     6: { nome: 'Griffon Hill', casa: 'helstallion', texto: 'O maior criadouro de grifos do reino. Ainda há pastores, ainda há a estalagem, e as tábuas prontas continuam guardadas atrás dela.' },
-    7: { nome: 'Gnoll Pass', casa: null, texto: 'Castle Crag ficou pronto em 1461 e guarda o passo até hoje. O portão norte abre toda manhã, e a dobradiça grita como gritou naquele dia.' },
+    7: { nome: 'Gnoll Pass', casa: null, texto: 'Em 1461, concluíram a fortaleza de Castle Crag para defender Gnoll Pass. O antigo portão do passo ainda se abre todas as manhãs.' },
     8: { nome: 'Teerac Citadel', casa: 'sorndrake', texto: 'Minha casa: muralha cinza, ponte de pedra, lago em volta. Alguns túneis foram lacrados pelos magos, e os outros têm guarda dia e noite.' },
     9: { nome: 'O Covil', casa: null, texto: 'Nada cresce ali. Ao meio-dia, o vidro brilha. Em Tilverton vendem os cacos como lágrima de dragão. Ele não chorou. Eu estava lá.' },
     10: { nome: 'Wyvernwatch', casa: null, texto: 'Os Huntingdown continuam na torre, com os cães. Lorde Roffelos não desce para festas e manda dizer que está olhando para o norte.' },
     11: { nome: 'O Arco', casa: null, texto: 'Os Rowanmantle renovam o lacre: um sacerdote de Helm e um mago da casa, juntos. A luz diminuiu um dedo em sessenta anos. Eu medi.' },
     12: { nome: 'Startop Peak', casa: null, texto: 'Quem passa deixa uma pedra no alto. O monte já é mais alto que o pico, e um cartógrafo reclamou por escrito.' },
-    13: { nome: 'Cidadela de Neidling', casa: 'braelbane', texto: 'É dos Braelbane, com poços, tendas e portão aberto para as caravanas. Nas noites sem lua, os guardas conversam mais alto do que precisam.' }
+    13: { nome: 'Cidadela de Neidlig', casa: 'braelbane', texto: 'É dos Braelbane, com poços, tendas e portão aberto para as caravanas. Nas noites sem lua, os guardas conversam mais alto do que precisam.' }
   },
   /* se: marca exigida. no: lugar que precisa ter sido tomado. Vale a primeira linha que servir, em cada pessoa. */
   pessoas: {
     garrick: [
-      { se: 'confiou', texto: 'Sor Garrick Battlebar foi o primeiro senhor de Ironhammer Keep. Em 1470, de ombros tortos, encontrou o nosso general e perguntou se ele ainda estava com pressa.',
-        geral: { ysolda: 'Sor Garrick Battlebar foi o primeiro senhor de Ironhammer Keep. Em 1470, de ombros tortos, encontrou meu pai e perguntou se ele ainda estava com pressa.' } },
-      { texto: 'Sor Garrick Battlebar foi o primeiro senhor de Ironhammer Keep. Os ombros nunca voltaram para o lugar, e ele dizia que o lugar é que tinha saído.' }],
+      { se: 'confiou', texto: 'Por sustentar a viga do portão, Garrick recebeu o nome de Battlebar e tornou-se o primeiro senhor de Ironhammer Keep. Em 1470, de ombros tortos, encontrou o nosso general e perguntou se ele ainda estava com pressa.',
+        geral: { ysolda: 'Por sustentar a viga do portão, Garrick recebeu o nome de Battlebar e tornou-se o primeiro senhor de Ironhammer Keep. Em 1470, de ombros tortos, encontrou meu pai e perguntou se ele ainda estava com pressa.' } },
+      { texto: 'Por sustentar a viga do portão, Garrick recebeu o nome de Battlebar e tornou-se o primeiro senhor de Ironhammer Keep. O peso da viga deixou seus ombros tortos pelo resto da vida.' }],
     vayle: [
-      { se: 'assinou', texto: 'Sor Orlan Vayle voltou para as Crownlands com o queixo torto e escreveu memórias. Nelas, quem segura a viga é ele, e você aparece entre os amigos dele.' },
-      { texto: 'Sor Orlan Vayle voltou para as Crownlands com o queixo torto e escreveu memórias. Nelas, quem segura a viga é ele.' }],
+      { se: 'assinou', texto: 'Sor Orlan Vayle voltou para as Crownlands com o queixo torto e escreveu memórias. Na versão de Vayle, foi ele quem sustentou a viga, e você aparece entre os amigos dele.' },
+      { texto: 'Sor Orlan Vayle voltou para as Crownlands com o queixo torto e escreveu memórias. Na versão de Vayle, foi ele quem sustentou a viga.' }],
     tobin: [
       { se: 'tobin-ponte', texto: 'Tobin Marl segurou a viga com Garrick e abriu uma hospedaria em Arabel. Fechava a porta ele mesmo, toda noite, e não deixava ninguém ajudar.' },
       { se: 'tobin-perdao', texto: 'Tobin Marl serviu até o fim e voltou inteiro, o que é mais raro do que parece.' },
@@ -692,8 +692,8 @@ const EPILOGOS = {
     srubaash: [
       { se: 'recibo', texto: 'Nunca achamos Srubaash. No trono havia um cobre, em cima do nosso recibo: o troco do pedágio até Neidlig. Mandei trocar a tranca do portão de baixo.' },
       { se: 'bota', texto: 'Nunca achamos Srubaash. No trono havia uma bota velha, engraxada, e era a nossa. Mandei trocar a tranca do portão de baixo.' },
-      { texto: 'Nunca achamos Srubaash. Em 1515, um orc preso jurou que ele volta. Mandei trocar a tranca do portão de baixo.' }],
-    olivier: [{ texto: 'Olivier Phelles reinou cinquenta e cinco anos. Em 1505 passou a coroa e foi cuidar do povo da mãe dela. Levou a lista dos nomes e uma corda de doze nós.' }],
+      { texto: 'Srubaash escapou de Neidlig. Em 1515, um prisioneiro orc anunciou a volta do rei. Nunca encontramos prova de que ainda estivesse vivo.' }],
+    olivier: [{ texto: 'Olivier Phelles reinou cinquenta e cinco anos. Em 1505 deixou a coroa para cuidar do povo de sua mãe. Levou o registro dos mortos e uma corda de doze nós. O último era de Wenna Holt.' }],
     /* Só em "Ler o livro inteiro" */
     unais: [
       { se: 'soltou', texto: 'Unais Helstallion voou quarenta anos com o mesmo grifo e nunca lhe deu nome. Dizia que não tinha sido apresentado.' },
@@ -712,28 +712,28 @@ const EPILOGOS = {
      zero: se est.baixas é 0. pessoas: duas ou três linhas na mesma parada; de cada pessoa, a primeira linha que servir a este jogador. */
   montagem: [
     { data: 'Uktar de 1460', pintura: 'olivier/neve', texto: 'A Rainha leu os nomes no pátio de Hawkhar: {baixas} da nossa coluna, em {noites}. A lista começava na letra da cabo Holt. No fim, a Rainha fechou o livro e perguntou se alguém tinha ficado de fora.',
-      zero: 'A Rainha leu os nomes no pátio de Hawkhar. A folha da nossa coluna, aberta pela cabo Holt, estava vazia. Ela segurou aquela folha mais tempo que as outras e perguntou se alguém tinha ficado de fora.',
+      zero: 'A Rainha leu os nomes no pátio de Hawkhar. Não perdemos ninguém nas fileiras da coluna. Olivier examinou a folha em branco e perguntou pela patrulha da estrada.',
       se: { entregou: 'A Rainha leu os nomes no pátio de Hawkhar: {baixas} da nossa coluna, em {noites}. A lista começava na letra da cabo Holt e terminava em letra de escrivão, no verso de uma carta de Vayle. No fim, perguntou se alguém tinha ficado de fora.',
         ficou: 'A Rainha leu os nomes no pátio de Hawkhar: {baixas} da nossa coluna, em {noites}. Você ficou até o último, como da outra vez. A lista começava na letra da cabo Holt. No fim, perguntou se alguém tinha ficado de fora.' } },
-    { data: 'Uktar de 1460', pintura: 'olivier/neve', texto: 'A coluna inteira respondeu ao mesmo tempo. A Rainha abriu o livro de novo e escreveu de próprio punho.', quem: 'Rainha Olivier Phelles', fala: 'Wenna Holt, cabo. Eu vou viver mais do que todos vocês. Alguém tem de lembrar.' },
-    { data: 'Nightal de 1460', pintura: 'olivier/trono', texto: 'Repartiu a terra numa tarde: a colina dos grifos aos Helstallion, a ilha de Teerac a nós, Neidlig aos Braelbane. A Amaury Downshield deu a chave de Darkenshield, que ainda não tinha porta.', quem: 'Rainha Olivier Phelles', fala: 'Eu tomei. Agora guardem.',
-      geral: { odila: 'Repartiu a terra numa tarde: a colina dos grifos aos Helstallion, a ilha de Teerac a nós, Neidlig aos Braelbane. Deixou você por último e pôs na sua mão a chave de Darkenshield, que ainda não tinha porta.',
-        caio: 'Repartiu a terra numa tarde: a colina dos grifos aos Helstallion, Darkenshield aos Downshield, a ilha de Teerac a nós. Deu Neidlig aos Braelbane, e seu pai se virou para você e perguntou por onde se começa.',
-        ysolda: 'Repartiu a terra numa tarde: a colina dos grifos aos Helstallion, Darkenshield aos Downshield, Neidlig aos Braelbane. A você deu a ilha de Teerac. Você agradeceu e me disse, na saída, que era úmida.' } },
+    { data: 'Uktar de 1460', pintura: 'olivier/neve', texto: 'Faltava quem fazia a contagem. O escrivão encerrara a lista antes de receber a notícia do desabamento. Olivier acrescentou o último nome de próprio punho. O memorial da Marcha reúne {memorial}.', quem: 'Rainha Olivier Phelles', fala: 'Wenna Holt, cabo. Eu vou viver mais do que todos vocês. Alguém tem de lembrar.' },
+    { data: 'Nightal de 1460', pintura: 'olivier/trono', texto: 'Olivier confiou a defesa das terras às casas que marcharam com ela. Entregou a colina dos grifos aos Helstallion, a ilha de Teerac aos Sorndrake, Neidlig aos Braelbane. A Amaury Downshield deu a chave de Darkenshield, que ainda não tinha porta.', quem: 'Rainha Olivier Phelles', fala: 'Eu tomei. Agora guardem.',
+      geral: { odila: 'Olivier confiou a defesa das terras às casas que marcharam com ela. Entregou a colina dos grifos aos Helstallion, a ilha de Teerac aos Sorndrake, Neidlig aos Braelbane. Deixou você por último e pôs na sua mão a chave de Darkenshield, que ainda não tinha porta.',
+        caio: 'Olivier confiou a defesa das terras às casas que marcharam com ela. Entregou a colina dos grifos aos Helstallion, Darkenshield aos Downshield, a ilha de Teerac aos Sorndrake. Deu Neidlig aos Braelbane, e seu pai se virou para você e perguntou por onde se começa.',
+        ysolda: 'Olivier confiou a defesa das terras às casas que marcharam com ela. Entregou a colina dos grifos aos Helstallion, Darkenshield aos Downshield, Neidlig aos Braelbane. A você deu a ilha de Teerac. Você agradeceu e me disse, na saída, que era úmida.' } },
     /* o mapa inteiro numa cena só: os lugares mudam de cor um a um, na ordem dos índices, com o nome de 1522 aparecendo em cada um */
-    { data: 'De 1461 em diante', mapa: true, segundos: 9, texto: 'Seis fortalezas ficaram prontas em 1461, uma delas pelas mãos de Hild Marrow. Em 1463 as caravanas foram e voltaram. Depois vieram os anões, Tilverton, casas com nome novo. Levou a vida inteira de quem começou.',
-      seFaltaLugar: 'O que a nossa coluna deixou para trás, outra tomou. A Marcha tinha cem mil soldados.' },
-    { data: '1522', pintura: 'art/cena-poco-holt', quem: 'Korlys Sorndrake', texto: 'No Pátio do Rei há um poço com um nome na borda: Holt. Os Misrim não deixam escrever nome em poço nenhum. Naquele, foram eles que escreveram.',
-      geral: { caio: 'No Pátio do Rei há um poço com um nome na borda: Holt. Em casa, Rashid Braelbane só falava dele. Os Misrim não deixam escrever nome em poço nenhum. Naquele, foram eles que escreveram.' } },
+    { data: 'De 1461 em diante', mapa: true, segundos: 9, texto: 'Segundo os registros da Coroa, seis fortalezas ficaram prontas em 1461, uma delas pelas mãos de Hild Marrow. Em 1463 as caravanas foram e voltaram. Depois vieram os anões, Tilverton, casas com nome novo. Levou a vida inteira de quem começou.',
+      seFaltaLugar: 'O mapa inclui também os lugares ocupados por outras colunas da Marcha.' },
+    { data: '1522', pintura: 'art/cena-poco-holt', quem: 'Korlys Sorndrake', texto: 'No Pátio do Rei há um poço com um nome na borda: Holt. Os Misrim gravaram o nome da cabo onde ela morreu salvando os onze. Foi a única vez que vi os Misrim dar a um poço o nome de uma pessoa.',
+      geral: { caio: 'No Pátio do Rei há um poço com um nome na borda: Holt. Em casa, Rashid Braelbane só falava dele. Os Misrim gravaram o nome da cabo onde ela morreu salvando os onze. Foi a única vez que vi os Misrim dar a um poço o nome de uma pessoa.' } },
     { data: '1522', pintura: 'art/cena-sapador', pessoas: [['garrick'], ['vayle']] },
     { data: '1522', pintura: 'art/cena-colheita', pessoas: [['tobin'], ['cerca'], ['goblins']] },
     { data: '1522', pintura: 'olivier/muralha-largo', pessoas: [['srubaash'], ['olivier']] },
-    { data: '1522', pintura: 'casas/rowanmantle-castelo', quem: 'Nota à margem, letra de Lady Margareth Rowanmantle, 94 anos', texto: 'O pedaço fraco não sobrou. O pai de Korlys pediu por ele à Rainha, e me escreveu na véspera pedindo que o rapaz não soubesse. O rapaz tem oitenta e dois anos. Acho que já pode saber.',
-      geral: { ysolda: 'Na véspera do dragão, o pai de Korlys me escreveu. Tinha ficado uma hora na porta da tenda do filho, sem entrar, e pediu que o rapaz não soubesse. O rapaz tem oitenta e dois anos. Acho que já pode saber.' } },
-    { data: '1522', pintura: 'casas/sorndrake-castelo', quem: 'Korlys Sorndrake', texto: 'Li a nota de Margareth. Desci para a oficina e passei a tarde consertando uma bobina que não estava quebrada.' },
-    { data: '1522', pintura: 'art/cena-copo', pinturaSe: { choveu: 'art/cena-copo-chuva', escrito: 'art/cena-copo-raspada' }, quem: 'Korlys Sorndrake', texto: 'O livro voltou ontem de Everflow. Zahira Misrim, filha de Debor, ficou com ele um mês e não escreveu nada na linha em branco. Ao lado, no papel, há uma marca redonda, de copo.',
-      se: { choveu: 'O livro voltou ontem de Everflow. Zahira Misrim, filha de Debor, ficou com ele um mês. O nome continua em branco. Ao lado da palavra chuva, no papel, há uma marca redonda, de copo.', escrito: 'O livro voltou ontem de Everflow. Zahira Misrim, filha de Debor, ficou com ele um mês. A linha raspada continua raspada. Ao lado, no papel, há uma marca redonda, de copo.' } },
-    { data: '1522', pintura: 'casas/misrim-castelo', quem: 'Korlys Sorndrake', texto: 'Vou devolver assim. Está conferido.' }]
+    { data: '1522', pintura: 'casas/rowanmantle-castelo', quem: 'Nota à margem, letra de Lady Margareth Rowanmantle, 94 anos', texto: 'Na véspera do confronto com Ghondalaath, Marco Sorndrake me escreveu. Pediu à Rainha o trecho mais exposto do cerco para atrair o dragão. Pediu também que eu guardasse segredo de Korlys, seu filho. Aos oitenta e dois anos, ele já pode saber.',
+      se: { 'isca-tropa': 'A tropa sabia que serviria de isca para Ghondalaath. O que Korlys nunca soube é que seu pai, Marco Sorndrake, pediu à Rainha aquele posto. Guardei o segredo até hoje.', 'isca-segredo': 'A tropa marchou sem saber que atrairia Ghondalaath. Marco Sorndrake escreveu-me na véspera. Ele mesmo pedira à Rainha o posto mais exposto e quis poupar Korlys, seu filho, dessa notícia.', 'isca-reforco': 'Os reforços chegaram de noite à linha que atrairia Ghondalaath. Marco Sorndrake já havia pedido à Rainha aquele posto. Em carta, pediu que eu ocultasse de Korlys a decisão do pai. Hoje lhe entrego a carta.' } },
+    { data: '1522', pintura: 'casas/sorndrake-castelo', quem: 'Korlys Sorndrake', texto: 'Só agora soube que meu pai se ofereceu para atrair o dragão. Dobrei a carta de Margareth, desci para a oficina e passei a tarde consertando uma bobina que não estava quebrada.' },
+    { data: '1522', pintura: 'art/cena-copo', pinturaSe: { choveu: 'art/cena-copo-chuva', escrito: 'art/cena-copo-raspada' }, quem: 'Korlys Sorndrake', texto: 'O livro voltou ontem de Everflow. Zahira Misrim respeitou o pedido de Debor, sua mãe. Deixou a linha em branco para que ninguém usasse o nome dela para encontrar os poços. Ao lado, no papel, há uma marca redonda, de copo.',
+      se: { choveu: 'O livro voltou ontem de Everflow. Zahira Misrim, filha de Debor, ficou com ele um mês. Para proteger os poços, o registro ainda atribui a água à chuva. Ao lado da palavra chuva, no papel, há uma marca redonda, de copo.', escrito: 'O livro voltou ontem de Everflow. Zahira Misrim, filha de Debor, ficou com ele um mês. Zahira não restaurou o nome que Olivier raspou para proteger os poços. Ao lado, no papel, há uma marca redonda, de copo.' } },
+    { data: '1522', pintura: 'casas/misrim-castelo', quem: 'Korlys Sorndrake', texto: 'Devolvo o livro a Tilverton como Zahira o deixou. Quem procurar o nome de quem nos trouxe água encontrará a marca de um copo. Para nós, que atravessamos a areia, basta.' }]
 };
 
 /* ---------- Fios: a ordem em que cada história aparece ---------- */
@@ -803,13 +803,13 @@ const TEXTOS = {
   ajGeneral: '<p>O general não entra na grade. Uma vez por rodada, na vez de um esquadrão seu, ele usa um poder e gasta <b>Vigor</b>. O Vigor volta 5 por mês, ou inteiro em {capital}.</p><p>Cada nível dá +1 de Ataque e Defesa ao exército e uma escolha entre duas melhorias.</p>',
   ajContra: '<p><b>Lanceiros</b> seguram Worgs e Wyverns.<br><b>Magos de Guerra</b> impedem que os Trolls fechem as feridas e derrubam Gigantes, que ignoram metade dos tiros comuns.<br><b>Purple Dragons e Grifos</b> caçam Arqueiros Orcs e Magos Zhentarim.<br><b>Anões de Goldblade</b> moem Goblins, porque revidam sempre. Sem Goblins na frente, os <b>Ogros</b> ficam sem escudo.<br><b>Hobgoblins</b> levantam o escudo contra flecha. Contra fogo, não adianta.<br><b>Gárgulas</b> são pedra na 1ª rodada. Guarde os golpes fortes para a 2ª.</p>',
   ajIncursoes: '<p>A partir do 10º mês, o inimigo manda incursões rumo a {capital}. A rota e os meses restantes aparecem no mapa. O painel diz a chance de cada escolha: ir até ela, ou esperar em {capital}, onde a milícia e a guarnição lutam junto. Lugar perdido se retoma sem luta. Eles medem o seu maior exército antes de mandar gente: umas incursões são pequenas, outras pedem os dois exércitos juntos. A cada lugar que toma, a incursão perde 15% da tropa. Vencer o chefe da região dá 7 meses de trégua.</p>',
-  ajCerco: '<p>Neidlig não se toma num dia. Com um exército em Startop Peak, escolha entre <b>cavar mais um mês</b> e <b>assaltar</b>. São no máximo 6 valas. Cada uma enfraquece a cidadela, que não recebe mais reforço, e custa moral. Quem tem água cava por menos.</p>',
+  ajCerco: '<p>Neidlig não se toma num dia. Com um exército em Startop Peak, escolha entre <b>cavar mais um mês</b> e <b>assaltar</b>. São no máximo 6 valas. Por mês, cada unidade perde 6% do efetivo inicial, ou 8% com sapadores. Arredonde para cima e preserve o último combatente. Srubaash não perde PV. A moral cai 2 pontos com água ou 4 sem água.</p>',
   terraFechada: 'Em breve',
   titulos: { quase: 'À Vista de Neidlig', brasa: 'Fogueira Teimosa', nome: 'Nome na Lista', limpa: 'Marechal sem Recuo', rapida: 'Mais Rápido que o Pão', nomes: 'Guardião dos Nomes', media: 'Comando da Marcha de Ferro', longa: 'O Último a Dobrar a Tenda' },
-  casaLibertada: '1522, sessenta anos depois: {sede}',
+  casaLibertada: 'Crônicas de 1522: {sede}',
   casaBotao: 'Virar a página',
   casaGuardada: 'Esta página eu guardo por enquanto.',
-  casaRevelada: 'Esta é a página que eu guardei: o forte de Halfhap, sessenta anos depois. O povo do véu mora aqui, de porta aberta, e a cidade se chama Everflow.',
+  casaRevelada: 'Esta é a página que eu guardei: o forte de Halfhap em 1522. O povo do véu mora aqui, de porta aberta, e a cidade se chama Everflow.',
   guiaLote: 'A linha dourada marca um bônus. A Forja ao lado do Pátio dá +1 de Ataque à infantaria. Escolha este terreno.',
   guiaObra: 'Confirme a obra. Leva 3 meses e libera os Anões de Goldblade.',
   bencaosTitulo: 'Pedidos à Rainha',
@@ -844,9 +844,9 @@ const INTERFACE = {
 
 /* ---------- Tela "Escolha a campanha" ---------- */
 const MUNDO = {
-  titulo: 'Cormyr, 1455 DR', chamada: 'Escolha a campanha', aberta: 'Campanha disponível', fechada: 'Em breve', entrar: 'Abrir Stonelands',
+  titulo: 'Cormyr, 1455 CV', chamada: 'Escolha a campanha', aberta: 'Campanha disponível', fechada: 'Em breve', entrar: 'Abrir Stonelands',
   regioes: {
-    stonelands: { nome: 'Stonelands', texto: 'Terra de ninguém, dizem em Suzail. Os ninguéns discordam. 14 lugares, 3 generais, cinco anos.' },
+    stonelands: { nome: 'Stonelands', texto: 'Rompa o cerco de Halfhap, proteja as estradas das Stonelands e enfrente o rei goblin Srubaash.' },
     veilstone: { nome: 'Veilstone', texto: 'Gigantes juramentados vigiam as Goblin Marches.' },
     ferlin: { nome: 'Ferlin', texto: 'O pântano virou floresta. Nem tudo saiu dele.' },
     swordmark: { nome: 'Swordmark', texto: 'Fortalezas no fio dos Storm Horns.' },

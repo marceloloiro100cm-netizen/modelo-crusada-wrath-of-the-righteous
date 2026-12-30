@@ -205,3 +205,7 @@ Depois, na tela: `node testes/telas.js campanhas/helmlands` abre cada tela e pro
 
 ## Quando uma campanha publicada muda
 Texto e número podem mudar à vontade. Se mudar a quantidade de lugares ou tirar carta, tropa ou marca, suba `versao` no manifesto. Salvamento da versão antiga só abre se o pacote tiver `migrar(c, versaoAntiga)`, que devolve o estado convertido.
+
+## Marca compartilhada
+
+O menu, o carregamento e o mapa de campanhas usam o lírio do [kit oficial](identidade-visual.md). Mantenha os brasões das casas, as patentes e os estandartes militares na arte da campanha. Preserve os dez mestres em `assets/marca/`.

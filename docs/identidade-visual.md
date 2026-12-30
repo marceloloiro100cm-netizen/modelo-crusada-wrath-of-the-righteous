@@ -1,47 +1,28 @@
-# Identidade visual de Guerras Cormyrianas
+# Guerras Cormyrianas
 
-Tirada das pinturas da Rainha Olivier, das folhas das casas nobres e dos símbolos oficiais do Atlas de Cormyr. Vale para o app inteiro e para toda campanha nova.
+## 1. Identidade do jogo
 
-## 1. Regras de estilo
-- **Traço:** contorno a tinta fino e escuro, castanho quase preto (nunca preto puro), mais grosso na silhueta e mais leve por dentro. Tudo na mesma cena leva o mesmo traço.
-- **Luz:** uma luz quente de um lado (vela, fogueira, sol baixo) e uma sombra fria do outro. A sombra é azul ou roxa, nunca cinza. Vinheta leve nos cantos.
-- **Textura:** pincelada curta e papel de leve grão por cima do quadro inteiro. Pedra cinza fria, madeira, couro, aço batido com ferrugem, pano grosso com dobra pesada.
-- **Ornamento:** ouro velho em pouco lugar e bem posto: filete, louro, losango, coroa. O emblema da casa Phelles é a espada coroada sobre o pergaminho aberto.
-- **Pano:** estandarte pendurado em vara de bronze, ponta em V, borda dourada, tecido gasto.
-- **Gente:** rosto sério, postura firme, armadura usada, nada de brilho de boneco.
+O [manual](https://docs.google.com/document/d/1iayFqj5sz9nYvcDEMBEe6T6Mo1pb7q4E4IcvBw5JSao/edit) e os [originais](https://drive.google.com/drive/folders/1jZABactkhj2yH7Ejbue589KU5z_SBXse) definem o lírio dourado, as folhas de ginkgo e as filigranas simétricas. Preserve as proporções, o fundo e a área livre. Mantenha a pintura de Olivier na abertura.
 
-| Cor | Hex | Uso |
-|---|---|---|
-| Púrpura da Coroa | `#4A1C92` | dragão, panos, destaque |
-| Púrpura noite | `#241335` | fundos, barra lateral do site |
-| Tinta | `#1D0B3C` e `#1A0E14` | contorno do logo e das pinturas |
-| Ouro velho | `#DFAE45`, luz `#FFF0BA`, sombra `#94601A` | aro, letra, louro |
-| Pergaminho | `#FBF1D3`, `#F3DCA0` | folha, campo do escudo |
-| Aço | `#C3C9DA`, sombra `#5D6478` | lâmina, armadura |
-| Vela | `#FF9A3C` | luz quente |
-| Netheril | `#5A78FF` | só magia antiga |
+Use Cinzel nos títulos, Inter na interface e JetBrains Mono nos números. Fundos #1E0F29 e #2A1638, luz #3F2154, ouro #D4AF5A e #F2D583, bronze #9E782B, marfim #F5F1E8, texto #221C16 e ação #4B1D7A.
 
-**Três proibições:** (1) texto sem sentido dentro de imagem: ou é português correto, ou não há letra; (2) recorte colado sobre pintura: luz, grão e traço têm de ser um só; (3) arte do dono e arte GPL na mesma imagem.
+## 2. Mestres em `assets/marca/`
 
-## 2. A marca (`assets/marca/`)
-Escudo de ouro com a cabeça do Dragão Púrpura, duas espadas cruzadas e o nome, com uma espada no lugar do I. Fica sozinha como **Guerras Cormyrianas**: nome de campanha nunca entra no logo.
-
-| Situação | Arquivo |
+| SVG | Uso |
 |---|---|
-| Fundo escuro / claro, deitado | `logo-horizontal-escuro.svg` / `logo-horizontal-claro.svg` |
-| Capa do jogo | `logo-empilhado-ouro.svg` (em fundo claro, `logo-empilhado-claro.svg`) |
-| Só o nome | `nome-ouro.svg`, `nome-escuro.svg`, `nome-claro.svg` |
-| Só o emblema, de 64 px para cima | `emblema.svg` |
-| 24 a 63 px | `emblema-simples.svg` |
-| 16 a 23 px | `emblema-mini.svg` |
-| Uma cor (usa `currentColor`) | `emblema-uma-cor.svg`, `logo-horizontal-uma-cor.svg` |
-| Navegador | `favicon.ico`, `favicon-16/32/48.png`, `icone-180/192/512.png`, `icone-512-mascara.png` |
-| Link compartilhado | `social-1200x630.jpg` |
+| 01 | Símbolo transparente |
+| 02 | Menu do Atlas, 18 a 20 px |
+| 03 | Favicon e ícones de aplicativo |
+| 04 e 05 | Cabeçalho escuro e sobreposição transparente |
+| 06 | Menu inicial |
+| 07 e 08 | Medalhão e estandarte |
+| 09 | Documentos claros |
+| 10 | Compartilhamento social |
 
-Margem livre em volta: a altura da letra G. Não girar, não trocar cor, não pôr sombra colorida.
+Execute `node tools/arte/logo-exporta.js` para obter os derivados e `node tools/gerar-assets.js` para indexar os arquivos. Os SVG numerados são somente leitura. As versões antigas com dragão ficam fora das telas da marca.
 
 ## 3. Patentes e medalhas (`assets/insignias/`)
-Mesmo escudo do logo. O metal do aro conta a subida (ferro, bronze, prata, ouro) e o desenho ganha peso: uma lâmina, as luas da ronda, estrelas, espadas cruzadas, lanças, asas e louro, dragão, coroa. Os arquivos seguem os ids das patentes: `patente-1-lamina.svg` até `patente-8-alto-marechal.svg`.
+O escudo identifica apenas a patente militar. O metal do aro conta a subida (ferro, bronze, prata, ouro) e o desenho ganha peso: uma lâmina, as luas da ronda, estrelas, espadas cruzadas, lanças, asas e louro, dragão, coroa. Os arquivos seguem os ids das patentes: `patente-1-lamina.svg` até `patente-8-alto-marechal.svg`.
 
 `medalha-trancada.svg`, `medalha-ganha.svg` e `medalha-rara.svg` são molduras vazias. O ícone do jogo vai no centro, com 40% da largura (34% na rara), em `#4A1C92` nas ganhas e `#8D8A9C` na trancada.
 
@@ -78,7 +59,7 @@ Foco em porcentagem (horizontal, vertical), para `object-position`.
 Folhas de reserva para outras campanhas: `genio`, `elemental-fogo`, `roca`, `alquimista`, `granadeiro-anao`, `cavaleiro-dourado`. Os 17 estandartes de `assets/tipos/` são os símbolos oficiais do Atlas e servem para marcar o tipo de cada tropa.
 
 ## 6. Como refazer
-`python3 tools/arte/logo.py`, `node tools/arte/logo-exporta.js`, `python3 tools/arte/insignias.py`. Cada pintura: `node tools/arte/cena3d.js <nome> 1200 900` (vinhetas: `600 640`) e depois `python3 tools/arte/oficio.py <nome>`. Unidades: `python3 tools/arte/unidades.py` e `python3 tools/arte/retratos.py`. Arte nova só aparece no jogo depois de `node tools/gerar-assets.js`.
+`node tools/arte/logo-exporta.js`, `python3 tools/arte/insignias.py`. Cada pintura: `node tools/arte/cena3d.js <nome> 1200 900` (vinhetas: `600 640`) e depois `python3 tools/arte/oficio.py <nome>`. Unidades: `python3 tools/arte/unidades.py` e `python3 tools/arte/retratos.py`. Arte nova só aparece no jogo depois de `node tools/gerar-assets.js`.
 
 ## 7. O que ganharia com um gerador de imagens
 Nossas cenas resolvem bem objeto, bicho e lugar. Faltam pessoas. Base de todo pedido: *"ilustração de fantasia medieval, contorno escuro fino, aço e púrpura, detalhes em ouro velho, luz quente de vela de um lado e sombra fria do outro, textura de pintura à mão, sem nenhum texto na imagem"*.

@@ -1,10 +1,10 @@
 # Guerras Cormyrianas
 
-Primeira campanha: **Stonelands, A Marcha de Ferro** (1455 a 1460 DR).
+Primeira campanha: **Stonelands, A Marcha de Ferro** (1455 a 1460 CV).
 
 Jogo de estratégia para navegador, em português. A Rainha Olivier Phelles entrega sessenta e três soldados e um mapa: comande a coluna que transformou as Stonelands em Cormyr. Cada turno é um mês. Marche pelo mapa, erga obras em Hawkhar, recrute na leva da primavera e na do outono, assine decretos, responda às cartas que chegam e vença batalhas por turnos numa grade de quadrados, como no jogo que inspirou este. Cada lugar tomado vira a página de "sessenta anos depois" e ganha no mapa a cor que tem em 1522.
 
-As escolhas ficam na memória do livro: 24 cartas, 33 marcas, três generais e um final em doze paradas que muda com elas.
+As escolhas ficam na memória do livro: 24 cartas principais, 34 encontros, 36 marcas da trama principal, três generais e um final em doze paradas que muda com elas.
 
 Inspirado no modo Cruzada de *Pathfinder: Wrath of the Righteous*. Regras, textos e código são próprios; nada foi copiado daquele jogo.
 
