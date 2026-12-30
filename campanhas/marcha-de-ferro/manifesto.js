@@ -7,7 +7,10 @@ CAMPANHAS.manifesto({
   era: 'Cormyr, 1455 DR',
   anos: '1455 a 1460 DR',
   resumo: 'Terra de ninguém, dizem em Suzail. Os ninguéns discordam. 14 lugares, 3 generais, cinco anos.',
+  texto: 'Um forte cercado, uma ponte no fundo do rio e uma rainha com pressa. Olivier Phelles leva cem mil soldados para a terra que Cormyr nunca conseguiu segurar. Os primeiros sessenta e três são seus.',
+  fatos: ['Cinco anos de marcha', '14 lugares, 3 generais', 'Um rei goblin que manda recibo'],
+  botao: 'Marchar',
   capa: 'olivier/muralha-largo',
-  arquivos: ['mapa.js', 'textos.js', 'dados.js', 'arte.js'], // a ordem é a da precedência: o último manda
+  arquivos: ['mapa.js', 'textos.js', 'eventos.js', 'dados.js', 'arte.js'], // a ordem é a da precedência: o último manda
   legado: true // abre os salvamentos feitos antes de existirem campanhas
 });

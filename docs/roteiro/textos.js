@@ -63,16 +63,17 @@ const UNIDADES = {
 };
 
 const TRACOS = {
-  parede: { nome: 'Parede de Lanças', texto: 'Golpeia antes de quem vem atacar, uma vez por rodada (gasta a retaliação). Causa +50% contra tropas de velocidade 6 ou mais.' },
-  tiro: { nome: 'Tiro', texto: 'Ataca de longe sem sofrer retaliação. Metade do dano além de 6 casas ou com um inimigo encostado.' },
-  inabalavel: { nome: 'Pés de Pedra', texto: 'Revida todos os ataques, sem limite por rodada.' },
+  parede: { nome: 'Parede de Lanças', texto: 'Golpeia antes de quem anda para atacar, uma vez por rodada. Causa +50% contra tropas de velocidade 6 ou mais. Se já estão encostados, não vale.' },
+  tiro: { nome: 'Tiro', texto: 'Ataca de longe, e ninguém revida. Metade do dano além de 6 casas ou com um inimigo encostado.' },
+  inabalavel: { nome: 'Pés de Pedra', texto: 'Revida todo golpe corpo a corpo, sem limite por rodada. Quase nenhuma tropa revida.' },
   socorro: { nome: 'Socorro', texto: 'Duas vezes por batalha, cura 12 PV por clérigo e reergue caídos, até o tamanho inicial do esquadrão.' },
   investida: { nome: 'Investida', texto: '+8% de dano por casa percorrida antes do golpe, até +40%.' },
   labareda: { nome: 'Fogo de Guerra', texto: 'O fogo pega também quem estiver colado nos quatro lados do alvo, com metade do dano. Nas quinas, não.' },
   vontade: { nome: 'Vontade Firme', texto: 'Nunca sofre moral de combate negativa.' },
   enxame: { nome: 'Todos de Uma Vez', texto: '+20% de dano se o alvo já foi atacado nesta rodada.' },
   acido: { nome: 'Pontas Farpadas', texto: 'Cada tiro tira 1 de Defesa do alvo, até 3.' },
-  bote: { nome: 'Bote do Worg', texto: 'Ataca sem sofrer retaliação.' },
+  bote: { nome: 'Bote do Worg', texto: 'Nas duas primeiras rodadas causa +25% de dano. Ninguém consegue revidar.' },
+  revide: { nome: 'Revide', texto: 'Revida o primeiro golpe corpo a corpo de cada rodada.' },
   frenesi: { nome: 'Nada a Perder', texto: '+25% de dano com metade do efetivo ou menos.' },
   voo: { nome: 'Voo', texto: 'Passa por cima de obstáculos e tropas.' },
   pavor: { nome: 'Medo Negro', texto: 'Cada tiro tira 1 de moral de combate do alvo, até o mínimo de -3.' },
@@ -83,7 +84,7 @@ const TRACOS = {
   tambores: { nome: 'Tambores de Hlundadim', texto: 'Goblins, orcs e worgs ao lado do rei causam +20% de dano. Com metade da vida, ele manda tocar os tambores uma vez: o bônus vale para todos, onde estiverem, até o fim da rodada seguinte.' },
   escudoalheio: { nome: 'Inquilino na Frente', texto: 'Sofre 30% menos dano enquanto houver um esquadrão de Goblins de pé encostado nele.' },
   fecha: { nome: 'Ferida que Fecha', texto: 'No começo de cada rodada, o troll ferido volta à vida cheia. Quem já caiu não levanta. O Fogo de Guerra dos magos impede isso por uma rodada.' },
-  pedra: { nome: 'De Pedra', texto: 'Na 1ª rodada fica imóvel, não revida e sofre metade do dano. Da 2ª em diante, voa.' }
+  pedra: { nome: 'De Pedra', texto: 'Na 1ª rodada fica imóvel e sofre metade do dano. Da 2ª em diante, voa.' }
 };
 
 /* ---------- Generais e poderes ---------- */
@@ -114,7 +115,7 @@ const GENERAIS = {
       [{ nome: 'Provisões de Guerra', texto: '+10 de Vigor máximo.' }, { nome: 'Cirurgiões de Campo', texto: '+8 pontos de baixas recuperadas após vitórias.' }],
       [{ nome: 'Nunca Quebramos', texto: 'Muro de Escudos reduz 55% do dano em vez de 40%.' }, { nome: 'Toque de Carga', texto: 'Quem recebe a Ordem de Avanço causa +25% de dano nessa ação.' }],
       [{ nome: 'Lâminas Temperadas', texto: '+1 de Ataque para todo o exército.' }, { nome: 'Nervos de Aço', texto: 'O exército começa a batalha com +1 de moral de combate.' }],
-      [{ nome: 'Ninguém Fica no Chão', texto: 'De Pé, os que Podem vale 2 vezes por batalha.' }, { nome: 'Baluarte', texto: '+2 de Defesa para todo o exército.' }]
+      [{ nome: 'Ninguém Fica no Chão', texto: 'De Pé, os que Podem vale 2 vezes por batalha.' }, { nome: 'Baluarte', texto: '+1 de Defesa para todo o exército.' }]
     ]
   },
   caio: {
@@ -127,7 +128,7 @@ const GENERAIS = {
       [{ nome: 'Saque Rápido', texto: '+30% de Ouro nos saques.' }, { nome: 'Provisões de Guerra', texto: '+10 de Vigor máximo.' }],
       [{ nome: 'Sangue Frio', texto: 'Presa Marcada: +40% de dano em vez de +25%.' }, { nome: 'Estacas na Areia', texto: 'Areia Traiçoeira causa 50% mais dano.' }],
       [{ nome: 'Lâminas Temperadas', texto: '+1 de Ataque para todo o exército.' }, { nome: 'Céu Fechado', texto: 'Chuva de Flechas atinge 4 inimigos e causa 15% mais dano.' }],
-      [{ nome: 'Lutar de Olhos Fechados', texto: 'Véu de Areia também dá +15% de dano aos aliados na 1ª rodada.' }, { nome: 'Baluarte', texto: '+2 de Defesa para todo o exército.' }]
+      [{ nome: 'Lutar de Olhos Fechados', texto: 'Véu de Areia também dá +15% de dano aos aliados na 1ª rodada.' }, { nome: 'Baluarte', texto: '+1 de Defesa para todo o exército.' }]
     ]
   },
   ysolda: {
@@ -140,7 +141,7 @@ const GENERAIS = {
       [{ nome: 'Bobina Dupla', texto: 'Bobina de Cobre absorve 40% mais dano.' }, { nome: 'Cirurgiões de Campo', texto: '+8 pontos de baixas recuperadas após vitórias.' }],
       [{ nome: 'Ponta de Mithral', texto: 'Lança Condutora causa 15% mais dano.' }, { nome: 'Poeira Densa', texto: 'Muralha de Poeira dura 3 rodadas.' }],
       [{ nome: 'Lâminas Temperadas', texto: '+1 de Ataque para todo o exército.' }, { nome: 'Nervos de Aço', texto: 'O exército começa a batalha com +1 de moral de combate.' }],
-      [{ nome: 'Tempestade Domada', texto: 'Devolver a Tempestade não atinge aliados.' }, { nome: 'Baluarte', texto: '+2 de Defesa para todo o exército.' }]
+      [{ nome: 'Tempestade Domada', texto: 'Devolver a Tempestade não atinge aliados.' }, { nome: 'Baluarte', texto: '+1 de Defesa para todo o exército.' }]
     ]
   }
 };
@@ -176,21 +177,21 @@ const NOS = [
     depois: 'Os anões de Regard Warblade subiram para falar com os gigantes. Levaram os machados acesos, e a conversa foi curta.' },
   { nome: 'Black Crater', slug: 'black-crater', geo: 1, tipo: 'vila', tipoNome: 'Posto abandonado', regiao: 1, fundo: ['batalha-ravinas'],
     arte: ['marco-black-crater', 'moinho'], artePerdida: ['marco-black-crater-perdido', 'marco-black-crater', 'moinho-abandonado'],
-    guarnicao: [['ras', 18], ['cus', 10], ['ogr', 2]], saque: { ouro: 200 }, renda: { ouro: 20 },
+    guarnicao: [['ras', 18], ['cus', 10], ['ogr', 2]], saque: { ouro: 200 }, renda: { ouro: 35 },
     texto: 'Posto dos Purple Dragons que ninguém rende desde 1430. Quem mora lá usa o nosso uniforme, mas só a parte de cima.',
     depois: 'Achamos o livro do posto. A última linha pede lenha. A data é de 1430.' },
   { nome: 'Tilverton', slug: 'tilverton', geo: 0, tipo: 'vila', tipoNome: 'Cidade livre', regiao: 1, opcional: true, casa1522: 'rowanmantle', fundo: ['batalha-campo'],
-    guarnicao: [['ras', 29], ['cus', 14], ['ogr', 3]], saque: { ouro: 250 }, renda: { ouro: 45 }, NOVA_MECANICA: { livre: true },
+    guarnicao: [['ras', 25], ['cus', 12], ['ogr', 2]], saque: { ouro: 250 }, renda: { ouro: 50 }, NOVA_MECANICA: { livre: true },
     estado: 'Cidade livre, com orcs nos currais.', tomado: 'Os currais de Tilverton estão salvos.',
     texto: 'Cidade livre, com orcs e ogros nos currais. Precisa de ajuda e faz questão de dizer que não pediu.',
     depois: 'Os currais estão salvos. A cidade agradece, abre o mercado, fecha os portões da Cidade Velha e fica com a bandeira dela.' },
   { nome: 'Halfhap', slug: 'everflow', geo: 2, tipo: 'ninho', tipoNome: 'Forte sitiado', chefe: 1, regiao: 1, casa1522: 'misrim', fundo: ['batalha-fortaleza'],
-    obst: [[6, 1], [6, 3], [6, 5], [5, 2], [4, 5]], guarnicao: [['sus', 5], ['mid', 26], ['mas', 6]], saque: { ouro: 500, material: 15 }, renda: {},
+    obst: [[6, 1], [6, 3], [6, 5], [5, 2], [4, 5]], guarnicao: [['sus', 5], ['mid', 26], ['mas', 6]], saque: { ouro: 500, material: 15 }, renda: { ouro: 40 },
     estado: 'Nosso, e cercado.', tomado: 'O cerco de Halfhap acabou.',
     texto: 'O último forte de Cormyr. A água dá até Mirtul, e o cerco é bem cavado.',
     depois: 'O forte está livre. A cisterna está cheia até a borda, e o comandante muda de assunto.' },
   { nome: 'Darkenshield', slug: 'darkenshield', geo: 5, tipo: 'passagem', tipoNome: 'Ruína', regiao: 2, casa1522: 'downshield', fundo: ['batalha-ruinas'],
-    obst: [[5, 0], [5, 2], [5, 3], [5, 6]], guarnicao: [['ras', 46], ['mas', 19], ['tro', 5]], saque: { ouro: 300 }, renda: { ouro: 25 },
+    obst: [[5, 0], [5, 2], [5, 3], [5, 6]], guarnicao: [['ras', 46], ['mas', 19], ['tro', 5]], saque: { ouro: 300 }, renda: { ouro: 45 },
     texto: 'Vila queimada em 1352, enquanto um regimento nosso passava por perto e preferia não parar. Agora moram worgs, e coisa pior nas adegas.',
     depois: 'Limpamos a torre. Amaury Downshield parou diante do portão vazio e mediu com a mão onde iria a tranca.',
     geral: { odila: 'Limpamos a torre. O portão estava vazio, sem folha e sem tranca, e você mediu a altura com a mão antes de perceber o que fazia.' } },
@@ -200,22 +201,22 @@ const NOS = [
     depois: 'A vila está salva. Os pastores agradecem, contam as ovelhas e olham feio para o céu.' },
   { nome: 'Gnoll Pass', slug: 'gnoll-pass', geo: 7, tipo: 'passagem', regiao: 2, opcional: true, fundo: ['batalha-ravinas'],
     arte: ['marco-gnoll-pass', 'vila-2'], artePerdida: ['marco-gnoll-pass-perdido', 'marco-gnoll-pass', 'vila-queimada-2'], obst: [[3, 0], [4, 0], [5, 0], [3, 6], [4, 6], [5, 6]],
-    guarnicao: [['mas', 26], ['cus', 34], ['car', 15], ['tro', 3]], saque: { ouro: 400 }, renda: { ouro: 40 },
+    guarnicao: [['mas', 26], ['cus', 34], ['car', 15], ['tro', 3]], saque: { ouro: 400 }, renda: { ouro: 50 },
     texto: 'A boca norte do passo. Faz trinta anos que não se vê um gnoll aqui. O nome ficou, e os lobos ficaram com o resto.',
     depois: 'Castle Crag abriu o portão norte pela primeira vez em anos. A dobradiça gritou tanto que alguém bateu palmas para ela.' },
   { nome: 'Teerac-on-Water', slug: 'teerac', geo: 8, tipo: 'forte', tipoNome: 'Vila goblin', regiao: 2, casa1522: 'sorndrake', recruta: true, fundo: ['batalha-ravinas'],
-    guarnicao: [['ras', 84], ['cus', 30], ['mid', 26], ['tro', 7]], saque: { ouro: 400, material: 15 }, renda: { ouro: 25 },
+    guarnicao: [['ras', 84], ['cus', 30], ['mid', 26], ['tro', 7]], saque: { ouro: 400, material: 15 }, renda: { ouro: 60 },
     texto: 'Uma vila goblin numa ilha, dentro de uma cratera. Tem cais, horta e ferreiro. Tem também um mercado de escravos.',
     depois: 'As pontes caíram ao meio-dia. Nos túneis debaixo da ilha havia gente acorrentada, e quase todos eram goblins.' },
   { nome: 'Covil de Ghondalaath', slug: 'covil-grinnsira', geo: 13, tipo: 'ninho', tipoNome: 'Covil', chefe: 2, regiao: 2, fundo: ['batalha-deserto'],
     arte: ['marco-covil-grinnsira', 'forte-3'], artePerdida: ['marco-covil-grinnsira-perdido', 'marco-covil-grinnsira', 'fortaleza-demoniaca'],
-    guarnicao: [['ara', 1], ['asa', 22], ['car', 14], ['cus', 30], ['mas', 28]], saque: { ouro: 900, material: 20 }, renda: { ouro: 30 },
+    guarnicao: [['ara', 1], ['asa', 22], ['car', 14], ['cus', 30], ['mas', 28]], saque: { ouro: 900, material: 20 }, renda: { ouro: 60 },
     tomado: 'O covil está vazio.',
     texto: 'Vidro no chão, onde devia haver areia. Ossos de mula. Quarenta marcas de raio na mesma pedra, como quem afia a unha.',
     depois: 'O dragão está morto. O covil ficou com cheiro de tempestade, e o cheiro durou anos.' },
   { nome: 'Wyvernwatch', slug: 'wyvernwatch', geo: 12, tipo: 'forte', tipoNome: 'Castelo isolado', regiao: 3, fundo: ['batalha-ravinas'],
     arte: ['marco-wyvernwatch', 'fortim'], artePerdida: ['marco-wyvernwatch-perdido', 'marco-wyvernwatch', 'castelo-ruina'],
-    guarnicao: [['asa', 26], ['car', 26], ['cus', 40], ['col', 5]], saque: { ouro: 600 }, renda: {},
+    guarnicao: [['asa', 26], ['car', 26], ['cus', 40], ['col', 5]], saque: { ouro: 600 }, renda: { ouro: 50 },
     estado: 'Nosso, e sem estrada.', tomado: 'A estrada de Wyvernwatch está aberta.',
     texto: 'O castelo dos Huntingdown, há três anos sem estrada. Há luz na torre, e asas em volta da luz.',
     depois: 'Lady Erina abriu o portão com um cão de cada lado e perguntou se trazíamos vinho, flechas ou só notícia.' },
@@ -227,11 +228,11 @@ const NOS = [
     depois: 'O arco apagou. Lady Margareth mandou de Tilverton um lacre, um sacerdote de Helm e um bilhete pedindo que não se cantasse perto.' },
   { nome: 'Startop Peak', slug: 'startop-peak', geo: 10, tipo: 'passagem', regiao: 3, fundo: ['batalha-ravinas'],
     arte: ['marco-startop-peak', 'monolito'], artePerdida: ['marco-startop-peak-perdido', 'marco-startop-peak', 'covil-de-ossos'],
-    guarnicao: [['asa', 20], ['car', 44], ['cus', 60], ['mas', 40], ['gar', 8], ['col', 4]], saque: { ouro: 900 }, renda: {},
+    guarnicao: [['asa', 20], ['car', 44], ['cus', 60], ['mas', 40], ['gar', 8], ['col', 4]], saque: { ouro: 900 }, renda: { ouro: 50 },
     texto: 'A Princesa Alusair caiu numa emboscada aqui em 1369. Os orcs contam a mesma história, com outro final e mais orgulho.',
     depois: 'Os presos seguiam ordens de alguém que nunca tinham visto. Perguntamos quem, e eles olharam para o norte e pediram água.' },
   { nome: 'Cidadela de Neidlig', slug: 'neidling', geo: 9, tipo: 'ninho', tipoNome: 'Fortaleza do rei', chefe: 3, regiao: 3, casa1522: 'braelbane', fundo: ['batalha-fortaleza'],
-    guarnicao: [['sru', 1], ['ras', 120], ['mid', 50], ['car', 36], ['col', 8], ['cus', 36]], saque: {}, renda: {}, NOVA_MECANICA: { cerco: true },
+    guarnicao: [['sru', 1], ['ras', 144], ['mid', 60], ['car', 43], ['col', 10], ['cus', 43]], saque: {}, renda: {}, NOVA_MECANICA: { cerco: true },
     tomado: 'A Cidadela de Neidlig caiu.',
     texto: 'Muralha caída, torre inteira, túneis sem mapa. Srubaash mora aqui há quarenta anos e nunca precisou fechar o portão.',
     depois: 'O Pátio do Rei está em silêncio. Encostamos o ouvido na pedra, e lá embaixo ninguém batia.' }
@@ -373,11 +374,11 @@ const CARTAS = {
     texto: 'Chegou um pelotão de Rashemen, com arcos curtos, vinho de amora e um urso manso. À meia-noite, a Rainha sentou diante da cabo Holt e pôs o cotovelo na mesa. Quem perder faz a ronda da outra. Abriram as apostas.', opcoes: [
       { nome: 'Apostar na Rainha', ef: { ouro: -300, moral: 20 }, eco: 'Holt carregou saco de farinha por dez anos. A Rainha perdeu, pediu revanche, perdeu de novo e mandou abrir todos os barris.' },
       { nome: 'Apostar na cabo', ef: { ouro: 400, moral: 4 }, eco: 'Holt ganhou em dois fôlegos. Você saiu com o soldo de três capitães, um cinto e um queijo, e dividiu o queijo.' },
-      { nome: 'Aprender a atirar com Yurislav', ef: { atqPerm: 1 }, eco: 'Ele ensina a soltar a flecha junto com o ar. A aula acabou quando o urso se deitou na frente dos alvos e pegou no sono.' }] },
+      { nome: 'Aprender a atirar com Yurislav', ef: { ouro: -200, atqPerm: 1 }, eco: 'Ele ensina a soltar a flecha junto com o ar. A aula acabou quando o urso se deitou na frente dos alvos e pegou no sono.' }] },
 
   linha: { titulo: 'Um Nome Escrito', arte: 'art/cena-linha', classe: 'imediata', quando: { depois: 10 },
     texto: 'Debor Misrim, a do véu, levou uma flecha guiando a coluna. O povo dela veio buscá-la e pede para não entrar no livro. “Um nome escrito é um poço marcado”, diz a velha Mahin. A Rainha quer saber a quem deve.', opcoes: [
-      { nome: 'Escrever o nome', ef: { graca: 5, moral: 4 }, NOVA_MECANICA: { marca: 'escrito' }, eco: 'A Rainha leu e raspou a linha com a faca, mas a notícia correu na frente. Quando voltamos aos poços, eles já não estavam lá.' },
+      { nome: 'Escrever o nome', ef: { graca: 3, moral: -4 }, NOVA_MECANICA: { marca: 'escrito' }, eco: 'A Rainha leu e raspou a linha com a faca, mas a notícia correu na frente. Quando voltamos aos poços, eles já não estavam lá.' },
       { nome: 'Deixar a linha em branco', ef: { graca: -2, moral: 5 }, eco: 'Ficou só a data. A velha tocou o papel com o dedo molhado, leu o que não estava escrito e foi embora.' },
       { nome: 'Escrever que choveu', ef: { graca: 1, moral: -3 }, NOVA_MECANICA: { marca: 'choveu' }, eco: 'Nome: em branco. Motivo: chuva, em três vales onde não chove. Os eruditos discutem isso até hoje.' }],
     ecoMarca: { agarrou: 'Debor pediu a conta azul. Estava com a cabo Holt.', espiou: 'Debor perguntou à sentinela pelo cobertor.', oferta: 'A velha devolveu o nosso saco de sal, cheio.', bebeu: 'Mahin deixou um copo azul para a cabo Holt.' } },
@@ -398,7 +399,7 @@ const CARTAS = {
   barra: { titulo: 'A Barra', arte: 'art/cena-portao', classe: 'porta', porta: 5, data: { mes: 12, ano: 1458 }, quando: { ato: [3], cartaAntes: 'carta' },
     texto: 'Gigantes e mercenários pagos por Sembia caíram sobre o forte dos depósitos, a leste. O aríete partiu a tranca do portão. Sor Orlan Vayle, que comandava, mandou recuar. O sargento Garrick mandou Sor Orlan dormir.', opcoes: [
       { nome: 'Levar a coluna inteira', ef: { baixas: 8, moral: 12 }, eco: 'A primeira notícia já nos tinha posto na estrada. Quem caiu no caminho ficou com água e um cobertor, e nem todos nos alcançaram.' },
-      { nome: 'Mandar só a cavalaria', ef: { tropas: { cav: -6 }, moral: 6 }, eco: 'A cavalaria entrou atrás da Rainha. Seis cavalos voltaram com os estribos amarrados em cima da sela.' },
+      { nome: 'Mandar só a cavalaria', ef: { tropas: { cav: -3 }, moral: 6 }, eco: 'A cavalaria entrou atrás da Rainha. Três cavalos voltaram com os estribos amarrados em cima da sela.' },
       { nome: 'Confiar no sargento e seguir', ef: { moral: -10, atq: { v: 1, dias: 6 } }, NOVA_MECANICA: { marca: 'confiou' }, eco: 'Seguimos para o norte e dormimos mal. Garrick mandou dizer que tínhamos feito bem, e isso piorou tudo.' }],
     /* Para todos, seja qual for a opção: três telas, logo depois do eco. */
     cena: [
@@ -490,16 +491,16 @@ const BENCAOS = {
   vigor: { nome: 'Uma Noite de Sono', icone: 'energia', graca: 2, texto: '+10 de Vigor ao general selecionado.', fala: 'Durma. Eu fico com a guarda.' },
   moral: { nome: 'Lugar na Fogueira', icone: 'moral', graca: 3, texto: '+10 de moral.', fala: 'Tem lugar?' },
   obra: { nome: 'Sapadores da Coroa', icone: 'oficina', graca: 4, texto: 'Conclui a obra atual.', fala: 'São emprestados. Quero todos de volta.' },
-  sentinelas: { nome: 'A Ordem de Ferro', icone: 'luz-sagrada', graca: 6, texto: '3 Companheiras de Ferro se apresentam ao exército selecionado.', fala: 'São minhas amigas. Lembre disso ao dar a ordem.' }
+  sentinelas: { nome: 'A Ordem de Ferro', icone: 'luz-sagrada', graca: 8, texto: '3 Companheiras de Ferro se apresentam ao exército selecionado.', fala: 'São minhas amigas. Lembre disso ao dar a ordem.' }
 };
 
 const DECRETOS = {
-  celeiros: { nome: 'Mesa Posta', icone: 'moral', no: 0, dias: 7, custo: { ouro: 150 }, texto: '+2 de moral por mês. Harun abre a cozinha para a tropa.', mods: { moral: 2 } },
-  turno: { nome: 'Turno dos Anões', icone: 'oficina', no: 1, dias: 7, custo: { ouro: 100 }, texto: 'Obras custam 25% menos, com o barulho incluído no preço.', mods: { obra: 0.75 } },
-  pedagio: { nome: 'Feira dos Currais', icone: 'ouro', no: 3, dias: 10, custo: { moral: 8 }, texto: '+25% de renda de Ouro. Tilverton vende para nós, ao preço de quem não nos deve nada.', mods: { ouro: 25 } },
-  cisternas: { nome: 'Água de Halfhap', icone: 'hospital', no: 4, dias: 7, custo: { graca: 2 }, texto: 'Mais 10% das baixas voltam depois de cada vitória. Ninguém pergunta quem enche a cisterna.', mods: { enfermaria: 10 }, NOVA_MECANICA: { travaMarca: 'escrito', motivo: 'Os poços já não estavam lá.' } },
-  ronda: { nome: 'Vigília da Torre Negra', icone: 'escudo-magico', no: 5, dias: 7, custo: { ouro: 250 }, texto: '+1 de Defesa em todas as batalhas. Desta vez, quem passar por perto tem ordem de parar.', mods: { def: 1 } },
-  mensageiros: { nome: 'Correio de Hipogrifos', icone: 'recrutas', no: 6, dias: 10, custo: { graca: 3 }, texto: '+20% de recrutas na próxima leva.', mods: { recrutas: 20 } }
+  celeiros: { nome: 'Mesa Posta', icone: 'moral', no: 0, dias: 7, custo: { ouro: 150 }, texto: '+3 de moral por mês. Harun abre a cozinha para a tropa.', mods: { moral: 3 } },
+  turno: { nome: 'Turno dos Anões', icone: 'oficina', no: 1, dias: 7, custo: { ouro: 100 }, texto: 'Obras custam 30% menos e ficam prontas 1 mês antes, com o barulho incluído no preço.', mods: { obra: 0.7, obraMeses: -1 } },
+  pedagio: { nome: 'Feira dos Currais', icone: 'ouro', no: 3, dias: 10, custo: { moral: 8 }, texto: '+40% de renda de Ouro. Tilverton vende para nós, ao preço de quem não nos deve nada.', mods: { ouro: 40 } },
+  cisternas: { nome: 'Água de Halfhap', icone: 'hospital', no: 4, dias: 7, custo: { graca: 2 }, texto: 'Mais 15% das baixas voltam depois de cada vitória, e general ferido fica fora 1 mês em vez de 3. Ninguém pergunta quem enche a cisterna.', mods: { enfermaria: 15, ferido: -2 }, NOVA_MECANICA: { travaMarca: 'escrito', motivo: 'Os poços já não estavam lá.' } },
+  ronda: { nome: 'Vigília da Torre Negra', icone: 'escudo-magico', no: 5, dias: 7, custo: { ouro: 250 }, texto: '+2 de Defesa em todas as batalhas. Desta vez, quem passar por perto tem ordem de parar.', mods: { def: 2 } },
+  mensageiros: { nome: 'Correio de Hipogrifos', icone: 'recrutas', no: 6, dias: 10, custo: { graca: 3 }, texto: 'Na hora, até 300 de Ouro em recrutas da reserva entram de graça. E +20% de recrutas em cada leva.', mods: { recrutas: 20 }, ef: { recrutasOuro: 300 } }
 };
 
 /* ---------- Atos ----------
@@ -798,7 +799,7 @@ const TEXTOS = {
   ajRecrutas: '<p>Recrute de qualquer lugar. Em {capital} e em {posto} a tropa entra na hora; longe dali, ela viaja por metade da distância em meses.</p><p>Enquanto Ghondalaath viver, <b>comboio na estrada pode não chegar inteiro</b>. Cobre ajuda.</p><p><b>Regimentos juntos:</b> um exército com 5 ou mais tipos de tropa luta com +1 de moral. Com 1 ou 2 tipos, da Stonebolt Trail em diante, luta com −1.</p><p>O nível do general define quantos esquadrões diferentes ele leva. Tropa sem vaga pode ficar na guarnição, que também defende {capital}.</p>',
   ajGeneral: '<p>O general não entra na grade. Uma vez por rodada, na vez de um esquadrão seu, ele usa um poder e gasta <b>Vigor</b>. O Vigor volta 5 por mês, ou inteiro em {capital}.</p><p>Cada nível dá +1 de Ataque e Defesa ao exército e uma escolha entre duas melhorias.</p>',
   ajContra: '<p><b>Lanceiros</b> seguram Worgs e Wyverns.<br><b>Magos de Guerra</b> impedem que os Trolls fechem as feridas e derrubam Gigantes, que ignoram metade dos tiros comuns.<br><b>Purple Dragons e Grifos</b> caçam Arqueiros Orcs e Magos Zhentarim.<br><b>Anões de Goldblade</b> moem Goblins, porque revidam sempre. Sem Goblins na frente, os <b>Ogros</b> ficam sem escudo.<br><b>Hobgoblins</b> levantam o escudo contra flecha. Contra fogo, não adianta.<br><b>Gárgulas</b> são pedra na 1ª rodada. Guarde os golpes fortes para a 2ª.</p>',
-  ajIncursoes: '<p>A partir do 10º mês, o inimigo manda incursões rumo a {capital}. A rota e os meses restantes aparecem no mapa. Intercepte com um exército no caminho, ou deixe tropas na guarnição. Eles medem o seu maior exército antes de mandar gente: umas incursões são pequenas, outras pedem os dois exércitos juntos. A cada lugar que toma, a incursão perde 15% da tropa. Vencer o chefe da região dá 7 meses de trégua.</p>',
+  ajIncursoes: '<p>A partir do 10º mês, o inimigo manda incursões rumo a {capital}. A rota e os meses restantes aparecem no mapa. O painel diz a chance de cada escolha: ir até ela, ou esperar em {capital}, onde a milícia e a guarnição lutam junto. Lugar perdido se retoma sem luta. Eles medem o seu maior exército antes de mandar gente: umas incursões são pequenas, outras pedem os dois exércitos juntos. A cada lugar que toma, a incursão perde 15% da tropa. Vencer o chefe da região dá 7 meses de trégua.</p>',
   ajCerco: '<p>Neidlig não se toma num dia. Com um exército em Startop Peak, escolha entre <b>cavar mais um mês</b> e <b>assaltar</b>. São no máximo 6 valas. Cada uma enfraquece a cidadela, que não recebe mais reforço, e custa moral. Quem tem água cava por menos.</p>',
   terraFechada: 'Em breve',
   titulos: { quase: 'À Vista de Neidlig', brasa: 'Fogueira Teimosa', nome: 'Nome na Lista', limpa: 'Marechal sem Recuo', rapida: 'Mais Rápido que o Pão', nomes: 'Guardião dos Nomes', media: 'Comando da Marcha de Ferro', longa: 'O Último a Dobrar a Tenda' },
@@ -863,7 +864,7 @@ const NOVA_MECANICA = {
   2: { nome: 'Cartas que lembram', usa: ['CARTAS', 'ORDEM_CARTAS', 'EPILOGOS.pessoas'], numeros: { intervaloPorta: 1, intervaloFio: 2, intervaloSolta: 4, maximoPorPorta: 2 } },
   3: { nome: 'A ponte e a cidade livre', usa: ['PONTE', 'NOS.livre', 'CASAS.aguarda'], numeros: {} },
   4: { nome: 'O dono do céu', usa: ['TEXTOS.comboioAtacado', 'TEXTOS.comboioCobre', 'TEXTOS.comboioSalvo'], numeros: { doLugar: 2, ateOLugar: 9, chance: 1 / 3, perda: 0.25, perdaComCobre: 0.15, perdaComBobinas: 0.1, eclipseDano: 220, eclipseUsos: 4, eclipseUsosComBobinas: 2, pvGhondalaath: 800, danoGhondalaath: [45, 60], ouroGhondalaath: 900 } },
-  5: { nome: 'O cerco de Neidlig', usa: ['CERCO'], numeros: { deOnde: 12, maximo: 6, perda: 0.06, perdaComSapadores: 0.08, moral: -2, moralSemAgua: -4, pvSrubaash: 1100, ouroSrubaash: 1500 } }
+  5: { nome: 'O cerco de Neidlig', usa: ['CERCO'], numeros: { deOnde: 12, maximo: 6, perda: 0.06, perdaComSapadores: 0.08, moral: -2, moralSemAgua: -4, pvSrubaash: 1400, ouroSrubaash: 1500 } }
 };
 
 module.exports = { AMBIENTE, ABERTURA, MOLDURA, TEXTOS, INTERFACE, NOS, ESTRADAS, DESENHO_ESTRADAS, PONTE, REGIOES, TIPOS_NO, DIFICULDADES, UNIDADES, TRACOS, GENERAIS, PODERES, EDIFICIOS, CARTAS, ORDEM_CARTAS, PORTAS, CONSELHOS, RECURSOS, BENCAOS, DECRETOS, CASAS, COMANDANTES, MUNDO, ATOS, CONTAGEM, FALAS, CALENDARIO, CERCO, EPILOGOS, FIOS, NOVA_MECANICA };

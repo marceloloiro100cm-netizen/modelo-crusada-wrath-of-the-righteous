@@ -35,6 +35,9 @@
     gar: { lado: 1, atq: 12, def: 13, min: 10, max: 14, pv: 45, vel: 6, inic: 9, ouro: 85, icone: 'muralha', escala: 1.1, voa: true, tracos: ['pedra', 'voo'], som: ['garras', 'pedra'], arte: { sprite: ['gargula'], retrato: ['u-gargula'] } }
   };
 
+  /* Traços cuja regra é só um multiplicador (ver js/batalha.js) */
+  const TRACOS = { bote: { regra: { lado: 'ataca', modo: 'perto', ateRodada: 2, mult: 1.25 } }, ferro: { regra: { lado: 'sofre', modo: 'tiro', mult: 0.5 } } };
+
   /* Vozes: [dor, morte] */
   const SONS = {
     humano: [['humano-dor-1', 'humano-dor-2'], ['humano-morte-1', 'humano-morte-2']], anao: [['anao-dor'], ['anao-morte']], cavalo: [['cavalo-dor'], ['humano-morte-1', 'humano-morte-2']], grifo: [['grifo-dor'], ['grifo-morte']],
@@ -46,14 +49,14 @@
   const PODERES = {
     avanco: { icone: 'avancar', vigor: 7, alvo: 'aliado' },
     muralha: { icone: 'defender', vigor: 8, alvo: 'aliado' },
-    brado: { icone: 'moral', vigor: 8, alvo: 'nenhum' },
+    brado: { icone: 'moral', vigor: 6, alvo: 'nenhum' },
     reserva: { icone: 'ressurreicao', vigor: 14, alvo: 'aliado', usos: 1 },
     presa: { icone: 'objetivo', vigor: 8, alvo: 'inimigo' },
     fosso: { icone: 'flanquear', vigor: 10, alvo: 'casa' },
     chuva: { icone: 'municao', vigor: 12, alvo: 'inimigo' },
-    emboscada: { icone: 'espiar', vigor: 14, alvo: 'nenhum', usos: 1 },
+    emboscada: { icone: 'espiar', vigor: 8, alvo: 'nenhum', usos: 1 },
     lanca: { icone: 'raio', vigor: 10, alvo: 'inimigo' },
-    nevoa: { icone: 'atordoado', vigor: 8, alvo: 'inimigo' },
+    nevoa: { icone: 'atordoado', vigor: 6, alvo: 'inimigo' },
     veu: { icone: 'escudo-magico', vigor: 10, alvo: 'aliado' },
     estrela: { icone: 'tempestade', vigor: 16, alvo: 'casa', usos: 1 }
   };
@@ -85,8 +88,8 @@
   /* incursaoRampa: tamanho das primeiras incursões, para o jogador aprender a se defender antes de precisar */
   const DIFICULDADES = {
     recruta: { icone: 'recrutas', milicia: 1, guarnicao: 0.85, crescimento: 0.03, fortaleza: 1, ataque: 0, ouro: 130, enfermaria: 55, incursaoRampa: [0.7, 0.85], incursaoMede: 0.4, incursaoPiso: 0.3, incursaoIntervalo: 9, parada: { dias: 12, moral: 1 }, retirada: 55 },
-    veterano: { icone: 'medalha', milicia: 1, guarnicao: 1.25, crescimento: 0.045, fortaleza: 1, ataque: 0, ouro: 125, enfermaria: 45, incursaoRampa: [], incursaoMede: 1.45, incursaoPiso: 0.35, incursaoIntervalo: 7, parada: { dias: 7, moral: 2 }, retirada: 45 },
-    implacavel: { icone: 'caveira', milicia: 0.3, guarnicao: 1.3, crescimento: 0.05, fortaleza: 1, ataque: 3, ouro: 125, enfermaria: 35, incursaoRampa: [0.95], incursaoMede: 1.55, incursaoPiso: 0.5, incursaoIntervalo: 9, parada: { dias: 7, moral: 2 }, retirada: 35 }
+    veterano: { icone: 'medalha', milicia: 0.4, guarnicao: 1.55, crescimento: 0.03, fortaleza: 1, ataque: 0, ouro: 145, enfermaria: 45, incursaoRampa: [0.6, 0.8], incursaoMede: 1.35, incursaoVaria: 0.3, incursaoDesgaste: 3, folgaPasso: 0.15, incursaoPiso: 0.35, incursaoIntervalo: 7, parada: { dias: 7, moral: 2 }, retirada: 45 },
+    implacavel: { icone: 'caveira', milicia: 0.15, guarnicao: 1.55, crescimento: 0.05, fortaleza: 1, ataque: 3, ouro: 125, enfermaria: 35, incursaoRampa: [0.65, 0.85], incursaoMede: 1.65, incursaoTeto: 2, incursaoVaria: 0.4, incursaoDesgaste: 0, folgaPasso: 0.1, moralDerrota: -12, incursaoPiso: 0.5, incursaoIntervalo: 7, parada: { dias: 6, moral: 3, piso: 0 }, retirada: 35 }
   };
 
   const RECURSOS = {
@@ -100,7 +103,11 @@
     largura: 9,
     altura: 7,
     moralPct: 8,
-    exaustaoRodada: 8,
+    /* Faixas de moral, até que valor cada uma vai: recrutas (%), moral de combate e renda de Ouro (%) */
+    faixasMoral: [{ id: 'abatida', nome: 'Abatida', ate: 39, recr: -20, comb: -1, ouro: -15 }, { id: 'firme', nome: 'Firme', ate: 69, recr: 0, comb: 0, ouro: 0 }, { id: 'inspirada', nome: 'Inspirada', ate: 100, recr: 15, comb: 1, ouro: 10 }],
+    moralMeio: 45, // para onde ela volta sozinha, um ponto por mês
+    mesesFerido: 3, // quanto o general fica fora depois de uma derrota
+    exaustaoRodada: 7,
     exaustaoPct: 35,
     rodadaMax: 20,
     tiroLongo: 6,
@@ -109,6 +116,7 @@
     esquadroesCampo: 12,
     uniao: { muitos: 5, poucos: 2, regiao: 2 },
     inicio: { ouro: 400, material: 20, graca: 2, moral: 60, exercito: [['mil', 40], ['arq', 15], ['lan', 8]], reserva: ['mil', 'lan', 'arq'] },
+    voluntariosMes: 0.12, // recrutas que chegam a cada mês sem leva, como parte dela
     segundoExercito: [['mil', 24], ['arq', 12], ['lan', 8]], // tropas de quem assume o segundo exército
     sobra: ['mil', 5], // quem escapa quando um exército é destruído
     milicia: 'mil',
@@ -124,6 +132,7 @@
     moralVitoria: 5,
     moralChefe: 15,
     moralDerrota: -8,
+    moralUnica: -5, // quando uma criatura única cai para sempre
     moralNo: -3,
     moralRecuo: -4,
     folegoDerrota: 5,
@@ -153,5 +162,5 @@
   const MECANICA = { calendario: { crescimentoLeva: 6 / 7, mesesDeLeva: [3, 9], mesesDeInverno: [12, 1, 2] }, cartas: { intervaloPorta: 1, intervaloFio: 2, intervaloSolta: 4, maximoPorPorta: 2 } };
 
   const REG = typeof CAMPANHAS !== 'undefined' ? CAMPANHAS : require('./registro.js');
-  REG.comum({ UNIDADES: Object.assign({}, ALIADOS, BESTIARIO), SONS, PODERES, NIVEIS, EDIFICIOS, MELHORIA_EDIFICIO, CIDADELA_INICIAL, DIFICULDADES, RECURSOS, REGRAS, AMBIENTE, MUNDO, FOCOS, PEDRAS, MECANICA });
+  REG.comum({ UNIDADES: Object.assign({}, ALIADOS, BESTIARIO), TRACOS, SONS, PODERES, NIVEIS, EDIFICIOS, MELHORIA_EDIFICIO, CIDADELA_INICIAL, DIFICULDADES, RECURSOS, REGRAS, AMBIENTE, MUNDO, FOCOS, PEDRAS, MECANICA });
 })();

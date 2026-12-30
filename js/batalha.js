@@ -31,7 +31,7 @@
   const vale = (g, lado, outro, tiro, rodada) => g.lado === lado && !(g.modo && g.modo !== (tiro ? 'tiro' : 'perto')) && !(g.daRodada && rodada < g.daRodada) && !(g.ateRodada && rodada > g.ateRodada) && (!g.contra || Object.keys(g.contra).some(k => k === 'tipos' ? g.contra.tipos.includes(outro.tipo) : !!U[outro.tipo][k] === g.contra[k]));
   /* Traços por código (js/mecanicas.js, MECANICAS.traco): só pesam na batalha em que alguém os tem */
   const LIVRO = (raiz.MECANICAS || {}).tracos || {}, CODIGO = {}, NADA = []; for (const t in U) U[t].tracos.forEach(k => { for (const g in LIVRO[k] || {}) { const c = CODIGO[t] = CODIGO[t] || {}; (c[g] = c[g] || []).push(LIVRO[k][g]); } });
-  const codigo = (t, g) => (CODIGO[t] && CODIGO[t][g]) || NADA, temCodigo = t => !!CODIGO[t], aux = ev => ({ ev, curar, ferir, distancia, vivos, pvTotal, U });
+  const codigo = (t, g) => (CODIGO[t] && CODIGO[t][g]) || NADA, temCodigo = t => !!CODIGO[t], aux = (ev, b) => ({ ev, curar, ferir, distancia, vivos, pvTotal, U, longe: R.tiroLongo, golpe: (s, e, o) => rolar(b, s, conta(b, s, e, o).mult), ganho: (s, e, o) => ganho(e, mediaDano(s, conta(b, s, e, o).mult)) });
   const MEL = {}; for (const g in D.GENERAIS) for (const m of D.GENERAIS[g].melhorias.flat()) for (const k in m.mods) MEL[k] = m.nome;
 
   /* ---------- Criação ---------- */
@@ -57,7 +57,7 @@
           def: u.def + nv + (l.def || 0) + somaMods(g, 'def') + modTipo(g, 'defTipo', e[0]) + ((l.defTipo && l.defTipo[e[0]]) || 0) + (ex.def || 0),
           vel: u.vel + modTipo(g, 'velTipo', e[0]), inic: u.inic + somaMods(g, 'inic') + modTipo(g, 'inicTipo', e[0]),
           origem: ex.origem || null, acido: 0, pavor: 0, ret: 0, atingido: false, usosCura: u.usosCura || 0, ef: {}, defende: false,
-          agiu: false, esperou: false, extra: false, queimado: -9, avanco: false, desempate: 0
+          agiu: false, esperou: false, extra: false, queimado: -9, avanco: false, desempate: 0, vet: ex.vet || 0
         });
       });
     });
@@ -108,8 +108,8 @@
     if (b.codigo) codigo(s.tipo, 'moral').forEach(f => { m = f(b, s, m); }); if (tem(s, 'vontade')) m = Math.max(0, m);
     return Math.max(-3, Math.min(3, m));
   }
-  const velDe = s => { const v = Math.max(1, s.vel + (s.avanco ? 2 : 0) - (s.ef.nevoa ? 3 : 0)); return CODIGO[s.tipo] ? codigo(s.tipo, 'velocidade').reduce((x, f) => Math.max(1, f(s, x)), v) : v; };
-  const inicDe = (b, s) => s.inic - (s.ef.nevoa ? 4 : 0) - (b.emboscada !== null && b.rodada === 1 && s.lado !== b.emboscada ? 100 : 0);
+  const velDe = s => { let v = Math.max(1, s.vel + (s.avanco ? 2 : 0) - (s.ef.nevoa ? 3 : 0)); if (s.ef.lento) v = Math.ceil(v * s.ef.lento.v); return CODIGO[s.tipo] ? codigo(s.tipo, 'velocidade').reduce((x, f) => Math.max(1, f(s, x)), v) : v; };
+  const inicDe = (b, s) => codigo(s.tipo, 'iniciativa').reduce((v, f) => f(b, s, v), s.inic) - (s.ef.nevoa ? 4 : 0) - (b.emboscada !== null && b.rodada === 1 && s.lado !== b.emboscada ? 100 : 0);
   const defDe = (s, b) => { let d = s.def - s.acido + (s.defende ? 3 : 0); if (b && b.codigo) { codigo(s.tipo, 'defesa').forEach(f => { d = f(b, s, d); }); for (const z of b.esq) if (z !== s && z.n > 0) codigo(z.tipo, 'defesaDeOutro').forEach(f => { d = f(b, z, s, d); }); } return d; };
   const ocupado = (b, x, y, exceto) => b.obst.some(o => o.x === x && o.y === y) || b.esq.some(s => s.n > 0 && s.id !== exceto && s.x === x && s.y === y);
   const encostado = (b, s) => { for (const e of b.esq) if (e.n > 0 && e.lado !== s.lado && distancia(s, e) === 1) return true; return false; };
@@ -160,9 +160,9 @@
     o = o || {}; const nS = o.n === undefined ? s.n : o.n, us = U[s.tipo], da = defDe(a, b), dif = s.atq - da, itens = [];
     let m = 1; const f = (rot, v) => { m *= v; itens.push([rot, v]); };
     f(`Ataque ${s.atq} contra Defesa ${da}`, Math.max(0.3, Math.min(2.5, 1 + 0.05 * dif)));
-    if (o.tiro) { if (distancia(s, a) > R.tiroLongo) f(`Tiro longo (mais de ${R.tiroLongo} casas)`, 0.5); if (tem(a, 'couraca')) f(D.TRACOS.couraca.nome, 0.5); if (tem(a, 'ossos')) f(D.TRACOS.ossos.nome, 0.75); }
+    if (o.tiro) { if (distancia(s, a) > R.tiroLongo) f(`Tiro longo (mais de ${R.tiroLongo} casas)`, 0.5); if (tem(a, 'couraca') && !tem(s, 'labareda')) f(D.TRACOS.couraca.nome, 0.5); if (tem(a, 'ossos') && !tem(s, 'labareda')) f(D.TRACOS.ossos.nome, 0.75); } // o fogo dos magos passa pelo couro e pelo escudo
     else if (us.tiro) f('Atirador em corpo a corpo', 0.5);
-    if (tem(s, 'investida') && o.passos > 0) f(`${D.TRACOS.investida.nome} (${o.passos} ${o.passos > 1 ? 'casas' : 'casa'})`, 1 + Math.min(0.4, 0.08 * o.passos));
+    if (tem(s, 'investida') && o.passos > 0 && !(s.memoria && s.memoria.apeado)) f(`${D.TRACOS.investida.nome} (${o.passos} ${o.passos > 1 ? 'casas' : 'casa'})`, 1 + Math.min(0.4, 0.08 * o.passos));
     if (tem(s, 'enxame') && (a.atingido || o.atingido)) f(D.TRACOS.enxame.nome, 1.2);
     if (tem(s, 'frenesi') && nS <= s.n0 / 2) f(D.TRACOS.frenesi.nome, 1.25);
     if (b.rei !== null && b.rei !== s.id && U[s.tipo].tribo && b.esq[b.rei].n > 0 && b.esq[b.rei].lado === s.lado && (distancia(b.esq[b.rei], s) === 1 || b.rufo >= b.rodada)) f(D.TRACOS.tambores.nome, 1.2);
@@ -175,7 +175,8 @@
     if (dePedra(b, a)) f(D.TRACOS.pedra.nome, 0.5);
     if (POR_DADOS[s.tipo]) POR_DADOS[s.tipo].forEach(g => { if (vale(g, 'ataca', a, o.tiro, b.rodada)) f(g.nome, g.mult); });
     if (POR_DADOS[a.tipo]) POR_DADOS[a.tipo].forEach(g => { if (vale(g, 'sofre', s, o.tiro, b.rodada)) f(g.nome, g.mult); });
-    if (b.codigo) { codigo(s.tipo, 'conta').forEach(g => g(b, s, a, o, f, 'ataca')); codigo(a.tipo, 'conta').forEach(g => g(b, s, a, o, f, 'sofre')); for (const z of b.esq) if (z !== s && z !== a && z.n > 0) codigo(z.tipo, 'aura').forEach(g => g(b, z, s, a, o, f)); }
+    if (b.codigo) { codigo(s.tipo, 'conta').forEach(g => g(b, s, a, o, f, 'ataca', aux(null, b))); codigo(a.tipo, 'conta').forEach(g => g(b, s, a, o, f, 'sofre', aux(null, b))); for (const z of b.esq) if (z !== s && z !== a && z.n > 0) codigo(z.tipo, 'aura').forEach(g => g(b, z, s, a, o, f, aux(null, b))); }
+    if (s.vet) f('Veterana', 1 + 0.25 * s.vet); if (a.vet) f('Defesa de veterana', 1 / (1 + 0.25 * a.vet));
     if (o.area) f('Efeito em área', 0.5);
     if (b.rodada >= R.exaustaoRodada) f('Exaustão', 1 + R.exaustaoPct / 100 * (b.rodada - R.exaustaoRodada + 1));
     return { mult: m, itens };
@@ -185,7 +186,8 @@
     const d = Math.max(0, dano - (a.ef.veu ? a.ef.veu.pv : 0)), h = pvTotal(a) - d;
     return h <= 0 ? a.n : a.n - Math.ceil(h / U[a.tipo].pv);
   }
-  const revida = (b, s, a) => !tem(s, 'bote') && !dePedra(b, a) && (tem(a, 'inabalavel') || !a.ret);
+  /* Contra-ataque: só quem tem o traço. Pés de Pedra revida sempre; Revide, uma vez por rodada. O golpe antecipado da Parede de Lanças é outra coisa */
+  const revida = (b, s, a) => !tem(s, 'bote') && !dePedra(b, a) && (tem(a, 'inabalavel') || (tem(a, 'revide') && !a.ret)), revidaria = a => tem(a, 'inabalavel') || tem(a, 'revide');
   /* Gárgulas: estátuas na 1ª rodada. Ogros: seguram na frente do corpo a tropa da lista "escudo" mais próxima. */
   function dePedra(b, s) { return b.rodada === 1 && tem(s, 'pedra'); }
   function inquilino(b, s) { const l = U[s.tipo].escudo || []; return b.esq.some(e => l.includes(e.tipo) && e.lado === s.lado && e.n > 0 && distancia(e, s) === 1); }
@@ -211,7 +213,7 @@
     if (!tiro && !usouRet && revida(b, s, a)) {
       const rn = n => conta(b, a, s, { reacao: true, n }), rc = rn(a.n - p.bMin), rMin = a.n - p.bMax > 0 ? extremo('min', a, a.n - p.bMax, a.n - p.bMin, rn) : 0, rMax = extremo('max', a, a.n - p.bMax, a.n - p.bMin, rn);
       p.ret = { min: rMin, max: rMax, bMin: rMin ? baixas(s, rMin) : 0, bMax: rMax ? baixas(s, rMax) : 0, itens: rc.itens };
-    } else p.semRet = tiro ? 'Tiro não sofre retaliação.' : usouRet ? `O alvo gastou a retaliação: ${D.TRACOS.parede.nome}.` : dePedra(b, a) ? `${D.TRACOS.pedra.nome}: não revida na 1ª rodada.` : tem(s, 'bote') ? `${D.TRACOS.bote.nome}: sem retaliação.` : 'O alvo já revidou nesta rodada.';
+    } else p.semRet = tiro || !revidaria(a) ? null : tem(s, 'bote') ? `${D.TRACOS.bote.nome}: ele não consegue revidar.` : dePedra(b, a) ? `${D.TRACOS.pedra.nome}: não revida na 1ª rodada.` : 'Ele já revidou nesta rodada.'; // sem quem revide, a prévia não diz nada
     s.x = pos.x; s.y = pos.y; return p;
   }
 
@@ -220,7 +222,7 @@
     let d = dano, absorvido = 0;
     if (a.ef.veu) { absorvido = Math.min(d, a.ef.veu.pv); d -= absorvido; a.ef.veu.pv -= absorvido; if (a.ef.veu.pv <= 0) delete a.ef.veu; }
     const antes = a.n, h = pvTotal(a) - d, pv = U[a.tipo].pv;
-    let volta = false; if (h <= 0) { a.n = 0; a.topo = 0; if (b.codigo) volta = codigo(a.tipo, 'aoCair').some(f => f(b, a, aux(ev))) && a.n > 0; } else { a.n = Math.ceil(h / pv); a.topo = h - (a.n - 1) * pv; }
+    let volta = false; if (h <= 0) { a.n = 0; a.topo = 0; if (b.codigo) volta = codigo(a.tipo, 'aoCair').some(f => f(b, a, aux(ev, b))) && a.n > 0; } else { a.n = Math.ceil(h / pv); a.topo = h - (a.n - 1) * pv; }
     a.atingido = true; b.lados[1 - a.lado].dano += d; b.lados[1 - a.lado].feriu = b.rodada;
     ev.push(Object.assign({ t: 'dano', alvo: a.id, dano, absorvido, baixas: antes - a.n, n: a.n, topo: a.topo }, info));
     if (a.id === b.rei && a.n > 0 && !b.rufo && pvTotal(a) <= pv / 2) { b.rufo = b.rodada + 1; ev.push({ t: 'rufo', id: a.id }); } // com meia vida, o rei toca os tambores para todos
@@ -256,6 +258,7 @@
     if (a.n > 0 && tem(s, 'acido') && a.acido < 3) { a.acido++; ev.push({ t: 'efeito', id: a.id, ef: 'acido', v: a.acido }); }
     if (a.n > 0 && tem(s, 'pavor') && !tem(a, 'vontade') && a.pavor < 3) { a.pavor++; ev.push({ t: 'efeito', id: a.id, ef: 'pavor', v: a.pavor }); }
     perto.forEach(e => { const c = conta(b, s, e, { tiro: true, area: true }); ferir(b, e, rolar(b, s, c.mult), ev, { de: s.id, area: true }); });
+    if (b.codigo) codigo(s.tipo, 'aoAtirar').forEach(f => f(b, s, a, aux(ev, b)));
     return longe;
   }
   /* Move casa a casa; armadilhas do lado oposto param o movimento. Devolve quantas casas andou ou -1 se parou. */
@@ -308,14 +311,14 @@
       if (tem(s, 'pedra') && b.rodada === 2) ev.push({ t: 'desperta', id: s.id });
       if (!tem(s, 'fecha') || s.topo >= U[s.tipo].pv) continue; if (s.queimado === b.rodada - 1) { ev.push({ t: 'cauteriza', id: s.id }); continue; } const c = U[s.tipo].pv - s.topo; s.topo = U[s.tipo].pv; ev.push({ t: 'fecha', id: s.id, cura: c, n: s.n, topo: s.topo });
     }
-    if (b.codigo) for (const s of vivos(b)) codigo(s.tipo, 'aoComecarRodada').forEach(f => f(b, s, aux(ev)));
+    if (b.codigo) for (const s of vivos(b)) codigo(s.tipo, 'aoComecarRodada').forEach(f => f(b, s, aux(ev, b)));
     // golpe anunciado na rodada anterior
     const ch = b.esq.find(s => s.n > 0 && tem(s, 'eclipse'));
     if (!ch) { b.eclipse = null; return; }
     if (!b.eclipse) b.eclipse = { usos: b.eclipseUsos, alvo: null };
     if (b.eclipse.alvo !== null) {
       const a = b.esq[b.eclipse.alvo];
-      if (a.n > 0) { ev.push({ t: 'eclipse', id: ch.id, alvo: a.id }); let d = R.eclipseDano; if (a.defende) d = Math.round(d / 2); if (a.ef.muralha) d = Math.round(d * (1 - a.ef.muralha.v / 100)); ferir(b, a, d, ev, { eclipse: true }); }
+      if (a.n > 0) { ev.push({ t: 'eclipse', id: ch.id, alvo: a.id }); let d = R.eclipseDano; if (a.defende) d = Math.round(d / 2); if (a.ef.muralha) d = Math.round(d * (1 - a.ef.muralha.v / 100)); if (b.codigo) { codigo(a.tipo, 'golpeMarcado').forEach(f => { d = f(b, a, d, aux(ev, b)); }); for (const z of vivos(b)) if (z !== a) codigo(z.tipo, 'golpeMarcadoEmOutro').forEach(f => { d = f(b, z, a, d, aux(ev, b)); }); } if (d > 0) ferir(b, a, d, ev, { eclipse: true }); }
       b.eclipse.alvo = null; if (fim(b, ev)) return;
     }
     if (b.eclipse.usos > 0) {
@@ -333,7 +336,7 @@
       if (!s) {
         s = ordemPendente(b)[0];
         if (!s) { novaRodada(b, ev); if (b.fase === 'fim') return; continue; }
-        if (b.codigo && codigo(s.tipo, 'aoComecarVez').some(f => f(b, s, aux(ev)))) { s.agiu = true; ev.push({ t: 'espera-traco', id: s.id }); continue; }
+        if (b.codigo && codigo(s.tipo, 'aoComecarVez').some(f => f(b, s, aux(ev, b)))) { s.agiu = true; ev.push({ t: 'espera-traco', id: s.id }); continue; }
         const m = moralDe(b, s);
         if (m < 0 && !s.testou) { s.testou = true; if (sorte(b) < R.moralPct / 100 * -m) { s.agiu = true; s.defende = false; ev.push({ t: 'moral', id: s.id, bom: false }); continue; } }
       }
@@ -351,7 +354,7 @@
   function iniciar(b) {
     const ev = []; if (b.fase !== 'posicao') return ev;
     b.fase = 'luta'; if (b.chamadoEmboscada) { b.emboscada = 0; ev.push({ t: 'poder', lado: 0, poder: 'emboscada', trilha: true }); }
-    if (b.codigo) for (const s of vivos(b)) codigo(s.tipo, 'aoComecar').forEach(f => f(b, s, aux(ev)));
+    if (b.codigo) for (const s of vivos(b)) codigo(s.tipo, 'aoComecar').forEach(f => f(b, s, aux(ev, b)));
     novaRodada(b, ev); proximo(b, ev); return ev;
   }
 
@@ -494,6 +497,7 @@
       if (t.tiro) {
         let nota = ganho(a, mediaDano(s, conta(b, s, a, { tiro: true }).mult));
         if (tem(s, 'labareda')) for (const e of inim) if (e !== a && aoLado(e, a)) nota += ganho(e, mediaDano(s, conta(b, s, e, { tiro: true, area: true }).mult));
+        if (b.codigo) codigo(s.tipo, 'notaTiro').forEach(f => { nota += f(b, s, a, aux(null, b)); });
         if (tem(s, 'acido') && a.acido < 3) nota += valor(a) * 0.03; if (tem(s, 'pavor') && a.pavor < 3 && !tem(a, 'vontade')) nota += valor(a) * 0.05;
         if (!m || nota > m.nota) m = { nota, ac: { t: 'atirar', alvo: a.id } };
       } else for (const c of t.casas) {
@@ -584,7 +588,7 @@
     return { vitoria: vit / n, perdaMin: q(0.1), perdaMax: q(0.9), perdaMed: q(0.5), rodadas: rod / n, vigor: vigor / n };
   }
 
-  return { sorte, inteiro, K, vizinhos, distancia, aoLado, criar, arrumar, posicionar, iniciar, agir, decidir, resolver, autoTurno, simular, resumo, fila, atual: emAtual, vivos, pvTotal, valor, tem, moralDe, velDe, inicDe, defDe, ocupado, alcance, caminho, alvos, alvosCura, podeAtirar, prever, conta, valorPoder, textoPoder, motivoPoder, alvosPoder, casasPoder, alvosChuva, usosPoder };
+  return { sorte, inteiro, K, vizinhos, distancia, aoLado, criar, arrumar, posicionar, iniciar, agir, decidir, resolver, autoTurno, simular, resumo, fila, atual: emAtual, vivos, pvTotal, valor, tem, moralDe, velDe, inicDe, defDe, ocupado, alcance, caminho, alvos, alvosCura, podeAtirar, revida, revidaria, prever, conta, valorPoder, textoPoder, motivoPoder, alvosPoder, casasPoder, alvosChuva, usosPoder };
   }
   raiz.motorDeBatalha = motorDeBatalha; if (typeof module !== 'undefined' && module.exports) module.exports = motorDeBatalha;
 })(typeof window !== 'undefined' ? window : globalThis);

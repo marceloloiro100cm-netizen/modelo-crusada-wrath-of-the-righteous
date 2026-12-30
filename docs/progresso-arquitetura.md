@@ -14,7 +14,7 @@ Objetivo: núcleo comum separado das campanhas. A Marcha de Ferro vira um pacote
 - [x] 5. Validador (`tools/validar-campanha.js`), campanha de exemplo (`testes/campanhas/helmlands-exemplo`), `C.resumoFinal(c)`, `C.conquistas(c, conta)`, criatura única, festa, boato, traço por dados e por código. `testes/pacotes.js`: 42 de 42. Salvamento real feito pelo código antigo abre e segue igual lance por lance.
 - [x] 6. `docs/COMO-CRIAR-CAMPANHA.md`. `node testes/tudo.js`: 12 de 12. `node testes/igual.js tudo`: 99 de 99 (conferir de novo no fim).
 - [x] 7. Etapa separada, muda comportamento. Defeitos do testador 1, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15 e 17, e aviso de tropa sem vaga que vai para a base. `testes/defeitos.js` (14 casos, 12 falhavam antes) e `testes/cliques.js` (16 casos no navegador).
-- [ ] 8. Números de equilíbrio: não feitos. Ver o fim deste arquivo.
+- [x] 8. Números de equilíbrio: feitos na rodada seguinte, abaixo.
 
 ## As duas provas de que a estrutura não mudou o jogo
 1. Dados: 3.174 valores montados iguais aos antigos, na mesma ordem. Saíram `INTERFACE` e `mundoAno`, que ninguém lê.
@@ -53,3 +53,18 @@ Depois de juntar arte ou texto: `node tools/gerar-marcha.js && node tools/gerar-
 
 ## O que falta (etapa 8)
 Itens 1, 3, 4, 5 e 14 de decisões do coordenador (revide só com traço, rampa de incursões, moral com peso, renda no ato III) e o ritmo lento da campanha do dono. Todos cabem em `js/comum.js` (`REGRAS`, `DIFICULDADES`, `tracos`) ou no pacote, menos o revide, que mora em `revida()` e `golpear()` de `js/batalha.js`.
+
+# Rodada de motor e conteúdo
+Medidor: `node testes/medir.js 14 medio,calmo` (14 por general, 42 por dificuldade). O robô `calmo` imita quem joga devagar: espera vantagem grande, perde um mês em cada três sem dar ordem, esquece decretos. No Veterano ele matava o dragão em Marpenoth de 1459, perto do que aconteceu com o autor do pedido (1460). Medidas em `docs/medidas-equilibrio.md`.
+
+- [x] A. Contra-ataque só com traço. `inabalavel` (Anões) revida sempre; `revide` (dragão e rei) uma vez por rodada; Parede de Lanças continua golpeando antes de quem anda. Bote do Worg perdeu metade do sentido e ganhou +25% de dano nas duas primeiras rodadas. O fogo dos magos passa por Couro Grosso e Escudos Altos, como a ajuda já dizia. Guarnições 1,35 e 1,4, exaustão da 7ª rodada.
+- [x] B. Equilíbrio e ritmo (os números finais saem depois de C e D, porque os eventos também pesam).
+  - Moral em `REGRAS.faixasMoral` (39, 69), Ouro -15% e +10%, volta para 45. Renda nova nos atos I, II e III. Ordem de Ferro a 8, Neidlig +20%, rei com 1.400 de vida. Três cartas com opção dominada corrigidas.
+  - Decretos: Mesa Posta +3; Turno -30% e um mês a menos; Feira +40%; Água de Halfhap +15% e ferido só 1 mês; Vigília +2 de Defesa; Correio dá 300 de Ouro em recrutas na hora. Efeitos novos no comum: `obraMeses`, `ferido`, `comboio`, `incursao`, `perdaMoral` e `ef` (na hora).
+  - **O ritmo lento era falta de recruta, não de Ouro.** O jogador calmo chegava ao mês 43 com 10 mil de Ouro parado, esperando a leva de seis em seis meses. Agora chegam voluntários todo mês (`REGRAS.voluntariosMes`, 12% da leva). O dragão do calmo caiu de 6/1459 para 12/1457.
+  - Qualquer número lido por `regra(c, nome)` pode mudar por dificuldade.
+  - `AJUSTE='{...}' node testes/medir.js` mede uma ideia antes de escrevê-la nos dados.
+- Junção com arte e textos: mudaram só frases (assinaturas por extenso). Provado com 27 campanhas idênticas antes e depois dela, sem olhar o texto. O rastro agora ignora texto, e a referência foi regravada depois da etapa A, antes do equilíbrio.
+- [ ] C. Eventos, festas, boatos, decretos, gente nova.
+- [ ] D. As quinze únicas, com traço, aviso e sobrevivência.
+- [ ] E. Vitória, Fragmento, contrato das conquistas, testes finais.
