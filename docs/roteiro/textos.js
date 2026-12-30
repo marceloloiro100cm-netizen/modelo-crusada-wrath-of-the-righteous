@@ -721,8 +721,8 @@ const EPILOGOS = {
         caio: 'Olivier confiou a defesa das terras às casas que marcharam com ela. Entregou a colina dos grifos aos Helstallion, Darkenshield aos Downshield, a ilha de Teerac aos Sorndrake. Deu Neidlig aos Braelbane, e seu pai se virou para você e perguntou por onde se começa.',
         ysolda: 'Olivier confiou a defesa das terras às casas que marcharam com ela. Entregou a colina dos grifos aos Helstallion, Darkenshield aos Downshield, Neidlig aos Braelbane. A você deu a ilha de Teerac. Você agradeceu e me disse, na saída, que era úmida.' } },
     /* o mapa inteiro numa cena só: os lugares mudam de cor um a um, na ordem dos índices, com o nome de 1522 aparecendo em cada um */
-    { data: 'De 1461 em diante', mapa: true, segundos: 9, texto: 'Segundo os registros da Coroa, seis fortalezas ficaram prontas em 1461, uma delas pelas mãos de Hild Marrow. Em 1463 as caravanas foram e voltaram. Depois vieram os anões, Tilverton, casas com nome novo. Levou a vida inteira de quem começou.',
-      seFaltaLugar: 'O mapa inclui também os lugares ocupados por outras colunas da Marcha.' },
+    { data: 'De 1461 em diante', mapa: true, segundos: 9, texto: 'A Coroa registra seis fortalezas concluídas em 1461. Hild Marrow ergueu uma delas. Em 1463 as caravanas já cruzavam a fronteira em segurança.',
+      seFaltaLugar: 'O mapa inclui as conquistas das outras colunas.' },
     { data: '1522', pintura: 'art/cena-poco-holt', quem: 'Korlys Sorndrake', texto: 'No Pátio do Rei há um poço com um nome na borda: Holt. Os Misrim gravaram o nome da cabo onde ela morreu salvando os onze. Foi a única vez que vi os Misrim dar a um poço o nome de uma pessoa.',
       geral: { caio: 'No Pátio do Rei há um poço com um nome na borda: Holt. Em casa, Rashid Braelbane só falava dele. Os Misrim gravaram o nome da cabo onde ela morreu salvando os onze. Foi a única vez que vi os Misrim dar a um poço o nome de uma pessoa.' } },
     { data: '1522', pintura: 'art/cena-sapador', pessoas: [['garrick'], ['vayle']] },
