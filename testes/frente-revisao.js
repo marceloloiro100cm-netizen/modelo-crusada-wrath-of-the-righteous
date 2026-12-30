@@ -39,3 +39,26 @@ for(const [estado,arte] of [[{},'arabel'],[{cerco:{}},'cerco'],[{cerco:null,dono
   assert.equal(X.lerCarta(s).arte,'helmlands/'+arte);
 }
 console.log('Evacuação, calendário, 11 finais, custos das cartas e quatro estados de Arabel conferidos.');
+const base = novo();
+base.fila = [];
+base.agenda = [];
+base.abertas = {};
+for (const id in D.FRENTE.CARTAS) base.vistas[id]=1;
+for (const f of Object.values(base.frentes)) f.fechada=true;
+base.colunas=[];
+base.comida=1000;
+base.material=1000;
+X.avancarDia(base);
+assert.equal(base.lugares.arabel.deposito,1);
+X.aplicar(base,{coluna:{em:'arabel',esq:[['ras',20]],alvo:'arabel'}},{},[]);
+base.colunas[0].em='arabel';
+X.avancarDia(base);
+assert.ok(base.lugares.arabel.cerco);
+assert.equal(base.lugares.arabel.deposito,0);
+const rico=JSON.parse(JSON.stringify(base)), pobre=JSON.parse(JSON.stringify(base));
+rico.material=10000;
+pobre.material=0;
+X.avancarDia(rico);
+X.avancarDia(pobre);
+assert.equal(rico.lugares.arabel.muro,pobre.lugares.arabel.muro);
+console.log('Depósito abastecido e consumido. O material do reino não atravessa o cerco.');
