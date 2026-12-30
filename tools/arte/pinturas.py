@@ -15,7 +15,7 @@ F = np.float32
 os.makedirs(TRAB, exist_ok=True); os.makedirs(SAIDA, exist_ok=True)
 
 # ------------------------------------------------------------------ contas
-def sorte(s): return np.random.default_rng(s)
+def sorte(s): return np.random.default_rng(abs(int(s)) if np.isscalar(s) else s)
 _G = {}
 def ruido(P, passo, sem=0, oit=4, ganho=.5):
     """Ruído suave em 3D (ou 2D) nos pontos P (..., k); devolve 0 a 1, com média .5"""
@@ -70,7 +70,7 @@ def malha(nome, V, Q, mat=None, idx=1, attrs=None, liso=True, local=None):
         if v.ndim == 1: m.attributes.new(n, 'FLOAT', 'POINT').data.foreach_set('value', v)
         else: m.attributes.new(n, 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', v.ravel())
     o = bpy.data.objects.new(nome, m); bpy.context.scene.collection.objects.link(o); o.pass_index = idx
-    if mat: m.materials.append(mat)
+    if mat: m.materials.append(getattr(mat, 'm', mat))
     if local: o.location = local
     return o
 def grelha(nu, nv, fecha_u=False):
@@ -141,6 +141,7 @@ def passes(nome):
         return dict(a=next(v for k, v in c.items() if k.endswith('Combined.A')), cor=g('Combined', 'RGB'), nor=g('Normal', 'XYZ'), z=nz(['Depth.Z', 'Depth.V', 'Z.V']), id=nz(['IndexOB.X', 'Object Index.X', 'IndexOB.V', 'Object Index.V']))
     p = le(os.path.join(TRAB, nome + '.exr')); t = os.path.join(TRAB, nome + '-traco.exr'); p['cam'] = np.load(os.path.join(TRAB, nome + '-cam.npy'))
     if os.path.exists(t): q = le(t); p.update({k: q[k] for k in ('nor', 'z', 'id')})
+    for k in ('nor', 'z', 'id'): p[k] = np.nan_to_num(p[k], nan=0.0, posinf=1e10, neginf=0.0)
     return p
 
 # ------------------------------------------------------------------ pincel e tinta (imagens em 0 a 1, já em cor de tela)
@@ -293,9 +294,9 @@ def flores(onde, sem=5, alt=.034):
             malha('flor', V, Q, pe.m, 6, liso=False); a = np.arange(8) * math.pi / 4; malha('miolo', np.concatenate([[c + n * .004], c + n * .0015 + (u * np.cos(a)[:, None] + w * np.sin(a)[:, None]) * .0025]), [[0, 1 + i, 1 + (i + 1) % 8] for i in range(8)], mi.m, 6)
 
 # ------------------------------------------------------------------ 1522: o poço com nome, no Pátio do Rei
-def ceu_tarde(quente='#f2a05e', meio='#c4808c', alto='#6a5f92', forca=1.0, az=-1.0):
+def ceu_tarde(quente='#f2a05e', meio='#c4808c', alto='#6a5f92', forca=1.0, az=-1.0, esc=1.0, nuvem=(.5, .66, .75), sombra=('#8e5a5e', '#7a5670', '#4c4766'), brilho=(.47, .52, .35)):
     w = bpy.context.scene.world.node_tree; o = type('N', (No,), {'__init__': lambda s: None})(); o.t = w; bg = w.nodes['Background']; g = o.no('TexCoord', saida='Generated'); x = o.no('SeparateXYZ', {0: g}, saida=0); z = o.no('SeparateXYZ', {0: g}, saida=2)
-    lado = o.conta('MULTIPLY', x, az * .12); h = o.conta('SUBTRACT', z, lado); c = o.rampa(h, [(0, cor(quente) * 1.25), (.09, cor(quente)), (.17, cor(meio)), (.34, cor(alto))]); e = o.no('Mapping', {'Vector': g, 'Scale': (1.6, 1.6, 11)}); nu = o.no('TexNoise', {'Vector': e, 'Scale': 3.1, 'Detail': 7, 'Roughness': .62, 'Distortion': .5}); c = o.mist(o.faixa(nu, .5, .66, 0, .75), c, o.rampa(h, [(0, cor('#8e5a5e')), (.12, cor('#7a5670')), (.4, cor('#4c4766'))])); c = o.mist(o.faixa(nu, .47, .52, 0, .35), c, cor('#ffd9a0')); o.liga(c, bg.inputs[0]); bg.inputs[1].default_value = forca
+    lado = o.conta('MULTIPLY', x, az * .12); h = o.conta('SUBTRACT', z, lado); c = o.rampa(h, [(0, cor(quente) * 1.25), (.09 * esc, cor(quente)), (.17 * esc, cor(meio)), (.34 * esc, cor(alto))]); e = o.no('Mapping', {'Vector': g, 'Scale': (1.6, 1.6, 11)}); nu = o.no('TexNoise', {'Vector': e, 'Scale': 3.1, 'Detail': 7, 'Roughness': .62, 'Distortion': .5}); c = o.mist(o.faixa(nu, nuvem[0], nuvem[1], 0, nuvem[2]), c, (o.rampa(h, [(0, cor(sombra[0])), (.12, cor(sombra[1])), (.4, cor(sombra[2]))]) if esc == 1 else tuple(cor('#e9e4dc')))); c = o.mist(o.faixa(nu, brilho[0], brilho[1], 0, brilho[2]), c, cor('#ffd9a0')); o.liga(c, bg.inputs[0]); bg.inputs[1].default_value = forca
 def muralha(x0, x1, y, alt, esp, mat, am=1.1, idx=12):
     """Muro com ameias; devolve nada, põe na cena"""
     caixa((x0 + x1) / 2, y, alt / 2, abs(x1 - x0) / 2, esp / 2, alt / 2, mat, idx); n = max(2, int(abs(x1 - x0) / (am * 1.9)))
@@ -349,7 +350,7 @@ def holt():
     fotografa('holt')
 def holt_acaba():
     p = passes('holt'); z = np.minimum(p['z'], 400); k = 1 - np.exp(-np.maximum(z - 5, 0) / 120); k = np.where(z >= 399, 0, k)[..., None]; h, w = z.shape; x = np.linspace(0, 1, w)[None, :, None]; bruma = cor('#e8a878') * (1.1 - x * .6) + cor('#7a6a9a') * x * .5
-    a = p['cor'] * (1 - k) + bruma * k * .8; a = a + cor('#ffb060') * (.10 * np.exp(-((x + .1) / .45) ** 2) * (.35 + .65 * suave(1.2, 3.5, z))[..., None]); gx, gy = 783 / 1200, 292 / 1000; y = np.linspace(0, 1, h)[:, None, None]; a = a + cor('#ff9c48') * .16 * np.exp(-((x - gx) / .07) ** 2 - ((y - gy) / .035) ** 2); a = tela(a, 1.12); l = lum(a)[..., None]; a = a * (1 + (1 - l) ** 1.6 * .22 * np.array([-.25, -.5, .55], F)) * (1 + suave(.45, .9, l) * np.array([.07, .025, -.05], F)); foco = suave(9, 3.2, z); planta = 1 - .75 * borra((p['id'] == 6).astype(F), 1.5)
+    a = p['cor'] * (1 - k) + bruma * k * .8; a = a + cor('#ffb060') * (.10 * np.exp(-((x + .1) / .45) ** 2) * (.35 + .65 * suave(1.2, 3.5, z))[..., None]); gx, gy = 783 / 1200, 292 / 1000; y = np.linspace(0, 1, h)[:, None, None]; a = a + cor('#ff9c48') * .16 * np.exp(-((x - gx) / .07) ** 2 - ((y - gy) / .035) ** 2); a = tela(a, 1.12); l = lum(a)[..., None]; a = a * (1 + np.clip(1 - l, 0, 1) ** 1.6 * .22 * np.array([-.25, -.5, .55], F)) * (1 + suave(.45, .9, l) * np.array([.07, .025, -.05], F)); foco = suave(9, 3.2, z); planta = 1 - .75 * borra((p['id'] == 6).astype(F), 1.5)
     b = gravura(satura(a, .96), p, foco * planta); grava(vinheta(b, .35, .5, .55), 'cena-poco-holt')
 
 # ------------------------------------------------------------------ o poço que não está no mapa
@@ -360,7 +361,7 @@ def seixo(r, sem, passo=None, ach=(1, .8, .7)):
     R = R * (1 + (ruido(D + sem, .5, sem, 4) - .5) * .16 + (ruido(D + sem, .09, sem, 3) - .5) * .05); V = (D * R[..., None] * np.array(ach) * r).reshape(-1, 3); return V, grelha(2 * n, n, True), np.clip((R.ravel() - .85) * 1.6, -.4, .4)
 def vale(x, y):
     """Vale seco: fundo de areia batida, encostas de pedra em degraus"""
-    P = np.stack([x, y], -1); eixo = .9 * np.sin(y * .10) + y * .05; d = np.abs(x - eixo + (ruido(P, 9, 3, 4) - .5) * 5); lado = suave(4.2 + y * .06, 17 + y * .10, d); alt = lado * (9 + 7 * ruido(P, 16, 5, 3)) * suave(1, 9, y) ; q = alt / 1.25 + ruido(P, 4, 6, 3) * .9 + ruido(P, .9, 16, 3) * .5; deg = np.floor(q) + suave(.45, 1, q - np.floor(q)); alt = alt * .35 + (deg * 1.25) * .65 * (lado > .01); fundo = suave(24, 60, y) * 13 * (.4 + ruido(P, 18, 8, 4)); return alt + fundo * (.4 + .6 * suave(26, 60, y)) + (ruido(P, 1.6, 9, 4) - .5) * .10 + (ruido(P, 5, 10, 2) - .5) * .3 * suave(2, 6, np.hypot(x, y)) + (ruido(P, .8, 11, 4) - .5) * .55 * lado
+    P = np.stack([x, y], -1); eixo = .9 * np.sin(y * .10) + y * .05; d = np.abs(x - eixo + (ruido(P, 9, 3, 4) - .5) * 5); lado = suave(4.2 + y * .06, 17 + y * .10, d); fundo = suave(20, 52, y + (ruido(P, 11, 18, 3) - .5) * 16) * 15 * (.45 + ruido(P, 18, 8, 4)); alt = np.maximum(lado * (9 + 7 * ruido(P, 16, 5, 3)) * suave(1, 9, y), fundo); lado = np.maximum(lado, suave(18, 30, y)); q = alt / 1.25 + ruido(P, 4, 6, 3) * .9 + ruido(P, .9, 16, 3) * .22; deg = np.floor(q) + suave(.45, 1, q - np.floor(q)); alt = alt * .35 + (deg * 1.25) * .65 * (lado > .01); return alt + (ruido(P, 1.6, 9, 4) - .5) * .10 + (ruido(P, 5, 10, 2) - .5) * .3 * suave(2, 6, np.hypot(x, y)) + (ruido(P, .8, 11, 4) - .5) * .55 * lado
 def pegadas():
     """Lugar de cada pisada: (x, y, direção, pé). Vêm da frente e param na pedra"""
     P = curva3([(-3.9, 2.3, 0), (-3.0, .55, 0), (-1.95, -.75, 0), (-.80, -.98, 0)], 240); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; r = []
@@ -375,11 +376,11 @@ def chao_poco(x, y):
     r = np.hypot(x, y); return z * suave(.6, 1.4, r) + .05 * np.exp(-((r - .86) / .10) ** 2) * ruido(np.stack([x, y], -1), .12, 13, 3)
 def poco():
     s = palco((1.30, -4.35, 2.25), (.02, 0, .86), 37.5, amostras=AMO); s.camera.data.dof.use_dof = True; s.camera.data.dof.focus_distance = 4.2; s.camera.data.dof.aperture_fstop = 5.0
-    ceu_tarde(quente='#f6e2bd', meio='#c9c4cf', alto='#8791b4', forca=1.05, az=-.6); sol((.62, .50, -.62), (1.0, .86, .66), 4.6, 1.0); painel((3, -5, 4), (0, 0, .6), (.6, .65, 1.0), 60, 3); g = sorte(21)
+    ceu_tarde(quente='#efe3cc', meio='#aebcd0', alto='#6d84ad', forca=1.0, az=-.05, esc=.34); sol((.62, .50, -.62), (1.0, .86, .66), 4.6, 1.0); painel((3, -5, 4), (0, 0, .6), (.6, .65, 1.0), 60, 3); g = sorte(21)
     # chão: perto, malha fina para as pegadas; longe, malha larga
-    ar = No('areia'); a = ar.ruido(1.3, 6, .6); b = ar.ruido(14, 5, .7); c = ar.ruido(120, 3, .7); nz = ar.no('SeparateXYZ', {0: ar.no('NewGeometry', saida='Normal')}, saida=2); k = ar.mist(ar.faixa(a, .35, .68), cor('#8f7a60'), cor('#c0a884')); k = ar.mist(ar.faixa(b, .55, .72, 0, .4), k, cor('#6f5d4b')); est = ar.no('SeparateXYZ', {0: ar.pos()}, saida=2); veio = ar.no('TexNoise', {'Vector': ar.no('CombineXYZ', {0: ar.conta('MULTIPLY', a, .8), 1: 0, 2: ar.conta('MULTIPLY', est, 3.2)}), 'Scale': 1.0, 'Detail': 5}); roc = ar.mist(ar.faixa(veio, .35, .65), cor('#6e6259'), cor('#a3917a')); roc = ar.mist(ar.faixa(b, .5, .7, 0, .5), roc, cor('#4e4744')); k = ar.mist(ar.faixa(nz, .93, .74), k, roc); ar.usa(k, .95, ar.relevo(ar.conta('ADD', ar.conta('MULTIPLY', b, .7), ar.conta('MULTIPLY', c, .25)), .02, .6))
-    n = 700 if ESC > .6 else 420; x, y = np.meshgrid(np.linspace(-3.2, 4.4, n), np.linspace(-3.9, 2.6, n), indexing='ij'); malha('perto', np.stack([x, y, chao_poco(x, y)], -1).reshape(-1, 3), grelha(n, n), ar.m, 40)
-    x, y = np.meshgrid(np.linspace(-1, 1, 520), np.linspace(0, 1, 460), indexing='ij'); y = 1.2 + 74 * y ** 1.7; x = x * (4 + y * .95); z = vale(x, y); malha('longe', np.stack([x, y, z - .10 * suave(2.6, 1.6, y)], -1).reshape(-1, 3), grelha(520, 460), ar.m, 40)
+    ar = No('areia'); a = ar.ruido(1.3, 6, .6); b = ar.ruido(14, 5, .7); c = ar.ruido(120, 3, .7); nz = ar.no('SeparateXYZ', {0: ar.no('NewGeometry', saida='Normal')}, saida=2); k = ar.mist(ar.faixa(a, .3, .7), cor('#a68e6d'), cor('#bfa782')); k = ar.mist(ar.faixa(b, .55, .72, 0, .3), k, cor('#7d6a55')); k = ar.mist(ar.faixa(ar.ruido(.16, 4), .4, .65, 0, .5), k, cor('#cdb48c')); est = ar.no('SeparateXYZ', {0: ar.pos()}, saida=2); veio = ar.no('TexNoise', {'Vector': ar.no('CombineXYZ', {0: ar.conta('MULTIPLY', a, .8), 1: 0, 2: ar.conta('MULTIPLY', est, 3.2)}), 'Scale': 1.0, 'Detail': 5}); roc = ar.mist(ar.faixa(veio, .35, .65), cor('#6e6259'), cor('#a3917a')); roc = ar.mist(ar.faixa(b, .5, .7, 0, .5), roc, cor('#4e4744')); k = ar.mist(ar.faixa(nz, .93, .74), k, roc); ar.usa(k, .95, ar.relevo(ar.conta('ADD', ar.conta('MULTIPLY', b, .7), ar.conta('MULTIPLY', c, .25)), .02, .6))
+    n = 700 if ESC > .6 else 420; x, y = np.meshgrid(np.linspace(-4.6, 4.6, n), np.linspace(-3.9, 2.6, n), indexing='ij'); malha('perto', np.stack([x, y, chao_poco(x, y)], -1).reshape(-1, 3), grelha(n, n), ar.m, 40)
+    x, y = np.meshgrid(np.linspace(-1, 1, 760), np.linspace(0, 1, 900), indexing='ij'); y = 1.2 + 74 * y ** 2.1; x = x * (4 + y * .95); z = vale(x, y); malha('longe', np.stack([x, y, z - .10 * suave(2.6, 1.6, y)], -1).reshape(-1, 3), grelha(760, 900), ar.m, 40)
     # poço de pedra seca: três fiadas irregulares e uma borda gasta, sem nome
     m1 = pedra('borda', '#8c857a', '#b9b1a1', '#4c4744', liquen=.4); m2 = pedra('seca', '#7b736a', '#a39a8b', '#403b39', liquen=.6); tufo = folha_mat('musgo', '#23280f', '#5a6129', '#a0a052'); p = .004 if ESC > .6 else .006; cortes = np.cumsum(g.uniform(.8, 1.25, 8)); cortes = np.r_[0, cortes / cortes[-1] * 2 * math.pi] - .62
     poe(anel([((u + v) / 2, dict(meio=(v - u) / 2 * .72 - .008, r0=.44, r1=.72 + g.uniform(-.02, .02), alt=.17 + g.uniform(-.01, .012), sem=100 + i, bruto=1.3, quina=.028, umido=-.02, plano=(0.0, .58))) for i, (u, v) in enumerate(zip(cortes, cortes[1:]))], .56, .72, m1, 1, .92, passo=p), tufo, dens=1500)
@@ -401,18 +402,19 @@ def poco():
         x = g.uniform(-3.1, 4.3); y = g.uniform(-3.4, 2.4); r = .016 + .17 * g.random() ** 4.5
         if math.hypot(x, y) < .84 + r or np.hypot(rast[:, 0] - x, rast[:, 1] - y).min() < .22 + r: continue
         V, q, cu = seixo(r, 300 + i, ach=(1, g.uniform(.7, 1), g.uniform(.5, .8))); a = g.uniform(0, 6.3); R = np.array([[math.cos(a), math.sin(a), 0], [-math.sin(a), math.cos(a), 0], [0, 0, 1]]); z = float(chao_poco(np.array([x]), np.array([y]))[0]); malha('solta', V @ R + [x, y, z + r * .22], q, ps, 45 + i % 5, {'cur': cu, 'fino': cu, 'mus': 0 * cu, 'tom': np.full(len(V), g.random())})
-    for i in range(34):
-        x = g.uniform(-9, 11); y = g.uniform(4, 26); r = g.uniform(.2, .55) + .7 * g.random() ** 4
-        if abs(x + .15 * y) < 1.3: continue
-        V, q, cu = seixo(r, 500 + i, ach=(1, .8, g.uniform(.5, .75))); V = V + ((ruido(V + i, .5 * r, i, 4) - .5) * r * .35)[:, None] * norma(V); malha('penedo', V + [x, y, float(vale(np.array([x]), np.array([y]))[0]) + r * .15], q, ps, 50, {'cur': cu, 'fino': cu, 'mus': 0 * cu, 'tom': np.full(len(V), g.random())})
+    for i in range(260): # pedras pousadas no vale, só onde o chão é quase plano
+        y = 3 + 30 * g.random() ** 1.6; x = g.uniform(-1, 1) * (3 + y * .55); r = (.05 + .22 * g.random() ** 2 + .6 * g.random() ** 9) * (1 + y * .02); q0 = lambda u, v: float(vale(np.array([u]), np.array([v]))[0]); z0 = q0(x, y); inc = math.hypot(q0(x + .3, y) - z0, q0(x, y + .3) - z0) / .3
+        if inc > .38 or (r > .3 and abs(x + .15 * y) < 1.6): continue
+        V, q, cu = seixo(r, 500 + i, ach=(1, .8, g.uniform(.5, .75))); V = V + ((ruido(V + i, .5 * r, i, 4) - .5) * r * .35)[:, None] * norma(V); malha('penedo', V + [x, y, z0 + r * .08], q, ps, 50 + i % 7, {'cur': cu, 'fino': cu, 'mus': 0 * cu, 'tom': np.full(len(V), g.random())})
     cap = folha_mat('capim', '#6b5a34', '#b59a5c', '#e2cd92'); pts = []
-    for i in range(30):
+    for i in range(52):
         a = g.uniform(0, 6.3); r = g.uniform(.80, 1.0) if i < 13 else g.uniform(1.6, 3.4); x, y = r * math.cos(a), r * math.sin(a)
+        if i > 22: x, y = g.uniform(-2.4, 4.2), g.uniform(3, 9) # tufos ao longe
         if np.hypot(rast[:, 0] - x, rast[:, 1] - y).min() < .3 or y < -3: continue
         k = g.integers(14, 34); q = np.stack([x + g.normal(0, .035, k), y + g.normal(0, .035, k)], -1); pts.append(np.column_stack([q, chao_poco(q[:, 0], q[:, 1])]))
     pts = np.vstack(pts); folhinhas('capim', pts, np.tile([0, 0, 1.0], (len(pts), 1)), .17, .0022, cap, 3, 6, 2, .42, .3); fotografa('poco')
 def poco_acaba():
-    p = passes('poco'); z = np.minimum(p['z'], 400); ce = z >= 399; k = np.where(ce, 0, 1 - np.exp(-np.maximum(z - 6, 0) / 58))[..., None]; a = p['cor'] * (1 - k) + (cor('#c2b8c4') * .85) * k; a = tela(a, 1.05); l = lum(a)[..., None]; a = a * (1 + (1 - l) ** 1.6 * .20 * np.array([-.2, -.42, .5], F)) * (1 + suave(.5, .95, l) * np.array([.05, .02, -.04], F)); foco = np.where(ce, .25, suave(34, 6, z)); planta = 1 - .7 * borra((p['id'] == 6).astype(F), 1.2)
+    p = passes('poco'); z = np.minimum(p['z'], 400); ce = z >= 399; k = np.where(ce, 0, 1 - np.exp(-np.maximum(z - 6, 0) / 105))[..., None]; a = p['cor'] * (1 - k) + (cor('#b9b3c8') * .80) * k; a = tela(a, 1.05); l = lum(a)[..., None]; a = a * (1 + np.clip(1 - l, 0, 1) ** 1.6 * .20 * np.array([-.2, -.42, .5], F)) * (1 + suave(.5, .95, l) * np.array([.05, .02, -.04], F)); foco = np.where(ce, .25, suave(34, 6, z)); planta = 1 - .7 * borra((p['id'] == 6).astype(F), 1.2)
     b = gravura(satura(a, .92), p, foco * planta); grava(vinheta(b, .36, .5, .55), 'cena-poco')
 
 # ------------------------------------------------------------------ Ghondalaath, o dragão azul: um chifre só no focinho, orelhas em leque, pescoço grosso, corpo pesado
@@ -607,8 +609,8 @@ def mastro(p, alt, cobre, madeira, idx=16):
     return z(alt + .95)
 POSES = { # três composições experimentadas; a escolhida é 'dragao'
     'dragao': dict(pos=(-3, 66, 25), frente=(.40, -1, -.16), cima=(.34, 0, 1), esc=4.0, cabeca=((4.85, .55, 1.95), (1, .80, -.36)), boca=.66, fov=46, tilt=16),
-    'mastros': dict(pos=(24, 150, 52), fov=46, tilt=11, nuvem=5, bandeira=(-4.4, 15.5), mastros=[(5.2 - k * 2.2 + .05 * k * k, 13.5 + k * 5.4 + .32 * k * k) for k in range(9)] + [(9.5, 24), (15.5, 36), (22, 50)],
-        tropa=[(x, y, d) for x, y, d in [(-7.6, 13.2, 1.4), (-6.6, 14.6, 1.7), (-2.7, 14.4, 1.35), (-1.6, 13.4, 1.8), (1.2, 12.6, 1.6), (2.3, 15.2, 1.2), (8.2, 13.6, 1.9), (9.6, 15.0, 1.5), (10.8, 17.6, 1.7)] + [(-15 + (k * 7.3) % 31, 19 + (k * 5.1) % 24, 1.57 + math.sin(k) * .4) for k in range(46)]]),
+    'mastros': dict(pos=(22, 150, 50), fov=46, tilt=11, nuvem=7, bandeira=(-8.6, 21), frente_luz=3200, claridade=70000, mastros=[(6.4 - k * 2.35 + .06 * k * k, 13.5 + k * 5.2 + .30 * k * k) for k in range(10)],
+        tropa=[(-5.9, 13.6, 1.35), (-4.9, 14.6, 1.7), (-1.9, 13.0, 1.5), (-.7, 14.4, 1.8), (1.9, 12.4, 1.65), (3.0, 14.8, 1.3), (4.6, 17.5, 1.6), (8.2, 16.2, 1.8), (9.5, 18.0, 1.6)] + [(-17 + (k * 7.3) % 36, 20 + (k * 5.1) % 26, 1.57 + math.sin(k) * .4) for k in range(54)]),
     'dragao-b': dict(pos=(10, 52, 26), frente=(-.92, -.62, -.16), cima=(-.10, -.30, 1), esc=4.0, cabeca=((4.7, .5, 1.0), (1, .18, -.42)), boca=.66, fov=46, tilt=16),
     'dragao-c': dict(pos=(9, 92, 50), frente=(-1, -.16, -.06), cima=(0, -.50, 1), esc=5.0, cabeca=((4.8, .2, 1.0), (1, .15, -.42)), boca=.5, fov=46, tilt=16)}
 def terreno(x, y): P = np.stack([x, y], -1); lon = np.hypot(x * .6, y); return (ruido(P, 14, 5, 5) - .5) * 1.5 * suave(3, 24, lon) + (ruido(P, 2.6, 6, 4) - .5) * .42 + suave(70, 190, y) * (ruido(P * [1, .5], 60, 8, 5) * 26 - 6 + 9 * np.round(ruido(P * [1, .4], 38, 9, 3) * 5) / 5 + 7 * (ruido(P, 9, 10, 4) - .5))
@@ -624,15 +626,16 @@ def cena_dragao(nome):
     for (sx, sy, d_) in c.get('tropa', []): lug.append((sx, sy, float(terreno(np.array([sx]), np.array([sy]))[0]) - .04, d_, int(sx * 7 + sy * 3) % 97, 'lanca', .05, 1.0))
     for i in range(0 if 'tropa' in c else 104): sx = -25 + 50 * ((i * .618034) % 1) + g.normal(0, .25); sy = 25 + abs(sx) * .2 + 7.5 * ((i * .7548777) % 1); lug.append((sx, sy, float(terreno(np.array([sx]), np.array([sy]))[0]) - .04, math.pi / 2 + g.normal(0, .3), i, 'lanca' if g.random() < .7 else 'espada', g.normal(.12, .1), g.uniform(.95, 1.06)))
     coluna(lug, dict(ferro=fe.m, pano=ro.m, couro=co.m, haste=md.m)); bx, by = c.get('bandeira', (-9.5, 28)); bz = float(terreno(np.array([bx]), np.array([by]))[0]); V, q = tubo([(bx, by, bz), (bx + .25, by, bz + 5.0)], .04, 8); malha('haste', V, q, md.m, 23); u, v = np.meshgrid(np.linspace(0, 1, 40), np.linspace(0, 1, 24), indexing='ij'); ba = No('bandeira'); bu, bv = ba.attr('ds'), ba.attr('dt'); bo = ba.conta('MINIMUM', ba.conta('MULTIPLY', ba.conta('MINIMUM', bu, ba.conta('SUBTRACT', 1, bu)), 2), ba.conta('MINIMUM', bv, ba.conta('SUBTRACT', 1, bv))); ba.usa(ba.mist(ba.faixa(bo, .085, .075), cor('#5f3192'), cor('#c79a3c')), .75); malha('estandarte', np.stack([bx + .24 + u * 2.7, by + .30 * np.sin(u * 7 + v * 1.4) * u, bz + 4.9 - v * 1.35 * (1 - .25 * u) + .14 * np.sin(u * 5) - u * .25], -1).reshape(-1, 3), grelha(40, 24), ba.m, 24, {'ds': u.ravel(), 'dt': v.ravel()}) # tropa e o estandarte roxo
-    luz_ponto(np.array(c['pos']) + [4, 26, 15], (.62, .72, 1.0), 240000, 6); luz_ponto(np.array(c['pos']) + [-30, 14, 2], (.55, .45, 1.0), 95000, 5); (luz_ponto(boca, (.6, .75, 1.0), 1700, .5), luz_ponto(np.array(boca) + [1.0, -8.5, -6.5], (.66, .78, 1.0), 6500, .8)) if boca is not None else None; alvo = [topos[3], topos[2], topos[4]] if nome != 'dragao-c' else [topos[2], topos[1], topos[3]]
+    luz_ponto(np.array(c['pos']) + [4, 26, 15], (.62, .72, 1.0), c.get('claridade', 240000), 6); luz_ponto(np.array(c['pos']) + [-30, 14, 2], (.55, .45, 1.0), 95000, 5); (luz_ponto(boca, (.6, .75, 1.0), 1700, .5), luz_ponto(np.array(boca) + [1.0, -8.5, -6.5], (.66, .78, 1.0), 6500, .8)) if boca is not None else None; alvo = [topos[3], topos[2], topos[4]] if nome != 'dragao-c' else [topos[2], topos[1], topos[3]]
     for t, f in zip(alvo, (9000, 3500, 3500) if boca is not None else ()): luz_ponto(np.array(t) + [0, -.2, .3], (.65, .78, 1.0), f, .25); luz_ponto(np.array(t) + [0, -.45, -1.6], (1, .45, .12), 260, .12)
-    painel((-16, -2, 12), (0, 30, 3), (.62, .55, .85), 1100, 8); np.savez(os.path.join(TRAB, nome + '-pontos.npz'), boca=projeta('', [boca if boca is not None else c['pos']]), topos=projeta('', alvo), luz=projeta('', [np.array(c['pos']) + [4, 26, 15], np.array(c['pos']) + [-30, 14, 2]]), corpo=projeta('', [c['pos']])); fotografa(nome)
-def luz_ponto(p, c, f, r=.5): d = bpy.data.lights.new('ponto', 'POINT'); d.color = c; d.energy = f; d.shadow_soft_size = r; o = bpy.data.objects.new('ponto', d); o.location = [float(q) for q in p]; bpy.context.scene.collection.objects.link(o); return o
+    painel((-16, -2, 12), (0, 30, 3), (.62, .55, .85), c.get('frente_luz', 1100), 8); np.savez(os.path.join(TRAB, nome + '-pontos.npz'), boca=projeta('', [boca if boca is not None else c['pos']]), topos=projeta('', alvo), luz=projeta('', [np.array(c['pos']) + [4, 26, 15], np.array(c['pos']) + [-30, 14, 2]]), corpo=projeta('', [c['pos']])); fotografa(nome)
+def luz_ponto(p, c, f, r=.5): d = bpy.data.lights.new('ponto', 'POINT'); d.color = c; d.energy = f; d.shadow_soft_size = r; o = bpy.data.objects.new('ponto', d); o.location = [float(q) for q in p]; bpy.context.scene.collection.objects.link(o); o.visible_camera = False; return o
 def fluxo_de(l, r=6):
     """Direção que acompanha as bordas da própria imagem (para hachurar nuvem)"""
     gx = cv2.Sobel(borra(l, 2), cv2.CV_32F, 1, 0); gy = cv2.Sobel(borra(l, 2), cv2.CV_32F, 0, 1); E, G_, H = borra(gx * gx, r), borra(gy * gy, r), borra(gx * gy, r); return .5 * np.arctan2(2 * H, E - G_) + math.pi / 2
 def acaba_dragao(nome, saida):
     p = passes(nome); q = np.load(os.path.join(TRAB, nome + '-pontos.npz')); a = p['a'][..., None]; h, w = p['a'].shape; e = w / 1800; Y, X = np.mgrid[0:h, 0:w].astype(F) / h; lz = [(q['luz'][0, 0] / h, q['luz'][0, 1] / h, .34, 1.9, '#a9bcff'), (q['luz'][1, 0] / h, q['luz'][1, 1] / h, .2, .7, '#9a7cf0'), (1.14, .08, .14, .4, '#7f9cff')]
+    if 'cabeca' not in POSES[nome]: lz = [(.80, .56, .25, 1.0, '#b4c0ff'), (.80, .22, .16, .38, '#a9b4f5'), (.18, .42, .20, .30, '#8f78e0')] # só um clarão atrás da serra
     ceu, frente = tempestade(h, w, lz, sem=POSES[nome].get('nuvem', 2)); fundo = ceu; sol_ = p['z'] ; no_chao = (p['id'] >= 16) & (p['id'] <= 45)
     veu = np.zeros((h, w), F); im = p['cor'] + fundo * (1 - a); cx, cy = q['corpo'][0, 0] / h, q['corpo'][0, 1] / h; longe = suave(.26, .52, np.hypot(X - cx, (Y - cy) * 1.2)) * (1 - no_chao)
     for c, al in frente: v = (al * (longe * .34 + (1 - a[..., 0]) * .9 * (1 - longe) * .6))[..., None]; im = im * (1 - v) + c * v; veu = 1 - (1 - veu) * (1 - v[..., 0])
@@ -640,10 +643,11 @@ def acaba_dragao(nome, saida):
     b0 = q['boca'][0, :2]; T = q['topos'][:, :2]; sem_d = 'cabeca' not in POSES[nome]; tr = [(raio_pts(b0, T[0], 5, .11), 9 * e, 1.0)]; g = sorte(3)
     for i, t in enumerate(T[1:]): P0 = tr[0][0]; k = len(P0) * (2 + 2 * i) // 9; tr.append((raio_pts(P0[k], t, 21 + i, .10), 5 * e, .8))
     for i in range(9): B = tr[g.integers(0, 3)][0]; k = g.integers(len(B) // 8, len(B) * 3 // 4); v = B[min(k + 30, len(B) - 1)] - B[k]; an = g.choice([-1, 1]) * g.uniform(.4, 1.0); v = np.array([v[0] * math.cos(an) - v[1] * math.sin(an), v[0] * math.sin(an) + v[1] * math.cos(an)]); v = v / (np.linalg.norm(v) + 1e-6) * g.uniform(60, 190) * e; tr.append((raio_pts(B[k], B[k] + v, 30 + i, .2, 6), 2.4 * e, .5))
-    r = risca_raio(h, w, tr); bras = 0
+    if sem_d: T = T[:0]; P0 = raio_pts((.80 * h, .16 * h), (.775 * h, .66 * h), 14, .10); tr = [(P0, 4.0 * e, .9), (raio_pts(P0[90], P0[90] + np.array([.09, .15]) * h, 6, .13), 2.0 * e, .55), (raio_pts(P0[130], P0[130] + np.array([-.08, .10]) * h, 9, .14), 1.7 * e, .45)] # a nuvem ainda vem longe, atrás da serra
+    r = risca_raio(h, w, tr) * ((1 - a) if sem_d else 1); bras = np.zeros((h, w, 1), F)
     for t_ in T: bras = bras + np.exp(-(((X * h - t_[0]) / (9 * e)) ** 2 + ((Y * h - t_[1] - 46 * e) / (24 * e)) ** 2))[..., None] * np.array([1.5, .55, .12], F)
     im = im * 1.0 + bras * .55; limpo = tela(im, 1.0); im = tela(im + r * .55, 1.0); l_ = lum(im)[..., None]; im = np.clip(im + (im - .42) * .16 * (1 - np.abs(l_ * 2 - 1)), 0, 1); ang = np.where(p['a'] > .5, angulo(p), fluxo_de(lum(limpo), 9 * e)); ang = .5 * np.arctan2(borra(np.sin(2 * ang), 2), borra(np.cos(2 * ang), 2)); foco = np.where(p['a'] > .5, 1.0, .62) * (1 - .5 * suave(40, 90, np.minimum(p['z'], 400)) * no_chao) * np.where(p['a'] > .5, 1 - veu, 1)
-    b = gravura(satura(im, .78), p, foco, ang, hachura=.38, luz_=.12, zf=.05, risco=.45); r2 = risca_raio(h, w, tr, (1.5, 5)); m = np.clip(r2 * .5, 0, 1); b = 1 - (1 - b) * (1 - m); ch = fluxo(np.full((h, w), 1.32, F), 1.6 * e, 16, 7, .8 * e); b = b + (suave(1.5, 2.6, ch) * .10 * (1 - p['a'] * .5))[..., None] * np.array([.8, .85, 1]) # chuva
+    b = gravura(satura(im, .78), p, foco, ang, hachura=.38, luz_=.12, zf=.05, risco=.45); r2 = risca_raio(h, w, tr, (1.5, 5)); m = np.clip(r2 * .5, 0, 1) * ((1 - a) if sem_d else 1); b = 1 - (1 - b) * (1 - m); ch = fluxo(np.full((h, w), 1.32, F), 1.6 * e, 16, 7, .8 * e); b = b + (suave(1.5, 2.6, ch) * .10 * (1 - p['a'] * .5))[..., None] * np.array([.8, .85, 1]) # chuva
     return grava(vinheta(b, .45, .5, .48), saida)
 # ------------------------------------------------------------------ os três ovos e a corda de contar
 def ovo(alt, sem, giro):
@@ -672,7 +676,7 @@ def ovos():
     for i in range(7): b_ = i * 2 * math.pi / 8 + .2; V, f = tubo([c0, c0 + .5 * (math.cos(b_) * u + math.sin(b_) * v)], .024, 8); malha('raio', V, f, md.m, 60)
     luz_ponto((-1.9, -1.5, 1.75), (1.0, .58, .26), 105, .10); luz_ponto((.4, 2.0, 2.3), (.42, .55, 1.0), 120, .5); luz_ponto((2.4, -.8, 1.2), (.45, .40, .9), 22, .5); fotografa('ovos')
 def ovos_acaba():
-    p = passes('ovos'); z = np.minimum(p['z'], 100); a = tela(p['cor'], 1.5); l = lum(a)[..., None]; a = a * (1 + (1 - l) ** 1.6 * .2 * np.array([-.15, -.35, .5], F)); foco = suave(6.0, 3.4, z); grava(vinheta(gravura(satura(a, .92), p, foco, hachura=.36), .45, .5, .55), 'cena-ovos')
+    p = passes('ovos'); z = np.minimum(p['z'], 100); a = tela(p['cor'], 1.5); l = lum(a)[..., None]; a = a * (1 + np.clip(1 - l, 0, 1) ** 1.6 * .2 * np.array([-.15, -.35, .5], F)); foco = suave(6.0, 3.4, z); grava(vinheta(gravura(satura(a, .92), p, foco, hachura=.36), .45, .5, .55), 'cena-ovos')
 def caminho_com_nos(P, nos, raio, tam):
     """Caminho de corda com nós simples (trevo aberto) nas posições dadas"""
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; pts = []; ult = 0; pega = lambda q: np.array([np.interp(q, s, P[:, k]) for k in range(3)]); t = np.linspace(-2.05, 2.05, 90); N = np.stack([t ** 3 - 3 * t, t ** 4 - 4 * t * t + 1.0, t ** 5 / 5 - 2 * t], -1); eix = norma(N[-1] - N[0]); meia = np.linalg.norm(N[-1] - N[0]) / 2 * tam
@@ -681,8 +685,8 @@ def caminho_com_nos(P, nos, raio, tam):
     pts += [pega(x) for x in np.arange(ult, s[-1], raio * 1.2)]; return np.array(pts)
 def corda_nos(nos=11):
     s = palco((.10, -1.05, 1.28), (.0, .02, 0), 38); s.camera.data.dof.use_dof = True; s.camera.data.dof.focus_distance = 1.58; s.camera.data.dof.aperture_fstop = 7.0; g = sorte(8); ceu_tarde(quente='#d8b48c', meio='#8d86a8', alto='#4e5578', forca=.42); sol((.86, .22, -.36), (1.0, .72, .46), 5.2, 1.2)
-    def z_(x, y): P = np.stack([x, y], -1); return (ruido(P, .42, 3, 4) - .5) * .11 + (ruido(P, .07, 4, 4) - .5) * .035 + (ruido(P, .014, 5, 3) - .5) * .010
-    te = No('terra'); a = te.ruido(5, 6, .65); b = te.ruido(90, 4, .7); te.usa(te.mist(te.faixa(b, .5, .75, 0, .45), te.mist(te.faixa(a, .35, .68), cor('#3a2f2a'), cor('#7d6852')), cor('#221c1b')), .95, te.relevo(b, .006, .8)); n = 760 if ESC > .6 else 420; x, y = np.meshgrid(np.linspace(-1.1, 1.1, n), np.linspace(-.75, 1.2, n), indexing='ij'); malha('terra', np.stack([x, y, z_(x, y)], -1).reshape(-1, 3), grelha(n, n), te.m, 40); r = .0125
+    def z_(x, y): P = np.stack([x, y], -1); return (ruido(P, .46, 3, 4) - .5) * .10 + (ruido(P, .09, 4, 4) - .5) * .016 + (ruido(P, .014, 5, 3) - .5) * .0035
+    te = No('terra'); a = te.ruido(5, 6, .65); b = te.ruido(90, 4, .7); te.usa(te.mist(te.faixa(b, .5, .75, 0, .45), te.mist(te.faixa(a, .35, .68), cor('#4a3c33'), cor('#7a654f')), cor('#31282a')), .95, te.relevo(b, .003, .6)); n = 760 if ESC > .6 else 420; x, y = np.meshgrid(np.linspace(-1.1, 1.1, n), np.linspace(-.75, 1.2, n), indexing='ij'); malha('terra', np.stack([x, y, z_(x, y)], -1).reshape(-1, 3), grelha(n, n), te.m, 40); r = .0125
     P = curva3([(-.50, .36, 0), (-.30, .40, 0), (-.02, .33, 0), (.24, .38, 0), (.40, .25, 0), (.28, .10, 0), (.02, .10, 0), (-.24, .11, 0), (-.36, -.03, 0), (-.22, -.17, 0), (.04, -.15, 0), (.26, -.19, 0), (.42, -.12, 0)], 500); P[:, 2] = nd.gaussian_filter1d(z_(P[:, 0], P[:, 1]), 14, mode='nearest') + r * 1.25; q = caminho_com_nos(P, np.linspace(.055, .945, nos), r, .0098); q[:, 2] = np.maximum(q[:, 2], z_(q[:, 0], q[:, 1]) + r * .8); corda(q, r, canhamo('corda-de-contar', '#bf9f6c', '#5a4330'), 8)
     fi = []; 
     for e, d in ((q[0], q[0] - q[6]), (q[-1], q[-1] - q[-7])): # pontas desfiadas
@@ -697,7 +701,7 @@ def corda_nos(nos=11):
     fe = No('ferro'); q_ = fe.ruido(14, 5, .7); fe.usa(fe.mist(fe.faixa(q_, .42, .66), cor('#7c7f86'), cor('#5a3d2c')), .42, fe.relevo(q_, .004, .5), Metallic=.8); mm = No('cabo'); q_ = mm.no('TexNoise', {'Vector': mm.no('Mapping', {'Vector': mm.pos(), 'Rotation': (0, 0, .9), 'Scale': (4, 60, 60)}), 'Scale': 1, 'Detail': 5}); mm.usa(mm.mist(q_, cor('#4d3826'), cor('#a4825a')), .7, mm.relevo(q_, .003, .6))
     u = norma(np.array([.72, .69, .05])); v = norma(np.cross([0, 0, 1.0], u)); o = np.array([.50, .60, .055]); a, b = np.meshgrid(np.linspace(0, 1, 40), np.linspace(-1, 1, 30), indexing='ij'); W_ = .135 * (1 - .45 * suave(.72, 0, 1 - a) * 0 - .85 * np.clip(.35 - a, 0, 1) ** 1.2); V = o + (a[..., None] * -.34 + .02) * u + (b * W_)[..., None] * v + (.028 * b ** 2 + .012)[..., None] * np.array([0, 0, 1.0]); malha('pa', V.reshape(-1, 3), grelha(40, 30), fe.m, 60); V, f = tubo(np.linspace(o - u * .05 + [0, 0, .03], o + u * .9 + [0, 0, .06], 20), .021, 14); malha('cabo', V, f, mm.m, 61); fotografa('corda')
 def corda_acaba():
-    p = passes('corda'); z = np.minimum(p['z'], 100); a = tela(p['cor'], 1.75); l = lum(a)[..., None]; a = a * (1 + (1 - l) ** 1.6 * .22 * np.array([-.2, -.4, .55], F)) * (1 + suave(.5, .95, l) * np.array([.06, .02, -.05], F)); grava(vinheta(gravura(satura(a, .92), p, suave(3.2, 1.9, z), hachura=.38), .42, .5, .52), 'cena-corda')
+    p = passes('corda'); z = np.minimum(p['z'], 100); a = tela(p['cor'], 1.75); l = lum(a)[..., None]; a = a * (1 + np.clip(1 - l, 0, 1) ** 1.6 * .22 * np.array([-.2, -.4, .55], F)) * (1 + suave(.5, .95, l) * np.array([.06, .02, -.05], F)); grava(vinheta(gravura(satura(a, .92), p, suave(3.2, 1.9, z), hachura=.38), .42, .5, .52), 'cena-corda')
 
 # ------------------------------------------------------------------ o caderno de Marco Sorndrake
 def penadas(sombra, ang, esp=9, comp=(16, 46), larg=1.3, sem=1, cruza=False):
@@ -807,6 +811,57 @@ def estudo_acaba(): _est('estudo')
 def estudo2_acaba(): _est('estudo2')
 def estudo3_acaba(): _est('estudo3')
 
+# ------------------------------------------------------------------ os que saíram do túnel
+@guarda
+def goblin(sem, passo=.013):
+    """Goblin magro e curvado, de orelhas largas, andando. Uns protegem os olhos do sol, outros levam trouxa"""
+    g = sorte(sem); c = Campo((-.75, -.72, -.06), (.72, .72, 1.42), passo); f = g.uniform(-1, 1); cv = g.uniform(.05, .16); alt = g.uniform(.94, 1.06); gesto = sem % 4
+    c.cone((0, 0, .44), (cv * .5, 0, .60), .105, .115, .06); c.cone((cv * .5, 0, .60), (cv, 0, .77), .115, .135, .06); c.cone((cv, 0, .80), (cv + .07, 0, .91), .06, .055, .05)
+    hx = cv + .10; hz = .985; c.elip((hx, 0, hz), (.135, .118, .118), .04); c.elip((hx + .055, 0, hz - .055), (.10, .088, .07), .04); c.cone((hx + .11, 0, hz - .005), (hx + .225, 0, hz - .05), .030, .014, .02); c.cone((hx + .02, 0, hz + .10), (hx - .12, 0, hz + .12), .03, .012, .03)
+    for y in (-1, 1): c.cone((hx - .02, y * .10, hz + .01), (hx - .10, y * .25, hz + .055), .042, .034, .02, (2.0, 1, 1)); c.cone((hx - .10, y * .25, hz + .055), (hx - .17, y * .39, hz + .09 + .03 * g.random()), .034, .006, .02, (2.0, 1, 1))
+    for y in (-1, 1): # pernas em passada
+        d = f * y * .5; k = (.09 + d * .12, y * .095, .245); t = (d * .26 - .02, y * .10, .055); c.cone((0, y * .075, .43), k, .072, .050, .04); c.cone(k, t, .050, .034, .03); c.cone(t, (t[0] + .13, y * .115, .025), .036, .026, .02); [c.cone((t[0] + .12, y * .115 + q, .026), (t[0] + .185, y * .115 + q * 1.8, .016), .018, .008, .01) for q in (-.022, .0, .022)]
+    for y in (-1, 1):
+        o = (cv, y * .145, .775); alto = gesto == 0 and y > 0
+        e, m = ((cv + .10, y * .27, .86), (hx + .11, y * .085, hz + .085)) if alto else (((cv + .02, y * .22, .57), (cv + .20, y * .13, .60)) if gesto == 1 else ((cv - .02 - .05 * f * y, y * .215, .56), (cv + .07 - .16 * f * y, y * .20, .36)))
+        c.cone(o, e, .048, .036, .04); c.cone(e, m, .036, .026, .03); c.elip(m, (.045, .032, .032), .02)
+    v, q, cur = c.malha(); return (v * alt).astype(F), q, cur, np.array([f, cv, hx, hz, gesto, alt], F)
+def tunel():
+    s = palco((-.50, -8.6, 2.0), (.10, 0, 1.22), 35, (.02, .02, .035, .6)); g = sorte(17)
+    w = bpy.context.scene.world.node_tree; ceu_tarde(quente='#f4e6c8', meio='#d9d6cf', alto='#9fb4cc', forca=1.5, az=0, esc=.7); sol((-.26, -.90, -.36), (1.0, .80, .54), 7.0, 1.0); painel((.1, 3.6, 1.9), (0, -4, .5), (1.0, .90, .72), 420, 2.6)
+    a, y = np.meshgrid(np.linspace(0, 2 * math.pi, 620), np.linspace(-9.6, 3.4, 640), indexing='ij'); D = np.stack([np.cos(a), y * .42, np.sin(a)], -1); r = 2.35 * (1 + .34 * (ruido(D, .8, 3, 4) - .5) + .30 * (ruido(D, .26, 5, 4) - .5)) - .16 * np.abs(ruido(D * [1, .5, 1], .10, 6, 3) - .5) * 2 - .55 * suave(1.6, 3.4, y) * ruido(D, .5, 9, 3); x = np.cos(a) * r * 1.06; z = np.sin(a) * r * .98 + 1.15; piso = (ruido(np.stack([x, y], -1), .9, 7, 4) - .5) * .22 + (ruido(np.stack([x, y], -1), .13, 8, 3) - .5) * .05 + .10 * (np.abs(x) / 1.7) ** 3; z = np.maximum(z, piso); xz = np.stack([x, y, z], -1).reshape(-1, 3)
+    ro = No('rocha'); q = ro.ruido(1.6, 6, .65); b = ro.ruido(18, 5, .7); nz = ro.no('SeparateXYZ', {0: ro.no('NewGeometry', saida='Normal')}, saida=2); k = ro.mist(ro.faixa(q, .35, .68), cor('#463d3a'), cor('#8d7e6d')); k = ro.mist(ro.faixa(b, .5, .72, 0, .5), k, cor('#2a2526')); ro.usa(k, .92, ro.relevo(b, .04, .7)); malha('tunel', xz, grelha(620, 640), ro.m, 40)
+    chao_ = lambda u, v: float((ruido(np.array([[u, v]]), .9, 7, 4)[0] - .5) * .22 + (ruido(np.array([[u, v]]), .13, 8, 3)[0] - .5) * .05 + .10 * (abs(u) / 1.7) ** 3)
+    md = No('madeira'); f = md.no('TexNoise', {'Vector': md.no('Mapping', {'Vector': md.pos(), 'Scale': (9, 9, 1.6)}), 'Scale': 1.6, 'Detail': 6, 'Roughness': .65}); md.usa(md.mist(md.faixa(f, .32, .7), cor('#2e231c'), cor('#7a5f45')), .9, md.relevo(f, .015, .8)) # escoras
+    for ye, inc in ((-4.6, .06), (-1.2, -.05), (2.0, .03)):
+        for x0 in (-1.72, 1.74): t = np.linspace(0, 1, 40); V, Q = tubo(np.stack([x0 - inc * t * np.sign(x0), ye + .02 * np.sin(t * 5), -.2 + 2.95 * t], -1), .105 * (1 + .06 * np.sin(t * 15 + ye)), 12); V = V + (ruido(V * [1, 1, .25], .09, 4, 3)[:, None] - .5) * .04; malha('escora', V, Q, md.m, 60)
+        t = np.linspace(-1, 1, 40); V, Q = tubo(np.stack([t * 2.05, ye + 0 * t - .02, 2.72 + inc * t + .03 * np.sin(t * 4)], -1), .12, 12); V = V + (ruido(V * [.25, 1, 1], .09, 5, 3)[:, None] - .5) * .04; malha('travessa', V, Q, md.m, 61)
+    # lá fora: praia, lago e a outra margem
+    x, y = np.meshgrid(np.linspace(-1, 1, 260), np.linspace(0, 1, 200), indexing='ij'); y = 3.1 + 9 * y; x = x * (3 + y * .9); z = (ruido(np.stack([x, y], -1), 1.2, 12, 4) - .5) * .25 - .55 * suave(6.5, 10.5, y) - .02; ar = No('areia'); q = ar.ruido(3, 6); ar.usa(ar.mist(q, cor('#8c7a5e'), cor('#cdb98f')), .9); malha('praia', np.stack([x, y, z], -1).reshape(-1, 3), grelha(260, 200), ar.m, 41)
+    ag = No('lago'); q = ag.no('TexNoise', {'Vector': ag.no('Mapping', {'Vector': ag.pos(), 'Scale': (.8, 3.5, 1)}), 'Scale': 1.2, 'Detail': 4}); ag.usa(cor('#3c5a6c'), .10, ag.relevo(q, .05, .5), **{'Specular IOR Level': .9}); malha('lago', [[-300, 8.4, -.26], [300, 8.4, -.26], [300, 420, -.26], [-300, 420, -.26]], [[0, 1, 2, 3]], ag.m, 42); x = np.linspace(-160, 160, 300); y = np.linspace(230, 300, 20); X, Y = np.meshgrid(x, y, indexing='ij'); mo = No('margem'); mo.usa(cor('#8d93a0'), 1); malha('margem', np.stack([X, Y, suave(230, 262, Y) * (1.5 + 15 * np.clip(ruido(np.stack([X, Y * .3], -1), 26, 13, 5) - .28, 0, 1)) - .5], -1).reshape(-1, 3), grelha(300, 20), mo.m, 43)
+    # a fila
+    pl = [No('pele' + str(i)) for i in range(3)]; [n.usa(n.mist(n.ruido(9, 4), cor(c0), cor(c1)), .65) for n, (c0, c1) in zip(pl, (('#4b5236', '#7b8454'), ('#55503a', '#8a8059'), ('#46503f', '#6f7d5c')))]; tr = [No('trapo' + str(i)) for i in range(3)]; [n.usa(cor(c), .95) for n, c in zip(tr, ('#5b4632', '#6d5a48', '#4a3a4c'))]; fe = No('ferro'); fe.usa(cor('#6a5e58'), .5, None, Metallic=.8)
+    lug = [(-.74, -3.75, 1.45), (.62, -3.3, 1.75), (-.22, -2.4, 1.5), (1.05, -1.7, 1.7), (-1.05, -1.4, 1.4), (.22, -.8, 1.6), (-.45, -.1, 1.5), (.95, .3, 1.75), (.15, 1.2, 1.5), (-.85, 1.5, 1.4), (.70, 2.3, 1.6), (-.25, 2.9, 1.55), (.35, 3.8, 1.6), (-1.0, 4.2, 1.3), (1.15, 4.6, 1.9), (-.15, 5.2, 1.6), (.75, 5.9, 1.4), (-1.5, 5.8, 1.7), (1.9, 6.4, 2.1), (-.6, 6.6, 1.5)]
+    for i, (x, y, d) in enumerate(lug):
+        V, Q, cur, info = goblin(i); ph, cv, hx, hz, gesto, alt = [float(u) for u in info]; e = .92; ca, sa = math.cos(d), math.sin(d); R = np.array([[ca, sa, 0], [-sa, ca, 0], [0, 0, 1]]) * e; z0 = chao_(x, y) if y < 3.1 else -.02 - .55 * float(suave(6.5, 10.5, y)); poe_ = lambda W_: np.asarray(W_, F) @ R + [x, y, z0 + .02]; malha('goblin', poe_(V), Q, pl[i % 3].m, 10 + i, {'cur': cur})
+        P, Qp = torno([(.50, .125), (.44, .15), (.34, .165), (.27 + .04 * (i % 2), .17), (.27, .15)], 18, .9); P = P + [cv * .3, 0, 0]; P[:, 2] += .02 * np.sin(P[:, 1] * 60 + i); malha('trapo', poe_(P * alt), Qp, tr[i % 3].m, 34)
+        if i % 3 != 1: P, Qp = torno([(.86, .07), (.80, .165), (.66, .16), (.60, .15)], 18, .85); P = P + [cv * .85, 0, 0]; malha('colete', poe_(P * alt), Qp, tr[(i + 1) % 3].m, 35)
+        for l in (-1, 1): # argola no tornozelo, corrente partida
+            t = np.array([ph * l * .5 * .26 - .02, l * .10, .085]) * alt; b = np.linspace(0, 2 * math.pi, 26); W_, Qa = tubo(t + np.stack([np.cos(b) * .052, np.sin(b) * .052, 0 * b], -1), .011, 7); malha('argola', poe_(W_), Qa, fe.m, 36)
+            if (i + l) % 2:
+                for j in range(5): o = t + np.array([-.06 - j * .034, l * .012 * j, -.035 - .012 * min(j, 3)]); b = np.linspace(0, 2 * math.pi, 14); W_ = o + (np.stack([np.cos(b) * .024, np.sin(b) * .013, 0 * b], -1) if j % 2 else np.stack([np.cos(b) * .024, 0 * b, np.sin(b) * .013], -1)); W_, Qa = tubo(W_, .0055, 6); malha('elo', poe_(W_), Qa, fe.m, 36)
+        if gesto == 1: V, Q, cu = seixo(.15, 60 + i, ach=(1, .9, .8)); malha('trouxa', poe_(V + np.array([cv + .22, 0, .66])), Q, tr[(i + 2) % 3].m, 37)
+    ps = pedra('solta', '#5f5650', '#8f8474', '#322d2c', musgo=0, liquen=0)
+    for i in range(70):
+        x = g.uniform(-1.9, 1.9); y = g.uniform(-7.2, 3.0); r = .02 + .16 * g.random() ** 4
+        if min(math.hypot(x - u, y - v) for u, v, _ in lug) < r + .28 or (abs(x) < .7 and r > .08): continue
+        V, Q, cu = seixo(r, 900 + i); malha('solta', V + [x, y, chao_(x, y) + r * .3], Q, ps, 45 + i % 5, {'cur': cu, 'fino': cu, 'mus': 0 * cu, 'tom': np.full(len(V), g.random())})
+    painel((-1.0, -8.9, 2.8), (.2, -2, .8), (.58, .52, .9), 90, 2.0); np.save(os.path.join(TRAB, 'tunel-luz.npy'), projeta('', [(.25, 4, 1.9)])); fotografa('tunel')
+def tunel_acaba():
+    p = passes('tunel'); z = np.minimum(p['z'], 400); h, w = z.shape; Y, X = np.mgrid[0:h, 0:w].astype(F) / h; lx, ly = np.load(os.path.join(TRAB, 'tunel-luz.npy'))[0, :2] / h; a = p['cor'] * 1.0; fora = suave(3.5, 9, z)[..., None]; claro = np.minimum(borra(np.where(z[..., None] > 11, np.minimum(a, 2.5), 0), 5), 2.5); som = 0; n = 26 # fachos: a luz da boca do túnel puxada para dentro
+    for i in range(n): f = 1 - .72 * i / n; som = som + cv2.remap(claro, ((X - lx) * f + lx) * h, ((Y - ly) * f + ly) * h, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) * (1 - i / n) ** 1.2
+    som = som / n; a = a + som * np.array([1, .90, .72], F) * .60 * (1 - .8 * fora); a = tela(a, 1.3); l = lum(a)[..., None]; a = a * (1 + np.clip(1 - l, 0, 1) ** 1.6 * .22 * np.array([-.15, -.38, .5], F)) * (1 + suave(.5, .95, l) * np.array([.05, .01, -.06], F)); foco = 1 - .72 * suave(12.5, 40, z); grava(vinheta(gravura(satura(a, .9), p, foco, zf=.03, hachura=.36), .42, .5, .5), 'cena-tunel')
+
 # ------------------------------------------------------------------ retratos do Wesnoth e o cenário deles, refeitos como um quadro só
 def wes(cam):
     import urllib.request
@@ -826,8 +881,18 @@ def quadros():
         c = c * (1 - .20) + (lf_ * meio / np.maximum(lum(meio)[..., None], .1)) * .20; c = c * (1 - .30 * far * suave(.55, 1.05, Y))[..., None]; gy, gx = np.gradient(borra(al, 9)); vx, vy = (lx - X) * w, (ly - Y) * h; vv = np.hypot(vx, vy) + 1; beira = np.clip(-(gx * vx + gy * vy) / vv * 42, 0, 1)[..., None] * al[..., None]; volta = (borra(1 - al, 12) * al)[..., None]; c = 1 - (1 - np.clip(c, 0, 1)) * (1 - np.clip(volta * meio * .55 + beira * lcor * (.30 + .5 * lf) + g * lcor * lf * .22, 0, 1)) # a luz do fundo dobra na beira da figura
         a = bg * (1 - al[..., None]) + c * al[..., None]; ps = dict(z=np.ones((h, w), F), id=(al > .5).astype(F), nor=np.zeros((h, w, 3), F) + [0, 0, 1]); ang = fluxo_de(lum(a), 7); foco = .55 + .45 * al
         b = gravura(a, ps, foco, ang, r=2.4, detalhe=.45, traco=.45, risco=.35, hachura=.34, luz_=.08, sem=5); grava(vinheta(b, .38, .5, .5), 'cena-' + nome, 86, (1200, alt))
+# ------------------------------------------------------------------ retoque: as manchas no pescoço do hipogrifo pareciam letras
+def penas_do_hipogrifo():
+    f = os.path.join(RAIZ, 'assets', 'art', 'decreto-mensageiros.webp'); im = Image.open(f).convert('RGB'); e = 4; a = np.asarray(im.resize((im.size[0] * e, im.size[1] * e), Image.LANCZOS), F) / 255; o = np.array([310, 150]); P = (o + np.array([(196, 640), (300, 500), (470, 330), (585, 300), (612, 335), (586, 440), (478, 672), (372, 812), (250, 838), (208, 760)]) / 6) * e; m = np.zeros(a.shape[:2], np.uint8); cv2.fillPoly(m, [P.astype(int)], 255); m = cv2.erode(m, np.ones((5, 5), np.uint8)); esc = ((lum(a) < .74) & (m > 0)).astype(np.uint8); esc = cv2.dilate(esc, np.ones((9, 9), np.uint8)) & (m > 0)
+    b = cv2.inpaint((a * 255).astype(np.uint8), esc.astype(np.uint8), 9, cv2.INPAINT_TELEA).astype(F) / 255; g = sorte(2); t = np.zeros(m.shape, F); m2 = cv2.erode(m, np.ones((21, 21), np.uint8)); d = np.array([-.60, .80]); n = np.array([.80, .60]) # do bico para o peito
+    for i in range(13):
+        for j in range(-4, 5):
+            c = (o + np.array([560, 350]) / 6) * e + d * i * 24 + n * (j * 26 + (i % 2) * 13) + g.normal(0, 2.2, 2); x, y = c.astype(int)
+            if not (0 <= y < m.shape[0] and 0 <= x < m.shape[1]) or not m2[y, x] or g.random() < .22: continue
+            l = g.uniform(6, 9); risco(t, [c - n * l, c + d * l * .95, c + n * l], 3.0, .85, sem=i * 20 + j, solto=.6) # uma pena: um arco curto, deitado para o peito
+    b = b * (1 - t[..., None] * .85) + np.array([44, 28, 34], F) / 255 * t[..., None] * .85; Image.fromarray((np.clip(b, 0, 1) * 255 + .5).astype(np.uint8)).resize(im.size, Image.LANCZOS).save(os.path.join(SAIDA, 'decreto-mensageiros.webp'), quality=88, method=6)
 for _n in POSES: globals()[_n + '_acaba'] = lambda n=_n: acaba_dragao(n, 'cena-' + n)
-OBRAS = {'quadros': quadros, 'listas': listas, 'poco': poco, 'ovos': ovos, 'corda': corda_nos, 'caderno': caderno, 'estudo_caderno': estudo_caderno, **{n: (lambda n=n: cena_dragao(n)) for n in POSES}, 'estudo': estudo, 'estudo2': estudo2, 'estudo3': estudo3, 'holt': holt}
+OBRAS = {'penas': penas_do_hipogrifo, 'tunel': tunel, 'quadros': quadros, 'listas': listas, 'poco': poco, 'ovos': ovos, 'corda': corda_nos, 'caderno': caderno, 'estudo_caderno': estudo_caderno, **{n: (lambda n=n: cena_dragao(n)) for n in POSES}, 'estudo': estudo, 'estudo2': estudo2, 'estudo3': estudo3, 'holt': holt}
 if __name__ == '__main__':
     n = sys.argv[1]; q = sys.argv[2] if len(sys.argv) > 2 else ''
     if q != 'acaba': OBRAS[n]()
