@@ -15,6 +15,9 @@
      antesDosComboios(c, ev)        no mês, antes de o reforço andar
      naoCresce(c, i)                true: a guarnição do lugar não recebe reforço na leva
      territorio(c, i)               false: o lugar rende, mas não conta como nosso
+     aoComecar(c, semente)          campanha nova (ou salvamento de antes da mecânica)
+     regrasDeCarta(c, regras, o)    muda a ordem em que as cartas saem; regras: [{ classe, acha() }]; o = { faz, pode }
+     saiuCarta(c, classe, id)       uma carta saiu por uma dessas regras
      filaOk(item), valido(c)        conferências de um salvamento
      nomesAMais(c), resumo(c, r)    contas do fim
      acoes                          funções que o módulo acrescenta a CAMPANHA
@@ -110,20 +113,43 @@
      e, depois da captura, semHolt (uma vez) e depois. {m} são todos; {n}, todos menos quem conta */
   MECANICAS.registrar('contagem', X => ({
     aposBatalha(c, rel, ex, o) {
-      if (!ex || ex.id !== (X.cfg.exercito || 0)) return; const P = X.D.CONTAGEM, m = ex.esq.reduce((t, e) => t + e[1], 0), diz = (k, quem) => { const l = P[k], g = c.contagem.giro[k] || 0; c.contagem.giro[k] = g + 1; return { texto: X.D.lacunas(l[g % l.length], { m, n: m - 1 }), quem }; };
+      if (!ex || ex.id !== (X.cfg.exercito || 0)) return; const P = X.D.CONTAGEM, m = ex.esq.reduce((t, e) => t + e[1], 0), diz = (k, quem) => { const l = P[k], g = Math.abs(c.contagem.giro[k] | 0); c.contagem.giro[k] = g + 1; return { texto: X.D.lacunas(l[g % l.length], { m, n: m - 1 }), quem }; };
       if (c.capturada) { rel.contagem = diz(c.contagem.papel ? 'depois' : 'semHolt', null); c.contagem.papel = true; }
       else { const k = rel.venceu && !c.contagem.primeira ? 'primeira' : !rel.venceu ? 'derrota' : o.muito ? 'muitasBaixas' : !o.mortos ? 'semBaixas' : 'normal'; if (rel.venceu) c.contagem.primeira = true; rel.contagem = diz(k, P.quem); }
     },
     nomesAMais: c => (c.fim && c.fim.venceu ? X.cfg.nomeAMais || 0 : 0)
   }));
 
+  /* ---------- Encontros: eventos sorteados no começo da campanha, entre as cartas da história ----------
+     garantidas (sempre saem), comeco (ordem do ato I), sorteio { ato: { quantas, de } }, continuacoes (fecham uma história começada),
+     intervalo { ato: meses }, maximoUnicas (com tantas ganhas, evento que dá criatura única deixa de sair), umPorAto [[ids]]: no máximo um de cada grupo por ato.
+     O sorteio usa uma sorte própria, tirada da semente: não mexe nas batalhas. Encontro comum alterna com carta de fio, e carta de mês certo passa na frente. */
+  MECANICAS.registrar('encontros', X => {
+    const { D, cfg } = X, grupoDe = id => (cfg.umPorAto || []).find(g => g.includes(id)), dado = n => { let a = (n * 2654435761) | 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), a | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+    const daUnica = id => D.CARTAS[id].opcoes.some(o => o.unidadeUnica), doMes = id => !!(D.CARTAS[id].quando || {}).mes;
+    return {
+      aoComecar(c, semente) {
+        const r = dado(semente || 1), ja = new Set(); c.encontros = {}; for (const a in cfg.sorteio || {}) { const l = cfg.sorteio[a].de.filter(id => !ja.has(id)), v = []; while (l.length && v.length < cfg.sorteio[a].quantas) { const id = l.splice(Math.floor(r() * l.length), 1)[0], g = grupoDe(id); if (g && v.some(q => g.includes(q))) continue; v.push(id); ja.add(id); } c.encontros[a] = v; }
+      },
+      regrasDeCarta(c, regras, o) {
+        const ato = X.ato(c), no = (l, f) => (l || []).find(id => o.pode(id) && (!f || f(id))), cheio = Object.keys(c.unicas || {}).length >= (cfg.maximoUnicas || Infinity), livre = id => { const g = grupoDe(id); return !(cheio && daUnica(id)) && !(g && g.some(q => (c.atoDaCarta || {})[q] === ato)); };
+        const lista = ato === 1 && cfg.comeco ? cfg.comeco : (c.encontros || {})[ato] || [], fio = regras.findIndex(r => r.classe === 'fio'), i = fio < 0 ? regras.length : fio;
+        const comum = { classe: 'encontro', acha: () => (o.faz >= ((cfg.intervalo || {})[ato] || 1) ? no(lista, id => doMes(id) && livre(id)) || no(lista, livre) : null) };
+        regras.splice(i, 0, { classe: 'continuacao', acha: () => (o.faz >= 1 ? no(cfg.continuacoes) : null) }, { classe: 'garantida', acha: () => (o.faz >= 1 ? no(cfg.garantidas) : null) }); const j = i + 2; if (c.ultimaComum === 'encontro' && fio >= 0) regras.splice(j + 1, 0, comum); else regras.splice(j, 0, comum);
+        regras.splice(i, 0, { classe: 'encontro', acha: () => (o.faz >= 1 ? no(lista, id => doMes(id) && livre(id)) : null) }); // carta com mês certo tem só uma chance por ano
+      },
+      saiuCarta(c, classe, id) { if (classe === 'fio' || classe === 'encontro') c.ultimaComum = classe; if (grupoDe(id)) (c.atoDaCarta = c.atoDaCarta || {})[id] = X.ato(c); }
+    };
+  });
+
   /* ---------- Portas: pontos do calendário que a campanha não atravessa antes da data ----------
      D.PORTAS[n] = { gatilho: { assalto: lugar } ou { tomado: lugar }, data, cartas, datas, cena, espera (meses até abrir), cenaEspera (meses até a cena),
-     soltaAgenda (adianta o que estava marcado), pinturaSalto }. Quem chega antes da data passa o tempo nos quartéis: o calendário salta. */
+     antes (cartas que ainda não saíram e saem agora, sem olhar o prazo), soltaAgenda (adianta o que estava marcado), pinturaSalto }. Quem chega antes da data passa o tempo nos quartéis: o calendário salta. */
   MECANICAS.registrar('portas', X => {
     const { D } = X, ref = P => P.cena.replace(/\[(\d+)\]/, '.$1'), acha = (g, no) => +Object.keys(D.PORTAS).find(n => D.PORTAS[n].gatilho[g] === no) || 0, portaDoAssalto = no => acha('assalto', no);
     function abrirPorta(c, n, ev, o) {
       if (!n || c.portas.includes(n)) return; o = o || {}; const P = D.PORTAS[n]; c.portas.push(n); c.portaDia = c.dia; const abriu = X.dataDe(c), falta = X.indice(P.data) - X.indice(abriu); let saltou = false;
+      (P.antes || []).forEach(id => { if (X.cartaPode(c, id, true, true)) X.porCarta(c, id); }); // o que ainda faltava contar, sem olhar o prazo
       if (falta > 0) {
         c.salto += falta; saltou = true; const d = X.dataDe(c), novos = X.mesDeLeva(d) ? X.chegarLeva(c, ev, o.no) : null, t = D.CALENDARIO.salto.porta; ev.push({ t: 'salto', meses: falta });
         if (t[n] !== null) X.por(c, { k: 'salto', porta: n, meses: falta, mes: d.mes, ano: d.ano, novos });
@@ -149,9 +175,38 @@
        aura(b, dono, s, a, o, f)   o mesmo, para golpes entre outros dois
        moral(b, s, m), velocidade(s, v), defesa(b, s, d)      devolvem o novo valor
        defesaDeOutro(b, dono, s, d)                           idem, para um vizinho
+       iniciativa(b, s, v)          idem, para a ordem da rodada
+       golpeMarcado(b, s, d, x)     o dano do golpe anunciado do chefe em s; golpeMarcadoEmOutro(b, dono, s, d) para um vizinho
+       aoAtirar(b, s, a, x)         depois de um tiro; notaTiro(b, s, a, x) diz à inteligência quanto isso vale
        aoCair(b, s, x)             devolver true (e deixar s.n maior que zero) impede a queda
-     x traz { ev, curar, ferir, distancia, vivos, pvTotal, U }. O que o traço quiser lembrar vai em s.memoria = s.memoria || {} (JSON). */
+     x traz { ev, curar, ferir, golpe(s, alvo, o), ganho, distancia, vivos, pvTotal, U }. O que o traço quiser lembrar vai em s.memoria = s.memoria || {} (JSON).
+     Fora da batalha, para criatura única (js/campanha.js):
+       caiu(c, id, q, o)           a última caiu; o = { venceu }. Devolver 'viva' a levanta depois da batalha, ou { volta: meses } a traz de volta à guarnição
+       mes(c, id, q, x)            todo mês, com ela viva; x = { n, max, repor(quantos) }
+       segura: true                se o exército recua com ela de pé, ela fica: os caídos são socorridos como numa vitória e a moral não cai */
   const tracos = {}; MECANICAS.traco = (id, ganchos) => { tracos[id] = ganchos; }; MECANICAS.tracos = tracos;
+
+  const lembra = s => (s.memoria = s.memoria || {}), T = MECANICAS.traco;
+  T('sopa', { aoComecar(b, s) { b.lados[s.lado].moral += 1; } });
+  T('sabao', { aoComecarRodada(b, s, x) { if (b.rodada === 1) x.vivos(b, 1 - s.lado).forEach(e => { if (!x.U[e.tipo].voa) { e.ef.lento = { v: 0.5, r: 1 }; x.ev.push({ t: 'efeito', id: e.id, ef: 'lento' }); } }); } });
+  T('raiz', { aoComecarVez(b, s, x) { const m = lembra(s), aqui = s.x + ',' + s.y, max = s.n0 * x.U[s.tipo].pv; if (m.casa === aqui && x.pvTotal(s) < max) x.curar(b, s, 50, x.ev, { traco: 'raiz' }); m.casa = aqui; } });
+  T('ferro', { golpeMarcado(b, s) { lembra(s).choque = true; return 0; }, aoComecarVez(b, s) { const m = lembra(s), v = !!m.choque; m.choque = false; return v; } });
+  T('mula', { golpeMarcado: () => 0, golpeMarcadoEmOutro: (b, dono, s, d, x) => (dono.lado === s.lado && x.distancia(dono, s) === 1 ? 0 : d) });
+  T('passocerto', { defesaDeOutro: (b, dono, s, d) => d + (dono.lado === s.lado && Math.max(Math.abs(dono.x - s.x), Math.abs(dono.y - s.y)) === 1 ? 2 : 0) });
+  T('pena', { aoComecarRodada(b, s, x) { const max = s.n0 * x.U[s.tipo].pv; if (b.rodada > 1 && s.queimado !== b.rodada - 1 && x.pvTotal(s) < max) x.curar(b, s, Math.round(max / 4), x.ev, { traco: 'pena' }); }, caiu: (c, id, q, o) => (o.venceu ? 'viva' : null) });
+  T('faro', { iniciativa: (b, s, v) => (b.rodada === 1 ? 99 : v), conta(b, s, a, o, f, lado) { if (lado === 'ataca' && b.rei !== null && b.esq[b.rei].lado !== s.lado && b.esq[b.rei].n > 0 && b.rufo && b.rufo >= b.rodada) f('Não gosta de tambor', 2); } });
+  T('vazia', { moral: () => 0, mes(c, id, q, x) { if (x.n > 0 && x.n < x.max) x.repor(1); } });
+  T('fica', { segura: true });
+  T('opiniao', {
+    aoAtirar(b, s, a, x) { x.vivos(b).filter(e => e !== a && e !== s && x.distancia(e, a) === 1).forEach(e => x.ferir(b, e, x.golpe(s, e, { tiro: true, area: true }), x.ev, { de: s.id, area: true })); lembra(s).carrega = true; },
+    aoComecarVez(b, s) { const m = lembra(s), v = !!m.carrega; m.carrega = false; return v; },
+    notaTiro: (b, s, a, x) => x.vivos(b).filter(e => e !== a && e !== s && x.distancia(e, a) === 1).reduce((t, e) => t + (e.lado === s.lado ? -1.3 : 1) * x.ganho(s, e, { tiro: true, area: true }), 0)
+  });
+  T('doisemum', { aoCair(b, s, x) { const m = lembra(s); if (m.apeado) return false; m.apeado = true; s.n = 1; s.topo = Math.ceil(x.U[s.tipo].pv / 2); s.vel = 4; return true; } });
+  const dorme = (b, s, x) => b.rodada < 3 && x.pvTotal(s) >= s.n0 * x.U[s.tipo].pv;
+  T('sono', { aoComecarVez: (b, s, x) => dorme(b, s, x), conta(b, s, a, o, f, lado, x) { if (lado === 'ataca' && !dorme(b, s, x)) f('Mau humor', 1.3); } });
+  T('acesa', { aura(b, dono, s, a, o, f, x) { if (o.tiro && dono.lado === s.lado && x.distancia(dono, a) === 1) { f('Lampião Aceso', 1.25); if (x.distancia(s, a) > x.longe) f('Alvo iluminado', 2); } } });
+  T('voltasozinho', { caiu(c, id, q) { if (q.voltou) return null; q.voltou = true; return { volta: 2 }; } });
 
   raiz.MECANICAS = MECANICAS; if (typeof module !== 'undefined' && module.exports) module.exports = MECANICAS;
 })(typeof window !== 'undefined' ? window : globalThis);

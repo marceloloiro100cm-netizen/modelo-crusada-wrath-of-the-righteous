@@ -28,7 +28,7 @@ CAMPANHAS.parte('helmlands-exemplo', {
   /* Sem desenho de estrada em GEO, elas saem em linha reta */
   GEO: { largura: 768, altura: 512, nos: [[28, 70], [45, 45], [62, 58], [78, 30]].map(([x, y]) => ({ x, y, area: [6, 8], centro: [x, y], rotulo: 34 })), estradas: {}, terra: ['M60 60L710 60L710 450L60 450Z'], vizinhas: [], rotulos: [{ texto: 'Colinas', x: 55, y: 75, giro: 0, tam: 20 }] },
   MAPA: { imagem: ['map/mapa-pergaminho'], antes: ['map/mapa-pergaminho'], sombra: ['map/estandarte-livre'], alt: 'Mapa do exemplo' },
-  CALENDARIO: { inicio: { mes: 3, ano: 1500 }, festas: [{ mes: 5, nome: 'Festa do Exemplo', texto: 'Um dia de folga.', ef: { moral: 2 } }] },
+  CALENDARIO: { inicio: { mes: 3, ano: 1500 }, festas: { exemplo: { mes: 5, nome: 'Festa do Exemplo', texto: 'Um dia de folga.', ef: { moral: 2 } } } },
   ATOS: { 1: { nome: 'Único', titulo: 'Ato único', regiao: 1, chefe: 3, pintura: 'art/cena-campo', entrada: [{ texto: 'O exemplo começa.' }], saida: [{ texto: 'O exemplo termina.' }] } },
   CARTAS: {
     pedestal: { titulo: 'O Pedestal', arte: 'art/cena-ruina', classe: 'encontro', quando: { depois: 1 }, texto: 'Uma armadura vazia monta guarda no moinho.', opcoes: [{ nome: 'Dar uma ordem', ef: { ouro: -50 }, unidadeUnica: 'sentinela', marca: 'armadura', eco: 'Ela obedeceu.' }, { nome: 'Deixar quieta', ef: { moral: 3 }, eco: 'Ela não se mexeu.' }] }
@@ -39,6 +39,6 @@ CAMPANHAS.parte('helmlands-exemplo', {
   PESSOAS: { guia: { nome: 'Guia do Exemplo', iniciais: 'GE' } }, NARRADOR: 'guia',
   FALAS: { guia: { oi: { uma: true, falas: ['Primeira vitória do exemplo.'] } } },
   GATILHOS: [{ quando: 'vitoria', total: 1, fala: ['guia', 'oi'] }],
-  RUMORES: [{ texto: 'Dizem que a torre acende à noite.' }, { texto: 'O moinho já tem dono.', depoisDe: 1 }],
+  RUMORES: [{ texto: 'Dizem que a torre acende à noite.' }, { texto: 'O moinho já tem dono.', quando: { depois: 1 } }],
   CONQUISTAS: [{ id: 'exemplo-guarda', nome: 'Guarda de Pé', texto: 'Termine com a armadura viva.', icone: 'armadura', escopo: 'helmlands-exemplo', todos: [{ campo: 'venceu', op: '=', valor: true }, { campo: 'unicas', op: 'tem', valor: 'sentinela' }] }]
 });

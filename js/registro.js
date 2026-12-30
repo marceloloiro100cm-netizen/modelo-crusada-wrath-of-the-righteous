@@ -10,7 +10,7 @@
      listas de objetos  item a item, na mesma ordem; a lista de cima dá o tamanho
      o resto            a de cima troca a de baixo
      null               num dicionário de peças (tropa, obra, poder...) tira a peça comum
-     listas que somam   GATILHOS, RUMORES, CONQUISTAS e CREDITOS: as de cima entram depois das de baixo
+     listas que somam   GATILHOS, RUMORES, VOZES, CONQUISTAS e CREDITOS: as de cima entram depois das de baixo
 
    No navegador, window.CAMPANHAS. No Node, require('./registro.js'). */
 (function (raiz) {
@@ -19,9 +19,9 @@
   /* Dicionários em que null quer dizer "esta campanha não usa" */
   const PECAS = ['UNIDADES', 'EDIFICIOS', 'PODERES', 'GENERAIS', 'BENCAOS', 'TRACOS', 'DECRETOS', 'DIFICULDADES', 'CARTAS', 'UNICAS'];
   /* O que uma campanha pode deixar de fora */
-  const VAZIOS = { ABERTURA: [], CARTAS: {}, ORDEM_CARTAS: {}, PORTAS: {}, CONSELHOS: {}, DECRETOS: {}, BENCAOS: {}, CASAS: {}, COMANDANTES: {}, ATOS: {}, FALAS: {}, PESSOAS: {}, FALA_NA_CARTA: {}, GATILHOS: [], MECANICA: {}, EPILOGOS: {}, UNICAS: {}, RUMORES: [], CONQUISTAS: [], CREDITOS: [], DESENHO_ESTRADAS: {} };
+  const VAZIOS = { ABERTURA: [], CARTAS: {}, ORDEM_CARTAS: {}, PORTAS: {}, CONSELHOS: {}, DECRETOS: {}, BENCAOS: {}, CASAS: {}, COMANDANTES: {}, ATOS: {}, FALAS: {}, PESSOAS: {}, FALA_NA_CARTA: {}, GATILHOS: [], MECANICA: {}, EPILOGOS: {}, UNICAS: {}, RUMORES: [], CONQUISTAS: [], CREDITOS: [], VOZES: [], DOCUMENTOS: {}, CHANCELARIA: {}, COSTUME_DO_LUGAR: {}, DESENHO_ESTRADAS: {} };
 
-  const SOMAM = ['GATILHOS', 'RUMORES', 'CONQUISTAS', 'CREDITOS'];
+  const SOMAM = ['GATILHOS', 'RUMORES', 'VOZES', 'CONQUISTAS', 'CREDITOS'];
   const empilha = (D, c) => { for (const k in c) D[k] = SOMAM.includes(k) ? (D[k] || []).concat(copia(c[k])) : junta(D[k], c[k]); return D; };
 
   function junta(a, b) {

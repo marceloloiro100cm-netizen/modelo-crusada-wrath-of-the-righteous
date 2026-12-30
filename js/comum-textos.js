@@ -56,16 +56,33 @@
     },
     /* Traços de combate. As regras moram em js/batalha.js */
     TRACOS: {
-      parede: { nome: 'Parede de Lanças', texto: 'Golpeia antes de quem vem atacar, uma vez por rodada (gasta a retaliação). Causa +50% contra tropas de velocidade 6 ou mais.' },
-      tiro: { nome: 'Tiro', texto: 'Ataca de longe sem sofrer retaliação. Metade do dano além de 6 casas ou com um inimigo encostado.' },
-      inabalavel: { nome: 'Pés de Pedra', texto: 'Revida todos os ataques, sem limite por rodada.' },
+      parede: { nome: 'Parede de Lanças', texto: 'Golpeia antes de quem anda para atacar, uma vez por rodada. Causa +50% contra tropas de velocidade 6 ou mais. Se já estão encostados, não vale.' },
+      tiro: { nome: 'Tiro', texto: 'Ataca de longe, e ninguém revida. Metade do dano além de 6 casas ou com um inimigo encostado.' },
+      inabalavel: { nome: 'Pés de Pedra', texto: 'Revida todo golpe corpo a corpo, sem limite por rodada. Quase nenhuma tropa revida.' },
       socorro: { nome: 'Socorro', texto: 'Duas vezes por batalha, cura 12 PV por clérigo e reergue caídos, até o tamanho inicial do esquadrão.' },
       investida: { nome: 'Investida', texto: '+8% de dano por casa percorrida antes do golpe, até +40%.' },
       labareda: { nome: 'Fogo de Guerra', texto: 'O fogo pega também quem estiver colado nos quatro lados do alvo, com metade do dano. Nas quinas, não.' },
       vontade: { nome: 'Vontade Firme', texto: 'Nunca sofre moral de combate negativa.' },
       enxame: { nome: 'Todos de Uma Vez', texto: '+20% de dano se o alvo já foi atacado nesta rodada.' },
       acido: { nome: 'Pontas Farpadas', texto: 'Cada tiro tira 1 de Defesa do alvo, até 3.' },
-      bote: { nome: 'Bote', texto: 'Ataca sem sofrer retaliação.' },
+      bote: { nome: 'Bote', texto: 'Nas duas primeiras rodadas causa +25% de dano. Ninguém consegue revidar.' },
+      revide: { nome: 'Revide', texto: 'Revida o primeiro golpe corpo a corpo de cada rodada.' },
+      /* Os das criaturas únicas. As regras moram em js/mecanicas.js, MECANICAS.traco */
+      sopa: { nome: 'Sopa Quente', texto: 'O exército em que ele está começa cada batalha com +1 de moral de combate.' },
+      sabao: { nome: 'Sabão no Chão', texto: 'Na 1ª rodada, os inimigos que andam pelo chão se movem metade.' },
+      raiz: { nome: 'Raiz Funda', texto: 'Se não andou desde a última vez, recupera 50 PV no começo da vez dele.' },
+      ferro: { nome: 'Corpo de Ferro', texto: 'Sofre metade do dano de tiros. O Sopro de Raio não o fere, mas o faz perder a vez.' },
+      mula: { nome: 'Já Levou Dois', texto: 'O Sopro de Raio não fere a mula nem os aliados encostados nela.' },
+      voltasozinho: { nome: 'Volta Sozinho', texto: 'A primeira vez que cair, foge e aparece em Hawkhar 2 meses depois. Na segunda, não volta.' },
+      passocerto: { nome: 'Passo Certo', texto: 'Aliados encostados na companhia ganham +2 de Defesa.' },
+      pena: { nome: 'Cumprindo Pena', texto: 'Recupera um quarto da vida no começo de cada rodada, menos se levou tiro de mago na anterior. Se cair e a batalha for vencida, levanta depois dela.' },
+      faro: { nome: 'Faro', texto: 'Age antes de todos na 1ª rodada. Não gosta de tambor: com os tambores de Hlundadim tocando, causa o dobro de dano.' },
+      vazia: { nome: 'Ninguém Dentro', texto: 'Não sente medo nem ânimo: a moral de combate dela é sempre 0. Entre uma batalha e outra, Ottilie remonta uma armadura por mês.' },
+      fica: { nome: 'Desta Vez, Fica', texto: 'Se você recuar com ele de pé, os caídos são recolhidos como numa vitória e a moral não cai. Ele fica, e não volta.' },
+      opiniao: { nome: 'Todo Mundo Leva', texto: 'O tiro atinge também as oito casas em volta do alvo, com metade do dano, amigo ou inimigo. Depois de atirar, passa a vez seguinte carregando.' },
+      doisemum: { nome: 'Dois em Um', texto: 'Na primeira vez que cair em cada batalha, o irmão de baixo levanta sozinho, a pé, com metade da vida.' },
+      sono: { nome: 'Acorda de Mau Humor', texto: 'Dorme até alguém o ferir ou até a 3ª rodada. Acordado, causa +30% de dano até o fim da batalha.' },
+      acesa: { nome: 'Lampião Aceso', texto: 'Tiros dos aliados contra inimigos encostados nela causam +25% de dano, a qualquer distância.' },
       frenesi: { nome: 'Nada a Perder', texto: '+25% de dano com metade do efetivo ou menos.' },
       voo: { nome: 'Voo', texto: 'Passa por cima de obstáculos e tropas.' },
       pavor: { nome: 'Medo Negro', texto: 'Cada tiro tira 1 de moral de combate do alvo, até o mínimo de -3.' },
@@ -76,7 +93,7 @@
       tambores: { nome: 'Tambores de Guerra', texto: 'Goblins, orcs e worgs ao lado do chefe causam +20% de dano. Com metade da vida, ele manda tocar os tambores uma vez: o bônus vale para todos, onde estiverem, até o fim da rodada seguinte.' },
       escudoalheio: { nome: 'Inquilino na Frente', texto: 'Sofre 30% menos dano enquanto houver um esquadrão de Goblins de pé encostado nele.' },
       fecha: { nome: 'Ferida que Fecha', texto: 'No começo de cada rodada, o troll ferido volta à vida cheia. Quem já caiu não levanta. O Fogo de Guerra dos magos impede isso por uma rodada.' },
-      pedra: { nome: 'De Pedra', texto: 'Na 1ª rodada fica imóvel, não revida e sofre metade do dano. Da 2ª em diante, voa.' }
+      pedra: { nome: 'De Pedra', texto: 'Na 1ª rodada fica imóvel e sofre metade do dano. Da 2ª em diante, voa.' }
     },
     PODERES: {
       avanco: { nome: 'Ordem de Avanço', texto: 'Um esquadrão age logo depois do atual, com +2 casas de movimento, mesmo que já tenha agido nesta rodada.' },
@@ -110,7 +127,7 @@
       vigor: { nome: 'Uma Noite de Sono', icone: 'energia', graca: 2, texto: '+10 de Vigor ao general selecionado.', fala: 'Durma. Eu fico com a guarda.', ef: { vigor: 10 } },
       moral: { nome: 'Lugar na Fogueira', icone: 'moral', graca: 3, texto: '+10 de moral.', fala: 'Tem lugar?', ef: { moral: 10 } },
       obra: { nome: 'Sapadores da Coroa', icone: 'oficina', graca: 4, texto: 'Conclui a obra atual.', fala: 'São emprestados. Quero todos de volta.', ef: { obra: true } },
-      sentinelas: { nome: 'A Ordem de Ferro', icone: 'luz-sagrada', graca: 6, texto: '3 Companheiras de Ferro se apresentam ao exército selecionado.', fala: 'São minhas amigas. Lembre disso ao dar a ordem.', ef: { tropas: { sen: 3 } } }
+      sentinelas: { nome: 'A Ordem de Ferro', icone: 'luz-sagrada', graca: 8, texto: '3 Companheiras de Ferro se apresentam ao exército selecionado.', fala: 'São minhas amigas. Lembre disso ao dar a ordem.', ef: { tropas: { sen: 3 } } }
     },
     /* Calendário de Harptos */
     CALENDARIO: {
@@ -129,6 +146,16 @@
         { nome: 'Nightal', estacao: 'inverno', texto: 'O ano acaba. A guerra, não.' }
       ],
       anos: {},
+      /* As festas de Faerûn. Toda campanha as tem; cada uma pode trocar a frase, por ano ou não */
+      festas: {
+        anonovo: { nome: 'Ano Novo', povo: 'a primeira caneca', mes: 12, ef: { moral: 1 }, texto: 'Cada um ergue a caneca e diz um nome.' },
+        midwinter: { nome: 'Midwinter', povo: 'o Dia do Inverno Morto', mes: 1, ef: { moral: 1 }, texto: 'Portas marcadas com carvão, carne e vinho quente.' },
+        greengrass: { nome: 'Greengrass', povo: 'a Folhagem', mes: 4, ef: { moral: 2 }, texto: 'Dia de pôr flor na armadura.' },
+        midsummer: { nome: 'Midsummer', povo: 'a Noite Longa', mes: 7, ef: { moral: 2 }, texto: 'Lanternas em toda parte, e ninguém dorme.' },
+        shieldmeet: { nome: 'Shieldmeet', povo: 'o Encontro dos Escudos', mes: 7, aCada: 4, ef: { graca: 2 }, texto: 'De quatro em quatro anos, a Coroa abre a porta e ouve quem tem queixa.' },
+        colheita: { nome: 'Highharvestide', povo: 'a Colheita Alta', mes: 9, ef: { moral: 1 }, texto: 'Mesa cheia para quem plantou e para quem marcha.' },
+        lua: { nome: 'Feast of the Moon', povo: 'a Festa da Lua', mes: 11, ef: { graca: 1 }, texto: 'Uma vela por nome, e silêncio à meia-noite.' }
+      },
       salto: { titulo: 'Nos quartéis', texto: 'A coluna foi mais rápida que o calendário. Passam {meses} de quartel. A guerra continua em {mes} de {ano}.', porta: {} },
       atraso: 'Nos livros está {ano}.'
     },
@@ -206,7 +233,7 @@
       ajRecrutas: '<p>Recrute de qualquer lugar. Em {capital} e em {posto} a tropa entra na hora; longe dali, ela viaja por metade da distância em meses.</p><p><b>Regimentos juntos:</b> um exército com 5 ou mais tipos de tropa luta com +1 de moral. Com 1 ou 2 tipos, longe da base, luta com −1.</p><p>O nível do general define quantos esquadrões diferentes ele leva. Tropa sem vaga pode ficar na guarnição, que também defende {capital}.</p>',
       ajGeneral: '<p>O general não entra na grade. Uma vez por rodada, na vez de um esquadrão seu, ele usa um poder e gasta <b>Vigor</b>. O Vigor volta 5 por mês, ou inteiro em {capital}.</p><p>Cada nível dá +1 de Ataque e Defesa ao exército e uma escolha entre duas melhorias.</p>',
       ajContra: '<p><b>Lanceiros</b> seguram quem ataca correndo.<br><b>Magos de Guerra</b> impedem que os Trolls fechem as feridas e derrubam Gigantes, que ignoram metade dos tiros comuns.<br><b>Purple Dragons e Grifos</b> caçam quem atira de longe.<br><b>Anões</b> moem tropa numerosa, porque revidam sempre.<br><b>Hobgoblins</b> levantam o escudo contra flecha. Contra fogo, não adianta.<br><b>Gárgulas</b> são pedra na 1ª rodada. Guarde os golpes fortes para a 2ª.</p>',
-      ajIncursoes: '<p>A partir do 10º mês, o inimigo manda incursões rumo a {capital}. A rota e os meses restantes aparecem no mapa. Intercepte com um exército no caminho, ou deixe tropas na guarnição. Eles medem o seu maior exército antes de mandar gente: umas incursões são pequenas, outras pedem os dois exércitos juntos. A cada lugar que toma, a incursão perde 15% da tropa. Vencer o chefe da região dá 7 meses de trégua.</p>',
+      ajIncursoes: '<p>A partir do 10º mês, o inimigo manda incursões rumo a {capital}. A rota e os meses restantes aparecem no mapa. O painel diz a chance de cada escolha: ir até ela, ou esperar em {capital}, onde a milícia e a guarnição lutam junto. Lugar perdido se retoma sem luta. Eles medem o seu maior exército antes de mandar gente: umas incursões são pequenas, outras pedem os dois exércitos juntos. A cada lugar que toma, a incursão perde 15% da tropa. Vencer o chefe da região dá 7 meses de trégua.</p>',
       ajCerco: '<p>Com um exército ao lado da fortaleza, escolha entre <b>cavar mais um mês</b> e <b>assaltar</b>. Cada vala enfraquece a guarnição, que não recebe mais reforço, e custa moral.</p>',
       titulos: { quase: 'À Vista do Fim', brasa: 'Fogueira Teimosa', nome: 'Nome na Lista', limpa: 'Marechal sem Recuo', rapida: 'Mais Rápido que o Pão', nomes: 'Guardião dos Nomes', media: 'Comando da Campanha', longa: 'O Último a Dobrar a Tenda' }
     },
@@ -231,6 +258,8 @@
         'costa-do-dragao': { nome: 'Costa do Dragão', texto: 'Portos, piratas e um preço para cada coisa.' }
       }
     },
+    /* Como a Coroa assina um decreto. {n} é a ordem dele na campanha */
+    CHANCELARIA: { assinatura: 'Olivier R.', sob: 'Rainha de Cormyr', ordinal: '{n}º decreto', confere: 'Conferido.', confereDepois: 'Conferido.' },
     /* A Rainha atende os pedidos em qualquer campanha do reinado dela; as outras pessoas são de cada história */
     PESSOAS: { olivier: { nome: 'Rainha Olivier Phelles', rosto: 'olivier/rosto' } },
     /* Só aparece quando a campanha liga a mecânica "cerco" */
