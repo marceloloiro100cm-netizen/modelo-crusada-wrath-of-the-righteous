@@ -1,5 +1,7 @@
 # Continuidade
 
+**Campanha nova em produção:** A Guerra dos Goblins. Comece por `campanhas/guerra-dos-goblins/CONTINUIDADE.md`. O texto abaixo é do tutorial, já fechado.
+
 **Jogo:** Guerras Cormyrianas. **Campanha:** A Marcha de Ferro, Stonelands, 1455 a 1460 DR. A campanha anterior (A Segunda Marcha, 1522) está na etiqueta `modelo-1522`.
 
 ## Pedido do autor para a V1
