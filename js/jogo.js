@@ -4,7 +4,7 @@
 (function (raiz) {
   'use strict';
   const node = typeof module !== 'undefined' && module.exports, prontos = {};
-  if (node) for (const f of ['registro', 'comum', 'comum-textos', 'mundo', 'mecanicas', 'batalha', 'campanha']) require('./' + f + '.js');
+  if (node) for (const f of ['registro', 'comum', 'comum-textos', 'mundo', 'mecanicas', 'batalha', 'campanha', 'frente']) require('./' + f + '.js');
   const CP = raiz.CAMPANHAS;
   /* Só no Node: lê o manifesto e os arquivos de uma pasta, a partir da raiz do projeto. Devolve o manifesto */
   function lerPasta(pasta, soManifesto) {
@@ -14,7 +14,7 @@
   }
   function abrir(id) {
     if (prontos[id]) return prontos[id]; if (node && !CP.carregada(id)) { const m = CP.manifestoDe(id); if (m) lerPasta(m.pasta); }
-    const D = CP.montar(id), B = raiz.motorDeBatalha(D), C = raiz.motorDeCampanha(D, B); return (prontos[id] = { id, D, B, C });
+    const D = CP.montar(id), B = raiz.motorDeBatalha(D), C = raiz.motorDeCampanha(D, B), X = D.MANIFESTO.motor === 'frente' ? raiz.motorDeFrente(D, B) : null; return (prontos[id] = { id, D, B, C, X }); // X: o motor de mundo aberto, só para quem pede
   }
   /* No navegador, DADOS, BATALHA e CAMPANHA são sempre os mesmos objetos; o conteúdo é que troca com a campanha.
      Quem guarda uma parte deles numa variável refaz a conta aqui: JOGOS.aoTrocar(() => { U = DADOS.UNIDADES; }) */

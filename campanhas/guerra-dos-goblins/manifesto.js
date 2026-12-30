@@ -13,5 +13,5 @@ CAMPANHAS.manifesto({
   dificuldade: 'veterano',
   situacao: 'em-breve',
   convite: 'A Guerra dos Goblins, 1370 CV. Uma campanha longa, de mundo aberto, em preparação.',
-  arquivos: ['mapa.js']
+  arquivos: ['mapa.js', 'dados.js', 'ato1.js']
 });

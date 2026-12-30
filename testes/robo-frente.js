@@ -1,0 +1,37 @@
+/* Robô para campanhas de frente: joga uma partida inteira e devolve o estado. Uso em testes e equilíbrio.
+   estilo: 'atento' (vai atrás de ameaças e acontecimentos), 'parado' (só guarda a base), 'sorte' (marcha ao acaso) */
+'use strict';
+module.exports = function robo(J, o) {
+  const { X, B, D } = J, c = X.novo(o), est = o.estilo || 'atento'; let s = (o.semente || 1) * 7 + 3, erros = []; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, escolhe = l => l[Math.floor(r() * l.length)];
+  const F = D.FRENTE, bases = F.REGRAS.bases; let passos = 0;
+  const pend = () => {
+    for (let g = 0; g < 400; g++) { const p = X.pendencia(c); if (!p || p === 'fim') return p;
+      if (p === 'carta') { const k = X.lerCarta(c), l = k.opcoes.filter(z => !z.motivo); if (k.opcoes.length && !l.length) throw new Error('carta sem saída: ' + k.id); const i = l.length ? (o.escolha ? o.escolha(c, k, l, r) : escolhe(l).i) : 0; if (!X.decidir(c, i)) throw new Error('carta não decide: ' + k.id); if (o.aoDecidir) o.aoDecidir(c, k, i); }
+      else if (p === 'nivel') X.escolherMelhoria(c, r() < .5 ? 0 : 1);
+      else { const b = c.batalhas[0], cfg = X.cfgBatalha(c, b); if (!cfg.lados[0].esq.length) throw new Error('batalha sem tropa ' + JSON.stringify(b)); const v = X.opcoesBatalha(c).includes('evitar') ? B.simular(cfg, 8).vitoria : 1; if (v < .45) X.evitar(c); else X.concluirBatalha(c, B.resolver(B.criar(cfg))); }
+      const e = X.invariantes(c); if (e.length) throw new Error(`dia ${c.dia}, ${p}: ${e.join('; ')}`); }
+    throw new Error('pendência sem fim');
+  };
+  const obras = ['celeiro', 'quartel', 'campo', 'mercado', 'enfermaria', 'taverna', 'santuario', 'muralha', 'estabulo', 'forja', 'horta', 'hospital', 'vigia', 'sino', 'academia', 'abrigo'];
+  while (!c.fim && passos++ < 420) {
+    if (pend() === 'fim') break;
+    if (est !== 'nada') {
+      for (const k of X.IDS) { const l = c.lugares[k]; if (l.dono !== 0 || !l.gere) continue; if (X.LUG[k].grade && c.ouro > 260 && !l.fila.length) { const id = obras.find(q => (q !== 'taverna' || r() < .4) && !X.motivoObra(c, k, id0(q), undefined)); if (id) X.construir(c, k, id); } for (const t of ['cav', 'pir', 'gua', 'cur', 'arq', 'lan', 'mil']) { const n = Math.min(l.reserva[t] || 0, Math.floor((c.ouro - 60) / D.UNIDADES[t].ouro)); if (n > 0 && !l.cerco) { const x = X.noLugar(c, k)[0]; X.recrutar(c, k, t, n, x && x.id); } } }
+      for (const g of X.emReserva(c)) { const k = X.IDS.filter(q => !X.motivoFormar(c, g, q)).sort((a, b) => X.valorDe(c.lugares[b].guarn) - X.valorDe(c.lugares[a].guarn))[0]; if (k && X.valorDe(c.lugares[k].guarn) > 500) X.formar(c, g, k); }
+      const v = X.vistos(c), ocupado = new Set();
+      c.exercitos.forEach((x, i) => {
+        if (x.via || x.rota.length || x.preso) return; const l = c.lugares[x.em];
+        if (l.dono === 0 && l.guarn.length && l.gere && X.valorDe(x.esq) < 2600) l.guarn.slice().forEach(e => { if (['cav', 'lan', 'arq', 'gua', 'pir', 'cur'].includes(e[0])) X.trocar(c, x.em, 'lugar', x.id, e[0], e[1]); });
+        const f = X.valorDe(x.esq); if (l.cerco && f > X.valorDe(c.colunas.find(q => q.id === l.cerco.coluna).esq) * .9) { X.sortida(c, x.em); return; }
+        if (x.prov < 3 || x.fadiga > 70 || (f < 420 && c.dia > 20)) { const b = bases.find(q => c.lugares[q].dono === 0); if (b && b !== x.em) X.marchar(c, x.id, b); return; }
+        if (est === 'parado' && i === 0) return; const alvos = [];
+        if (est === 'atento') c.colunas.forEach(q => { const k = q.via ? q.via.para : q.em; if (X.visivel(c, q, v) && X.valorDe(q.esq) < f * 1.05) alvos.push([k, 3]); });
+        for (const id in c.abertas) alvos.push([c.abertas[id].em[0], 2]); if (f > 1100) for (const k of X.IDS) if (c.lugares[k].dono === 1 && X.valorDe(c.lugares[k].guarn) < f * .75) alvos.push([k, 2.2]);
+        if (est === 'sorte') alvos.push([escolhe(X.IDS), 4]);
+        const m = alvos.filter(a => !ocupado.has(a[0]) && !X.motivoMarchar(c, x, a[0])).map(a => [a[0], a[1] / (4 + X.previsao(c, x.id, a[0]).dias)]).sort((a, b) => b[1] - a[1])[0]; if (m) { ocupado.add(m[0]); X.marchar(c, x.id, m[0]); }
+      });
+    }
+    if (!X.avancarDia(c) && !X.pendencia(c)) throw new Error('o dia não anda'); const e = X.invariantes(c); if (e.length) throw new Error(`dia ${c.dia}: ${e.join('; ')}`); if (o.porDia) o.porDia(c);
+  }
+  return c; function id0(q) { return q; }
+};
