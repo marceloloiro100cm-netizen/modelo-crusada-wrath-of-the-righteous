@@ -249,27 +249,26 @@ Names in the form (nick) are the nicknames recorded in the files; "unknown" is w
 | art/cena-caderno.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (mathbrush) | `data/core/images/story/`: drake.webp (table, quill, ink and horn only; the sheet, its drawing and its handwriting were made in this project by `tools/arte/pinturas.py`, with the font La Belle Aurore by Kimberly Geswein, SIL OFL 1.1) |
 | art/cena-campo.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/story/`: landscape-battlefield.webp |
 | art/cena-cisterna.webp | GPL-2.0-or-later | GNU GPL v2+ | (blarumyrran) | `data/campaigns/Descent_Into_Darkness/images/story/`: end.webp |
-| art/cena-cobrador.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty); bera(Bora Orcal) | `data/core/images/story/`: landscape-plain.webp + `data/core/images/portraits/goblins/`: rouser.webp |
+| art/cena-cobrador.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty); bera(Bora Orcal) | `data/core/images/story/`: landscape-plain.webp + `data/core/images/portraits/goblins/`: rouser.webp; relit, recoloured and repainted as one picture by `tools/arte/pinturas.py` |
 | art/cena-colheita.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_intro_01.webp |
 | art/cena-comboio.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_intro_02.webp |
 | art/cena-copo.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (mathbrush) | `data/core/images/story/`: drake.webp (table, quill, ink only; the sheet, its drawing and its handwriting were made in this project by `tools/arte/pinturas.py`, with the font Cedarville Cursive by Kimberly Geswein, SIL OFL 1.1) |
 | art/cena-copo-chuva.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (mathbrush) | `data/core/images/story/`: drake.webp (table, quill, ink only; the sheet, its drawing and its handwriting were made in this project by `tools/arte/pinturas.py`, with the font Cedarville Cursive by Kimberly Geswein, SIL OFL 1.1) |
 | art/cena-copo-raspada.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (mathbrush) | `data/core/images/story/`: drake.webp (table, quill, ink only; the sheet, its drawing and its handwriting were made in this project by `tools/arte/pinturas.py`, with the font Cedarville Cursive by Kimberly Geswein, SIL OFL 1.1) |
 | art/cena-fortaleza.webp | GPL-2.0-or-later | GNU GPL v2+ | (blarumyrran) | `data/campaigns/Liberty/images/story/`: Halstead.webp |
-| art/cena-grifo.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob); Kathrin Polikeit(Kitty) | `data/core/images/story/`: landscape-mountains-04.webp + `data/core/images/portraits/monsters/`: gryphon.webp |
+| art/cena-grifo.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob); Kathrin Polikeit(Kitty) | `data/core/images/story/`: landscape-mountains-04.webp + `data/core/images/portraits/monsters/`: gryphon.webp; relit, recoloured and repainted as one picture by `tools/arte/pinturas.py` |
 | art/cena-interior.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_story_06-Temple_in_the_Deep.webp |
 | art/cena-lanterna.webp | GPL-2.0-or-later | GNU GPL v2+ | (blarumyrran) | `data/campaigns/Descent_Into_Darkness/images/story/`: travel.webp |
 | art/cena-linha.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (mathbrush) | `data/core/images/story/`: drake.webp (table, quill, ink only; the sheet, its drawing and its handwriting were made in this project by `tools/arte/pinturas.py`, with the font Cedarville Cursive by Kimberly Geswein, SIL OFL 1.1) |
 | art/cena-noite.webp | CC0-1.0 | CC0 | (Simon Berger);(dalas) | `data/campaigns/The_South_Guard/images/story/`: winter4.webp |
 | art/cena-pasto.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | `data/core/images/story/`: landscape-mountains-04.webp |
 | art/cena-persuasao.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_intro_07.webp |
-| art/cena-piada.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty); bera(Bora Orcal) | `data/core/images/story/`: landscape-plain.webp + `data/core/images/portraits/goblins/`: rouser-2.webp |
+| art/cena-piada.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty); bera(Bora Orcal) | `data/core/images/story/`: landscape-plain.webp + `data/core/images/portraits/goblins/`: rouser-2.webp; relit, recoloured and repainted as one picture by `tools/arte/pinturas.py` |
 | art/cena-picos.webp | CC0-1.0 | CC0 | Krivec Ales;(dalas) | `data/campaigns/The_Deceivers_Gambit/images/story/`: mountains-wp.png |
 | art/cena-portao.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_story_02-The_Fall.jpg |
-| art/cena-rei.webp | GPL-3.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | `data/core/images/story/`: landscape-mountains-05.webp + `assets/portraits/vilao-senhor-orc.webp` (see its row) |
+| art/cena-rei.webp | GPL-3.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | `data/core/images/story/`: landscape-mountains-05.webp + `assets/portraits/vilao-senhor-orc.webp` (see its row); relit, recoloured and repainted as one picture by `tools/arte/pinturas.py` |
 | art/cena-ruina.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_story_04b-The_Midlands.webp |
 | art/cena-sapador.webp | GPL-2.0-or-later | GNU GPL v2+ | (Stefan) | `data/campaigns/Two_Brothers/images/story/`: Two_Brothers_M4P1_the_end.webp |
-| art/cena-tunel.webp | GPL-3.0-or-later | CC BY-SA 4.0 | (doofus-01) | `data/campaigns/Sceptre_of_Fire/images/story/`: cave-rails-beam.webp + `assets/units/goblin.webp` (see its row) |
 | art/cena-vayle.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | Emilien Rotival(LordBob) | `data/campaigns/The_Rise_Of_Wesnoth/images/story/`: trow_intro_09.webp |
 
 ### audio/
@@ -510,32 +509,33 @@ Released with the game under GPL-3.0-or-later. Author: the project (drawn by cod
 | insignias/patente-*.svg, insignias/medalha-*.svg | `tools/arte/insignias.py` |
 | art/cena-pedra-netherese.webp | `tools/arte/cenas3d/pedra-netherese.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
 | art/fragmento.webp | `tools/arte/cenas3d/fragmento.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
-| art/fragmento-ceu.webp | `tools/arte/cenas3d/fragmento-ceu.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/fragmento-ceu.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image; the signs on the stone are invented) |
 | art/decreto-celeiros.webp | `tools/arte/cenas3d/decreto-celeiros.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
 | art/decreto-turno.webp | `tools/arte/cenas3d/decreto-turno.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
 | art/decreto-pedagio.webp | `tools/arte/cenas3d/decreto-pedagio.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
 | art/decreto-cisternas.webp | `tools/arte/cenas3d/decreto-cisternas.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
-| art/decreto-ronda.webp | `tools/arte/cenas3d/decreto-ronda.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
-| art/decreto-mensageiros.webp | `tools/arte/cenas3d/decreto-mensageiros.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
-| art/cena-golem.webp | `tools/arte/cenas3d/golem.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
-| art/cena-condessa.webp | `tools/arte/cenas3d/condessa.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
-| art/cena-armaduras.webp | `tools/arte/cenas3d/armaduras.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
-| art/cena-opiniao.webp | `tools/arte/cenas3d/opiniao.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/decreto-ronda.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image; engraved sky by `tools/arte/gravura.py`) |
+| art/decreto-mensageiros.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image; engraved sky by `tools/arte/gravura.py`) |
+| art/cena-golem.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
+| art/cena-condessa.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
+| art/cena-armaduras.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
+| art/cena-opiniao.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
 | art/cena-colher.webp | `tools/arte/cenas3d/colher.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
-| art/cena-carvalho.webp | `tools/arte/cenas3d/carvalho.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
-| art/cena-oleg.webp | `tools/arte/cenas3d/oleg.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/cena-carvalho.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
+| art/cena-oleg.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
 | art/cena-dragao.webp | `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
 | art/cena-mastros.webp | `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
 | art/cena-poco-holt.webp | `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image; name carved with the font Cinzel, SIL OFL 1.1) |
 | art/cena-poco.webp | `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
 | art/cena-ovos.webp | `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
 | art/cena-corda.webp | `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
-| portraits/u-golem-ferro.webp | `tools/arte/cenas3d/golem.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
-| portraits/u-condessa.webp | `tools/arte/cenas3d/condessa.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
-| portraits/u-armaduras.webp | `tools/arte/cenas3d/armaduras.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
-| portraits/u-opiniao.webp | `tools/arte/cenas3d/opiniao.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
-| portraits/u-lampiao.webp | `tools/arte/cenas3d/lampiao.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
-| portraits/u-lavadeiras.webp | `tools/arte/cenas3d/lavadeiras.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
+| art/cena-tunel.webp | `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
+| portraits/u-golem-ferro.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image; word engraved with the font Cinzel, SIL OFL 1.1) |
+| portraits/u-condessa.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
+| portraits/u-armaduras.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
+| portraits/u-opiniao.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
+| portraits/u-lampiao.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
+| portraits/u-lavadeiras.webp | `tools/arte/pinturas_eventos.py` and `tools/arte/pinturas.py` (scene modelled and lit in Blender through code, then brush, ink and hatching in numpy; no third-party image) |
 | units/opiniao.webp | `tools/arte/cenas3d/figura-opiniao.glsl`, `tools/arte/cena3d.js`, `tools/arte/oficio.py` |
 
 ### Unidades únicas: folhas de quadros adaptadas do Wesnoth
@@ -572,9 +572,9 @@ Recoloured, cropped and partly repainted. Script: `tools/arte/retratos.py`.
 | File | Licence for this file | Source licences | Authors | Source files |
 |---|---|---|---|---|
 | portraits/u-bilhete.webp | GPL-2.0-or-later | GNU GPL v2+ | Kathrin Polikeit(Kitty) | `data/core/images/portraits/monsters/`: gryphon.webp |
-| portraits/u-cachorro.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | `data/core/images/portraits/wolves/`: wolf-dark.webp |
+| portraits/u-cachorro.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | `data/core/images/portraits/wolves/`: wolf-dark.webp; the worn blue ribbon was painted in this project by `tools/arte/pinturas_eventos.py` |
 | portraits/u-carvalho.webp | GPL-2.0-or-later | GNU GPL v2+ (project default, no per-file tag) | unknown (Wesnoth contributors) | `data/core/images/portraits/woses/`: ancient-wose.png |
-| portraits/u-colher.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | `data/core/images/portraits/monsters/`: young-ogre.webp |
+| portraits/u-colher.webp | GPL-2.0-or-later | GNU GPL v2+ | Justin Nichols(JustinOperable) | `data/core/images/portraits/monsters/`: ogre.webp; apron and ladle painted in this project by `tools/arte/pinturas_eventos.py` |
 | portraits/u-ninguem.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | `data/core/images/portraits/humans/`: cavalier.webp |
 | portraits/u-oleg.webp | CC-BY-SA-4.0 | CC BY-SA 4.0 | (doofus-01) | `data/core/images/portraits/monsters/`: bear-alt.webp |
 | portraits/u-penn.webp | GPL-2.0-or-later | GNU GPL v2+ | Emilien Rotival(LordBob) | `data/core/images/portraits/humans/`: sergeant.webp |
