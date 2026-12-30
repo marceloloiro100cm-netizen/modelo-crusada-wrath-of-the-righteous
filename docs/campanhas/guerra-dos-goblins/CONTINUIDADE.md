@@ -6,9 +6,12 @@ Atualize este arquivo no fim de cada bloco. Quem pegar o trabalho no meio começ
 - **Bloco 1:** pronto. Plano, geografia e roteiro base.
 - **Bloco 2:** pronto. 33 lugares e 55 estradas em `tools/helmlands/rede.py` (fonte única), que gera `campanhas/guerra-dos-goblins/mapa.js`. Pintura em `assets/map/helmlands-1370.webp` (4800 x 3200) e `-p.webp` (1500 x 1000).
 - **Blocos 3 e 4:** prontos. `js/frente.js` (regras), `campanhas/guerra-dos-goblins/dados.js` (números), `testes/frente.js` e `testes/robo-frente.js`. `JOGOS.abrir('guerra-dos-goblins').X` é o motor.
-- **Bloco 6:** pronto. Atos I e II em `ato1.js` e `ato2.js` (41 acontecimentos). `testes/frente-historia.js` confere nomes, marcas, saídas livres e joga partidas.
-- **Bloco 7:** em andamento. Atos III a V e finais.
-- **Bloco 5:** telas, em `js/ui-frente.js` e `css/frente.css`, depois do 7.
+- **Blocos 6 e 7:** prontos. 77 acontecimentos em `ato1.js` a `ato5.js`; atos, 11 finais, 8 legados e 38 ecos em `finais.js`. `testes/frente-historia.js [partidas]` confere nomes, marcas, saídas livres e quais finais aparecem.
+- **Bloco 5:** em andamento. Telas em `js/ui-frente.js` e `css/frente.css`.
+- **Bloco 8:** depois. Equilíbrio fino, conquistas da campanha, revisão e ida ao site.
+
+### Equilíbrio medido com robô (Veterano)
+Cerca de 150 dias, 60 acontecimentos vistos de 77, 6 a 9 perdidos por prazo, Arabel cai em perto de 40% das partidas. `acaso` tira alguns acontecimentos de cada partida.
 
 ### Decisões que simplificam o roteiro base
 - Comida, ouro, material, remédio e arcano são **da frente inteira**, e não de cada lugar. Um exército só reabastece em lugar nosso ligado a Arabel ou Eveningstar por estrada livre. Água e lenha saíram: seis estoques em trinta lugares seria planilha.

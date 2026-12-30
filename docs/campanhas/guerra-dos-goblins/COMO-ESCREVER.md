@@ -18,6 +18,7 @@ pontes: {
 }
 ```
 
+- `acaso: 70`: só existe em 70% das partidas; é sorteado no começo.
 - `so: true`: só sai quando outra carta a agenda (`ef.agenda: { carta, em: dias }`). `ja: true`: não espera o intervalo entre cartas. `passa: true`: vale também para quem só atravessa o lugar. `chega`: condição de quem chega.
 - Toda escolha deixa a marca `carta:id-da-opção`. Carta que venceu deixa `tarde:carta`. Obra pronta deixa `obra:id`. Lei deixa `lei:id`. Lugar deixa `caiu:x`, `retomou:x`, `esteve:x`.
 - Sempre deixe uma opção sem custo. Se todas ficarem fechadas, o motor abre a última.

@@ -10,7 +10,7 @@ module.exports = function robo(J, o) {
       else if (p === 'nivel') X.escolherMelhoria(c, r() < .5 ? 0 : 1);
       else { const b = c.batalhas[0], cfg = X.cfgBatalha(c, b); if (!cfg.lados[0].esq.length) throw new Error('batalha sem tropa ' + JSON.stringify(b)); const v = X.opcoesBatalha(c).includes('evitar') ? B.simular(cfg, 8).vitoria : 1; if (v < .45) X.evitar(c); else X.concluirBatalha(c, B.resolver(B.criar(cfg))); }
       const e = X.invariantes(c); if (e.length) throw new Error(`dia ${c.dia}, ${p}: ${e.join('; ')}`); }
-    throw new Error('pendência sem fim');
+    throw new Error('pendência sem fim: ' + X.pendencia(c) + ' ' + JSON.stringify(c.batalhas).slice(0, 400) + JSON.stringify(c.fila).slice(0, 300));
   };
   const obras = ['celeiro', 'quartel', 'campo', 'mercado', 'enfermaria', 'taverna', 'santuario', 'muralha', 'estabulo', 'forja', 'horta', 'hospital', 'vigia', 'sino', 'academia', 'abrigo'];
   while (!c.fim && passos++ < 420) {
@@ -18,6 +18,7 @@ module.exports = function robo(J, o) {
     if (est !== 'nada') {
       for (const k of X.IDS) { const l = c.lugares[k]; if (l.dono !== 0 || !l.gere) continue; if (X.LUG[k].grade && c.ouro > 260 && !l.fila.length) { const id = obras.find(q => (q !== 'taverna' || r() < .4) && !X.motivoObra(c, k, id0(q), undefined)); if (id) X.construir(c, k, id); } for (const t of ['cav', 'pir', 'gua', 'cur', 'arq', 'lan', 'mil']) { const n = Math.min(l.reserva[t] || 0, Math.floor((c.ouro - 60) / D.UNIDADES[t].ouro)); if (n > 0 && !l.cerco) { const x = X.noLugar(c, k)[0]; X.recrutar(c, k, t, n, x && x.id); } } }
       for (const g of X.emReserva(c)) { const k = X.IDS.filter(q => !X.motivoFormar(c, g, q)).sort((a, b) => X.valorDe(c.lugares[b].guarn) - X.valorDe(c.lugares[a].guarn))[0]; if (k && X.valorDe(c.lugares[k].guarn) > 500) X.formar(c, g, k); }
+      if (c.dia % 5 === 0 && r() < .5) { const l = Object.keys(F.LEIS).filter(q => !X.motivoLei(c, q)); if (l.length) X.decretar(c, escolhe(l)); }
       const v = X.vistos(c), ocupado = new Set();
       c.exercitos.forEach((x, i) => {
         if (x.via || x.rota.length || x.preso) return; const l = c.lugares[x.em];

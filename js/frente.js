@@ -33,6 +33,7 @@
     for (const k in F.CASAS) c.casas[k] = F.CASAS[k].comeca === undefined ? 50 : F.CASAS[k].comeca;
     for (const id of IDS) { const l = LUG[id]; c.lugares[id] = { dono: l.dono === undefined ? 0 : l.dono, gere: !!l.gere, guarn: (l.guarn || []).map(e => e.slice()), pop: l.pop || 0, muro: l.muro || 0, reserva: {}, obras: Array(l.grade || 0).fill(null), fila: [], cerco: null }; (l.obras || []).forEach((k, i) => { if (k) c.lugares[id].obras[i] = { id: k }; }); }
     for (const f in F.FRENTES) c.frentes[f] = { pressao: F.FRENTES[f].comeca || 0, ativa: !F.FRENTES[f].desde || F.FRENTES[f].desde <= 1 };
+    for (const k in CARTAS) if (CARTAS[k].acaso && sorte(c) * 100 >= CARTAS[k].acaso) c.vistas[k] = 0; // esta partida não terá este acontecimento
     const g = o.general && D.GENERAIS[o.general] ? o.general : Object.keys(D.GENERAIS)[0]; entrar(c, g, F.COMECO.lugar, D.GENERAIS[g].frente.esq); c.primeiro = g;
     const m = D.GENERAIS[g].frente.comeco; if (m) aplicar(c, m, { ex: c.exercitos[0] }, []); (F.COMECO.fila || []).forEach(id => { c.vistas[id] = c.dia; c.fila.push({ carta: id }); }); abrirCartas(c, []); return c;
   }
@@ -115,7 +116,7 @@
       else if (k === 'obra') ok = lista(v).some(o => temObra(c, ...o.split('@'))); else if (k === 'general') ok = lista(v).some(g => c.exercitos.some(y => y.general === g)); else if (k === 'comanda') ok = !!x && lista(v).includes(x.general); else if (k === 'semGeneral') ok = !lista(v).some(g => c.generais[g]);
       else if (k === 'exercitoEm') ok = lista(v).some(l => noLugar(c, l).length); else if (k === 'exercitos') ok = c.exercitos.length >= v; else if (k === 'vaga') ok = (c.exercitos.length < vagas(c)) === v; else if (k === 'homens') ok = !!x && homens(x.esq) >= v; else if (k === 'forca') ok = !!x && valorDe(x.esq) >= v;
       else if (k === 'primeiro') ok = lista(v).includes(c.primeiro); else if (k === 'sobrevive') ok = sobrevivencia(c) >= v; else if (k === 'sobreviveMenos') ok = sobrevivencia(c) < v; else if (k === 'aliadas') ok = Object.keys(F.CASAS).filter(h => F.CASAS[h].nobre && c.casas[h] >= 65).length >= v;
-      else if (k === 'vitorias') ok = c.est.vitorias >= v; else if (k === 'nossos') ok = IDS.filter(l => LUG[l].pop && c.lugares[l].dono === 0).length >= v; else if (k === 'vista') ok = lista(v).some(l => c.vistas[l]); else if (k === 'rota') ok = !!c.fim && lista(v).includes(c.fim.rota);
+      else if (k === 'vitorias') ok = c.est.vitorias >= v; else if (k === 'nossos') ok = IDS.filter(l => LUG[l].pop && c.lugares[l].dono === 0).length >= v; else if (k === 'vista') ok = lista(v).some(l => c.vistas[l] > 0); else if (k === 'rota') ok = !!c.fim && lista(v).includes(c.fim.rota);
       else if (k === 'algum') ok = v.some(y => vale(c, y, x)); else if (k === 'nao') ok = !vale(c, v, x);
       else if (FAIXA[k]) ok = Array.isArray(v) ? c[k] >= v[0] && c[k] <= v[1] : c[k] >= v; else throw new Error(`Condição desconhecida: ${k}`);
       if (!ok) return false;
@@ -162,7 +163,7 @@
   function abrirCartas(c, ev) {
     c.agenda.filter(a => a.dia <= c.dia).forEach(a => { if (!c.vistas[a.carta] || CARTAS[a.carta].repete) por(c, a.carta, a.onde, ev); }); c.agenda = c.agenda.filter(a => a.dia > c.dia);
     let soltas = c.dia - c.ultimaCarta >= G.entreCartas ? 1 : 0;
-    for (const id in CARTAS) { const k = CARTAS[id]; if (c.vistas[id] || c.abertas[id] || k.so || !k.quando || !vale(c, k.quando)) continue; if (k.em || k.ja) por(c, id, k.em, ev); else if (soltas) { soltas--; por(c, id, null, ev); } }
+    for (const id in CARTAS) { const k = CARTAS[id]; if (c.vistas[id] !== undefined || c.abertas[id] || k.so || !k.quando || !vale(c, k.quando)) continue; if (k.em || k.ja) por(c, id, k.em, ev); else if (soltas) { soltas--; por(c, id, null, ev); } }
   }
   function por(c, id, em, ev) {
     const k = CARTAS[id]; if (!k) throw new Error(`Carta desconhecida: ${id}`); em = em || k.em || null;
@@ -257,11 +258,15 @@
   const taxaCura = (c, em, x) => Math.min(85, dif(c).enfermaria + ((x && mods(c, x.general).enfermaria) || 0) + (c.lugares[em].dono === 0 ? c.lugares[em].obras.reduce((t, o) => t + ((o && !o.dano && OB[o.id].cura) || 0), 0) : 0) + (c.remedio >= 10 ? 6 : 0));
   const simular = (c, p, n) => B.simular(cfgBatalha(c, p), n || 20);
   /* O que se pode fazer com a batalha da vez */
-  function opcoesBatalha(c) { const p = c.batalhas[0]; if (!p) return []; const r = ['lutar']; if (p.tipo === 'campo' || p.tipo === 'assalto' || (p.tipo === 'muralha' && c.lugares[p.em].muro > 0)) r.push('evitar'); return r; }
-  function evitar(c) { const p = c.batalhas[0]; if (!opcoesBatalha(c).includes('evitar')) return false; c.batalhas.shift(); const ev = []; if (p.tipo === 'muralha') return { ev }; p.ex.forEach(i => { const x = exDe(c, i); if (x) recuar(c, x); }); const q = p.coluna && c.colunas.find(z => z.id === p.coluna); if (q && !q.via && c.lugares[q.em].dono === 0) chegaColuna(c, q, ev); return { ev }; }
-  function recuar(c, x, expulso) { // para o lugar amigo mais perto; sem saída, os que restam voltam à base
+  function opcoesBatalha(c) { const p = c.batalhas[0]; if (!p) return []; const r = ['lutar']; if (((p.tipo === 'campo' || p.tipo === 'assalto') && p.ex.every(i => { const x = exDe(c, i); return !x || saida(c, x); })) || (p.tipo === 'muralha' && c.lugares[p.em].muro > 0)) r.push('evitar'); return r; }
+  function evitar(c) { const p = c.batalhas[0]; if (!opcoesBatalha(c).includes('evitar')) return false; c.batalhas.shift(); const ev = []; if (p.tipo === 'muralha') return { ev }; p.ex.forEach(i => { const x = exDe(c, i); if (x) recuar(c, x); }); conferirFim(c, ev); const q = p.coluna && c.colunas.find(z => z.id === p.coluna); if (q && !q.via && c.lugares[q.em].dono === 0) chegaColuna(c, q, ev); return { ev }; }
+  function saida(c, x, expulso) { // para o lugar amigo mais perto; null se não há por onde
     const de = x.via ? x.via.de : x.em; let m = null; for (const k of IDS) if (k !== de || (!expulso && !hostil(c, de))) { if (c.lugares[k].dono === 1 || colunasEm(c, k).length || c.lugares[k].cerco || secreto(c, k)) continue; const r = k === de ? { custo: 0 } : caminho(c, de, k, null, z => hostil(c, z)); if (r && (!m || r.custo + (c.lugares[k].dono === 0 ? 0 : 6) < m.n)) m = { k, n: r.custo + (c.lugares[k].dono === 0 ? 0 : 6) }; }
-    x.via = null; x.rota = []; x.fadiga = lim(x.fadiga + 18, 0, 100); x.preso = Math.max(x.preso, m ? Math.min(3, Math.ceil(m.n / 8)) : 3); x.em = m ? m.k : baseViva(c) || de;
+    if (m) return m; const b = baseViva(c); return b && b !== de && !c.lugares[b].cerco ? { k: b, n: 24 } : null;
+  }
+  function recuar(c, x, expulso) {
+    const m = saida(c, x, expulso); if (!m) { c.exercitos = c.exercitos.filter(y => y !== x); c.generais[x.general].ferido = G.diasFerido * 2; c.est.baixas += homens(x.esq); anotar(c, `Sem saída, o exército de ${nome(x)} se dispersou.`, x.em); return; }
+    x.via = null; x.rota = []; x.fadiga = lim(x.fadiga + 18, 0, 100); x.preso = Math.max(x.preso, Math.min(3, Math.ceil(m.n / 8))); x.em = m.k;
   }
   function concluirBatalha(c, b) {
     const p = c.batalhas.shift(), ev = [], venceu = b.vencedor === 0, recuo = b.motivo === 'recuo', q = p.coluna && c.colunas.find(z => z.id === p.coluna), X = p.ex.map(i => exDe(c, i)).filter(Boolean), l = c.lugares[p.em]; c.est.batalhas++;
@@ -273,7 +278,7 @@
     if (venceu) { c.est.vitorias++; X.forEach(x => { x.moral = lim(x.moral + 8, 0, 100); x.fadiga = lim(x.fadiga + 8, 0, 100); }); c.esperanca = lim(c.esperanca + 2, 0, 100); anotar(c, `Vitória em ${LUG[p.em].nome}.`, p.em); if (p.tipo === 'assalto') libertar(c, p.em, ev); if (q && !X.some(x => x.via)) X.forEach(x => encontrar(c, x, ev)); }
     else { if (!recuo) c.est.derrotas++; anotar(c, recuo ? `Retirada em ${LUG[p.em].nome}.` : `Derrota em ${LUG[p.em].nome}.`, p.em); X.forEach(x => { x.moral = lim(x.moral - (recuo ? 5 : 15), 0, 100); }); if (!recuo && chefe) c.generais[chefe.general].ferido = G.diasFerido; }
     X.forEach(x => { if (!homens(x.esq)) { c.exercitos = c.exercitos.filter(y => y !== x); const g = c.generais[x.general]; g.ferido = G.diasFerido * 2; ev.push({ t: 'desfeito', general: x.general }); anotar(c, `O exército de ${nome(x)} foi desfeito.`, p.em); } });
-    if (p.tipo === 'carta') { const x = X[0] && exDe(c, X[0].id); aplicar(c, (venceu ? p.sim : p.nao) || {}, { ex: x, em: p.em }, ev); if (!venceu && x && !c.fim) recuar(c, x); }
+    if (p.tipo === 'carta') { const x = X[0] && exDe(c, X[0].id); aplicar(c, (venceu ? p.sim : p.nao) || {}, { ex: x, em: p.em }, ev); if (!venceu && x && !c.fim && c.exercitos.includes(x)) recuar(c, x); }
     else if (!venceu && sobra.length) { if (p.tipo === 'muralha' && !recuo && q) cair(c, p.em, q, ev); else { X.forEach(x => { if (c.exercitos.includes(x) && !(p.tipo === 'muralha' && recuo)) recuar(c, x); }); if (q && !q.via && l.dono === 0 && p.tipo === 'campo' && !l.cerco) chegaColuna(c, q, ev); } }
     c.batalhas = c.batalhas.filter(z => (!z.coluna || c.colunas.some(w => w.id === z.coluna)) && (z.tipo === 'carta' || z.tipo === 'muralha' || z.ex.some(i => exDe(c, i)))); c.batalhas.forEach(z => { z.ex = z.ex.filter(i => exDe(c, i)); }); conferirFim(c, ev); return rel;
   }
