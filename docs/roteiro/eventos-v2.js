@@ -350,7 +350,7 @@ const UNICAS = {
     arte: { sprite: ['ente'], retrato: ['u-carvalho'] }, arteNova: 'Pronta.' },
   golem: { nome: 'Golem de Ferro', um: 'Golem de Ferro', lado: 0, unica: true, n: 1, atq: 14, def: 18, min: 32, max: 42, pv: 360, vel: 3, inic: 2, ouro: 560, escala: 1.34, icone: 'defesa', papel: 'Portão que anda', tracos: ['inabalavel', 'ferro'],
     nota: 'Obedece à palavra que tem na testa. Quando chove, alguém sobe num banco e passa sebo nas letras.',
-    morte: 'A palavra se partiu, e na testa ficou DEFE. O golem parou de pé, com o braço erguido. Edvin Sallow desceu da carroça, fechou-lhe os olhos, que eram dois rebites, e pediu uma pá.',
+    morte: 'A palavra DEFENDE se partiu ao meio, e na testa do golem sobrou só a primeira metade. Ele parou de pé, com o braço erguido. Edvin Sallow desceu da carroça, fechou-lhe os olhos, que eram dois rebites, e pediu uma pá.',
     vivo: 'O golem ficou na cabeceira da ponte de Hawkhar. A chuva apagou a palavra há trinta anos, e ele continua. Ninguém teve coragem de avisar.', morto: 'Na ponte de Hawkhar há um rebite que não segura nada. Sallow pregou ali um olho do golem, virado para o norte.',
     arte: { sprite: ['golem-ferro'], retrato: ['u-golem-ferro'] }, arteNova: 'Pronta. A palavra DEFENDE está na testa do retrato.' },
   condessa: { nome: 'Condessa, a Mula', um: 'Condessa', lado: 0, unica: true, n: 1, atq: 11, def: 14, min: 18, max: 25, pv: 240, vel: 5, inic: 6, ouro: 330, escala: 1.12, icone: 'cavalaria', papel: 'Veterana da estrada', tracos: ['inabalavel', 'mula'],

@@ -8,7 +8,7 @@ Atualize este arquivo no fim de cada bloco. Quem pegar o trabalho no meio começ
 - **Blocos 3 e 4:** prontos. `js/frente.js` (regras), `campanhas/guerra-dos-goblins/dados.js` (números), `testes/frente.js` e `testes/robo-frente.js`. `JOGOS.abrir('guerra-dos-goblins').X` é o motor.
 - **Blocos 6 e 7:** prontos. 77 acontecimentos em `ato1.js` a `ato5.js`; atos, 11 finais, 8 legados e 38 ecos em `finais.js`. `testes/frente-historia.js [partidas]` confere nomes, marcas, saídas livres e quais finais aparecem.
 - **Bloco 5:** pronto. `js/ui-frente.js` e `css/frente.css`. A função `ponteDeFrente` (fim de `js/frente.js`) faz o motor novo responder às telas comuns: título, salvamentos, conta, Hall e batalha. `testes/frente-telas.js [largura] [altura] [semente]` joga do título ao fim só com cliques.
-- **Bloco 8:** jogável e testada. Oito conquistas em `conquistas.js`; 90 de 90 resultados de robô aceitos pelo contrato do site. **Falta:** o autor jogar e aprovar, e só então publicar no site.
+- **Bloco 8:** jogável e testada. Oito conquistas em `conquistas.js`; 90 de 90 resultados de robô aceitos pelo contrato do site. Publicação no site autorizada pelo autor em 30/12/2026.
 
 ### Próximos passos possíveis
 1. Ouvir o autor depois da primeira partida: ritmo, dificuldade e textos.

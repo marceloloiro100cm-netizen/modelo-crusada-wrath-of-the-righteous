@@ -722,7 +722,7 @@ Só existem por evento, uma vez por campanha. O valor é o de ameaça, não pre�
 
 - **Vem de:** "Sete Letras".
 - **Corpo de Ferro.** Sofre metade do dano de tiros. O Sopro de Raio não o fere, mas o faz perder a vez.
-- **Se cair:** A palavra se partiu, e na testa ficou DEFE. O golem parou de pé, com o braço erguido. Edvin Sallow desceu da carroça, fechou-lhe os olhos, que eram dois rebites, e pediu uma pá.
+- **Se cair:** A palavra DEFENDE se partiu ao meio, e na testa do golem sobrou só a primeira metade. Ele parou de pé, com o braço erguido. Edvin Sallow desceu da carroça, fechou-lhe os olhos, que eram dois rebites, e pediu uma pá.
 - **No livro, se viveu:** O golem ficou na cabeceira da ponte de Hawkhar. A chuva apagou a palavra há trinta anos, e ele continua. Ninguém teve coragem de avisar.
 - **No livro, se morreu:** Na ponte de Hawkhar há um rebite que não segura nada. Sallow pregou ali um olho do golem, virado para o norte.
 - **Arte:** hoje, `golem-ferro` e `u-golem-ferro`. Pronta. A palavra DEFENDE está na testa do retrato.
