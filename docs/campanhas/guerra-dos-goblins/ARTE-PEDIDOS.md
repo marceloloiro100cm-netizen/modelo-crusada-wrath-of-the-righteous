@@ -2,7 +2,7 @@
 
 > Gerado por `node tools/arte/pedidos.js` a partir de `tools/arte/pedidos.json`. Não editar à mão.
 
-92 pedidos, 99 imagens. **Os grupos 1 a 9 foram entregues pelo autor e ligados ao jogo em 31/12/2026. Falta o grupo 10.** Para trocar uma: pôr o novo original numa pasta com todos os outros, rodar `python3 tools/arte/figuras.py <pasta>` e `node tools/gerar-assets.js`. Os originais em tamanho cheio estão com o autor. Os arquivos vão para `assets/`. Pintura pronta: salvar em `.webp`, trocar o campo `arte` da carta de mesmo nome e rodar `node tools/gerar-assets.js`.
+95 pedidos, 102 imagens. **Os grupos 1 a 9 foram entregues pelo autor e ligados ao jogo em 31/12/2026. Faltam os grupos 10 e 11.** Para trocar uma: pôr o novo original numa pasta com todos os outros, rodar `python3 tools/arte/figuras.py <pasta>` e `node tools/gerar-assets.js`. Os originais em tamanho cheio estão com o autor. Os arquivos vão para `assets/`. Pintura pronta: salvar em `.webp`, trocar o campo `arte` da carta de mesmo nome e rodar `node tools/gerar-assets.js`.
 
 ## Mensagem de abertura (colar uma vez)
 
@@ -594,7 +594,7 @@ Torre de pedra inacabada na beira da estrada, ao entardecer. Doze patrulheiros d
 
 `helmlands/mula.webp` · Ato I
 
-Pátio de quartel na primavera, sem neve. Uma mula teimosa, de arreio com a correia cortada, encara um intendente calvo de óculos e colete roxo que segura um livro de contas. O mesmo homem das cartas de Osric.
+Pátio de quartel na primavera, sem neve. Uma mula teimosa, de arreio com a correia cortada, encara um intendente calvo de óculos e colete roxo que segura um livro de contas. O homem é o adulto da imagem de referência, com o mesmo rosto.
 
 ### 89. Quem Segue pela Outra Estrada?
 
@@ -612,10 +612,32 @@ Dragoa vermelha imensa pousada na torre do mercado de uma cidade murada, asas fe
 
 `helmlands/vinte-e-dois.webp` · Ato IV
 
-Portão norte de uma cidade, manhã fria. Vinte e dois hobgoblins de pele alaranjada em formação perfeita, desarmados, com trouxas aos pés e uma bandeira branca. Postura digna, bocas fechadas.
+Portão norte de uma cidade, manhã fria. Vinte e dois goblins altos, de pele verde como na referência e uniforme gasto, em formação perfeita, desarmados, com trouxas aos pés e uma bandeira branca. Postura digna, bocas fechadas.
 
 ### 92. Papel e Pão
 
 `helmlands/tratado.webp` · Ato V
 
 Campo queimado e negro sob céu nublado. No meio, uma toalha branca no chão com um pão redondo, uma faca e um tratado de várias folhas. De um lado, oficiais goblins de uniforme; do outro, oficiais de Cormyr de capa roxa. Todos sentados, sem armas na mão.
+
+## 11. Cenas novas do Caderno V3.2 (melhora)
+
+Três acontecimentos criados em 31/12/2026. Hoje usam pinturas emprestadas de outras cenas.
+
+### 93. A Coroa de Ferro
+
+`helmlands/coroa-ferro.webp` · Ato IV ou V
+
+Salão de pedra numa cidade subterrânea de goblins, luz amarela de tochas. No centro, sobre uma mesa comprida, uma coroa de ferro simples, escura e pesada, que ninguém toca. Em volta, quatro líderes goblins de pele verde: um general corpulento de armadura negra, uma mulher de roupa simples com um livro de registros aberto, um capitão de capa vermelha e um mercador de colete. Todos olham para a coroa, desconfiados. Bocas fechadas, nenhuma arma na mão.
+
+### 94. Três Puxões
+
+`helmlands/mago-volta.webp` · Atos III a V
+
+Porão de castelo. Um arco de pedra antigo cheio de luz amarela e turva. Soldados de Cormyr, de elmo e capa roxa, puxam com força uma corda grossa que sai de dentro da luz. Do outro lado, vultos humanos vêm cambaleando e, atrás deles, uma sombra enorme e sem forma definida. Tensão, poeira cinzenta no ar. O rosto do mago desaparecido não aparece.
+
+### 95. O Círculo Responde
+
+`helmlands/mago-circulo.webp` · Atos III a V
+
+Mesmo porão, de noite, à luz de velas. Seis magos de manto roxo-escuro sentados no chão em volta de um grande círculo de giz claro, de mãos estendidas e olhos fechados. No centro, o giz se apaga e sobe um fio de luz violeta. A maga mais velha, de cabelo branco preso, acabou de abrir os olhos, assustada. O círculo tem só linhas simples, sem letras nem símbolos.

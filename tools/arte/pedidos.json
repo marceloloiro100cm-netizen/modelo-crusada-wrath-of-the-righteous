@@ -61,7 +61,8 @@
      "Conselho dos estandartes, nobres, ordem sem selo",
      "Mesa de conselho à luz de velas, com um mapa aberto. Nobres idosos de peles e veludo discutem com uma mulher de cabelo preso. Sacos de trigo empilhados ao fundo. Na parede, tapeçaria azul-escura com a cabeça de um dragão branco."
     ]
-   ]
+   ],
+   "entregue": true
   },
   {
    "nome": "2. Cenas dos atos I e II",
@@ -182,7 +183,8 @@
      "Ato II",
      "Chuva forte. Três soldados sem armas e sem capacete, de mãos amarradas, diante de um capitão que lê uma sentença sob um toldo. Atrás deles, um poste de madeira vazio. Clima sombrio, sem violência."
     ]
-   ]
+   ],
+   "entregue": true
   },
   {
    "nome": "3. Cenas dos atos III a V",
@@ -279,7 +281,8 @@
      "Ato V",
      "Azoun IV, de costas, numa janela alta do palácio. Ao longe, a oeste, um pântano na névoa com pequenas fogueiras acesas. Uma carta aberta na mão. Clima de pressentimento. Referência: helmlands/azoun."
     ]
-   ]
+   ],
+   "entregue": true
   },
   {
    "nome": "4. Finais",
@@ -340,7 +343,8 @@
      "Final",
      "Interior de uma taverna longe de casa. Uma mesa de refugiados com roupas gastas brinda em silêncio. Na parede, uma placa queimada trazida da cidade perdida, sem texto legível."
     ]
-   ]
+   ],
+   "entregue": true
   },
   {
    "nome": "5. Os Flagelos em combate",
@@ -389,7 +393,8 @@
      "Desespero, na Cidade das Flores",
      "Ghazneth: cavaleiro de armadura negra e elmo fechado, asas negras enormes, espada longa apoiada no chão, raios roxos em volta. Postura triste, não raivosa."
     ]
-   ]
+   ],
+   "entregue": true
   },
   {
    "nome": "6. Tropas com aparência emprestada",
@@ -438,7 +443,8 @@
      "Hoje usa um lobo negro",
      "Cão de caça malhado de branco e marrom, orelhas caídas, magro e valente, correndo. Um pedaço de pano verde no pescoço."
     ]
-   ]
+   ],
+   "entregue": true
   },
   {
    "nome": "7. Campos de batalha",
@@ -463,7 +469,8 @@
      "Última noite de Arabel e cercos",
      "Largo adarve de pedra no alto da muralha de uma cidade, à noite. Ameias numa borda, tochas, neve acumulada nos cantos."
     ]
-   ]
+   ],
+   "entregue": true
   },
   {
    "nome": "8. Cenas que hoje repetem imagem",
@@ -596,7 +603,8 @@
      "Doutrina dos magos",
      "Sala de academia de magia com uma parede destruída. Uma maga jovem, de cabelo em pé e orgulhosa, com faíscas nas mãos. No canto, um velho de chapéu pontudo bate o cachimbo na sola da bota."
     ]
-   ]
+   ],
+   "entregue": true
   },
   {
    "nome": "9. Emblema com grafia errada",
@@ -609,7 +617,8 @@
      "Ficha da Cidade das Flores",
      "Use a imagem atual como referência, sem mudar o desenho nem as cores. Corrigir apenas o nome escrito de DARENDALL para DARENDAAL. Formato vertical, 400 x 600. (Esta é a única imagem com texto.)"
     ]
-   ]
+   ],
+   "entregue": true
   },
   {
    "nome": "10. Cenas que ainda contradizem o texto",
@@ -626,7 +635,7 @@
      "helmlands/mula",
      "A Mula da Carroça",
      "Ato I",
-     "Pátio de quartel na primavera, sem neve. Uma mula teimosa, de arreio com a correia cortada, encara um intendente calvo de óculos e colete roxo que segura um livro de contas. O mesmo homem das cartas de Osric."
+     "Pátio de quartel na primavera, sem neve. Uma mula teimosa, de arreio com a correia cortada, encara um intendente calvo de óculos e colete roxo que segura um livro de contas. O homem é o adulto da imagem de referência, com o mesmo rosto."
     ],
     [
      "helmlands/comandante",
@@ -644,13 +653,70 @@
      "helmlands/vinte-e-dois",
      "Os Vinte e Dois",
      "Ato IV",
-     "Portão norte de uma cidade, manhã fria. Vinte e dois hobgoblins de pele alaranjada em formação perfeita, desarmados, com trouxas aos pés e uma bandeira branca. Postura digna, bocas fechadas."
+     "Portão norte de uma cidade, manhã fria. Vinte e dois goblins altos, de pele verde como na referência e uniforme gasto, em formação perfeita, desarmados, com trouxas aos pés e uma bandeira branca. Postura digna, bocas fechadas."
     ],
     [
      "helmlands/tratado",
      "Papel e Pão",
      "Ato V",
      "Campo queimado e negro sob céu nublado. No meio, uma toalha branca no chão com um pão redondo, uma faca e um tratado de várias folhas. De um lado, oficiais goblins de uniforme; do outro, oficiais de Cormyr de capa roxa. Todos sentados, sem armas na mão."
+    ]
+   ],
+   "refs": {
+    "helmlands/border": [],
+    "helmlands/mula": [
+     "nila-conta"
+    ],
+    "helmlands/comandante": [
+     "myrmeen",
+     "aldren",
+     "helena"
+    ],
+    "helmlands/dragao": [
+     "nalavara"
+    ],
+    "helmlands/vinte-e-dois": [
+     "hask"
+    ],
+    "helmlands/tratado": [
+     "hask2"
+    ]
+   }
+  },
+  {
+   "nome": "11. Cenas novas do Caderno V3.2",
+   "prio": "Melhora",
+   "nota": "Três acontecimentos criados em 31/12/2026. Hoje usam pinturas emprestadas de outras cenas.",
+   "refs": {
+    "helmlands/coroa-ferro": [
+     "hask",
+     "grodd"
+    ],
+    "helmlands/mago-volta": [
+     "wyvernwatch"
+    ],
+    "helmlands/mago-circulo": [
+     "wyvernwatch"
+    ]
+   },
+   "itens": [
+    [
+     "helmlands/coroa-ferro",
+     "A Coroa de Ferro",
+     "Ato IV ou V",
+     "Salão de pedra numa cidade subterrânea de goblins, luz amarela de tochas. No centro, sobre uma mesa comprida, uma coroa de ferro simples, escura e pesada, que ninguém toca. Em volta, quatro líderes goblins de pele verde: um general corpulento de armadura negra, uma mulher de roupa simples com um livro de registros aberto, um capitão de capa vermelha e um mercador de colete. Todos olham para a coroa, desconfiados. Bocas fechadas, nenhuma arma na mão."
+    ],
+    [
+     "helmlands/mago-volta",
+     "Três Puxões",
+     "Atos III a V",
+     "Porão de castelo. Um arco de pedra antigo cheio de luz amarela e turva. Soldados de Cormyr, de elmo e capa roxa, puxam com força uma corda grossa que sai de dentro da luz. Do outro lado, vultos humanos vêm cambaleando e, atrás deles, uma sombra enorme e sem forma definida. Tensão, poeira cinzenta no ar. O rosto do mago desaparecido não aparece."
+    ],
+    [
+     "helmlands/mago-circulo",
+     "O Círculo Responde",
+     "Atos III a V",
+     "Mesmo porão, de noite, à luz de velas. Seis magos de manto roxo-escuro sentados no chão em volta de um grande círculo de giz claro, de mãos estendidas e olhos fechados. No centro, o giz se apaga e sobe um fio de luz violeta. A maga mais velha, de cabelo branco preso, acabou de abrir os olhos, assustada. O círculo tem só linhas simples, sem letras nem símbolos."
     ]
    ]
   }
