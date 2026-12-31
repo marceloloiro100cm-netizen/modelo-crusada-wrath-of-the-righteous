@@ -56,3 +56,9 @@ MESA.objetivo(m.objetivo, { titulo: 'Próximo objetivo', texto: 'Quem está faze
 ```
 
 Marca, logo, patentes e pinturas estão em `docs/identidade-visual.md`.
+
+## A ficha nunca prende o mapa
+- Escolher um lugar leva-o, com os vizinhos que couberem, para a parte livre da tela (`MESA.livre` e `MESA.enquadrar`).
+- O mapa se arrasta até qualquer borda sair de trás das colunas.
+- A ficha tem **Recolher**: fica só o alto e a ordem de marcha. Continua recolhida ao trocar de lugar, até o jogador abrir.
+- `testes/padrao.js` toca em todos os lugares de todas as aventuras e acusa se algum ficar coberto.
