@@ -88,6 +88,9 @@
       caixa.append(botao({ texto: 'Exportar resultado', acao: () => exportar(c) }));
       const soltar = CT.em('registrada', id => { if (!caixa.isConnected || id === c.partida) soltar(); if (id === c.partida) confirmado(); });
     };
+    // Ao reabrir um resultado antigo, o evento de fim pode não ter sido emitido nesta sessão.
+    // Usa o mesmo ID e as mesmas verificações de conta do registro normal; o servidor é idempotente.
+    if (!fins.has(c) && c.fim) fins.set(c, registrar(c, resumo(c)));
     if (fins.has(c)) pintar(fins.get(c));
   };
   TELAS.recuperarHall = async () => {
