@@ -1,0 +1,77 @@
+'use strict';
+const assert = require('node:assert/strict');
+const {X,D} = require('../js/jogo').abrir('guerra-dos-goblins');
+const novo = () => X.novo({ general: 'aldren', semente: 123 });
+const c = novo(), a = c.lugares.arabel, pop = a.pop;
+for (let i=0;i<2;i++) X.aplicar(c,{evacua:'arabel'},{},[]);
+assert.equal(a.evacuados, Math.round(pop*.85));
+assert.equal(a.evacuados+a.pop,pop);
+X.aplicar(c,{perdeCivis:{arabel:100}},{},[]);
+assert.equal(c.perdidos,pop-a.evacuados);
+for(const [ato,mes,ano] of [[3,11,1370],[4,2,1371],[5,4,1371]]) {
+  X.aplicar(c,{ato},{},[]);
+  assert.equal(X.dataDe(c).mes,mes);
+  assert.equal(X.dataDe(c).ano,ano);
+}
+for (const f of D.FRENTE.FINAIS.principais) {
+  const s = novo(), id = f.id;
+  s.fim = {rota: ['perdida','tempo','retirada'].includes(id)?id:'vitoria'};
+  if (id==='cinzas') s.perdidos = Math.floor(X.IDS.reduce((n,k)=>n+s.lugares[k].pop,0)*.6);
+  if (id==='fronteira') s.lugares.arabel.dono=1;
+  if (['retirada','tempo','perdida'].includes(id)) Object.assign(s.marcas,{'op':1,'op-paz':1});
+  if (f.quando?.marca) s.marcas[f.quando.marca]=1;
+  assert.equal(X.epilogo(s).id,id);
+}
+for(const [id,k] of Object.entries(D.FRENTE.CARTAS)) {
+  const s=novo();
+  s.fila=[{carta:id}];
+  for(const r of ['ouro','comida','material','arcano','remedio']) s[r]=0;
+  for(const o of X.lerCarta(s).opcoes) {
+    if(Object.keys(o.custo).some(r=>r!=='dias')) assert.ok(o.motivo,id);
+    if(o.motivo) assert.equal(X.decidir(s,o.i),null,id);
+  }
+}
+const s=novo();
+s.fila=[{carta:'portoes'}];
+for(const [estado,arte] of [[{},'arabel'],[{cerco:{}},'cerco'],[{cerco:null,dono:1},'queda'],[{dono:0},'retomada']]) {
+  Object.assign(s.lugares.arabel,estado);
+  if(arte==='retomada') s.marcas['retomou:arabel']=1;
+  assert.equal(X.lerCarta(s).arte,'helmlands/'+arte);
+}
+console.log('Evacuação, calendário, 11 finais, custos das cartas e quatro estados de Arabel conferidos.');
+const base = novo();
+base.fila = [];
+base.agenda = [];
+base.abertas = {};
+for (const id in D.FRENTE.CARTAS) base.vistas[id]=1;
+for (const f of Object.values(base.frentes)) f.fechada=true;
+base.colunas=[];
+base.comida=1000;
+base.material=1000;
+X.avancarDia(base);
+assert.equal(base.lugares.arabel.deposito,1);
+X.aplicar(base,{coluna:{em:'arabel',esq:[['ras',20]],alvo:'arabel'}},{},[]);
+base.colunas[0].em='arabel';
+X.avancarDia(base);
+assert.ok(base.lugares.arabel.cerco);
+assert.equal(base.lugares.arabel.deposito,0);
+const rico=JSON.parse(JSON.stringify(base)), pobre=JSON.parse(JSON.stringify(base));
+rico.material=10000;
+pobre.material=0;
+X.avancarDia(rico);
+X.avancarDia(pobre);
+assert.equal(rico.lugares.arabel.muro,pobre.lugares.arabel.muro);
+console.log('Depósito abastecido e consumido. O material do reino não atravessa o cerco.');
+const fs=require('node:fs'), path=require('node:path');
+const manifest=fs.readFileSync(path.join(__dirname,'../js/assets-data.js'),'utf8');
+for(const key of [...Object.values(D.GENERAIS).map(g=>g.retrato), ...Object.values(D.FRENTE.CARTAS).map(k=>k.arte), ...D.FRENTE.FINAIS.principais.map(f=>f.arte)]) {
+  assert.ok(manifest.includes('"'+key+'.webp"'),key);
+}
+const pago=novo();
+pago.ouro=150;
+pago.fila=[{carta:'wyvernwatch',ex:pago.exercitos[0].id,em:'wyvernwatch'}];
+const pagar=D.FRENTE.CARTAS.wyvernwatch.opcoes.findIndex(o=>o.id==='pagar');
+assert.ok(X.decidir(pago,pagar));
+assert.equal(pago.ouro,0);
+assert.ok(X.epilogo(pago).ecos.some(e=>e.id==='desbravadores'));
+console.log('Manifesto de arte e quitação dos Desbravadores conferidos.');
