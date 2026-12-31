@@ -21,6 +21,7 @@ def disco(im, x, y, r, luz=(196, 158, 92), sombra=(74, 52, 26)):
         d.ellipse((c - i - i * .02, c - i, c + i, c + i), fill=tuple(int(sombra[j] + (luz[j] - sombra[j]) * mix) for j in range(3)) + (255,))
     t = t.resize((t.width // k,) * 2, Image.LANCZOS); im = im.convert('RGBA'); im.alpha_composite(t, (int(x - t.width / 2), int(y - t.height / 2))); return im.convert('RGB')
 def sem_cruz(n, im):
+    if n == 'lei-igualitaria': return apaga(im, [(825, 409, 850, 445)], 4)  # cruz no peitoral
     if n == 'mortos': return disco(apaga(im, [(500, 486, 552, 562)]), 526, 510, 21)
     if n == 'tratado': return apaga(im, [(587, 761, 614, 776), (611, 766, 640, 782), (637, 771, 663, 788)], 4)  # título em letras inventadas
     if n == 'vespera': return disco(apaga(im, [(594, 512, 621, 546)]), 607, 521, 11, (186, 128, 74))

@@ -820,7 +820,8 @@
      "Lei Maior do Exército, Mão de Ferro",
      "Campo coberto de geada ao amanhecer. Fileiras perfeitas de soldados de armadura idêntica e capa roxa, imóveis, até onde a vista alcança. À frente, uma oficial de perfil lê uma ordem. Estandartes roxos lisos, todos no mesmo ângulo. Grandioso, frio e um pouco assustador."
     ]
-   ]
+   ],
+   "entregue": true
   },
   {
    "nome": "13. Leis com pintura emprestada",
@@ -910,7 +911,8 @@
      "Exército",
      "Estrada de montanha ao amanhecer. Uma longa fila de carroças cobertas e carregadas de pão e barris, puxadas por mulas, com soldados caminhando logo atrás, descansados. A primeira carroça tem uma lanterna acesa. Vista ampla do vale."
     ]
-   ]
+   ],
+   "entregue": true
   }
  ]
 }

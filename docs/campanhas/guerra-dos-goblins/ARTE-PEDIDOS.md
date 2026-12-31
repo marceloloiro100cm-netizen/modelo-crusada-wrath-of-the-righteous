@@ -2,7 +2,7 @@
 
 > Gerado por `node tools/arte/pedidos.js` a partir de `tools/arte/pedidos.json`. Não editar à mão.
 
-117 pedidos, 124 imagens. **Os grupos 1 a 11 foram entregues e ligados ao jogo em 31/12/2026. Faltam o 12 e o 13, das leis** (ao chegar, trocar em `leis.js` o nome da pintura da lei). Para trocar uma: pôr o novo original numa pasta com todos os outros, rodar `python3 tools/arte/figuras.py <pasta>` e `node tools/gerar-assets.js`. Os originais em tamanho cheio estão com o autor. Os arquivos vão para `assets/`. Pintura pronta: salvar em `.webp`, trocar o campo `arte` da carta de mesmo nome e rodar `node tools/gerar-assets.js`.
+117 pedidos, 124 imagens. **Todos os grupos foram entregues pelo autor e ligados ao jogo em 31/12/2026.** Para trocar uma: pôr o novo original numa pasta com todos os outros, rodar `python3 tools/arte/figuras.py <pasta>` e `node tools/gerar-assets.js`. Os originais em tamanho cheio estão com o autor. Os arquivos vão para `assets/`. Pintura pronta: salvar em `.webp`, trocar o campo `arte` da carta de mesmo nome e rodar `node tools/gerar-assets.js`.
 
 ## Mensagem de abertura (colar uma vez)
 
