@@ -19,6 +19,7 @@ module.exports = function robo(J, o) {
       for (const k of X.IDS) { const l = c.lugares[k]; if (l.dono !== 0 || !l.gere) continue; if (X.LUG[k].grade && c.ouro > (o.poupa ? 460 : 260) && !l.fila.length) { const id = obras.find(q => (q !== 'taverna' || r() < .4) && !X.motivoObra(c, k, id0(q), undefined)); if (id) X.construir(c, k, id); } for (const t of ['cav', 'pir', 'gua', 'cur', 'arq', 'lan', 'mil']) { const n = Math.min(l.reserva[X.hoje(c, t)] || 0, Math.floor((c.ouro - (o.poupa ? 520 : 60)) / D.UNIDADES[X.hoje(c, t)].ouro)); if (n > 0 && !l.cerco) { const x = X.noLugar(c, k)[0]; X.recrutar(c, k, X.hoje(c, t), n, x && x.id); } } }
       const sobe = []; for (const k of X.IDS) c.lugares[k].obras.forEach((z, j) => { if (z && F.OBRAS[z.id].doutrina && !X.motivoMelhorar(c, k, j)) sobe.push([k, j]); }); if (sobe.length) { const [k, j] = escolhe(sobe); X.melhorar(c, k, j); }
       for (const g of X.emReserva(c)) { const k = X.IDS.filter(q => !X.motivoFormar(c, g, q)).sort((a, b) => X.valorDe(c.lugares[b].guarn) - X.valorDe(c.lugares[a].guarn))[0]; if (k && X.valorDe(c.lugares[k].guarn) > 500) X.formar(c, g, k); }
+      if (c.dia % 6 === 0) for (const l in c.leis) if (r() < .5 && !X.motivoAcaoLei(c, l)) X.usarLei(c, l);
       if (c.dia % 5 === 0 && r() < .5) { const l = Object.keys(F.LEIS).filter(q => !X.motivoLei(c, q)); if (l.length) X.decretar(c, escolhe(l)); }
       const v = X.vistos(c), ocupado = new Set();
       c.exercitos.forEach((x, i) => {

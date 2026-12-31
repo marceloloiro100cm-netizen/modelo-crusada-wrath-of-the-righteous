@@ -102,3 +102,14 @@ Roteiro das partidas com gente: `PARTIDAS-DE-TESTE.md`.
 **Regra de texto:** toda escolha que ergue obra diz o lugar na nota da opção, e o lugar tem de combinar com a cena. `testes/caderno.js` confere.
 
 **Missão na tela (sugestão de um jogador):** a carta diz o lugar e o exército que responde. Toda opção que faz esperar diz de quem é o exército, onde e por quantos dias (`quemPara`, em `js/frente.js`, é a mesma conta que o efeito usa). "Ver no mapa" guarda a missão numa faixa: o jogador olha o mapa e o dia só passa depois da resposta. Quem responde a uma missão não se dissolve nem se junta antes.
+
+## Bloco 13: o Livro das Leis (31/12/2026)
+Pedido do autor: leis no espírito de Frostpunk e Victoria 3, com duas opções, consequências à vista, visual de árvore, linhas que avançam e aviso falado.
+- **Dados** em `leis.js`: cinco linhas (Pão, Trabalho, Ordem, Povo, Exército), cada uma com quatro questões em ordem e uma **Lei Maior** no fim. Cinquenta leis. A Lei Maior pede as quatro questões da linha decididas e quatro leis em vigor do mesmo rumo.
+- **Motor** (`js/frente.js`): `L(c, 'chave')` soma tudo o que as leis e o rumo dão. Efeito novo entra em `EFEITOS_LEI` e no lugar do motor onde pesa. A tela nunca escreve efeito à mão. `testes/leis.js` prova que cada lei faz o que promete.
+- **Rumo:** Voz do Povo e Mão de Ferro, com degraus em 3, 6 e 10 leis em vigor.
+- **Assinar:** uma lei a cada 4 dias (3 com Legitimidade 65 ou mais, 6 abaixo de 40). Trocar ou revogar custa 4 de Legitimidade e pede 5 dias de vigência. O ganho da assinatura só acontece na primeira vez.
+- **Habilidades:** 21 leis liberam uma ação com custo e tempo de espera.
+- **Cartas `lei-*`:** dez acontecimentos que respondem a leis.
+- **Voz:** `assets/audio/voz-nova-lei.mp3`, sintética (Kokoro, voz `pm_alex`, licença Apache 2.0), toca no dia em que se pode assinar de novo. Origem em `assets/CREDITS.md`.
+- Antes disto, oito das vinte leis não faziam nada depois de assinadas.
