@@ -8,6 +8,7 @@ for (const id in F.CARTAS) { const k = F.CARTAS[id]; poe.add('tarde:' + id); lis
 X.distritos.forEach(z => lista(z[3].marca).forEach(m => poe.add(m))); agendadas.add('resposta-torre');
 for(const m of ['baixas-grodd','achou-blip','deixou-blip'])poe.add(m); // batalha e retorno pelo calendário
 agendadas.add('sucessao'); // a expedição de Grodd abre o conselho
+['dip-alianca', 'dip-palavra', 'dip-calote', 'dip-rompeu'].forEach(m => poe.add(m)); // js/diplomacia.js
 for (const v in F.VIAS) F.VIAS[v].graus.forEach(g => poe.add(`via-${v}-${g.n}`)); // o rumo das leis
 anda({ C: F.CARTAS, L: F.LEIS, A: F.ATOS, G: Object.values(D.GENERAIS).map(g => g.frente) }, (k, v, o) => { if (k === 'ef' || k === 'sim' || k === 'nao' || k === 'comeco' || k === 'porDia') { lista(v && v.marca).forEach(m => poe.add(m)); if (v && v.promessa) { poe.add('cumpriu:' + v.promessa.id); poe.add('quebrou:' + v.promessa.id); } } if (k === 'agenda') lista(v).forEach(a => agendadas.add(a.carta)); });
 anda({ C: F.CARTAS, A: F.ATOS, Z: F.FINAIS, O: F.OBRAS }, (k, v) => { if (['quando', 'se', 'exige', 'chega', 'cumpre'].includes(k) && v && typeof v === 'object') { try { X.vale(X.novo({ semente: 1 }), v, null); } catch (e) { ruim.push(e.message + ' em ' + JSON.stringify(v)); } anda({ v }, (q, z) => { if (['marca', 'todas', 'semMarca'].includes(q)) lista(z).forEach(m => le.push(m)); if (q === 'depois') le.push(z[0]); if (q === 'vista') lista(z).forEach(m => { if (!F.CARTAS[m]) ruim.push('vista de carta que não existe: ' + m); }); }); } });

@@ -129,3 +129,16 @@ O que mudou em relação ao documento, e por quê:
 - Barreira da Trama vale para todo dano, em dobro contra magia: quase nenhum goblin usa magia.
 - O nível dá +1 de Ataque e Defesa a cada quatro níveis (antes, a cada um).
 - O motor não tem empurrão, "desorganização", nem perda de provisões na retirada. Sustentar a Linha, Disciplina, Formação Flexível, Planejamento Antecipado e Carroças Protegidas ganharam efeitos próximos que existem no jogo.
+
+## Bloco 15: as cinco centrais de comando (31/12/2026)
+Fonte: documento do autor "Cinco Centrais de Comando, V1.0". Atalhos fixos: Leis (L), Diplomacia (C), Construções (B), Exército (E) e Missões (M).
+- **Telas** em `js/ui-centrais.js`. Só mostram o que as consultas de `js/frente.js` devolvem (`listaMissoes`, `compararChegadas`, `listaConstrucoes`, `listaRecrutamento`, `motivoDestino`, `balancoLeis`, `historicoLeis`) e chamam as operações de sempre. Abrir uma central não muda a partida: há teste para isso.
+- **Diplomacia:** regras em `js/diplomacia.js`, dados em `diplomacia.js` da campanha. Estado em `c.dip`. Duas delegações; o custo sai na ida e volta inteiro se a conversa falhar; remessa sem estrada espera dez dias.
+- **Reserva das casas:** quatro vezes o contingente de `CONTINGENTES`, renova um contingente a cada 30 dias. A convocação da milícia (`miliciaCasas`) gasta a mesma reserva.
+- **Pedidos das casas:** nascem de uma causa (cerco, queda, guarnição fraca, falta de comida ou material, lei que ofende, estrada cortada). Um a cada oito dias, três no máximo.
+- **Legado:** marcas `dip-alianca`, `dip-palavra`, `dip-calote` e `dip-rompeu`, com ecos em `finais.js`.
+- **Histórico de missões** em `c.feitas`.
+- "Casas e pistas" deixou de existir: casas em Diplomacia; pistas e conselho de guerra em Missões. "Nova coluna" está em Exército, Formação.
+- **Testes:** `testes/diplomacia.js` (com os códigos da matriz do documento) e `testes/centrais.js` (pela tela).
+
+Diferenças em relação ao documento: Diplomacia tem três abas (Casas, Acordos, A Coroa) em vez de seis; não há segunda confirmação quando a delegação volta; as falhas da página 7 já estavam corrigidas; relações entre casas ficaram de fora.
