@@ -29,6 +29,7 @@ for(const [id,k] of Object.entries(D.FRENTE.CARTAS)) {
   s.marcas={op:1,'divida-ambruar':1,'quer-retirada':1,'mago-sumiu':1,'oficina-desceu':1,'zelador-caiu':1};
   if(['queda','resistencia'].includes(id))s.lugares.arabel.dono=1;
   if(id==='ssarkhun-conta')s.exercitos[0].esq.push(['drg',1]);
+  if(id==='dissolucao')Object.assign(s.marcas,{'op-nome':1,profecia:1});
   if(id==='oficina-nomes')s.fontes=[{id:'vorik'}];
   if(id.startsWith('missao-'))X.aplicar(s,{general:id.split('-')[1]},{},[]);
   s.fila=[{carta:id}];

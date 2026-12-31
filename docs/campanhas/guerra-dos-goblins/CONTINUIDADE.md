@@ -6,7 +6,7 @@ Atualize este arquivo no fim de cada bloco. Quem pegar o trabalho no meio começ
 - **Bloco 1:** pronto. Plano, geografia e roteiro base.
 - **Bloco 2:** pronto. 33 lugares e 55 estradas em `tools/helmlands/rede.py` (fonte única), que gera `campanhas/guerra-dos-goblins/mapa.js`. Pintura em `assets/map/helmlands-1370.webp` (4800 x 3200) e `-p.webp` (1500 x 1000).
 - **Blocos 3 e 4:** prontos. `js/frente.js` (regras), `campanhas/guerra-dos-goblins/dados.js` (números), `testes/frente.js` e `testes/robo-frente.js`. `JOGOS.abrir('guerra-dos-goblins').X` é o motor.
-- **Blocos 6 e 7:** prontos. 77 acontecimentos em `ato1.js` a `ato5.js`; atos, 11 finais, 8 legados e 38 ecos em `finais.js`. `testes/frente-historia.js [partidas]` confere nomes, marcas, saídas livres e quais finais aparecem.
+- **Blocos 6 e 7:** prontos. Hoje são 127 acontecimentos (`ato1.js` a `ato5.js` e `companhias.js`), 11 finais, 8 legados e 54 ecos (`finais.js`). `testes/frente-historia.js [partidas]` confere nomes, marcas, saídas livres e quais finais aparecem.
 - **Bloco 5:** pronto. `js/ui-frente.js` e `css/frente.css`. A função `ponteDeFrente` (fim de `js/frente.js`) faz o motor novo responder às telas comuns: título, salvamentos, conta, Hall e batalha. `testes/frente-telas.js [largura] [altura] [semente]` joga do título ao fim só com cliques.
 - **Bloco 8:** jogável e testada. Oito conquistas em `conquistas.js`; 90 de 90 resultados de robô aceitos pelo contrato do site. Publicação no site autorizada pelo autor em 30/12/2026.
 
@@ -48,3 +48,16 @@ Pedido do autor: missões com consequência na história, aliados e tropas únic
 - **Missões de general:** as seis ganharam segunda parte e epílogo próprio.
 - **Corrigidos:** vencer uma operação e estourar o prazo não vira mais derrota; fechar a Porta de Grodd agora fecha; cenas da cidade não saem com Arabel tomada.
 - **Próximos blocos possíveis:** mapa maior, caminhos para anões e clérigos, mais companhias ligadas a classes, companhia com missão própria.
+
+## Bloco 10: revisão do relatório V3.1 (31/12/2026)
+Feito:
+- **Flagelos:** cada um tem história, três caminhos próprios (seguir a pista, um jeito só dele que dispensa a batalha, e ir direto), corpo e traços de combate. A regra prometida no texto existe: traço `sombrio` (magia pela metade; ferro frio, 35% a mais). `batalha.ferro` ou a marca `ferro-frio` ligam o ferro. Os corpos são provisórios até chegar a arte.
+- **Reconciliação:** a cena `dissolucao` e o epílogo contam o destino dos flagelos.
+- **Arte:** nenhuma cena usa mais pergaminhos do tutorial. O teste em `testes/companhias.js` só aceita uma lista curta de paisagens neutras.
+- **Outros:** abertura sem repetição; companhia destruída não volta por fonte; generais ausentes são apresentados como convidados do conselho.
+
+Decisões do autor: no Ato V a **Batalha das Cinco Cores ainda não aconteceu**; não citar. Generais opinam nas doutrinas mesmo sem estar contratados.
+
+Esperam decisão do autor: sobrenome de Ulisses em 1370 (Papadopoulos?); nome do grupo (Javali Assado ou Javalis Assados); Bridlehold em 1370; parentes de Corvin e de Helena; emblema ou ficha para Erdusking, Eldroon e Staghunt.
+
+Pedidos de pintura: `ARTE-PEDIDOS.md`.
