@@ -209,3 +209,6 @@ Texto e número podem mudar à vontade. Se mudar a quantidade de lugares ou tira
 ## Marca compartilhada
 
 O menu, o carregamento e o mapa de campanhas usam o lírio do [kit oficial](identidade-visual.md). Mantenha os brasões das casas, as patentes e os estandartes militares na arte da campanha. Preserve os dez mestres em `assets/marca/`.
+
+## Nome de tropa abre a ficha
+Todo nome de tropa escrito com inicial maiúscula vira um atalho para a ficha, em qualquer tela (`marcarNomes`, em `js/ui-base.js`). Quem escreve não precisa marcar nada. Campos que ajudam em `UNIDADES[id]`: `apelidos: ['Dragões Púrpuras']` (outros nomes), `nomeComum: true` (nome que também é palavra comum, como Cachorro: fica de fora), `vemDe: 'arq'` (a ficha compara com a tropa de origem). Chefes nunca abrem ficha no texto. Teste: `node testes/fichas.js`.
