@@ -3,7 +3,7 @@
 'use strict';
 const assert = require('assert/strict'), { D, X } = require('../js/jogo.js').abrir('guerra-dos-goblins'), F = D.FRENTE; let n = 0, certos = 0;
 const caso = (nome, f) => { n++; try { f(); certos++; } catch (e) { console.log(`ERRO  ${nome}\n  ${String(e.stack).split('\n').slice(0, 6).join('\n  ')}`); process.exitCode = 1; } };
-const limpo = o => { const c = X.novo(Object.assign({ general: 'aldren', semente: 5 }, o)); c.fila = []; c.abertas = {}; for (const k in F.CARTAS) c.vistas[k] = 1; return c; };
+const limpo = o => { const c = X.novo(Object.assign({ general: 'aldren', semente: 5 }, o)); c.fila = []; c.abertas = {}; X.adiarNivel(c, 999); for (const k in F.CARTAS) c.vistas[k] = 1; return c; };
 const dia = c => { c.fila = []; c.batalhas = []; for (const f in c.frentes) c.frentes[f].pressao = 0; c.exercitos.forEach(x => { x.prov = 50; }); return X.avancarDia(c); };
 const escolhe = (c, id, op, ex, em) => { c.fila = [{ carta: id, ex: ex && ex.id, em }]; const r = X.decidir(c, F.CARTAS[id].opcoes.findIndex(o => o.id === op)); return r; };
 const cerca = c => { const ev = []; X.aplicar(c, { coluna: { em: 'arabel', esq: [['ras', 4]], fixo: true } }, {}, ev); const q = c.colunas.at(-1); c.lugares.arabel.cerco = { coluna: q.id, dias: 0 }; c.lugares.arabel.muro = 500; };

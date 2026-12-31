@@ -7,7 +7,7 @@ module.exports = function robo(J, o) {
   const pend = () => {
     for (let g = 0; g < 400; g++) { const p = X.pendencia(c); if (!p || p === 'fim') return p;
       if (p === 'carta') { const k = X.lerCarta(c), l = k.opcoes.filter(z => !z.motivo); if (k.opcoes.length && !l.length) throw new Error('carta sem saída: ' + k.id); const i = l.length ? (o.escolha ? o.escolha(c, k, l, r) : escolhe(l).i) : 0; if (!X.decidir(c, i)) throw new Error('carta não decide: ' + k.id); if (o.aoDecidir) o.aoDecidir(c, k, i); }
-      else if (p === 'nivel') X.escolherMelhoria(c, r() < .5 ? 0 : 1);
+      else if (p === 'nivel') X.escolherMelhoria(c, Math.floor(r() * X.melhoriaPendente(c).opcoes.length));
       else { const b = c.batalhas[0], cfg = X.cfgBatalha(c, b); if (!cfg.lados[0].esq.length) throw new Error('batalha sem tropa ' + JSON.stringify(b)); const v = X.opcoesBatalha(c).includes('evitar') ? B.simular(cfg, 8).vitoria : 1; if (v < .45) X.evitar(c); else X.concluirBatalha(c, B.resolver(B.criar(cfg))); }
       const e = X.invariantes(c); if (e.length) throw new Error(`dia ${c.dia}, ${p}: ${e.join('; ')}`); }
     throw new Error('pendência sem fim: ' + X.pendencia(c) + ' ' + JSON.stringify(c.batalhas).slice(0, 400) + JSON.stringify(c.fila).slice(0, 300));
@@ -19,6 +19,7 @@ module.exports = function robo(J, o) {
       for (const k of X.IDS) { const l = c.lugares[k]; if (l.dono !== 0 || !l.gere) continue; if (X.LUG[k].grade && c.ouro > (o.poupa ? 460 : 260) && !l.fila.length) { const id = obras.find(q => (q !== 'taverna' || r() < .4) && !X.motivoObra(c, k, id0(q), undefined)); if (id) X.construir(c, k, id); } for (const t of ['cav', 'pir', 'gua', 'cur', 'arq', 'lan', 'mil']) { const n = Math.min(l.reserva[X.hoje(c, t)] || 0, Math.floor((c.ouro - (o.poupa ? 520 : 60)) / D.UNIDADES[X.hoje(c, t)].ouro)); if (n > 0 && !l.cerco) { const x = X.noLugar(c, k)[0]; X.recrutar(c, k, X.hoje(c, t), n, x && x.id); } } }
       const sobe = []; for (const k of X.IDS) c.lugares[k].obras.forEach((z, j) => { if (z && F.OBRAS[z.id].doutrina && !X.motivoMelhorar(c, k, j)) sobe.push([k, j]); }); if (sobe.length) { const [k, j] = escolhe(sobe); X.melhorar(c, k, j); }
       for (const g of X.emReserva(c)) { const k = X.IDS.filter(q => !X.motivoFormar(c, g, q)).sort((a, b) => X.valorDe(c.lugares[b].guarn) - X.valorDe(c.lugares[a].guarn))[0]; if (k && X.valorDe(c.lugares[k].guarn) > 500) X.formar(c, g, k); }
+      if (c.dia % 3 === 0) c.exercitos.forEach(x => { for (const k of X.ordensDe(c, x.general)) if (r() < .4 && !X.motivoOrdem(c, x.general, k)) X.darOrdem(c, x.general, k); const q = X.conhecidos(c, x.general).filter(p => !X.equipados(c, x.general).includes(p)); if (q.length && r() < .2) { X.equipar(c, x.general, escolhe(X.equipados(c, x.general))); X.equipar(c, x.general, escolhe(q)); } });
       if (c.dia % 6 === 0) for (const l in c.leis) if (r() < .5 && !X.motivoAcaoLei(c, l)) X.usarLei(c, l);
       if (c.dia % 5 === 0 && r() < .5) { const l = Object.keys(F.LEIS).filter(q => !X.motivoLei(c, q)); if (l.length) X.decretar(c, escolhe(l)); }
       const v = X.vistos(c), ocupado = new Set();

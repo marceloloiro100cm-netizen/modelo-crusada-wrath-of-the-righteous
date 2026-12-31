@@ -113,3 +113,19 @@ Pedido do autor: leis no espírito de Frostpunk e Victoria 3, com duas opções,
 - **Cartas `lei-*`:** dez acontecimentos que respondem a leis.
 - **Voz:** `assets/audio/voz-nova-lei.mp3`, sintética (Kokoro, voz `pm_alex`, licença Apache 2.0), toca no dia em que se pode assinar de novo. Origem em `assets/CREDITS.md`.
 - Antes disto, oito das vinte leis não faziam nada depois de assinadas.
+
+## Bloco 14: a carreira dos comandantes, do nível 1 ao 20 (31/12/2026)
+Fonte: documento do autor "Progressão dos Comandantes, V1.0". Vale só nesta campanha. O tutorial continua com seis níveis.
+- **Dados** em `comandantes.js`: `NIVEIS`, `PODERES` por dados (`regra`), `CARREIRA` (caminho de cada general, doze especializações, trinta talentos, ordens no mapa, legado).
+- **Batalha** (`js/batalha.js`): `comando()` soma os bônus antes de multiplicar, com teto de +60% e -50%. Poder com `regra` segue o motor geral (`poderPorDados`). Magia fere sombras pela metade e nunca tira mais de um quarto da vida de um chefe.
+- **Mapa** (`js/frente.js`): experiência = 12 x raiz do valor abatido; 30% para quem comanda e 70% pela tropa, em luta conjunta; derrota ensina uma vez por inimigo; 100 por acontecimento em que o exército esteve.
+- **Entrada tardia** (`nivelEntrada`): o maior entre o nível da pessoa (Corvin 4, Myrmeen 7, Elminster 8), o piso do ato (1, 3, 6, 9, 12) e a mediana dos colegas menos 2, até 12.
+- **Partidas antigas** (`converterGeneral`): o nível é o maior entre o antigo, o que a experiência antiga vale hoje, o piso do ato e o da pessoa. Poderes e melhorias de antes ficam (`sabe`, `legado`). Converte uma vez só.
+- **Tela:** `js/ui-comandante.js`. **Testes:** `testes/carreira.js` e `testes/fichas.js`.
+
+O que mudou em relação ao documento, e por quê:
+- Dano dos poderes cerca de duas vezes o proposto: com os valores do papel, um poder do nível 20 feria menos que um do nível 2 de hoje.
+- Ordem de Avanço e Névoa da Manhã continuam como eram: a versão do papel seria muito mais fraca do que a que os jogadores já usam.
+- Barreira da Trama vale para todo dano, em dobro contra magia: quase nenhum goblin usa magia.
+- O nível dá +1 de Ataque e Defesa a cada quatro níveis (antes, a cada um).
+- O motor não tem empurrão, "desorganização", nem perda de provisões na retirada. Sustentar a Linha, Disciplina, Formação Flexível, Planejamento Antecipado e Carroças Protegidas ganharam efeitos próximos que existem no jogo.
