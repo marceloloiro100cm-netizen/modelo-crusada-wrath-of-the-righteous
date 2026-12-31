@@ -4,6 +4,7 @@ const {D, X} = require('../js/jogo').abrir('guerra-dos-goblins');
 const F = D.FRENTE;
 function cena(id, marcas=[], dono=0) {
   const c = X.novo({general:'helena',semente:7});
+  c.ato = ['tratado','cacada-volta'].includes(id) ? 5 : ['hask2','chave'].includes(id) ? 4 : 3;
   c.lugares.arabel.dono=dono;
   c.fila=[{carta:id}];
   marcas.forEach(m=>{c.marcas[m]=1;});

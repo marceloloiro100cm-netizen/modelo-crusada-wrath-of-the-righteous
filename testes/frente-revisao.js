@@ -25,9 +25,15 @@ for (const f of D.FRENTE.FINAIS.principais) {
 }
 for(const [id,k] of Object.entries(D.FRENTE.CARTAS)) {
   const s=novo();
+  s.ato=5;
+  s.marcas={op:1,'divida-ambruar':1,'quer-retirada':1,'mago-sumiu':1,'oficina-desceu':1,'zelador-caiu':1};
+  if(['queda','resistencia'].includes(id))s.lugares.arabel.dono=1;
+  if(id==='ssarkhun-conta')s.exercitos[0].esq.push(['drg',1]);
+  if(id==='oficina-nomes')s.fontes=[{id:'vorik'}];
+  if(id.startsWith('missao-'))X.aplicar(s,{general:id.split('-')[1]},{},[]);
   s.fila=[{carta:id}];
   for(const r of ['ouro','comida','material','arcano','remedio']) s[r]=0;
-  for(const o of X.lerCarta(s).opcoes) {
+  assert.ok(X.lerCarta(s),id); for(const o of X.lerCarta(s).opcoes) {
     if(Object.keys(o.custo).some(r=>r!=='dias')) assert.ok(o.motivo,id);
     if(o.motivo) assert.equal(X.decidir(s,o.i),null,id);
   }
