@@ -2,7 +2,7 @@
 
 > Gerado por `node tools/arte/pedidos.js` a partir de `tools/arte/pedidos.json`. Não editar à mão.
 
-95 pedidos, 102 imagens. **Todos os grupos foram entregues pelo autor e ligados ao jogo em 31/12/2026.** Para trocar uma: pôr o novo original numa pasta com todos os outros, rodar `python3 tools/arte/figuras.py <pasta>` e `node tools/gerar-assets.js`. Os originais em tamanho cheio estão com o autor. Os arquivos vão para `assets/`. Pintura pronta: salvar em `.webp`, trocar o campo `arte` da carta de mesmo nome e rodar `node tools/gerar-assets.js`.
+117 pedidos, 124 imagens. **Os grupos 1 a 11 foram entregues e ligados ao jogo em 31/12/2026. Faltam o 12 e o 13, das leis** (ao chegar, trocar em `leis.js` o nome da pintura da lei). Para trocar uma: pôr o novo original numa pasta com todos os outros, rodar `python3 tools/arte/figuras.py <pasta>` e `node tools/gerar-assets.js`. Os originais em tamanho cheio estão com o autor. Os arquivos vão para `assets/`. Pintura pronta: salvar em `.webp`, trocar o campo `arte` da carta de mesmo nome e rodar `node tools/gerar-assets.js`.
 
 ## Mensagem de abertura (colar uma vez)
 
@@ -641,3 +641,143 @@ Porão de castelo. Um arco de pedra antigo cheio de luz amarela e turva. Soldado
 `helmlands/mago-circulo.webp` · Atos III a V
 
 Mesmo porão, de noite, à luz de velas. Seis magos de manto roxo-escuro sentados no chão em volta de um grande círculo de giz claro, de mãos estendidas e olhos fechados. No centro, o giz se apaga e sobe um fio de luz violeta. A maga mais velha, de cabelo branco preso, acabou de abrir os olhos, assustada. O círculo tem só linhas simples, sem letras nem símbolos.
+
+## 12. As dez Leis Maiores (essencial)
+
+O fim de cada linha do Livro das Leis. A pintura aparece grande na página e recortada em losango na árvore: deixe o assunto bem no centro.
+
+### 96. Celeiro do Povo
+
+`helmlands/lei-celeiro-povo.webp` · Lei Maior do Pão, Voz do Povo
+
+Interior de um grande celeiro de pedra e madeira no centro de uma cidade, cheio de sacos de trigo dourado. Um padeiro de avental ergue uma chave de ferro diante de uma porta com muitas fechaduras, cercado por outros padeiros e famílias. Luz quente de fim de tarde entra pelo alto, com poeira de trigo no ar. Clima de alívio e orgulho.
+
+### 97. Intendência de Guerra
+
+`helmlands/lei-intendencia.webp` · Lei Maior do Pão, Mão de Ferro
+
+Salão frio de um quartel. Uma fila longa e silenciosa de moradores passa diante de uma mesa comprida, onde um intendente calvo de óculos e colete roxo pesa pão numa balança. Soldados de elmo e capa roxa vigiam pilhas de sacos lacrados com cera. Luz cinzenta de janela alta. Ninguém sorri.
+
+### 98. Carta das Guildas
+
+`helmlands/lei-guildas.webp` · Lei Maior do Trabalho, Voz do Povo
+
+Salão de guilda à luz de velas. Mestres de ofício, homens e mulheres, um ferreiro, uma tecelã, um pedreiro e um carpinteiro, reunidos em volta de uma mesa com um grande pergaminho e um selo de cera. Um aprendiz jovem senta à mesa pela primeira vez, sem jeito. Ferramentas penduradas nas paredes como brasões.
+
+### 99. Serviço Obrigatório
+
+`helmlands/lei-servico.webp` · Lei Maior do Trabalho, Mão de Ferro
+
+Noite, muralha de uma cidade em obras, iluminada por tochas. Centenas de moradores de todas as idades carregam pedras em filas iguais, com uma faixa de pano no braço. Um sino pende de uma torre de madeira ao centro, e um soldado segura a corda. Fumaça, suor e cansaço. Nenhum número escrito.
+
+### 100. Carta do Norte
+
+`helmlands/lei-carta-norte.webp` · Lei Maior da Ordem, Voz do Povo
+
+Praça de cidade medieval cheia de gente. No alto de uma escadaria, uma governante ruiva de armadura e manto vinho segura um grande pergaminho aberto, com o texto virado para ela. Ao lado, um padeiro, uma parteira e um coveiro. A luz do sol rompe as nuvens e cai sobre a multidão. Momento histórico, solene.
+
+### 101. Regência de Arabel
+
+`helmlands/lei-regencia.webp` · Lei Maior da Ordem, Mão de Ferro
+
+Sala do trono escura. Uma cadeira de pedra vazia ao centro, com um manto roxo dobrado sobre o assento e uma espada apoiada no encosto. Um general de costas, de armadura, para diante dela, com a mão a um palmo do braço da cadeira. Uma única janela alta. Tensão e silêncio.
+
+### 102. Casa Comum
+
+`helmlands/lei-casa-comum.webp` · Lei Maior do Povo, Voz do Povo
+
+Grande salão de templo transformado em abrigo. Refugiados e moradores jantam juntos em mesas compridas: velhos, crianças, soldados feridos e uma sacerdotisa de túnica simples servindo sopa. Camas arrumadas ao fundo. Um disco dourado liso na parede é o único símbolo. Luz de velas, calor humano.
+
+### 103. Registro Geral
+
+`helmlands/lei-registro.webp` · Lei Maior do Povo, Mão de Ferro
+
+Portão de cidade ao amanhecer, com neblina. Moradores em fila mostram o pulso a um escrivão sentado, que carimba neles uma marca simples de tinta roxa. Um livro enorme aberto na mesa, só com linhas borradas. Guardas de lança dos dois lados. Uma menina esconde a mão atrás das costas.
+
+### 104. Exército do Povo
+
+`helmlands/lei-exercito-povo.webp` · Lei Maior do Exército, Voz do Povo
+
+Colina ao pôr do sol. Camponeses, artesãos e veteranos, com foices, lanças e escudos diferentes entre si, erguem nos ombros um tanoeiro emocionado, eleito sargento. Ao longe, fogueiras acesas de colina em colina até o horizonte. Um estandarte roxo liso, costurado de retalhos.
+
+### 105. Legião do Norte
+
+`helmlands/lei-legiao-norte.webp` · Lei Maior do Exército, Mão de Ferro
+
+Campo coberto de geada ao amanhecer. Fileiras perfeitas de soldados de armadura idêntica e capa roxa, imóveis, até onde a vista alcança. À frente, uma oficial de perfil lê uma ordem. Estandartes roxos lisos, todos no mesmo ângulo. Grandioso, frio e um pouco assustador.
+
+## 13. Leis com pintura emprestada (melhora)
+
+Doze leis em que a pintura de hoje conta outra história. Na árvore, a pintura vira um medalhão redondo: assunto no centro, sem detalhe importante nos cantos.
+
+### 106. Ração Cheia
+
+`helmlands/lei-fartas.webp` · Pão
+
+Mercado de cidade ao amanhecer. Uma mãe recebe um pão inteiro e redondo das mãos de um padeiro, e o filho pequeno abraça outro, maior que a cabeça dele. Cestos cheios ao redor. Luz dourada e alegre.
+
+### 107. Ração Igualitária
+
+`helmlands/lei-igualitaria.webp` · Pão
+
+Fila de sopa numa rua de pedra. Um nobre de roupa verde e branca, visivelmente contrariado, segura uma tigela de madeira atrás de uma lavadeira de mangas arregaçadas, que sorri de canto. Atrás dele, um carregador. Todos com tigelas iguais.
+
+### 108. Hortas de Quintal
+
+`helmlands/lei-quintais.webp` · Pão
+
+Telhados de uma cidade medieval cobertos de hortas: couves, feijões subindo por varais, caixotes de nabo nas varandas. Uma velha rega as plantas em cima da casa, com a muralha e soldados ao fundo. Manhã clara de primavera.
+
+### 109. Dia de Descanso
+
+`helmlands/lei-descanso.webp` · Trabalho
+
+Canteiro de obras vazio numa tarde de sol. Martelos pendurados em fila na parede. Em primeiro plano, um pedreiro dorme de barriga para cima na grama, com o chapéu no rosto, enquanto a filha empilha pedrinhas ao lado dele.
+
+### 110. Trabalho por Abrigo
+
+`helmlands/lei-abrigo-trabalho.webp` · Trabalho
+
+Pedreira fria e lamacenta. Refugiados de roupas remendadas quebram e carregam pedra sob o olhar de um capataz. Ao fundo, uma fileira de barracas com fumaça de fogão. Um homem magro olha para as barracas, com a marreta parada.
+
+### 111. Ronda de Vizinhos
+
+`helmlands/lei-vizinhos.webp` · Ordem
+
+Rua estreita à noite. Uma avó baixinha, de xale e lanterna na mão, lidera a ronda de cinco vizinhos armados de vassoura, rolo de macarrão e uma lança velha. Expressões muito sérias. Tom de humor discreto e carinho.
+
+### 112. Toque de Recolher
+
+`helmlands/lei-toque.webp` · Ordem
+
+Rua de cidade medieval deserta à noite, portas e janelas fechadas com trancas. Só a silhueta de dois guardas com uma lanterna ao longe. Numa janela, por uma fresta, um olho de criança. Névoa baixa e luar azulado.
+
+### 113. Lampiões Acesos
+
+`helmlands/lei-lampioes.webp` · Ordem
+
+Rua de pedra de uma cidade medieval à noite, acolhedora: lampiões acesos em cada esquina, até sumirem na distância. Um velho acendedor, na escada, acende mais um. Embaixo, três crianças de camisola apontam e contam.
+
+### 114. Triagem de Campo
+
+`helmlands/lei-triagem.webp` · Povo
+
+Tenda de campanha cheia de feridos em macas. Uma médica de avental segura três fitas de pano, uma verde, uma amarela e uma preta, diante de um soldado deitado que olha para as fitas. Luz de lamparina. Sem sangue explícito.
+
+### 115. Muro dos Nomes
+
+`helmlands/lei-memoria.webp` · Povo
+
+Muralha de pedra ao entardecer, coberta de traços gravados que sugerem nomes, sem letras legíveis. Um pedreiro grava mais uma linha com cinzel. Uma mulher de preto encosta a palma da mão na pedra. Flores no chão.
+
+### 116. Capelães de Campanha
+
+`helmlands/lei-capelaes.webp` · Exército e fé
+
+Coluna de soldados marchando na chuva. No meio dela, um sacerdote corpulento de túnica molhada, com um disco dourado liso no peito, tenta se equilibrar num burro teimoso. Os soldados mais próximos seguram o riso. Clima afetuoso.
+
+### 117. Comboios de Carroças
+
+`helmlands/lei-comboios.webp` · Exército
+
+Estrada de montanha ao amanhecer. Uma longa fila de carroças cobertas e carregadas de pão e barris, puxadas por mulas, com soldados caminhando logo atrás, descansados. A primeira carroça tem uma lanterna acesa. Vista ampla do vale.
