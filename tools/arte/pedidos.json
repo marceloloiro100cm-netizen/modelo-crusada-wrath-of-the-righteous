@@ -601,13 +601,56 @@
   {
    "nome": "9. Emblema com grafia errada",
    "prio": "Melhora",
-   "nota": "Só este erro é certo. Os emblemas de Erdusking, Eldroon e Staghunt dependem da sua decisão entre a arte e a ficha, por isso não estão aqui.",
+   "nota": "Só este erro é certo. O autor decidiu que valem os emblemas do jogo para Erdusking, Eldroon e Staghunt.",
    "itens": [
     [
      "casas/darendaal-emblema",
      "Casa Darendaal",
      "Ficha da Cidade das Flores",
      "Use a imagem atual como referência, sem mudar o desenho nem as cores. Corrigir apenas o nome escrito de DARENDALL para DARENDAAL. Formato vertical, 400 x 600. (Esta é a única imagem com texto.)"
+    ]
+   ]
+  },
+  {
+   "nome": "10. Cenas que ainda contradizem o texto",
+   "prio": "Melhora",
+   "nota": "Seis cenas em que a pintura de hoje mostra outra coisa. Ainda não entregues. Salvar com o nome indicado; o jogo passa a usar quando chegarem.",
+   "itens": [
+    [
+     "helmlands/border",
+     "O Posto Sem Nome",
+     "Ato I",
+     "Torre de pedra inacabada na beira da estrada, ao entardecer. Doze patrulheiros de capa roxa se apertam na base, batendo em panelas. O cabo, com o braço direito na tipoia, faz continência com a esquerda. Nenhum sino na cena."
+    ],
+    [
+     "helmlands/mula",
+     "A Mula da Carroça",
+     "Ato I",
+     "Pátio de quartel na primavera, sem neve. Uma mula teimosa, de arreio com a correia cortada, encara um intendente calvo de óculos e colete roxo que segura um livro de contas. O mesmo homem das cartas de Osric."
+    ],
+    [
+     "helmlands/comandante",
+     "Quem Segue pela Outra Estrada?",
+     "Ato I",
+     "Pátio de quartel ao amanhecer. No centro, a senhora ruiva de armadura e manto vinho. De um lado, um capitão grisalho de barba, manto azul. Do outro, uma mulher de cabelo castanho preso e gibão mostarda. Os dois olham para lados opostos, fingindo que não se viram."
+    ],
+    [
+     "helmlands/dragao",
+     "A Dragoa sobre Arabel",
+     "Ato III",
+     "Dragoa vermelha imensa pousada na torre do mercado de uma cidade murada, asas fechadas, cabeça baixa, falando com as pessoas na rua. Boca fechada, sem fogo e sem incêndio. As pedras da torre racham sob o peso."
+    ],
+    [
+     "helmlands/vinte-e-dois",
+     "Os Vinte e Dois",
+     "Ato IV",
+     "Portão norte de uma cidade, manhã fria. Vinte e dois hobgoblins de pele alaranjada em formação perfeita, desarmados, com trouxas aos pés e uma bandeira branca. Postura digna, bocas fechadas."
+    ],
+    [
+     "helmlands/tratado",
+     "Papel e Pão",
+     "Ato V",
+     "Campo queimado e negro sob céu nublado. No meio, uma toalha branca no chão com um pão redondo, uma faca e um tratado de várias folhas. De um lado, oficiais goblins de uniforme; do outro, oficiais de Cormyr de capa roxa. Todos sentados, sem armas na mão."
     ]
    ]
   }

@@ -2,7 +2,7 @@
 
 > Gerado por `node tools/arte/pedidos.js` a partir de `tools/arte/pedidos.json`. Não editar à mão.
 
-86 pedidos, 93 imagens. **Todos entregues pelo autor e ligados ao jogo em 31/12/2026.** Para trocar uma: pôr o novo original numa pasta com todos os outros, rodar `python3 tools/arte/figuras.py <pasta>` e `node tools/gerar-assets.js`. Os originais em tamanho cheio estão com o autor. Os arquivos vão para `assets/`. Pintura pronta: salvar em `.webp`, trocar o campo `arte` da carta de mesmo nome e rodar `node tools/gerar-assets.js`.
+92 pedidos, 99 imagens. **Os grupos 1 a 9 foram entregues pelo autor e ligados ao jogo em 31/12/2026. Falta o grupo 10.** Para trocar uma: pôr o novo original numa pasta com todos os outros, rodar `python3 tools/arte/figuras.py <pasta>` e `node tools/gerar-assets.js`. Os originais em tamanho cheio estão com o autor. Os arquivos vão para `assets/`. Pintura pronta: salvar em `.webp`, trocar o campo `arte` da carta de mesmo nome e rodar `node tools/gerar-assets.js`.
 
 ## Mensagem de abertura (colar uma vez)
 
@@ -572,10 +572,50 @@ Sala de academia de magia com uma parede destruída. Uma maga jovem, de cabelo e
 
 ## 9. Emblema com grafia errada (melhora)
 
-Só este erro é certo. Os emblemas de Erdusking, Eldroon e Staghunt dependem da sua decisão entre a arte e a ficha, por isso não estão aqui.
+Só este erro é certo. O autor decidiu que valem os emblemas do jogo para Erdusking, Eldroon e Staghunt.
 
 ### 86. Casa Darendaal
 
 `casas/darendaal-emblema.webp` · Ficha da Cidade das Flores
 
 Use a imagem atual como referência, sem mudar o desenho nem as cores. Corrigir apenas o nome escrito de DARENDALL para DARENDAAL. Formato vertical, 400 x 600. (Esta é a única imagem com texto.)
+
+## 10. Cenas que ainda contradizem o texto (melhora)
+
+Seis cenas em que a pintura de hoje mostra outra coisa. Ainda não entregues. Salvar com o nome indicado; o jogo passa a usar quando chegarem.
+
+### 87. O Posto Sem Nome
+
+`helmlands/border.webp` · Ato I
+
+Torre de pedra inacabada na beira da estrada, ao entardecer. Doze patrulheiros de capa roxa se apertam na base, batendo em panelas. O cabo, com o braço direito na tipoia, faz continência com a esquerda. Nenhum sino na cena.
+
+### 88. A Mula da Carroça
+
+`helmlands/mula.webp` · Ato I
+
+Pátio de quartel na primavera, sem neve. Uma mula teimosa, de arreio com a correia cortada, encara um intendente calvo de óculos e colete roxo que segura um livro de contas. O mesmo homem das cartas de Osric.
+
+### 89. Quem Segue pela Outra Estrada?
+
+`helmlands/comandante.webp` · Ato I
+
+Pátio de quartel ao amanhecer. No centro, a senhora ruiva de armadura e manto vinho. De um lado, um capitão grisalho de barba, manto azul. Do outro, uma mulher de cabelo castanho preso e gibão mostarda. Os dois olham para lados opostos, fingindo que não se viram.
+
+### 90. A Dragoa sobre Arabel
+
+`helmlands/dragao.webp` · Ato III
+
+Dragoa vermelha imensa pousada na torre do mercado de uma cidade murada, asas fechadas, cabeça baixa, falando com as pessoas na rua. Boca fechada, sem fogo e sem incêndio. As pedras da torre racham sob o peso.
+
+### 91. Os Vinte e Dois
+
+`helmlands/vinte-e-dois.webp` · Ato IV
+
+Portão norte de uma cidade, manhã fria. Vinte e dois hobgoblins de pele alaranjada em formação perfeita, desarmados, com trouxas aos pés e uma bandeira branca. Postura digna, bocas fechadas.
+
+### 92. Papel e Pão
+
+`helmlands/tratado.webp` · Ato V
+
+Campo queimado e negro sob céu nublado. No meio, uma toalha branca no chão com um pão redondo, uma faca e um tratado de várias folhas. De um lado, oficiais goblins de uniforme; do outro, oficiais de Cormyr de capa roxa. Todos sentados, sem armas na mão.

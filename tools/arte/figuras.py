@@ -43,6 +43,7 @@ for g in ped['grupos']:
     for i in g['itens']:
         for p in i[0].split(' + '):
             d, n = p.split('/')
+            if not os.path.exists(os.path.join(DE, n + '.webp')): print('sem original:', p); continue
             if d == 'helmlands': salva(sem_cruz(n, abre(n)).resize((CENA, CENA), Image.LANCZOS), p, Q)
             elif d == 'terrain': salva(abre(n), p, 62)
             elif d == 'casas': salva(abre(n).resize((300, 450), Image.LANCZOS), p, 82)

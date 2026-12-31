@@ -66,3 +66,20 @@ Decididos em 31/12/2026, não reabrir:
 - **Erdusking, Eldroon e Staghunt:** valem os emblemas que estão no jogo.
 
 Pedidos de pintura: `ARTE-PEDIDOS.md`.
+
+## Bloco 11: revisão do Jogador e do Game Designer (31/12/2026)
+Regras (`js/frente.js`, provas em `testes/decisoes.js`):
+- **Batalha de carta:** lutam todos os exércitos que estão no lugar. Com `muralha: true`, também a guarnição, a milícia e as defesas. Ela vem logo depois da resposta da carta.
+- **Lugar perdido por carta** (`dono: 1`) recebe tropa de Grodd, e quem estava dentro recua.
+- **Virada de ato:** o pedido com prazo continua valendo. Só se perde quando passam meses, e a página do ato conta o que ficou para trás. No salto, obras terminam, feridos voltam, cercos se desfazem e a pressão sobe 20.
+- **Comida:** a guarnição ligada às bases come de verdade. Cozinhas Comuns vale para a tropa.
+- **Insatisfação:** 30, menos recrutas; 45, obras param um dia em três; 60, cidades rendem menos ouro.
+- **Paz com Grodd:** só do 5º dia do ato V em diante, com duas pistas de Grodd e confiança 65 (50 para quem escolheu ouvi-los).
+- **Dificuldade:** só Veterano e Implacável ficaram mais duros (`inimigo`, `colunaDia`, `escolta`).
+- **Consequências à vista:** opção ao abrir a aventura e em Ajustes (`c.mostra`). As fichas saem dos efeitos da carta por `consequencias`; carta nova não precisa escrever nada.
+
+História: o guardião de Yeoman morto dá lugar à filha; o desfecho e o epílogo reconhecem a derrota para Nalavara, a escolha feita ao rei no começo do ato V e a promessa de Crag; `profecia` só sai depois de `sombras`.
+
+**Doutrinas:** decisão do autor confirmada. Os generais discutem em cena mesmo sem contrato. Não voltar ao "Relatório dos instrutores".
+
+Medido com `testes/robo-frente.js`, 30 partidas por nível: Recruta 29 vitórias, Veterano 25, Implacável 15.
