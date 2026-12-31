@@ -58,6 +58,11 @@ Feito:
 
 Decisões do autor: no Ato V a **Batalha das Cinco Cores ainda não aconteceu**; não citar. Generais opinam nas doutrinas mesmo sem estar contratados.
 
-Esperam decisão do autor: sobrenome de Ulisses em 1370 (Papadopoulos?); nome do grupo (Javali Assado ou Javalis Assados); Bridlehold em 1370; parentes de Corvin e de Helena; emblema ou ficha para Erdusking, Eldroon e Staghunt.
+Decididos em 31/12/2026, não reabrir:
+- **Ulisses** continua "Ulisses, chamado Huntingdown". Não usar Papadopoulos. O apelido não é título nem dá terras.
+- **O grupo** é "Desbravadores do Javali Assado", em toda parte.
+- **Pastos de Bridlehold** fica. As fichas já usam o nome para a região em 1498, antes da casa Oldbridle (1502), então ele não nasceu com ela. Não há menção direta a 1370: é uso do jogo. Em 1370 são só pastos: sem os Oldbridle, sem Acheron Keep, sem poços de piche.
+- **O pai de Corvin e o tio de Helena** ficam como estão na história.
+- **Erdusking, Eldroon e Staghunt:** valem os emblemas que estão no jogo.
 
 Pedidos de pintura: `ARTE-PEDIDOS.md`.
