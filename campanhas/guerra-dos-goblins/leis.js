@@ -152,7 +152,7 @@
 
 
   // A segunda audiência conta o prazo a partir da resposta à primeira.
-  const audiencias = [["Estoques de cerco; 02 fim da campanha; 03 cartas em territórios; 04\npromulgação narrativa.\n\n3–6\n\nP1", 6, "O padeiro responsável pelo depósito é acusado de reservar trigo para seus parentes. O escrivão encontra duas medidas diferentes junto ao mesmo saco."],
+  const audiencias = [["As Duas Medidas", 6, "O padeiro responsável pelo depósito é acusado de reservar trigo para seus parentes. O escrivão encontra duas medidas diferentes junto ao mesmo saco."],
     ["A Última Chave", 8, "Uma das chaves sumiu. A fila cresce, mas abrir o celeiro sem todos os guardiões contraria o acordo que o criou."],
     ["O Último Saco", 7, "O capitão quer a última farinha para a muralha. A parteira pede que a concha dos enfermos não seja reduzida."],
     ["O Recibo Rasgado", 10, "Um mercador traz os recibos de três aldeias; a quarta teve o trigo tomado sem registro."],

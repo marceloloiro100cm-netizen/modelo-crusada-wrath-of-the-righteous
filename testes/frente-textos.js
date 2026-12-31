@@ -91,6 +91,7 @@ for(const [escolha,dias,marca] of [[0,3,'achou-blip'],[1,10,'deixou-blip']]){
   }
   assert.ok(c.marcas[marca]);assert.equal(!!c.marcas['tem:mat'],escolha===0);
 }
+{ const { D } = require('../js/jogo.js').abrir('guerra-dos-goblins'), ruins = Object.entries(D.FRENTE.CARTAS).filter(([, c]) => !c.titulo || c.titulo.length > 60 || /[\n;]|\bP[0-3]\b/.test(c.titulo) || (c.opcoes || []).some(o => `${c.titulo}: ${o.rotulo}`.length > 90)).map(z => z[0]); if (ruins.length) { console.log('ERRO  título ou opção fora do padrão: ' + ruins.join(', ')); process.exitCode = 1; } } // o site recusa frase com mais de 90 letras
 console.log('Território, ordens desatualizadas, captura, baixas, sino e calendário de Blip conferidos.');
 {
   const {c}=cena('dragao',['rede-armada'],1);
