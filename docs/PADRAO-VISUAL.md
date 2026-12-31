@@ -62,3 +62,6 @@ Marca, logo, patentes e pinturas estão em `docs/identidade-visual.md`.
 - O mapa se arrasta até qualquer borda sair de trás das colunas.
 - A ficha tem **Recolher**: fica só o alto e a ordem de marcha. Continua recolhida ao trocar de lugar, até o jogador abrir.
 - `testes/padrao.js` toca em todos os lugares de todas as aventuras e acusa se algum ficar coberto.
+
+## Ficha do comandante
+`TELAS.comandante(id, { onde, esquadroes })` é a única ficha de general do jogo e vale para as duas aventuras: nível, experiência, vigor, bônus, habilidade sempre ativa, poderes com custo e valores do nível, melhorias escolhidas e as que ainda virão. Ela abre pelo retrato (`TELAS.retratoAbre`): no cartão do exército, na aba Tropa e na batalha. No celular o cartão é só o retrato, então o primeiro toque escolhe o exército e o segundo abre a ficha. Os dados vêm de `GENERAIS`; aventura nova não precisa escrever nada.
