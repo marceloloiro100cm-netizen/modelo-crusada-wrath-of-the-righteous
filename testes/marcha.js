@@ -53,4 +53,10 @@ caso('Finalização: panelas só diante da coluna que cerca Arabel e sem baixas 
   c.colunas.push({id:900,em:'arabel',via:null,rota:[],esq:[['ras',10]],alvo:null,espera:0});c.lugares.arabel.cerco={coluna:900,dias:2};c.fila=[{carta:'panelas'}];assert.equal(X.lerCarta(c).id,'panelas');X.decidir(c,0);assert.equal(c.colunas[0].esq[0][1],10);
 });
 caso('Finalização: sem cerco anterior a cidade continua em guarda', () => { const c=X.novo({general:'aldren',semente:5});c.ato=3;c.diaAto=25;c.dia=80;c.colunas=[];c.fila=[{carta:'faxina'}];assert.equal(X.lerCarta(c).titulo,'A cidade em guarda'); });
+caso('Finalização: previsão mantém ordem em curso, considera fadiga e sinaliza perigo sem alterar o salvo', () => {
+  const c=X.novo({general:'aldren',semente:5}),x=c.exercitos[0]; assert.ok(X.marchar(c,x.id,'dhedluk')); const p=X.previsao(c,x.id,'dhedluk'); assert.deepEqual(p.rota,x.rota);
+  const antes=JSON.stringify(c); X.previsao(c,x.id,'dhedluk'); assert.equal(JSON.stringify(c),antes);
+  x.fadiga=100; assert.ok(X.previsao(c,x.id,'dhedluk').dias>=p.dias);
+  c.lugares.dhedluk.dono=1; assert.equal(X.previsao(c,x.id,'dhedluk').perigo,'dhedluk');
+});
 console.log(`Marcha, audiência, transferências e fichas: ${certos} de ${n} casos certos`);
