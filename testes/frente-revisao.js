@@ -36,6 +36,14 @@ for(const [id,k] of Object.entries(D.FRENTE.CARTAS)) {
   if(id==='mago-relato')s.marcas['mago-salvo']=1;
   if(id==='sucessao')s.marcas['coroa-ferro']=1;
   if(id.startsWith('missao-'))X.aplicar(s,{general:id.split('-')[1]},{},[]);
+  if(k.governo){
+    const g=k.governo;
+    s.dia=60;s.leis[g.lei]=1;s.lugares.arabel.dono=0;
+    if(g.anterior)s.marcas[g.anterior]=20;
+    s.lugares.arabel.fila.push({dias:3});
+    s.marcas['lei-servico-1:voto-1']=1;
+    s.leis.abrigos=1;s.casasMobilizadas=['marliir','emmarask'];
+  }
   s.fila=[{carta:id}];
   for(const r of ['ouro','comida','material','arcano','remedio']) s[r]=0;
   assert.ok(X.lerCarta(s),id); for(const o of X.lerCarta(s).opcoes) {

@@ -31,5 +31,59 @@ caso('a linha avança: cada questão abre a seguinte, e a Lei Maior pede a linha
 caso('a pena pronta: falsa logo depois de assinar, verdadeira no dia certo', () => { const c = novo(); assert.ok(X.leiPronta(c)); X.decretar(c, 'racoes'); assert.ok(!X.leiPronta(c)); c.dia = c.proxLei - 1; assert.ok(!X.leiPronta(c)); c.dia++; assert.ok(X.leiPronta(c)); assert.ok(fs.statSync(path.join(__dirname, '../assets/audio/voz-nova-lei.mp3')).size > 9000); });
 caso('legitimidade acelera ou atrasa a próxima lei', () => { const c = novo(); c.legit = 70; assert.equal(X.esperaLei(c), 3); c.legit = 50; assert.equal(X.esperaLei(c), 4); c.legit = 20; assert.equal(X.esperaLei(c), 6); });
 caso('partida antiga: as duas requisições juntas viram uma, e o resto continua', () => { const c = novo(); c.leis = { racoes: 20, indenizada: 25, compulsoria: 30, toque: 28, abrigos: 33 }; delete c.usoLei; const r = X.restaurar(JSON.parse(JSON.stringify(c))); assert.ok(r); assert.deepEqual(Object.keys(r.leis).sort(), ['abrigos', 'compulsoria', 'racoes', 'toque']); assert.ok(r.usoLei); });
-caso('as leis conversam com a cidade: dez cartas, cada uma da sua lei', () => { const l = Object.keys(F.CARTAS).filter(k => /^lei-/.test(k)); assert.equal(l.length, 10); for (const k of l) { assert.ok(L[F.CARTAS[k].quando.lei], k); assert.equal(F.CARTAS[k].opcoes.length, 3); } });
+caso('as leis conversam com a cidade: trinta cartas, cada uma da sua lei', () => { const l = Object.keys(F.CARTAS).filter(k => /^lei-/.test(k)); assert.equal(l.length, 30); for (const k of l) { assert.ok(L[F.CARTAS[k].quando.lei], k); assert.equal(F.CARTAS[k].opcoes.length, 3); } });
+caso('final bloqueia alterações inclusive por carta',()=>{
+  for(const rota of ['vitoria','perdida','retirada','tempo']){
+    const c=com('igualitaria');c.fim={rota,dia:c.dia};
+    const antes=JSON.stringify(c);
+    assert.ok(!X.decretar(c,'racoes')&&!X.revogar(c,'igualitaria')&&!X.usarLei(c,'igualitaria'));
+    X.aplicar(c,{ouro:300,lei:'conselho'},{carta:'praca'},[]);
+    assert.equal(JSON.stringify(c),antes);
+  }
+});
+caso('cerco com demanda normal e com três políticas, sem gasto duplo',()=>{
+  for(const [leis,saldo] of [[[],8],[['racoes','prioridade','cozinhas','compulsoria','guarda','marcial','intendencia'],8.46]]){
+    const c=com(...leis),a=c.lugares.arabel,x=c.exercitos[0],prov=x.prov;
+    X.aplicar(c,{coluna:{em:'arabel',esq:[['ras',4]],fixo:true}},{},[]);
+    a.cerco={coluna:c.colunas.at(-1).id,dias:0};a.deposito=9;a.muro=500;
+    X.avancarDia(c);
+    assert.ok(Math.abs(a.deposito-saldo)<1e-6,String(a.deposito));
+    assert.equal(x.prov,prov);
+    if(leis.length)assert.equal(X.autonomia(c,'arabel'),15.7);
+  }
+});
+caso('crise, restauração, prazo e regularização',()=>{
+  let c=com('racoes','prioridade','cozinhas','compulsoria','guarda','marcial','intendencia');
+  assert.ok(X.revogar(c,'racoes'));assert.equal(c.crises.intendencia,65);
+  assert.ok(!X.ativa(c,'intendencia'));assert.ok(!X.usarLei(c,'intendencia'));
+  c=X.restaurar(JSON.parse(JSON.stringify(c)));assert.equal(c.crises.intendencia,65);
+  c.dia=65;assert.ok(X.decretar(c,'racoes'));assert.ok(!X.ativa(c,'intendencia'));
+  c.dia=c.proxLei;assert.ok(X.decretar(c,'intendencia'));assert.ok(X.ativa(c,'intendencia'));
+});
+caso('reação repetida e carta invalidada antes da escolha',()=>{
+  const c=novo(),a=c.insatisf;
+  assert.ok(X.decretar(c,'racoes'));c.dia+=10;assert.ok(X.revogar(c,'racoes'));
+  c.dia+=10;assert.ok(X.decretar(c,'racoes'));assert.equal(c.insatisf,a+12);
+  c.leis.igualitaria=1;c.fila=[{carta:'lei-fila'},{carta:'praca'}];
+  assert.ok(X.lerCarta(c));c.lugares.arabel.dono=1;
+  assert.equal(X.decidir(c,0),null);assert.equal(c.insatisf,a+12);
+});
+caso('predominância nos dois sentidos e limites de estoque',()=>{
+  for(const via of ['voz','ferro']){
+    const c=novo(),outra=via==='voz'?'ferro':'voz';
+    for(const [v,n] of [[via,6],[outra,4]])for(const l of Object.keys(L).filter(l=>L[l].via===v).slice(0,n))c.leis[l]=1;
+    assert.equal(X.grausDe(c,via).length,1);
+    delete c.leis[Object.keys(c.leis).find(l=>L[l].via===outra)];
+    assert.equal(X.grausDe(c,via).length,2);
+  }
+  const c=com('intendencia');c.lugares.arabel.fundosLei={comida:13};const comida=c.comida;
+  assert.ok(X.usarLei(c,'intendencia'));assert.equal(c.comida,comida+13);
+  c.dia+=50;assert.ok(!X.usarLei(c,'intendencia'));
+});
+caso('todas as habilidades recusam ocupação, evacuação e bloqueio sem cobrança',()=>{
+  for(const id in L)if(L[id].acao)for(const estado of [{dono:1},{evacuados:100},{cerco:{dias:2}}]){
+    const c=com(id);Object.assign(c.lugares.arabel,estado);const antes=JSON.stringify(c);
+    assert.ok(!X.usarLei(c,id));assert.equal(JSON.stringify(c),antes);
+  }
+});
 console.log(`${certos} de ${n} casos certos`);
