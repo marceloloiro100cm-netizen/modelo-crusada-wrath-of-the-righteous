@@ -220,7 +220,7 @@
       else if (['esperanca', 'insatisf', 'legit'].includes(k)) c[k] = lim(c[k] + v, 0, 100);
       else if (k === 'casa') for (const h in v) mudarCasa(c, h, v[h]);
       else if (k === 'marca') lista(v).forEach(m => { c.marcas[m] = c.marcas[m] || c.dia; }); else if (k === 'tira') lista(v).forEach(m => { delete c.marcas[m]; });
-      else if (k === 'pista') lista(v).forEach(p => { if (!F.PISTAS[p]) throw new Error(`Pista desconhecida: ${p}`); if (!c.pistas.includes(p)) { c.pistas.push(p); ev.push({ t: 'pista', id: p }); } });
+      else if (k === 'pista') lista(v).forEach(p => { if (!F.PISTAS[p]) throw new Error(`Pista desconhecida: ${p}`); if (!c.pistas.includes(p)) { c.pistas.push(p); anotar(c,F.PISTAS[p].nome+' · '+F.PISTAS[p].texto); ev.push({ t: 'pista', id: p }); } });
       else if (k === 'tropas') for (const t in v) receber(c, alvo, em, t, v[t], ev); else if (k === 'guarn') { for (const l in v) if (c.lugares[l].dono !== 1) for (const t in v[l]) somar(c.lugares[l].guarn, hoje(c, t), v[l][t]); }
       /* companhia: tropa única, que não se recruta e não volta se cair. fonte: um lugar que manda tropa ou recurso enquanto for nosso */
       else if (k === 'companhia') lista(v).forEach(t => { if (c.marcas['tem:' + t] || c.marcas['perdeu:'+t] || (t==='drg'&&c.marcas['dragao-liberado'])) return; c.marcas['tem:' + t] = c.dia; const dono = U[t].chefia && c.exercitos.find(y => y.general === U[t].chefia), cabe = y => y && !y.via && (quantos(y.esq, t) || y.esq.length < esquadroes(c, y)), base = c.lugares[em].dono === 0 ? em : baseViva(c); const com = [dono, alvo, ...noLugar(c, em), ...noLugar(c, base)].find(cabe) || null, onde = com ? com.em : base; receber(c, com, onde || em, t, U[t].companhia, ev); anotar(c, `${U[t].nome}: ${com ? 'na coluna de ' + nome(com) : 'à espera em ' + (onde ? LUG[onde].nome : 'nosso campo') + ', na aba Tropa'}.`, onde); ev.push({ t: 'companhia', id: t, em: onde, ex: com && com.id }); });
@@ -289,6 +289,7 @@
     const r=c.cronica || (c.cronica={destinos:{},comandos:{},groddMapa:{visitados:[0]}});
     /* Partidas antigas guardavam uma posição só para toda a frente: ela passa a quem está na Porta */
     if(r.groddMapa.pos!==undefined){const y=c.exercitos.find(x=>!x.via&&x.em==='porta');if(y&&r.groddMapa.pos)y.grodd=r.groddMapa.pos;delete r.groddMapa.pos;}
+    r.identidadeNalavara=!!(m['perguntou-nome']||m['guardou-pagina']||m['resumo-arquivo']||m['queimou-pagina']);
     r.nalavara=m['op-nome']?'reconciliada':m['op-dragoa']?'morta':m['perguntou-nome']?'identificada':'ativa';
     r.grodd=m['op-paz']?'tratado':m['op-cilada']?'emboscada':m['op-nome']?'retirada':'em guerra';
     r.arabel=a.dono===1?'ocupada':a.cerco?'cercada':m.reconstruiu?'reconstruída':m['retomou:arabel']?'retomada':'livre';
@@ -306,8 +307,23 @@
   function coerente(c,id) {
     const m=c.marcas, a=c.lugares.arabel;
     if (!CARTAS[id]) return false;
+    if(id==='wyrvar'&&(c.lugares.redspring.dono!==0||c.lugares.redspring.cerco||!c.lugares.redspring.pop))return false;
+    if(id==='mortos'&&!m['baixas-grodd'])return false;
+    if(id==='hask'&&(m['hask-morto']||m['hask-vivo']))return false;
+    if(id==='oficina-4'&&(c.lugares.estalagem.dono===1||c.lugares.estalagem.cerco||colunasEm(c,'estalagem').length))return false;
+    if(id==='tambores'&&(!m['filhos-tambor']||m['filhos-casa']))return false;
+    if(id==='dragao'&&(m['op-nome']||m['op-dragoa']||m['encontro-torre']))return false;
+    if(id==='sino'&&(c.lugares.border.dono!==0||!c.marcas['sino-border']))return false;
+    if(id==='sino'&&!c.lugares.border.obras.some(o=>o?.id==='sino'&&!o.dano))return false;
+    if(id==='faxina'&&a.cerco)return false;
+    if(id==='lei-fila'&&a.cerco&&!(a.deposito>=.1))return false;
+    if(id==='lei-andaime'&&!a.fila.length)return false;
+    if(id==='lei-porao'&&reservasLei(c,'arabel').comida<100)return false;
+    if(id==='lei-missa'&&a.pop<200)return false;
+    if(id==='lei-filho'&&reservasLei(c,'arabel').aptos<12)return false;
+    if(['missao-elminster','missao-elminster-2'].includes(id)&&(c.lugares.eveningstar.dono!==0||c.lugares.eveningstar.cerco))return false;
     const regra=CARTAS[id].governo;
-    if(regra && (!ativa(c,regra.lei)||c.dia-c.leis[regra.lei]<regra.dias||a.dono!==0||a.evacuados||!a.pop||a.cerco&&!regra.cerco))return false;
+    if(regra && (!ativa(c,regra.lei)||c.dia-c.leis[regra.lei]<regra.dias||a.dono!==0||a.evacuados||!a.pop||a.cerco&&!regra.cerco&&!['lei-fila','lei-cheiro'].includes(id)))return false;
     if(regra?.maior){
       const {indice:i,anterior,dias}=regra;
       if(anterior && (!m[anterior]||c.dia-m[anterior]<dias))return false;
@@ -345,7 +361,7 @@
     if (id.startsWith('oficina-') && id!=='oficina-nomes' && (m['vorik-ligada']||m['vorik-entregue']||m['vorik-quebrada'])) return false;
     if (id==='oficina-4') return !!m['zelador-caiu'];
     if (id==='oficina-2') return !!m['oficina-desceu'];
-    if (id==='oficina-nomes') return (c.fontes||[]).some(f=>f.id==='vorik');
+    if (id==='oficina-nomes') return (c.fontes||[]).some(f=>f.id==='vorik'&&fonteViva(c,f));
     if (id.startsWith('missao-')) {
       const g=id.split('-')[1], y=c.generais[g];
       return !!y&&!y.fora&&!y.ferido&&c.exercitos.some(x=>x.general===g);
@@ -442,6 +458,19 @@
   }
 
   function abrirCartas(c, ev) {
+    const m=c.marcas;
+    if(m['resumo-arquivo']&&m['perguntou-nome']&&!m['segunda-pesquisa']){
+      m['segunda-pesquisa']=c.dia;delete c.vistas.arquivo;por(c,'arquivo',null,ev);
+    }
+    const busca=m['busca-blip'], marcha=m['marcha-sem-blip'];
+    if((busca||marcha)&&!m['achou-blip']&&!m['deixou-blip']&&c.dia>=(busca||marcha)+(busca?3:10)){
+      const x=c.exercitos.find(y=>y.general==='ulisses'&&!y.via&&!posGrodd(y));
+      if(x&&vale(c,{general:'ulisses'})){
+        const texto=busca?'Na terceira noite os guias acharam Blip numa ilha de capim. Catorze cães das aldeias queimadas o acompanhavam. Quando Ulisses assobiou, vieram os quinze.':'Blip apareceu na estrada, magro, com uma pata ferida. Ulisses largou a mochila e sentou ao lado dele.';
+        aplicar(c,busca?{marca:'achou-blip',companhia:'mat',laco:{ulisses:3}}:{marca:'deixou-blip'},{em:x.em,ex:x},ev);
+        anotar(c,texto,x.em);c.fila.push({lida:{id:'blip-volta',titulo:'O assobio de Ulisses',arte:'helmlands/mat',texto}});
+      }
+    }
     filtrar(c);
     if(c.ato===5&&c.marcas.op&&!c.fim&&!c.marcas['quer-retirada-pendente']&&!c.vistas.desfecho&&!c.agenda.some(a=>a.carta==='desfecho')&&!c.fila.some(a=>a.carta==='desfecho')) c.agenda.push({carta:'desfecho',dia:c.dia+1});
     for(const a of c.agenda.slice()){
@@ -472,19 +501,114 @@
     const a = c.lugares.arabel;
     return 'helmlands/' + (a.dono === 1 ? 'queda' : a.cerco ? 'cerco' : c.marcas['retomou:arabel'] ? 'retomada' : 'arabel');
   }
+  // Reconstruir a carta na leitura e na decisão, sem alterar o catálogo compartilhado.
+  const retaguarda=c=>['eveningstar','arabel',...IDS].find(k=>{
+    const l=c.lugares[k];
+    return l.dono===0 && (G.bases.includes(k)||l.gere) && l.pop>0 && !l.evacuados && !l.cerco && !hostil(c,k);
+  });
+  function passagem(c,de,para){
+    const fila=[de], vistos=new Set(fila);
+    for(const i of fila){
+      if(i===para)return true;
+      for(const j of VIZ[i]){
+        if(vistos.has(j)||c.marcas['ponte:'+chave(i,j)]||c.lugares[j].cerco||colunasEm(c,j).length)continue;
+        if(c.lugares[j].dono===1 && j!==para)continue;
+        vistos.add(j);fila.push(j);
+      }
+    }
+    return false;
+  }
+  function balancoMilitar(c){
+    const m=c.marcas,frentes=Object.values(c.frentes).filter(f=>f.ativa&&!f.fechada).length;
+    const flagelos=m.profecia&&!m['op-nome']?F.FLAGELOS.filter((_,i)=>!m['venceu-flagelo'+i]).length:0;
+    const porta=m['foco-quebrado']?'O foco de reforços da Porta foi destruído.':m['achou:porta']?'A Porta foi localizada.':'A Porta não foi explorada.';
+    const resultado=['perdida','retirada'].includes(c.fim?.rota)?'Retirada ou derrota':m['op-paz']&&!m['op-nome']?'Paz parcial':frentes||flagelos||c.colunas.length||c.lugares.arabel.dono===1?'Frente ainda em disputa':'Operações concluídas';
+    return [resultado+'.',porta,'Frentes ativas: '+frentes+'.',m.profecia?'Flagelos pendentes: '+flagelos+'.':'','Casas mobilizadas: '+(c.casasMobilizadas||[]).length+'.','Sobrevivência civil: '+sobrevivencia(c)+'%.'].filter(Boolean).join(' ');
+  }
+  function cenaAtual(c,f){
+    const id=f.carta,k=CARTAS[id],a=c.lugares.arabel,m=c.marcas;
+    if(id==='cacada2'&&m['resumo-arquivo']&&m['perguntou-nome']&&!m['guardou-pagina']&&!m['queimou-pagina'])return {...k,deslocamento:40,opcoes:[...k.opcoes,{id:'aguardar',rotulo:'Aguardar notícias dos arquivos',ef:{agenda:{carta:'cacada2',em:3,onde:'sequoias'}},texto:'O mensageiro voltou a Suzail com a transcrição da conversa.'}]};
+    if(id==='dragao'){
+      if(a.dono===1){
+        const base=retaguarda(c),rota=base&&passagem(c,base,'arabel');
+        const opcoes=[
+          {id:'perguntas',rotulo:'Enviar perguntas pelo mensageiro',nota:'Resposta em três dias.',ef:{pista:'voz-dragoa',agenda:{carta:'resposta-torre',em:3}},texto:'O mensageiro levou as perguntas à rede de testemunhas. A resposta virá pelo correio da resistência.'},
+          {id:'rastro',rotulo:'Mandar batedores investigar a passagem',nota:'Dois dias de reconhecimento.',ef:{ouro:-20,preso:2,pista:'voz-dragoa'},texto:'Os batedores saíram com uma cópia do relato. A patrulha seguirá pela estrada até onde for seguro.'},
+          {id:'socorro',rotulo:'Preparar acolhimento em '+(base?LUG[base].nome:'uma base aliada'),ef:{comida:-30,esperanca:4,pista:'voz-dragoa'},texto:'Os cozinheiros separaram trinta rações na retaguarda. O livro de entradas continua aberto para quem conseguir atravessar.'},
+          {id:'relato',rotulo:'Guardar o testemunho para Tanalasta',ef:{pista:'voz-dragoa'},texto:'O escrivão anotou o nome ouvido na praça e deixou uma margem para a resposta dos arquivos.'}
+        ];
+        if(!rota){opcoes[1].bloqueio=opcoes[2].bloqueio='A estrada de socorro está bloqueada.';}
+        // Índices próprios impedem reaproveitar o clique de uma cena anterior.
+        return {...k,quem:'Relato da resistência',arte:'helmlands/queda',deslocamento:10,opcoes,
+          texto:'Um mensageiro trouxe notícias de Arabel ocupada. Ao entardecer, a dragoa vermelha pousou na torre do mercado. Os legionários de Grodd recuaram enquanto ela falava das terras élficas e de uma morte encoberta pelos primeiros reis de Cormyr.\n\n“Ouvi o nome Nalavara”, disse ele. “Ela veio cobrar dos Obarskyr uma dívida que atravessou séculos.”'};
+      }
+      const opcoes=k.opcoes.slice();
+      if(a.cerco){
+        opcoes[1]={...opcoes[1],nota:'O fogo ameaça moradores e muralhas. A tropa não poderá receber socorro de fora.'};
+        if(ativa(c,'abrigos')||a.obras.some(o=>o?.id==='abrigo'&&!o.dano))opcoes[2]={...opcoes[2],rotulo:'Conduzir as famílias aos abrigos públicos'};
+      }
+      const abertura=a.cerco?'Do lado de fora das muralhas, os tambores de Grodd silenciaram. As fileiras abriram passagem. Na praça, as famílias ainda esperavam pela ração da tarde.':m['retomou:arabel']?'Os guardas mal tinham voltado às torres reconquistadas quando viram as asas sobre a estrada.':'';
+      return {...k,opcoes,texto:abertura?abertura+'\n\n'+k.texto:k.texto};
+    }
+    if(id==='oficina-4'&&a.dono!==0){
+      const base=retaguarda(c);
+      return {...k,opcoes:k.opcoes.map(o=>o.id!=='manter'?o:{...o,bloqueio:base?null:'Sem guarnição livre para receber as armaduras.',ef:{...o.ef,guarn:base?{[base]:{aut:4}}:{}},texto:base?'As quatro armaduras seguiram para '+LUG[base].nome+'. O oficial de guarda conferiu os lacres antes de abrir o portão.':''})};
+    }
+    if(id==='sino'&&!c.colunas.some(q=>q.em==='border'||VIZ.border.includes(q.em)))return {...k,titulo:'O alarme do posto',texto:'O sino tocou no escuro. A patrulha encontrou um rebanho solto e as marcas de um carro de feno. O cabo ainda esperava a confirmação antes de chamar reforços.',opcoes:[{id:'engano',rotulo:'Confirmar o engano e dispensar a reserva',ef:{legit:1,marca:'alarme-falso'},texto:'Os homens voltaram às camas. No posto, o cabo combinou um segundo toque para confirmar o próximo aviso.'}]};
+    if(id==='cacada-volta')return {...k,texto:(m['dragoa-venceu']?'Depois da derrota, os batedores voltaram pela trilha da retirada. ':'Depois do recuo, a patrulha seguiu as marcas na relva. ')+(m['levou-pedra']?'Nalavara guarda a cova aberta entre as raízes.':'Nalavara ainda guarda a clareira.')+' A trilha permanece livre para outra tentativa.'};
+    if(id==='vespera')return {...k,titulo:'A última vigília',quem:m['quer-legioes']?'Acampamento dos emissários':m['quer-retirada']?'Estrada do sul':'Acampamento da Coroa',arte:m['quer-legioes']?'helmlands/tratado':m['quer-retirada']?'helmlands/ponte':k.arte};
+    if(id==='tambores'&&m['combate-tambores'])return {...k,texto:'Na última batalha, os irmãos mantiveram o toque de avanço mesmo quando a fumaça ocultou os estandartes. Os soldados seguiram o som até se reunirem. Na volta, o capitão perguntou aos dois se também sabiam tocar a retirada.'};
+    if(id==='porta'&&f.x.ex)return {...k,quem:'Expedição de '+nome(f.x.ex)};
+    if(id==='milicia'||(id==='portoes'&&a.dono===1)){
+      const base=retaguarda(c),onde=base?LUG[base].nome:'o acampamento em marcha';
+      if(base)f.x.em=base;
+      if(id==='portoes')return {...k,quem:onde,arte:'helmlands/queda',deslocamento:20,
+        texto:'Arabel caiu. Myrmeen reuniu os refugiados em '+onde+'. Osric abriu o livro de mantimentos. “Dos celeiros da cidade, não temos sequer a chave. Só posso repartir o que chegou às nossas carroças.”',
+        opcoes:[
+          {id:'racao',rotulo:'Repartir as provisões da retaguarda',ef:{comida:-40,esperanca:6},texto:'As cozinhas distribuíram o pão entre as tendas. Osric descontou cada porção do estoque da coluna.'},
+          {id:'ronda',rotulo:'Organizar rondas entre as tendas',ef:{legit:5,insatisf:5},texto:'A guarda passou a conferir as carroças na entrada. A fila dobrou de tamanho.'},
+          {id:'balanco',rotulo:'Publicar o saldo da retaguarda',ef:{legit:8,esperanca:-5},texto:'O total foi lido diante das famílias. Ninguém incluiu os sacos deixados atrás dos portões.'}
+        ]};
+      const opcoes=k.opcoes.map(o=>o.id==='comando'?{...o,ef:{...o.ef,general:{id:'myrmeen',em:base}}}:o);
+      return {...k,quem:onde,opcoes,texto:'Em '+onde+', Myrmeen abriu a lista dos voluntários. “Quem pode marchar? Quem precisa de uma carroça?”\n\n'+(a.dono===1?'Os refugiados de Arabel pediram que seus nomes fossem lidos primeiro.':a.cerco?'Os homens querem abrir caminho até Arabel, ainda cercada.':'Os mensageiros trouxeram os pedidos de socorro das aldeias.')};
+    }
+    if(id==='lei-cheiro'&&a.cerco){
+      return {...k,opcoes:k.opcoes.map(o=>o.id!=='grade'?o:{...o,nota:'Consome meia unidade da reserva local.',bloqueio:a.deposito>=.5?null:'A reserva local não basta.',ef:{insatisf:-9,esperanca:4}})};
+    }
+    if(id==='lei-fila'&&a.cerco)return {...k,quem:'Cozinhas de Arabel',texto:'O caldo do depósito mal cobre o fundo do caldeirão. Um Marliir, depois de duas horas atrás de uma lavadeira, exige prioridade para as casas que defendem a muralha. A cozinheira estende a concha. “Quem fica sem a sua parte?”'};
+    if(id==='desfecho'){
+      const saldo=[m['op-nome']?'Nalavara aceitou o pedido de perdão.':m['op-dragoa']?'Nalavara caiu.':'Nalavara continua viva.',
+        m['op-paz']?'As legiões signatárias aceitaram a trégua.':m['op-nome']?'Grodd iniciou a retirada.':m['op-cilada']?'A emboscada rompeu as negociações.':'Grodd não assinou a paz.',
+        a.dono===1?'Arabel está ocupada.':a.cerco?'Arabel continua cercada.':'Arabel está sob nossa guarda.'];
+      saldo.push(balancoMilitar(c));
+      if(c.colunas.length)saldo.push('Colunas hostis ainda no mapa: '+c.colunas.length+'.');
+      return {...k,texto:'Azoun IV ouviu o balanço da frente norte.\n\n'+saldo.join(' ')+'\n\n“Posso entregar a guarda das estradas às guarnições ou você ainda precisa do comando?”'};
+    }
+    if(id==='arquivo'&&!['sequoias:copiar','sequoias:pedra','phelles-relatorio','sabe-nomes','perguntou-nome'].some(z=>m[z])){
+      return {...k,deslocamento:30,titulo:'As anotações da princesa',texto:'Tanalasta cruzou uma lista de caçadores com os registros élficos. Três homens mataram Thatoryl Elian, noivo de Lorelei Alavara. Ferida anos depois, ela foi transformada pela Alta Magia na dragoa Nalavara. A página que explicaria o silêncio da corte ainda está desaparecida.',
+        opcoes:[{id:'resumo',rotulo:'Guardar as anotações no diário',ef:{pista:'rei-antigo',diario:'Lorelei tornou-se Nalavara depois da morte de Thatoryl. Falta a ordem original da corte.'},texto:'A princesa guardou os livros abertos para a próxima pista.'}]};
+    }
+    if(id==='cacada'||id==='cacada2'){
+      const opcoes=k.opcoes.slice();
+      if(!m['deixou-flores'])opcoes.push({id:'reparar',rotulo:'Restituir o memorial de Thatoryl',nota:'A guarda acompanhará os artesãos por dois dias.',ef:{material:-40,preso:2,marca:'deixou-flores',agenda:{carta:'cacada2',em:2,onde:'sequoias'}},texto:'Os artesãos assentaram a pedra no centro da clareira. A guarda deixou flores ao pé da inscrição. Nalavara observou em silêncio e abriu caminho para que voltassem.'});
+      if(!m['perguntou-nome'])opcoes.push({id:'ouvir',rotulo:'Baixar as armas e perguntar seu nome',ef:{marca:'perguntou-nome',pista:'voz-dragoa',agenda:{carta:'cacada2',em:2,onde:'sequoias'}},texto:'“Nalavara. Antes, Lorelei. Perguntem a seus reis por Thatoryl.” Ela consentiu em receber os emissários em dois dias.'});
+      return {...k,opcoes};
+    }
+    return k;
+  }
   function lerCarta(c) {
     const f = daFila(c); if (!f) return null; if (f.aviso) { const k = CARTAS[f.aviso]; return { id: f.aviso, titulo: k.titulo, arte: pintura(c, k), aviso: true, texto: variante(c, k.vencida.texto), opcoes: [] }; }
     if (f.virada) { const A = F.ATOS[f.virada - 1], b = [A.resumo, f.dias ? `Passaram-se ${f.dias} dias.` : null].filter(Boolean).join(' '); return { id: 'ato', titulo: A.nome, arte: pintura(c, { arte: 'helmlands/arabel' }), quem: `Ato ${['', 'I', 'II', 'III', 'IV', 'V'][f.virada]}`, resposta: true, texto: [b, A.pergunta].concat(f.perdidos.map(i => `${CARTAS[i].titulo}. ${variante(c, CARTAS[i].vencida.texto)}`)).filter(Boolean).join('\n\n'), opcoes: [] }; }
     if (f.lida) return { id: f.lida.id, efeitos: f.lida.efeitos, titulo: f.lida.titulo, arte: f.lida.arte, resposta: true, texto: f.lida.texto, opcoes: [] };
-    const k = CARTAS[f.carta], ex = f.x.ex || null;
-    return { id: f.carta, titulo: k.titulo, arte: pintura(c, k), quem: f.carta === 'portoes' && c.lugares.arabel.dono === 1 ? 'Quartel em retirada' : k.quem, em: f.em || null, ex: ex && ex.id, texto: [variante(c, k.texto, ex)].concat(falasDe(c, k, f)).join('\n\n'), fala: k.fala ? variante(c, k.fala, ex) : null, opcoes: opcoesDe(c, f) };
+    const k = cenaAtual(c,f), ex = f.x.ex || null;
+    return { id: f.carta, titulo: k.titulo, arte: pintura(c, k), quem:k.quem, em: f.em || null, ex: ex && ex.id, texto: [variante(c, k.texto, ex)].concat(falasDe(c, k, f)).join('\n\n'), fala: k.fala ? variante(c, k.fala, ex) : null, opcoes: opcoesDe(c, f) };
   }
   /* Falas de general numa carta: só de quem está no comando e em condição. Quem está no lugar fala; quem está longe escreve. No máximo três, para não virar ata */
   function falasDe(c, k, f) {
     const em = f.em || (c.lugares.arabel.dono === 0 ? 'arabel' : 'eveningstar');
     return lista(k.falas).filter(q => !k.governo || c.exercitos.some(y=>y.general===q.g&&!y.preso&&!posGrodd(y)&&!emMissao(c,y))).filter(q => (!q.g || vale(c, { general: q.g })) && vale(c, q.se, f.x.ex)).slice(0, 3).map(q => { const y = c.exercitos.find(z => z.general === q.g); return q.texto.replace('{disse}', y && (y.via || y.em !== em) ? 'escreveu' : 'disse'); });
   }
-  const opcoesDe = (c, f) => { const l = lista(CARTAS[f.carta].opcoes).map((o, i) => ({ i, o })).filter(z => vale(c, z.o.se, f.x.ex)).map(z => ({ i: z.i, rotulo: variante(c, z.o.rotulo, f.x.ex), nota: z.o.nota, custo: custos(z.o), motivo: motivoOpcao(c, z.o, f.x.ex, f.carta), para: (y => (y ? { ex: y.id, nome: nome(y), em: y.em, dias: z.o.ef.preso } : null))(quemPara(c, z.o.ef, f.x)), efeitos: c.mostra ? consequencias(c, z.o, f.x) : null })); if (l.length && l.every(z => z.motivo)) l.push({ i: -1, rotulo: 'Dispensar o pedido sem assumir compromisso', custo: {}, motivo: null }); return l; };
+  const opcoesDe = (c, f) => { const cena=cenaAtual(c,f), l = lista(cena.opcoes).map((o, i) => ({ i:i+(cena.deslocamento||0), o })).filter(z => vale(c, z.o.se, f.x.ex)).map(z => ({ i: z.i, rotulo: variante(c, z.o.rotulo, f.x.ex), nota: z.o.nota, custo: custos(z.o), motivo: motivoOpcao(c, z.o, f.x.ex, f.carta), para: (y => (y ? { ex: y.id, nome: nome(y), em: y.em, dias: z.o.ef.preso } : null))(quemPara(c, z.o.ef, f.x)), efeitos: c.mostra ? consequencias(c, z.o, f.x) : null })); if (l.length && l.every(z => z.motivo)) l.push({ i: -1, rotulo: 'Dispensar o pedido sem assumir compromisso', custo: {}, motivo: null }); return l; };
   /* O que uma opção faz, em fichas: { icone, t, tom: ganho | perda | '', u: tropa }. "grupos" separa vitória, derrota e sorteio. As telas só mostram se o jogador pediu (c.mostra) */
   const juntaEf = (a, b) => { const r = Object.assign({}, a); for (const k in b || {}) r[k] = typeof r[k] === 'number' && typeof b[k] === 'number' ? r[k] + b[k] : b[k]; return r; };
   const CITADAS = new Set(); (function busca(o) { if (!o || typeof o !== 'object') return; for (const k in o) { if (['marca', 'todas', 'semMarca', 'depois'].includes(k)) lista(o[k]).forEach(m => { if (typeof m === 'string') CITADAS.add(m); }); busca(o[k]); } })({ a: Object.values(CARTAS).map(k => [k.quando, k.texto, k.vencida && k.vencida.texto, lista(k.opcoes).map(o => [o.se, o.exige, o.texto, o.ef && o.ef.batalha && o.ef.batalha.alivio])]), b: F.FINAIS });
@@ -524,6 +648,11 @@
   }
   const custos = o => { const r = {}; for (const k of ['ouro', 'material', 'comida', 'remedio', 'arcano']) if (o.ef && o.ef[k] < 0) r[k] = -o.ef[k]; if (o.ef && o.ef.preso) r.dias = o.ef.preso; return r; };
   function motivoOpcao(c, o, x, carta) {
+    if(o.bloqueio)return o.bloqueio;
+    if(carta==='dragao'&&o.id==='perguntas'&&!c.marcas['rede-armada']&&!c.marcas['rede-abrigo']&&!c.marcas['garantiu-retirada'])return 'Exige uma rede de resistência ou um intermediário de Grodd.';
+    if(carta==='dragao'&&o.id==='atirar'&&![c.lugares.arabel.guarn,...noLugar(c,'arabel').map(y=>y.esq)].some(esq=>esq.some(([t,n])=>n>0&&(t==='arq'||U[t].vemDe==='arq'))))return 'Não há arqueiros em Arabel.';
+    if(carta==='milicia'&&o.id==='comando'&&(!retaguarda(c)||c.exercitos.length>=6))return 'É preciso uma base livre e uma vaga de comando.';
+    if(carta==='tratado'&&o.id==='volta'&&(c.marcas['sucessao-militar']||!x||x.via||!passagem(c,x.em,'porta')))return 'É preciso um caminho aberto da delegação até a Porta de Grodd.';
     if(o.ef?.lei){const m=motivoLei(c,o.ef.lei,carta==='praca');if(m)return m;}
     if(o.ef?.viaEvacuacao==='escolta' && !c.exercitos.some(y=>!y.via&&!y.preso&&y.em==='arabel'&&!c.lugares.arabel.cerco))return 'É preciso um exército livre em Arabel e uma saída sem cerco.';
     if (o.ef && o.ef.obra) {
@@ -538,8 +667,18 @@
     const primeira=c.fila[0];
     if(primeira?.carta&&!coerente(c,primeira.carta)){filtrar(c);return null;}
     const f = daFila(c); if (!f) return null; const ev = []; if (f.aviso || f.lida || f.virada) { c.fila.shift(); return { ev }; }
-    const k = CARTAS[f.carta], ops = opcoesDe(c, f); if (!ops.length) { c.fila.shift(); aplicar(c, k.ef || {}, f.x, ev); return { ev }; }
-    const q = ops.find(z => z.i === i); if (!q || q.motivo) return null; const fichas = q.efeitos || undefined; if (i === -1) { c.fila.shift(); anotar(c, k.titulo + ' — pedido dispensado por falta de meios.'); return { ev }; } const o = k.opcoes[i]; c.fila.shift();
+    const k = cenaAtual(c,f), ops = opcoesDe(c, f); if (!ops.length) { c.fila.shift(); aplicar(c, k.ef || {}, f.x, ev); return { ev }; }
+    const q = ops.find(z => z.i === i); if (!q || q.motivo) return null; const fichas = q.efeitos || undefined; if (i === -1) { c.fila.shift(); anotar(c, k.titulo + ' — pedido dispensado por falta de meios.'); return { ev }; } const o = k.opcoes[i-(k.deslocamento||0)]; c.fila.shift();
+    if(f.carta==='arquivo'&&['guardar','publicar'].includes(o.id))anotar(c,'Para chegar a Nalavara sem combate, apresente a página, honre as flores das Sequoias e ouça o nome dela.');
+    if(f.carta==='arquivo'&&o.id==='resumo')c.marcas['resumo-arquivo']=c.dia;
+    if(f.carta==='dragao')c.marcas['encontro-torre']=c.dia;
+    if(f.carta==='hask'&&!c.marcas['hask-preso'])c.marcas['capturado-patrulha']=c.dia;
+    if(f.carta==='lei-cheiro'&&o.id==='grade'&&c.lugares.arabel.cerco)c.lugares.arabel.deposito-=.5;
+    if(f.carta==='lei-fila'&&c.lugares.arabel.cerco)c.lugares.arabel.deposito-=.1;
+    if(f.carta==='lei-porao'||f.carta==='lei-filho'){
+      const fundos=c.lugares.arabel.fundosLei=reservasLei(c,'arabel');
+      fundos.comida-=o.ef.comida||0;fundos.aptos-=Math.max(0,o.ef.tropas?.mil||0);
+    }
     if(k.governo){if(k.governo.indice===14)c.popRecenseada=c.lugares.arabel.pop;f.x.local=true;f.x.em='arabel';}
     if(o.ef?.viaEvacuacao==='escolta') f.x.ex=c.exercitos.find(y=>!y.via&&!y.preso&&y.em==='arabel'); c.marcas[f.carta + ':' + (o.id || i)] = c.dia; const texto = o.texto ? variante(c, o.texto, f.x.ex) : null; if (o.sorteio) { let r = sorte(c) * 100; const s = o.sorteio.find(z => (r -= z.chance) < 0) || o.sorteio[o.sorteio.length - 1]; aplicar(c, o.ef || {}, f.x, ev); aplicar(c, s.ef || {}, f.x, ev); if (s.texto) c.fila.unshift({ lida: { id: f.carta, titulo: k.titulo, arte: s.arte || k.arte, texto: variante(c, s.texto, f.x.ex), efeitos: c.mostra ? consequencias(c, { id: o.id, ef: juntaEf(o.ef, s.ef) }, f.x) : undefined } }); }
     else { aplicar(c, o.ef || {}, f.x, ev); if (texto) c.fila.unshift({ lida: { id: f.carta, titulo: k.titulo, arte: o.arte || k.arte, texto, efeitos: fichas } }); }
@@ -559,7 +698,7 @@
     c.colunas.push(x); ev.push({ t: 'coluna', id: x.id, em }); return x;
   }
   /* Vigias: dois passos em volta do que é nosso, três com torre de vigia */
-  function vistos(c) { const v = {}, por = (id, n) => { let b = [id]; v[id] = true; for (; n > 0; n--) { const p = []; b.forEach(k => VIZ[k].forEach(z => { if (!v[z]) { v[z] = true; p.push(z); } })); b = p; } }; for (const k of IDS) { const l = c.lugares[k]; if (l.dono === 0 && (l.gere || homens(l.guarn))) por(k, l.obras.some(o => o && OB[o.id].vigia) ? 2 : 1); } c.exercitos.forEach(x => por(x.via ? x.via.para : x.em, 1 + (mods(c, x.general).batedor || 0))); return v; }
+  function vistos(c) { const v = {}, por = (id, n) => { let b = [id]; v[id] = true; for (; n > 0; n--) { const p = []; b.forEach(k => VIZ[k].forEach(z => { if (!v[z]) { v[z] = true; p.push(z); } })); b = p; } }; for (const k of IDS) { const l = c.lugares[k]; if (l.dono === 0 && (l.gere || homens(l.guarn))) por(k, l.obras.some(o => o && !o.dano && OB[o.id].vigia) ? 2 : 1); } c.exercitos.forEach(x => por(x.via ? x.via.para : x.em, 1 + (mods(c, x.general).batedor || 0))); return v; }
   const visivel = (c, q, v) => (v || vistos(c))[q.via ? q.via.para : q.em] || (q.via && (v || vistos(c))[q.via.de]);
   const defesa = (c, k) => valorDe(c.lugares[k].guarn) + noLugar(c, k).reduce((t, x) => t + valorDe(x.esq), 0) + c.lugares[k].muro * 6;
   function escolherAlvo(c, q) {
@@ -645,7 +784,10 @@
     if (venceu && c.remedio >= 10) c.remedio -= 5; for (const o in fica) { const a = o === 'g' ? l.guarn : o === 'm' ? null : (exDe(c, +o.slice(1)) || {}).esq; if (a) fica[o].forEach(([t, n]) => somar(a, t, -n)); }
     if (chefe) c.generais[chefe.general].vigor = b.lados[0].general.vigor; const sobra = b.esq.filter(s => s.lado === 1 && s.n > 0).map(s => [s.tipo, s.n]); X.forEach(x => { delete x.ferro; }); rel.xps = repartirXp(c, p, q, chefe, vale0, venceu, abatido, haviam, ev); rel.xp = rel.xps.reduce((t, z) => t + z[1], 0);
     if (p.tipo === 'carta') { /* a história decide */ } else if (venceu || !sobra.length) { if (q) { c.colunas = c.colunas.filter(z => z !== q); soltarCerco(c, q); if (q.frente) c.frentes[q.frente].pressao = -G.folga - Math.max(0, ...X.map(x => modsBase(c, x.general).perseguicao || 0)) * (atoDe(c).pressao || 2); } else l.guarn = []; rel.saque = Math.round(abatido * .1 * (1 + Math.max(0, ...X.map(x => modsBase(c, x.general).saque || 0)) / 100)); c.ouro += rel.saque; if (X.some(x => modsBase(c, x.general).saqueMaterial)) { rel.material = Math.floor(rel.saque / 10); c.material += rel.material; } } else if (q) q.esq = sobra; else l.guarn = sobra;
-    if (venceu) { c.est.vitorias++; X.forEach(x => { x.moral = lim(x.moral + 8, 0, 100); x.fadiga = lim(x.fadiga + 8 - (modsBase(c, x.general).folegoVitoria || 0), 0, 100); }); c.esperanca = lim(c.esperanca + 2, 0, 100); anotar(c, `Vitória em ${LUG[p.em].nome}.`, p.em); if (p.tipo === 'assalto') libertar(c, p.em, ev); if (q && !X.some(x => x.via)) X.forEach(x => encontrar(c, x, ev)); }
+    if(c.marcas['filhos-tambor']&&X.length)c.marcas['combate-tambores']=c.dia;
+    if (venceu) {
+      if(rel.inim.some(z=>z.perdeu>0&&['ras','mid','mas','cus'].includes(z.tipo)))c.marcas['baixas-grodd']=c.dia;
+      c.est.vitorias++; X.forEach(x => { x.moral = lim(x.moral + 8, 0, 100); x.fadiga = lim(x.fadiga + 8 - (modsBase(c, x.general).folegoVitoria || 0), 0, 100); }); c.esperanca = lim(c.esperanca + 2, 0, 100); anotar(c, `Vitória em ${LUG[p.em].nome}.`, p.em); if (p.tipo === 'assalto') libertar(c, p.em, ev); if (q && !X.some(x => x.via)) X.forEach(x => encontrar(c, x, ev)); }
     else { if (!recuo) c.est.derrotas++; anotar(c, recuo ? `Retirada em ${LUG[p.em].nome}.` : `Derrota em ${LUG[p.em].nome}.`, p.em); X.forEach(x => { x.moral = lim(x.moral - cai(c, x, recuo ? 5 : 15), 0, 100); }); if (!recuo && chefe) c.generais[chefe.general].ferido = G.diasFerido; }
     X.forEach(x => { if (!homens(x.esq)) { c.exercitos = c.exercitos.filter(y => y !== x); const g = c.generais[x.general]; g.ferido = G.diasFerido * 2; ev.push({ t: 'desfeito', general: x.general }); anotar(c, `O exército de ${nome(x)} foi desfeito.`, p.em); } });
     if (p.tipo === 'carta') { const x = X[0] && exDe(c, X[0].id); aplicar(c, (venceu ? p.sim : p.nao) || {}, { ex: x, em: p.em }, ev); if (!venceu && !c.fim) X.forEach(y => { if (c.exercitos.includes(y) && !y.via && y.em === p.em) recuar(c, y); }); }
@@ -936,6 +1078,7 @@
     else if(viva&&!fugiu)linhas.push('Nalavara não voltou a descer sobre as cidades. Por alguns anos, quem passava perto das sequoias levava os cavalos pela rédea.');
     if(m['op-nome']&&m.profecia&&n<7)linhas.push((n?'Tanalasta registrou o fim de '+n+(n===1?' flagelo':' flagelos')+' antes daquela noite. Os outros ':'Os flagelos ')+'se desfizeram na noite em que Nalavara ouviu o nome de Lorelei. Era a dor dela que os mantinha de pé.');
     else if(n)linhas.push('Tanalasta registrou o fim de '+n+(n===1?' flagelo.':' flagelos.')+(n<7?' Os que restaram foram caçados por mais um inverno.':' A profecia de Alaundo foi riscada linha por linha.'));
+    linhas.push(balancoMilitar(c));
     linhas.push((['escudo','renascida','fronteira'].includes(p.id)?'Crônica do reino':'Desfecho alternativo')+' · Azoun IV sobreviveu à campanha. Em 1372 CV, Garkel pôs fim à dinastia Obarskyr. A vitória da Fendescama em Suzail abriu caminho à coroação de Mephisto Phelles.');
     return '\n\n'+linhas.join('\n\n');
   }

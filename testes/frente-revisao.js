@@ -30,7 +30,12 @@ for(const [id,k] of Object.entries(D.FRENTE.CARTAS)) {
   if(['queda','resistencia'].includes(id))s.lugares.arabel.dono=1;
   if(id==='ssarkhun-conta')s.exercitos[0].esq.push(['drg',1]);
   if(id==='dissolucao')Object.assign(s.marcas,{'op-nome':1,profecia:1});
-  if(id==='oficina-nomes')s.fontes=[{id:'vorik'}];
+  if(id==='oficina-nomes'){s.fontes=[{id:'vorik',em:'estalagem'}];s.lugares.estalagem.dono=0;}
+  if(id==='sino'){s.marcas['sino-border']=1;s.lugares.border.dono=0;s.lugares.border.obras=[{id:'sino'}];}
+  if(id==='mortos')s.marcas['baixas-grodd']=1;
+  if(id==='tambores')s.marcas['filhos-tambor']=1;
+  if(id==='wyrvar')s.lugares.redspring.dono=0;
+  if(id.startsWith('missao-elminster'))s.lugares.eveningstar.dono=0;
   if(id==='mago-volta')s.marcas['mago-expedicao']=1;
   if(id==='mago-sinal')s.marcas['mago-circulo']=1;
   if(id==='mago-relato')s.marcas['mago-salvo']=1;
