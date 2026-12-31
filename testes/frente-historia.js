@@ -7,6 +7,7 @@ const anda = (o, f) => { if (!o || typeof o !== 'object') return; if (Array.isAr
 for (const id in F.CARTAS) { const k = F.CARTAS[id]; poe.add('tarde:' + id); lista(k.opcoes).forEach((o, i) => poe.add(id + ':' + (o.id || i))); }
 X.distritos.forEach(z => lista(z[3].marca).forEach(m => poe.add(m))); agendadas.add('resposta-torre');
 for(const m of ['baixas-grodd','achou-blip','deixou-blip'])poe.add(m); // batalha e retorno pelo calendário
+['marcha-norte', 'muralhas', 'vitoria-estradas', 'sem-marcha'].forEach(k => agendadas.add(k)); poe.add('venceu-estradas'); X.IDS.forEach(k => poe.add('cercou:' + k)); // a última marcha é do motor: testes/marcha.js
 agendadas.add('sucessao'); // a expedição de Grodd abre o conselho
 ['dip-alianca', 'dip-palavra', 'dip-calote', 'dip-rompeu'].forEach(m => poe.add(m)); // js/diplomacia.js
 for (const v in F.VIAS) F.VIAS[v].graus.forEach(g => poe.add(`via-${v}-${g.n}`)); // o rumo das leis

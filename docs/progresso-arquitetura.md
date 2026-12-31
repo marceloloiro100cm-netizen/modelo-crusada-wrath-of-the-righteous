@@ -109,3 +109,6 @@ Pedido do autor, válido para todas as campanhas: tropa inimiga passava na frent
 - Entre caminhos do mesmo tamanho, o motor escolhe o que provoca menos golpes. A inteligência desconta o custo de cada ataque. A prévia mostra quem golpeia e quanto custa, também ao só mover.
 - Medido com 48 campanhas do robô calmo no Veterano: 75% de vitórias antes, 79% depois. Goblins, 40 partidas por nível: Recruta 33, Veterano 35, Implacável 19.
 - `testes/referencia-marcha.json` regravada por causa desta regra. Provas em `testes/motor.js`.
+
+## Estacas e fossos em dois eixos (31/12/2026)
+Pedido do autor, válido para todas as campanhas: linha vertical ou horizontal, sem perder as armadilhas antigas; a nova que não couber vai para a casa vizinha. `testes/referencia-marcha.json` regravada: só mudaram campanhas de Rashid, que usa o poder.

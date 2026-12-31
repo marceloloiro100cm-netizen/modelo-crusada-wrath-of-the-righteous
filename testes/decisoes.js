@@ -7,7 +7,7 @@ const limpo = (o) => { const c = X.novo(Object.assign({ general: 'aldren', semen
 const abre = (c, id, em) => { c.fila = [{ carta: id, em, ex: em ? c.exercitos[0].id : undefined }]; if (em) c.exercitos[0].em = em; }, escolhe = (c, id, op) => X.decidir(c, F.CARTAS[id].opcoes.findIndex(o => o.id === op));
 
 caso('na última noite lutam os exércitos, a guarnição, a milícia e a muralha de Arabel', () => {
-  const c = limpo(); c.ato = 5; X.aplicar(c, { general: { id: 'helena', em: 'arabel', esq: [['lan', 30]] } }, {}, []); c.lugares.arabel.guarn = [['arq', 70]]; abre(c, 'muralhas', 'arabel'); escolhe(c, 'muralhas', 'lutar'); if (c.fila.length) X.decidir(c, 0);
+  const c = limpo(); c.ato = 5; X.aplicar(c, { general: { id: 'helena', em: 'arabel', esq: [['lan', 30]] } }, {}, []); c.lugares.arabel.guarn = [['arq', 70]]; c.colunas.push({ id: 900, marcha: true, em: 'arabel', via: null, rota: [], esq: [['ras', 90], ['mid', 30]], alvo: 'arabel', espera: 0 }); c.marcha = { estado: 'marcha', id: 900, onde: 'arabel', n0: 120, desde: 1, chegou: 1, visto: { em: 'arabel', dia: 1, n: 120 } }; c.lugares.arabel.cerco = { coluna: 900, dias: 0 }; c.exercitos[0].em = 'arabel'; X.adiarNivel(c, 60); c.fila = [{ carta: 'muralhas', em: 'arabel' }]; escolhe(c, 'muralhas', 'lutar'); if (c.fila.length) X.decidir(c, 0);
   assert.equal(X.pendencia(c), 'batalha'); const l = X.cfgBatalha(c).lados[0]; assert.equal(c.batalhas[0].ex.length, c.exercitos.filter(x => x.em === 'arabel').length); assert.ok(c.batalhas[0].ex.length >= 2); assert.ok(l.esq.some(e => e[2].origem === 'g')); assert.ok(l.esq.some(e => e[2].origem === 'm')); assert.ok(l.def >= 2);
 });
 caso('lugar perdido por acontecimento fica com tropa de Grodd, e quem estava lá recua', () => {

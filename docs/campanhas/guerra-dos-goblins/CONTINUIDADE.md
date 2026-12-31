@@ -142,3 +142,15 @@ Fonte: documento do autor "Cinco Centrais de Comando, V1.0". Atalhos fixos: Leis
 - **Testes:** `testes/diplomacia.js` (com os códigos da matriz do documento) e `testes/centrais.js` (pela tela).
 
 Diferenças em relação ao documento: Diplomacia tem três abas (Casas, Acordos, A Coroa) em vez de seis; não há segunda confirmação quando a delegação volta; as falhas da página 7 já estavam corrigidas; relações entre casas ficaram de fora.
+
+## Bloco 16: a última marcha e as melhorias da V1.4 (31/12/2026)
+Fonte: "Plano de Melhorias V1.4", do autor.
+- **Ofensiva final** (`OFENSIVA` em `finais.js`; `marchaDoDia`, `conferirMarcha` e `verMarcha` em `js/frente.js`). No 5º dia do ato V sai do Passo uma coluna de verdade, com alvo em Arabel. Cerca Lastrest e Crag, deixa 12% da tropa em cada lugar tomado e nunca cresce. `muralhas` só abre com ela diante de Arabel, e a batalha usa a tropa dela. Estado em `c.marcha`: marcha, vencida, impedida, rendida ou tomada.
+- Vencida na estrada: `vitoria-estradas`, marcas `op-muralhas` e `venceu-estradas`. Passo fechado antes: `sem-marcha`. Paz ou nome devolvido: a coluna se desfaz. Enquanto ela marcha, Passo e Porta não mandam outra.
+- Partida antiga com o pedido `muralhas` aberto: o pedido some e a marcha começa no dia seguinte.
+- **Audiência** (`conselho-final`): quatro variantes, conforme Arabel esteja livre, cercada, ocupada ou remendada. O reforço vai para onde houver guarnição nossa.
+- **Estacas** (`casasFosso`, em `js/batalha.js`): dois eixos (`orientacao`), as antigas ficam e a nova que não cabe vai para a casa vizinha. Vale também para os fossos do tutorial.
+- **Magias:** `MAGIA`, em `js/ui-batalha.js`. O campo `visual` do poder escolhe o desenho; sem ele, vale o id. O tutorial manteve os raios, porque lá os poderes são de tempestade.
+- **Centrais:** transferência em lote (`transferir`), cofre e saldo nas obras, estado de cada exército nas missões (`estado`, `destino`, `outra`).
+- **Medido** (robô, 40 partidas por nível): Veterano 28 vitórias, Implacável 15. Antes, 28 a 29 e 20.
+- **Testes:** `marcha.js`, `estacas.js`, `magias.js` e `centrais.js`.

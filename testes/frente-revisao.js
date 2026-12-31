@@ -49,6 +49,8 @@ for(const [id,k] of Object.entries(D.FRENTE.CARTAS)) {
     s.marcas['lei-servico-1:voto-1']=1;
     s.leis.abrigos=1;s.casasMobilizadas=['marliir','emmarask'];
   }
+  if(['marcha-norte','muralhas','muralhas2'].includes(id)){ s.ato=5; s.colunas.push({id:900,marcha:true,em:'arabel',via:null,rota:[],esq:[['ras',30]],alvo:'arabel',espera:0}); s.marcha={estado:'marcha',id:900,onde:'arabel',n0:30,desde:1,visto:{em:'arabel',dia:1,n:30}}; s.lugares.arabel.dono=0; s.lugares.arabel.cerco={coluna:900,dias:0}; }
+  if(id==='vitoria-estradas'||id==='sem-marcha'){ s.ato=5; s.marcha={estado:id==='sem-marcha'?'impedida':'vencida',onde:'crag'}; }
   s.fila=[{carta:id}];
   for(const r of ['ouro','comida','material','arcano','remedio']) s[r]=0;
   assert.ok(X.lerCarta(s),id); for(const o of X.lerCarta(s).opcoes) {

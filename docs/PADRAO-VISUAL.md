@@ -40,7 +40,7 @@ Só por variável do kit: `--k-noite`, `--k-ouro`, `--k-ouro-claro`, `--k-roxo`,
 
 ## Pequenos hábitos que o jogador espera
 - Nome de tropa escrito abre a ficha (automático, `UI.vigiarNomes`).
-- Número tem dica que explica a conta.
+- Número tem dica que explica a conta. Recurso, indicador e atributo de exército abrem ficha ao clicar: `INDICADORES.liga(elemento, id, exId)`, com os textos e as contas de `FRENTE.indicador`.
 - Espaço encerra o dia ou o mês. J abre o diário, H a ajuda, Esc o menu.
 - No celular: os exércitos à esquerda, as telas à direita, a ficha e o tempo embaixo.
 
@@ -51,7 +51,7 @@ Se ela usa um dos dois motores que existem, **não há nada a fazer**: a tela j�
 const m = MESA.pecas();                       // recursos, data, exercitos, objetivo, lugar, avancos, telas
 const raiz = MESA.montar(Object.assign(m, { cls: 'minha', fundo: palco, menu: [diario, ajuda, menu], zoom: [mais, menos, centrar] }));
 m.recursos.replaceChildren(MESA.recurso({ id: 'ouro', icone: 'ouro', valor: 520, extra: '+65 por dia', dica }));
-m.telas.replaceChildren(MESA.atalho({ id: 'leis', icone: 'decreto', texto: 'Leis', acao: telaLeis, dica: 'Atalho: L' }));
+m.telas.replaceChildren(MESA.atalho({ id: 'leis', icone: 'decreto', texto: 'Leis', acao: () => CENTRAIS.abrir('leis'), dica: 'Atalho: L' }));
 MESA.objetivo(m.objetivo, { titulo: 'Próximo objetivo', texto: 'Quem está fazendo isto?', acao });
 ```
 
