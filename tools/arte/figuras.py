@@ -1,5 +1,5 @@
 """Pinturas e figuras de A Guerra dos Goblins feitas a partir de docs/campanhas/guerra-dos-goblins/ARTE-PEDIDOS.md.
-Uso: python3 tools/arte/figuras.py <pasta com os originais .webp>      Depois: node tools/gerar-assets.js"""
+Uso: python3 tools/arte/figuras.py <pasta com os originais .webp> [só cenas]      Depois: node tools/gerar-assets.js"""
 import json, os, sys
 import cv2
 import numpy as np
@@ -22,6 +22,7 @@ def disco(im, x, y, r, luz=(196, 158, 92), sombra=(74, 52, 26)):
     t = t.resize((t.width // k,) * 2, Image.LANCZOS); im = im.convert('RGBA'); im.alpha_composite(t, (int(x - t.width / 2), int(y - t.height / 2))); return im.convert('RGB')
 def sem_cruz(n, im):
     if n == 'mortos': return disco(apaga(im, [(500, 486, 552, 562)]), 526, 510, 21)
+    if n == 'tratado': return apaga(im, [(587, 761, 614, 776), (611, 766, 640, 782), (637, 771, 663, 788)], 4)  # título em letras inventadas
     if n == 'vespera': return disco(apaga(im, [(594, 512, 621, 546)]), 607, 521, 11, (186, 128, 74))
     if n == 'doutrina-estabulo': return disco(apaga(apaga(im, [(915, 356, 948, 414), (882, 354, 931, 370), (899, 334, 913, 372), (328, 668, 352, 712)]), [(899, 368, 913, 382)]), 906, 361, 21, (150, 126, 74))
     return im
@@ -43,12 +44,15 @@ for g in ped['grupos']:
     for i in g['itens']:
         for p in i[0].split(' + '):
             d, n = p.split('/')
+            if len(sys.argv) > 2 and d != 'helmlands': continue
             if not os.path.exists(os.path.join(DE, n + '.webp')): print('sem original:', p); continue
             if d == 'helmlands': salva(sem_cruz(n, abre(n)).resize((CENA, CENA), Image.LANCZOS), p, Q)
             elif d == 'terrain': salva(abre(n), p, 62)
             elif d == 'casas': salva(abre(n).resize((300, 450), Image.LANCZOS), p, 82)
             elif d == 'portraits': salva(abre(n, 'RGBA').resize((256, 256), Image.LANCZOS), p, 80)
-arq = os.path.join(RAIZ, 'assets/units/units.json'); U = json.load(open(arq))
+arq = os.path.join(RAIZ, 'assets/units/units.json')
+if len(sys.argv) > 2: print('pronto, só as cenas'); sys.exit()
+U = json.load(open(arq))
 ROSTO = [(335, 95), (300, 80), (320, 105), (340, 140), (305, 95), (240, 80), (300, 90)]
 for k, (x, y) in enumerate(ROSTO):
     n = f'flagelo{k}'; U[n] = folha(n, 330, 'horda', ped['grupos'][4]['itens'][k][1]); b = Image.new('RGBA', (712, 712)); b.alpha_composite(abre(n, 'RGBA'), (100, 100)); salva(b.crop((x + 100 - 115, y + 100 - 88, x + 100 + 115, y + 100 + 142)).resize((256, 256), Image.LANCZOS), 'portraits/u-' + n, 80)

@@ -2,7 +2,7 @@
 
 > Gerado por `node tools/arte/pedidos.js` a partir de `tools/arte/pedidos.json`. Não editar à mão.
 
-95 pedidos, 102 imagens. **Os grupos 1 a 9 foram entregues pelo autor e ligados ao jogo em 31/12/2026. Faltam os grupos 10 e 11.** Para trocar uma: pôr o novo original numa pasta com todos os outros, rodar `python3 tools/arte/figuras.py <pasta>` e `node tools/gerar-assets.js`. Os originais em tamanho cheio estão com o autor. Os arquivos vão para `assets/`. Pintura pronta: salvar em `.webp`, trocar o campo `arte` da carta de mesmo nome e rodar `node tools/gerar-assets.js`.
+95 pedidos, 102 imagens. **Todos os grupos foram entregues pelo autor e ligados ao jogo em 31/12/2026.** Para trocar uma: pôr o novo original numa pasta com todos os outros, rodar `python3 tools/arte/figuras.py <pasta>` e `node tools/gerar-assets.js`. Os originais em tamanho cheio estão com o autor. Os arquivos vão para `assets/`. Pintura pronta: salvar em `.webp`, trocar o campo `arte` da carta de mesmo nome e rodar `node tools/gerar-assets.js`.
 
 ## Mensagem de abertura (colar uma vez)
 
@@ -582,7 +582,7 @@ Use a imagem atual como referência, sem mudar o desenho nem as cores. Corrigir 
 
 ## 10. Cenas que ainda contradizem o texto (melhora)
 
-Seis cenas em que a pintura de hoje mostra outra coisa. Ainda não entregues. Salvar com o nome indicado; o jogo passa a usar quando chegarem.
+Seis cenas em que a pintura de hoje mostra outra coisa.
 
 ### 87. O Posto Sem Nome
 
@@ -622,7 +622,7 @@ Campo queimado e negro sob céu nublado. No meio, uma toalha branca no chão com
 
 ## 11. Cenas novas do Caderno V3.2 (melhora)
 
-Três acontecimentos criados em 31/12/2026. Hoje usam pinturas emprestadas de outras cenas.
+Três acontecimentos criados em 31/12/2026.
 
 ### 93. A Coroa de Ferro
 

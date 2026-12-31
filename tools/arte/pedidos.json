@@ -623,7 +623,7 @@
   {
    "nome": "10. Cenas que ainda contradizem o texto",
    "prio": "Melhora",
-   "nota": "Seis cenas em que a pintura de hoje mostra outra coisa. Ainda não entregues. Salvar com o nome indicado; o jogo passa a usar quando chegarem.",
+   "nota": "Seis cenas em que a pintura de hoje mostra outra coisa.",
    "itens": [
     [
      "helmlands/border",
@@ -681,12 +681,13 @@
     "helmlands/tratado": [
      "hask2"
     ]
-   }
+   },
+   "entregue": true
   },
   {
    "nome": "11. Cenas novas do Caderno V3.2",
    "prio": "Melhora",
-   "nota": "Três acontecimentos criados em 31/12/2026. Hoje usam pinturas emprestadas de outras cenas.",
+   "nota": "Três acontecimentos criados em 31/12/2026.",
    "refs": {
     "helmlands/coroa-ferro": [
      "hask",
@@ -718,7 +719,8 @@
      "Atos III a V",
      "Mesmo porão, de noite, à luz de velas. Seis magos de manto roxo-escuro sentados no chão em volta de um grande círculo de giz claro, de mãos estendidas e olhos fechados. No centro, o giz se apaga e sobe um fio de luz violeta. A maga mais velha, de cabelo branco preso, acabou de abrir os olhos, assustada. O círculo tem só linhas simples, sem letras nem símbolos."
     ]
-   ]
+   ],
+   "entregue": true
   }
  ]
 }
