@@ -167,7 +167,24 @@
     if (x.via && r.volta) x.via = { de: x.via.para, para: x.via.de, feito: x.via.custo - x.via.feito, custo: x.via.custo }; x.rota = r.rota; return true;
   }
   function parar(c, id) { const x = exDe(c, id); if (x) x.rota = []; }
-  function previsao(c, id, para) { const x = exDe(c, id); if (motivoMarchar(c, x, para)) return null; const r = rotaPara(c, x, para), perigo = r.rota.find(k => hostil(c, k)); return { rota: r.rota, dias: Math.max(1, Math.ceil(r.custo / passo(c, x))), perigo: perigo || null, comida: x.prov }; }
+  function previsao(c, id, para) {
+    const x = exDe(c, id); if (motivoMarchar(c, x, para)) return null;
+    const fim = x.rota.at(-1) || x.via?.para;
+    let r = rotaPara(c, x, para);
+    // Uma ordem já em andamento mantém a rota real, sem supor que o exército voltará pela estrada.
+    if (fim === para) {
+      let de = x.via?.para || x.em, custo = x.via ? x.via.custo - x.via.feito : 0;
+      for (const k of x.rota) { custo += custoDe(c, de, k, x); de = k; }
+      r = { rota: x.rota.slice(), custo, volta: false };
+    }
+    if (!r) return null;
+    const ponta = x.via && (r.volta ? x.via.de : x.via.para);
+    const perigo = [ponta, ...r.rota].filter(Boolean).find(k => hostil(c, k) || c.lugares[k].cerco);
+    // Previsão sem novos combates nem mudanças de abastecimento: o cansaço e a marcha forçada já conhecidos entram na conta.
+    const y = { ...x }; let falta = r.custo, dias = 0;
+    while (falta > 1e-9) { falta -= passo(c, y); dias++; y.fadiga = lim(y.fadiga + 4 + (y.forcada > 0 ? 10 : 0), 0, 100); y.forcada = Math.max(0, (y.forcada || 0) - 1); }
+    return { rota: r.rota, dias: Math.max(1, dias), perigo: perigo || null, comida: x.prov };
+  }
   /* Lugares que se ligam às bases por estrada nossa: é por onde passa a comida e o recruta */
   function ligados(c) { const v = new Set(), f = G.bases.filter(b => c.lugares[b].dono === 0 && !c.lugares[b].cerco); f.forEach(b => v.add(b)); while (f.length) for (const k of VIZ[f.pop()]) if (!v.has(k) && c.lugares[k].dono !== 1 && !c.lugares[k].cerco && !colunasEm(c, k).length && !secreto(c, k)) { v.add(k); f.push(k); } return v; }
 
@@ -754,7 +771,7 @@
   function verMarcha(c) {
     const M = c.marcha, q = daMarcha(c); if (!q) return null; const ve = !!visivel(c, q), v = M.visto, em = ve ? (q.via ? q.via.de : q.em) : v.em, r = em === 'arabel' ? { rota: [], custo: 0 } : caminho(c, em, 'arabel', null), cerco = ve && !q.via && c.lugares[q.em].cerco && c.lugares[q.em].cerco.coluna === q.id ? { em: q.em, dias: c.lugares[q.em].cerco.dias } : null;
     let t = (ve ? q.espera - (q.via ? q.via.feito / G.marchaInimiga : 0) : 0), de = em; const pontos = (r ? r.rota : []).map(k => { t += custoDe(c, de, k, null) / G.marchaInimiga; de = k; return { em: k, dias: Math.max(1, Math.ceil(t)), muro: c.lugares[k].dono === 0 && c.lugares[k].muro > 0 }; });
-    return { nome: F.OFENSIVA.nome, visivel: ve, em, para: ve && q.via ? q.via.para : ve ? null : v.para, homens: ve ? homens(q.esq) : v.n, n0: M.n0, esq: ve ? q.esq : null, noticia: c.dia - v.dia, espera: ve ? q.espera : 0, cerco, pontos: em === 'arabel' ? [] : [{ em, dias: 0, muro: false }].concat(pontos), chegada: pontos.length ? pontos[pontos.length - 1].dias : 0 };
+    return { nome: F.OFENSIVA.nome, visivel: ve, em, para: ve && q.via ? q.via.para : ve ? null : v.para, homens: ve ? homens(q.esq) : v.n, n0: M.n0, esq: ve ? q.esq : null, noticia: c.dia - v.dia, espera: ve ? q.espera : 0, cerco, pontos: em === 'arabel' ? [] : [{ em, dias: 0, muro: false }].concat(pontos), bloqueada: !r, chegada: !r ? null : pontos.length ? pontos[pontos.length - 1].dias : 0 };
   }
   /* Vigias: dois passos em volta do que é nosso, três com torre de vigia */
   function vistos(c) { const mais = DIP && DIP.bonus(c, 'vista') ? 1 : 0, v = {}, por = (id, n) => { let b = [id]; v[id] = true; for (; n > 0; n--) { const p = []; b.forEach(k => VIZ[k].forEach(z => { if (!v[z]) { v[z] = true; p.push(z); } })); b = p; } }; for (const k of IDS) { const l = c.lugares[k]; if (l.dono === 0 && (l.gere || homens(l.guarn))) por(k, (l.obras.some(o => o && !o.dano && OB[o.id].vigia) ? 2 : 1) + mais); } c.exercitos.forEach(x => por(x.via ? x.via.para : x.em, 1 + (mods(c, x.general).batedor || 0))); return v; }
@@ -1194,7 +1211,7 @@
       const r = { ex: x.id, general: x.general, em: a.em[0], dias: null, motivo: null, perigo: null, indo: false, estado: 'livre', destino: null }, vale1 = vale(c, k.chega, x), fim = x.rota.length ? x.rota[x.rota.length - 1] : x.via ? x.via.para : null; r.indo = !!fim && a.em.includes(fim); r.destino = fim; r.estado = r.indo ? 'indo' : fim ? 'ocupado' : 'livre'; if (r.estado === 'ocupado') { const id2 = Object.keys(c.abertas).find(q => q !== id && coerente(c, q) && c.abertas[q].em.includes(fim)); r.outra = id2 ? { titulo: CARTAS[id2].titulo, resta: c.abertas[id2].ate === null ? null : c.abertas[id2].ate - c.dia } : null; }
       if (posGrodd(x)) return Object.assign(r, { motivo: 'Está dentro de Grodd. Precisa voltar à Porta.' }); if (!vale1) return Object.assign(r, { motivo: 'Esta missão pede outro comandante.' });
       if (!x.via && a.em.includes(x.em)) return Object.assign(r, { em: x.em }, hostil(c, x.em) ? { motivo: 'Já está lá, mas há inimigo no lugar.' } : { dias: 0 });
-      let m = null; const op = a.em.map(l => { const q = motivoMarchar(c, x, l); if (q) { m = m || q; return null; } const p = previsao(c, x.id, l); return p && { l, p }; }).filter(Boolean).sort((p, q) => p.p.dias - q.p.dias)[0]; if (!op) return Object.assign(r, { motivo: m || 'Não há caminho.' });
+      let m = null; const op = (r.indo ? [fim] : a.em).map(l => { const q = motivoMarchar(c, x, l); if (q) { m = m || q; return null; } const p = previsao(c, x.id, l); return p && { l, p }; }).filter(Boolean).sort((p, q) => p.p.dias - q.p.dias)[0]; if (!op) return Object.assign(r, { motivo: m || 'Não há caminho.' });
       return Object.assign(r, { em: op.l, dias: op.p.dias, perigo: op.p.perigo, fome: op.p.dias > x.prov + 2 });
     }).map(r => { if (r.dias === null) r.estado = 'preso'; else if (r.dias === 0) r.estado = 'la'; return r; }).map(r => Object.assign(r, { margem: r.dias === null || resta === null ? null : resta - r.dias })).sort((p, q) => (p.dias === null ? 999 : p.dias) - (q.dias === null ? 999 : q.dias));
   }
