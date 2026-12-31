@@ -1,5 +1,7 @@
 # Como criar uma campanha
 
+> **Antes de tudo: é um jogo só.** Aventura nova usa a mesma tela, os mesmos botões e as mesmas cores. O padrão está em [PADRAO-VISUAL.md](PADRAO-VISUAL.md) e é conferido por `node testes/padrao.js`.
+
 O jogo tem duas partes. O **núcleo** (pasta `js/`) tem as regras, as telas, o exército de Cormyr e um bestiário comum. Cada **campanha** é uma pasta em `campanhas/`, só com dados: lugares, criaturas, generais, cartas, cenas e arte. Para fazer Helmlands, ninguém mexe em `js/`.
 
 Há dois modelos para copiar:

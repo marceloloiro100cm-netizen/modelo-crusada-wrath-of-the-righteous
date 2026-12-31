@@ -18,6 +18,7 @@ Abra `index.html` no navegador. Não precisa instalar nada.
 - `campanhas/`: uma pasta por campanha, só com dados. Para criar outra: `docs/COMO-CRIAR-CAMPANHA.md`
 - `css/`: `kit.css` (visual), `estilo.css` (arrumação) e `livro.css` (cenas, cartas e a carta de 1455)
 - `assets/`: arte, mapas, sons, fontes e ícones, com créditos em `assets/CREDITS.md`
+- `docs/PADRAO-VISUAL.md`: a cara do jogo, igual em todas as aventuras. Leia antes de mexer em tela ou criar aventura
 - `docs/`: análise do modo original, ambientação, continuidade e, em `docs/roteiro/`, o roteiro da campanha e os seus textos
 - `testes/` e `tools/`: robôs de teste, geradores de dados e o validador de campanhas
 
