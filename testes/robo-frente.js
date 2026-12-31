@@ -1,5 +1,5 @@
 /* Robô para campanhas de frente: joga uma partida inteira e devolve o estado. Uso em testes e equilíbrio.
-   estilo: 'atento' (vai atrás de ameaças e acontecimentos), 'parado' (só guarda a base), 'sorte' (marcha ao acaso) */
+   estilo: 'atento' (vai atrás de ameaças e acontecimentos), 'parado' (só guarda a base), 'sorte' (marcha ao acaso). poupa: guarda ouro para melhorar obras e aceitar ofertas caras */
 'use strict';
 module.exports = function robo(J, o) {
   const { X, B, D } = J, c = X.novo(o), est = o.estilo || 'atento'; let s = (o.semente || 1) * 7 + 3, erros = []; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, escolhe = l => l[Math.floor(r() * l.length)];
@@ -12,11 +12,12 @@ module.exports = function robo(J, o) {
       const e = X.invariantes(c); if (e.length) throw new Error(`dia ${c.dia}, ${p}: ${e.join('; ')}`); }
     throw new Error('pendência sem fim: ' + X.pendencia(c) + ' ' + JSON.stringify(c.batalhas).slice(0, 400) + JSON.stringify(c.fila).slice(0, 300));
   };
-  const obras = ['celeiro', 'quartel', 'campo', 'mercado', 'enfermaria', 'taverna', 'santuario', 'muralha', 'estabulo', 'forja', 'horta', 'hospital', 'vigia', 'sino', 'academia', 'abrigo'];
+  const obras = ['celeiro', 'quartel', 'campo', 'mercado', 'enfermaria', 'taverna', 'santuario', 'muralha', 'estabulo', 'forja', 'horta', 'hospital', 'vigia', 'sino', 'academia', 'abrigo']; if (o.poupa) obras.unshift(...obras.splice(obras.indexOf('academia'), 1), ...obras.splice(obras.indexOf('estabulo'), 1));
   while (!c.fim && passos++ < 420) {
     if (pend() === 'fim') break;
     if (est !== 'nada') {
-      for (const k of X.IDS) { const l = c.lugares[k]; if (l.dono !== 0 || !l.gere) continue; if (X.LUG[k].grade && c.ouro > 260 && !l.fila.length) { const id = obras.find(q => (q !== 'taverna' || r() < .4) && !X.motivoObra(c, k, id0(q), undefined)); if (id) X.construir(c, k, id); } for (const t of ['cav', 'pir', 'gua', 'cur', 'arq', 'lan', 'mil']) { const n = Math.min(l.reserva[t] || 0, Math.floor((c.ouro - 60) / D.UNIDADES[t].ouro)); if (n > 0 && !l.cerco) { const x = X.noLugar(c, k)[0]; X.recrutar(c, k, t, n, x && x.id); } } }
+      for (const k of X.IDS) { const l = c.lugares[k]; if (l.dono !== 0 || !l.gere) continue; if (X.LUG[k].grade && c.ouro > (o.poupa ? 460 : 260) && !l.fila.length) { const id = obras.find(q => (q !== 'taverna' || r() < .4) && !X.motivoObra(c, k, id0(q), undefined)); if (id) X.construir(c, k, id); } for (const t of ['cav', 'pir', 'gua', 'cur', 'arq', 'lan', 'mil']) { const n = Math.min(l.reserva[X.hoje(c, t)] || 0, Math.floor((c.ouro - (o.poupa ? 520 : 60)) / D.UNIDADES[X.hoje(c, t)].ouro)); if (n > 0 && !l.cerco) { const x = X.noLugar(c, k)[0]; X.recrutar(c, k, X.hoje(c, t), n, x && x.id); } } }
+      const sobe = []; for (const k of X.IDS) c.lugares[k].obras.forEach((z, j) => { if (z && F.OBRAS[z.id].doutrina && !X.motivoMelhorar(c, k, j)) sobe.push([k, j]); }); if (sobe.length) { const [k, j] = escolhe(sobe); X.melhorar(c, k, j); }
       for (const g of X.emReserva(c)) { const k = X.IDS.filter(q => !X.motivoFormar(c, g, q)).sort((a, b) => X.valorDe(c.lugares[b].guarn) - X.valorDe(c.lugares[a].guarn))[0]; if (k && X.valorDe(c.lugares[k].guarn) > 500) X.formar(c, g, k); }
       if (c.dia % 5 === 0 && r() < .5) { const l = Object.keys(F.LEIS).filter(q => !X.motivoLei(c, q)); if (l.length) X.decretar(c, escolhe(l)); }
       const v = X.vistos(c), ocupado = new Set();

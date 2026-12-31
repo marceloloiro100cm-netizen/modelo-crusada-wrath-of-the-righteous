@@ -18,7 +18,8 @@ for (const f of D.FRENTE.FINAIS.principais) {
   s.fim = {rota: ['perdida','tempo','retirada'].includes(id)?id:'vitoria'};
   if (id==='cinzas') s.perdidos = Math.floor(X.IDS.reduce((n,k)=>n+s.lugares[k].pop,0)*.6);
   if (id==='fronteira') s.lugares.arabel.dono=1;
-  if (['retirada','tempo','perdida'].includes(id)) Object.assign(s.marcas,{'op':1,'op-paz':1});
+  // vencer uma operação e estourar o prazo não é derrota: "tempo" só vale para quem não venceu nenhuma
+  if (['retirada','perdida'].includes(id)) Object.assign(s.marcas,{'op':1,'op-paz':1});
   if (f.quando?.marca) s.marcas[f.quando.marca]=1;
   assert.equal(X.epilogo(s).id,id);
 }

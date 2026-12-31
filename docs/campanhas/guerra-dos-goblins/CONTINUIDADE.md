@@ -39,3 +39,12 @@ Lugares criados para o jogo: Estalagem Queimada (citada nas fichas), Cais do Wyv
 ## Dúvidas para o autor
 - Generais novos (Aldren Emmarask, Helena Marliir, Corvin Dracohorn) são propostas do roteiro.
 - O destino de Nalavara em cada final precisa da aprovação do autor antes de virar fato da campanha de mesa.
+
+## Bloco 9: O Exército que Você Escolhe (31/12/2026)
+Pedido do autor: missões com consequência na história, aliados e tropas únicas que podem ou não surgir, obras com caminhos defendidos pelos generais.
+- **Oito companhias:** Brugg, Nanna e Toco (Quedas), Patrulheiros de Maeve (Pavilhão), Dedos Leves (Arabel), Ssarkhun (Vale), Os Vinte e Dois (depois da Terceira Legião), Matilha de Blip, Guarda do Segundo Portão, Quatro Ganchos.
+- **A oficina de Vorik Aris** (Estalagem Queimada): três etapas; no fim, a roda pode ficar ligada e mandar Armaduras a cada dez dias.
+- **Quatro doutrinas:** arqueiros, lanceiros, cavalaria e magos, dois caminhos cada, mais o treino de sempre.
+- **Missões de general:** as seis ganharam segunda parte e epílogo próprio.
+- **Corrigidos:** vencer uma operação e estourar o prazo não vira mais derrota; fechar a Porta de Grodd agora fecha; cenas da cidade não saem com Arabel tomada.
+- **Próximos blocos possíveis:** mapa maior, caminhos para anões e clérigos, mais companhias ligadas a classes, companhia com missão própria.

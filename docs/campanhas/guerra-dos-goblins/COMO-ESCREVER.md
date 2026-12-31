@@ -30,3 +30,12 @@ pontes: {
 `ouro, material, comida, remedio, arcano, esperanca, insatisf, legit, casa, marca, tira, pista, tropas, guarn, baixas (%), manda (deixa n homens no lugar), moral, moralTodos, fadiga, xp, preso (dias), prov, gere (libera obras), dono, perdeCivis, evacua, muro, pressao, frente, coluna, some, enfraquece, general, ponte, agenda, fecha, promessa: { id, dias, cumpre, sim, nao }, lei, semLei, obra: 'taverna@arabel', vagaExtra, batalha, ato, fim, diario`. Sorte: `sorteio: [{ chance: 60, ef, texto }, ...]`.
 
 Nome errado de condição, efeito, casa ou pista derruba o teste: `node testes/frente.js`.
+
+## Companhias, fontes, níveis e doutrinas (`companhias.js`)
+- **Companhia única:** ponha a ficha em `UNIDADES` com `companhia: 12` (quantos são), `unica: true` e `adeus` (a frase do dia em que acaba). Entra com `ef: { companhia: 'id' }`. Não se recruta; com três ou menos, quem cai não volta. Marcas: `tem:id`, `perdeu:id`, `partiu:id`. Condição: `viva: 'id'`. `chefia: 'aldren'` manda para o exército daquele general. `ef.sai` tira a companhia sem luto. Registre o nome em `conquistas.js`, em `unicas`, para o Hall contar.
+- **Fonte:** `ef: { fonte: { id, nome, em, tropa, n, cada } }` manda `n` a cada `cada` dias; com `renda: { comida: 5 }`, rende por dia. Para enquanto o lugar estiver tomado, cercado ou com inimigo na porta. O mesmo `id` substitui a anterior. `ef.tiraFonte` encerra. Condição: `fonte: 'id'`.
+- **Níveis de obra:** toda obra vai até o 3 (1; 1,5; 2 vezes), menos as de `simples: true`. `doutrina: { tipo, carta }` faz o nível 2 abrir a carta em que os generais discutem.
+- **Doutrina:** `ef: { vira: { arq: 'bes' } }` troca toda a tropa daquele tipo, a de hoje e a que ainda vai chegar. Continue escrevendo `arq` nas cartas: o motor converte.
+- **Laço com o general:** `ef: { laco: { ulisses: 2, helena: -1 } }`, condição `laco: { ulisses: 2 }`. Mexe também na moral do exército dele.
+- **Batalha com ajuda:** `batalha: { valor, alivio: [{ se: {...}, pct: 12 }] }` diminui a força do inimigo.
+- `rara: true` avisa o teste de história que a carta depende de escolhas raras. Regras cobertas em `node testes/companhias.js`.
