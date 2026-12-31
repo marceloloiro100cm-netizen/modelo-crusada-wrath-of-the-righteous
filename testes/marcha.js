@@ -47,4 +47,10 @@ caso('I01 a I10 as fichas batem com o motor e não mudam a partida', () => {
   c.esperanca = 50; assert.match(L(T('esperanca'), 'Recrutas').v, /101,3%/); c.esperanca = 0; assert.match(L(T('esperanca'), 'Recrutas').v, /^70%/); c.insatisf = 44 + X.L(c, 'folga'); assert.match(L(T('insatisf'), 'Próximo aperto').v, /1 ponto/); assert.match(L(T('insatisf'), 'Recrutas').v, /20%/); assert.equal(L(T('legit'), 'Espera entre leis').v.split(' ')[0], String(X.esperaLei(c)));
   const e = X.economia(c), s = e.comida + e.boca + e.civis; assert.equal(L(T('comida'), 'Saldo do dia').v, `${s > 0 ? '+' : '−'}${String(Math.round(Math.abs(s) * 10) / 10).replace('.', ',')} por dia`); c.remedio = 9; assert.match(L(T('remedio'), 'Feridos que voltam').v, /faltam/);
 });
+caso('Finalização: sem autorização a ficha não anuncia lei disponível', () => { const c = X.novo({general:'aldren',semente:5}); assert.match(X.indicador(c,'legit').agora.find(x=>x.r==='Próxima lei').v,/autorização/); });
+caso('Finalização: panelas só diante da coluna que cerca Arabel e sem baixas globais', () => {
+  const c=X.novo({general:'aldren',semente:5}); c.ato=3;c.dia=80;c.diaAto=13;c.marcas['fez-panelas']=1;c.colunas=[];c.fila=[{carta:'panelas'}];assert.ok(!X.lerCarta(c)||X.lerCarta(c).id!=='panelas');
+  c.colunas.push({id:900,em:'arabel',via:null,rota:[],esq:[['ras',10]],alvo:null,espera:0});c.lugares.arabel.cerco={coluna:900,dias:2};c.fila=[{carta:'panelas'}];assert.equal(X.lerCarta(c).id,'panelas');X.decidir(c,0);assert.equal(c.colunas[0].esq[0][1],10);
+});
+caso('Finalização: sem cerco anterior a cidade continua em guarda', () => { const c=X.novo({general:'aldren',semente:5});c.ato=3;c.diaAto=25;c.dia=80;c.colunas=[];c.fila=[{carta:'faxina'}];assert.equal(X.lerCarta(c).titulo,'A cidade em guarda'); });
 console.log(`Marcha, audiência, transferências e fichas: ${certos} de ${n} casos certos`);
