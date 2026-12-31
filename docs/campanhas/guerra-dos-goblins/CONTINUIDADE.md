@@ -100,3 +100,5 @@ Roteiro das partidas com gente: `PARTIDAS-DE-TESTE.md`.
 **Taverna (decisão do autor):** chama-se **Tábua de Carvalho**, por causa do balcão que Brisa salvou, e volta para **Redspring**. Só vai para Arabel se Redspring caiu ou foi esvaziada. "A Última Carroça" é só o nome do ato I e da primeira carta. A marca antiga `taverna-arabel` quer dizer "a taverna abriu"; `taverna-redspring` diz onde.
 
 **Regra de texto:** toda escolha que ergue obra diz o lugar na nota da opção, e o lugar tem de combinar com a cena. `testes/caderno.js` confere.
+
+**Missão na tela (sugestão de um jogador):** a carta diz o lugar e o exército que responde. Toda opção que faz esperar diz de quem é o exército, onde e por quantos dias (`quemPara`, em `js/frente.js`, é a mesma conta que o efeito usa). "Ver no mapa" guarda a missão numa faixa: o jogador olha o mapa e o dia só passa depois da resposta. Quem responde a uma missão não se dissolve nem se junta antes.
