@@ -27,6 +27,9 @@ module.exports = function robo(J, o) {
         const f = X.valorDe(x.esq); if (l.cerco && f > X.valorDe(c.colunas.find(q => q.id === l.cerco.coluna).esq) * .9) { X.sortida(c, x.em); return; }
         if (x.prov < 3 || x.fadiga > 70 || (f < 420 && c.dia > 20)) { const b = bases.find(q => c.lugares[q].dono === 0); if (b && b !== x.em) X.marchar(c, x.id, b); return; }
         if (est === 'parado' && i === 0) return; const alvos = [];
+        if (c.ato >= 4 && c.marcas['achou:porta'] && !c.marcas.sucessao && f > 700 && !ocupado.has('porta')) { /* expedição de Grodd */
+          if (x.em === 'porta') { const l = X.distritos.map((_, q) => q).filter(q => !X.motivoGrodd(c, q, x.id)), novos = l.filter(q => !c.cronica || !c.cronica.groddMapa.visitados.includes(q)); if (X.conselhoGrodd(c, x.id) || (l.length && X.ordemGrodd(c, escolhe(novos.length ? novos : l), x.id))) { ocupado.add('porta'); return; } }
+          else alvos.push(['porta', 2.4]); }
         if (est === 'atento') c.colunas.forEach(q => { const k = q.via ? q.via.para : q.em; if (X.visivel(c, q, v) && X.valorDe(q.esq) < f * 1.05) alvos.push([k, 3]); });
         for (const id in c.abertas) alvos.push([c.abertas[id].em[0], 2]); if (f > 1100) for (const k of X.IDS) if (c.lugares[k].dono === 1 && X.valorDe(c.lugares[k].guarn) < f * .75) alvos.push([k, 2.2]);
         if (est === 'sorte') alvos.push([escolhe(X.IDS), 4]);

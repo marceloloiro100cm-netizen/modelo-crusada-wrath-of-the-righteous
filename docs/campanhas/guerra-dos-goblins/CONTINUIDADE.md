@@ -83,3 +83,16 @@ História: o guardião de Yeoman morto dá lugar à filha; o desfecho e o epílo
 **Doutrinas:** decisão do autor confirmada. Os generais discutem em cena mesmo sem contrato. Não voltar ao "Relatório dos instrutores".
 
 Medido com `testes/robo-frente.js`, 30 partidas por nível: Recruta 29 vitórias, Veterano 25, Implacável 15.
+
+## Bloco 12: Caderno V3.2 (31/12/2026)
+Provas em `testes/caderno.js`.
+- **Promessas à cidade** (`estadoPromessa`): com Arabel cercada só conta a reserva de cerco dela; se acaba, a promessa do pão se quebra na hora. Livre, são 200 de comida no 12º dia. Teto exige abrigo de pé em Arabel ou a lei. Perder a cidade quebra as duas. O painel de Arabel e "Casas e pistas" mostram como está.
+- **Grodd:** a posição é de cada coluna (`x.grodd`). Quem deixa a Porta recomeça no Arco. Distritos visitados, apoios e custos pagos valem para todos. Partida antiga passa a posição guardada para quem está na Porta.
+- **Coroa de Ferro:** carta `sucessao`, aberta por `conselhoGrodd` quando a coluna chega aos palácios com a Coroa. Civil, militar, "a escolha é deles" ou adiar. Um eco próprio para cada governo.
+- **Vangerdahast:** `buscar-mago` só manda gente. O resultado sai em `mago-volta` (coluna, com batalha) ou `mago-sinal` (Magos de Guerra, sorteio). Falhar deixa tentar de novo. `mago-relato` decide se o reino lê o relatório. Decisão do autor: sem resgate, ele termina **desaparecido**, nunca morto.
+- **Milícia das casas:** `FRENTE.CONTINGENTES` em `dados.js`, uma linha por casa.
+- **Falas de general** (`falas` na carta): `{ g, texto }` só aparece se o general comanda e está em condição, três no máximo. `{disse}` vira "escreveu" para quem está em outro lugar. Usadas em `oficina-4` e `conselho-final`.
+- **Myrmeen** é governante e já comandou homens. Não voltar à frase da pena.
+- Toda opção tem resposta, menos o ponto final do rei (`desfecho`).
+
+Roteiro das partidas com gente: `PARTIDAS-DE-TESTE.md`.

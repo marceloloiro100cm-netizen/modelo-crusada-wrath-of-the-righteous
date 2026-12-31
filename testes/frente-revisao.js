@@ -31,6 +31,10 @@ for(const [id,k] of Object.entries(D.FRENTE.CARTAS)) {
   if(id==='ssarkhun-conta')s.exercitos[0].esq.push(['drg',1]);
   if(id==='dissolucao')Object.assign(s.marcas,{'op-nome':1,profecia:1});
   if(id==='oficina-nomes')s.fontes=[{id:'vorik'}];
+  if(id==='mago-volta')s.marcas['mago-expedicao']=1;
+  if(id==='mago-sinal')s.marcas['mago-circulo']=1;
+  if(id==='mago-relato')s.marcas['mago-salvo']=1;
+  if(id==='sucessao')s.marcas['coroa-ferro']=1;
   if(id.startsWith('missao-'))X.aplicar(s,{general:id.split('-')[1]},{},[]);
   s.fila=[{carta:id}];
   for(const r of ['ouro','comida','material','arcano','remedio']) s[r]=0;

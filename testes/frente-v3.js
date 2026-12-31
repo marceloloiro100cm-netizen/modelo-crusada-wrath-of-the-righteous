@@ -27,13 +27,13 @@ for(const ordem of [['op-paz','op-dragoa'],['op-dragoa','op-paz']]){
 for(const voto of ['civil','militar']){
   const c=novo();c.ato=4;c.marcas['achou:porta']=1;
   const x=c.exercitos[0];x.em='porta';
-  assert.equal(X.ordemGrodd(c,7),false);
+  assert.equal(X.ordemGrodd(c,7),false);const op={civil:0,militar:1}[voto];
   for(const i of (voto==='civil'?[1,3,6,7]:[2,5,6,7])){
     x.preso=0;assert.ok(X.ordemGrodd(c,i),'Grodd '+i);
     assert.ok(x.preso);
   }
-  x.preso=0;assert.ok(X.ordemGrodd(c,7,voto));
-  x.preso=0;assert.equal(X.ordemGrodd(c,7,voto),false);
+  assert.equal(X.lerCarta(c).id,'sucessao');assert.ok(X.decidir(c,op));assert.ok(c.marcas['sucessao-'+voto]);
+  c.fila=[];x.preso=0;assert.equal(X.conselhoGrodd(c,x.id),false);
 }
 const c=novo(),a=c.lugares.arabel,pop=a.pop;
 efeito(c,{evacua:'arabel'});efeito(c,{dono:{arabel:1}});

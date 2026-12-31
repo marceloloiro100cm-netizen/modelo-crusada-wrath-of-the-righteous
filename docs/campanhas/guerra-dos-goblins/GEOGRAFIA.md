@@ -25,3 +25,16 @@ Brasões e domínios das casas Evenhand, Huntingdown, Fiddlemantle, Grandwillow,
 | Border Outpost | posto real |
 | Wyvernwatch | tomada de Vorik Aris em 1369, em mãos da Coroa e dos Desbravadores |
 | Redspring | colônia de 1358, ainda em obras |
+
+## Sedes das casas em 1370
+
+| Casa | Sede em 1370 | De onde vem |
+|---|---|---|
+| Staghunt | Barrenstone’s Keep, desde 1369. O Solar Velho virou castelo de caça | ficha da casa |
+| Brassfinger | Ring Hall. Anvil Keep queimou em 1276 e as ruínas ficam ao lado | ficha da casa |
+| Knightswood | vila pequena: 300 moradores no jogo | ficha (1522) e decisão do autor |
+| Loround | Blisterfoot, casa modesta. A decadência começou no século VI. Sem data para a troca de sede: não afirmar | ficha da casa |
+| Erdusking | Tyrluk. Casa nascida na guerra contra os Tuigan, 1360 (a ficha dizia 1300 e foi corrigida) | ficha e decisão do autor |
+| Marliir | têm terras e tradição em Arabel. Quem governa a cidade em nome do rei é Myrmeen Lhal | história do jogo |
+| Wyvernwatch | posto da Coroa. Ulisses não é lorde nem dono | decisão do autor |
+| Wyrvar | Redspring, colônia recente, sem a fortaleza de 1522 | ficha da casa |

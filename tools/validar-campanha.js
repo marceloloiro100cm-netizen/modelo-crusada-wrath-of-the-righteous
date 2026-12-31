@@ -28,6 +28,7 @@ function validar(pasta, o) {
   if (!COMUM.MUNDO.regioes[M.regiao]) ruim('manifesto.js', `a região "${M.regiao}" não existe no mapa do reino.${parecido(M.regiao, Object.keys(COMUM.MUNDO.regioes))} As que existem: ${Object.keys(COMUM.MUNDO.regioes).join(', ')}.`);
   if (!Number.isInteger(M.versao) || M.versao < 1) ruim('manifesto.js', '"versao" tem de ser um número inteiro a partir de 1. Suba só quando um salvamento antigo deixar de servir.');
   if (!['disponivel', 'em-breve'].includes(M.situacao)) ruim('manifesto.js', `"situacao" é "${M.situacao}". Use "disponivel" ou "em-breve".`); if (M.situacao === 'em-breve') return fim({ manifesto: M });
+  if (M.motor === 'frente') { fraco('manifesto.js', 'campanha de frente (dias e seis exércitos). As regras dela são conferidas por testes/frente-historia.js e testes/frente-revisao.js, não por este validador.'); return fim({ manifesto: M }); }
   if (!M.arquivos.length) { ruim('manifesto.js', 'a lista "arquivos" está vazia. Ponha os arquivos de dados da pasta, na ordem da precedência: o último manda.'); return fim(); }
   for (const a of M.arquivos) if (!fs.existsSync(abs(pasta + '/' + a))) ruim('manifesto.js', `"arquivos" cita ${a}, que não está na pasta.${a === 'arte.js' ? ' Ele é gerado: rode node tools/gerar-assets.js ' + pasta + '.' : ''}`); if (erros.length) return fim();
   if (!M.arquivos.includes('arte.js')) fraco('manifesto.js', 'falta "arte.js" em "arquivos". Sem ele, tropa própria aparece sem figura na tela. Ele é gerado por tools/gerar-assets.js.');
