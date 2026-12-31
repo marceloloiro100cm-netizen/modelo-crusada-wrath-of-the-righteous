@@ -93,3 +93,11 @@ Numa cópia com a interface nova, este motor e sem `js/ui-provisorio.js`: 187 te
 A patrulha de Holt é independente dos esquadrões. A captura preserva a moral prevista e deixa de retirar até doze combatentes. A emenda traz os onze guardas ao posto sem recrutar lanceiros. A opção `captura.patrulha` só vale para a Marcha. Partidas antigas mantêm os efetivos gravados, pois o formato antigo não registrava quais unidades saíram. A montagem identifica o total do memorial e a escolha de isca tem três marcas com leitura padrão para partidas anteriores.
 
 Essas alterações afetam o estado de referência de 95 das 99 campanhas de `testes/igual.js gravar`. Sete desfechos mudaram e as vitórias passaram de 76 para 78. A referência e a continuação do salvamento antigo foram recalculadas. O estado de entrada foi preservado.
+
+## Parede de Lanças • 31/12/2026
+
+Regra pedida pelo autor, a partir da sugestão de um jogador, e válida para todas as campanhas. Tropa montada (velocidade 6 ou mais, no chão) que encosta num esquadrão com o traço `parede` para ali, e dali só golpeia lanças. Quem voa ou anda devagar não é barrado. As lanças causam +50% contra montados (`REGRAS.lancaMontada`). Funções: `montada`, `zonaDe`, `protegidos` em `js/batalha.js`; as casas barradas aparecem hachuradas no campo.
+
+Medido com 543 batalhas reais de robô: vitórias de 96,0% para 95,0% no tutorial e 75,7% nos dois casos na Guerra dos Goblins, sem batalha travada. A regra muda o andamento das batalhas, por isso a referência de `testes/igual.js` foi regravada.
+
+Estudado e deixado para depois: voadores com 20% menos dano de corpo a corpo e 50% mais de tiros. A versão rígida (só tiro e voador acertam) derruba a vitória contra Ghondalaath de 100% para 9%.
