@@ -101,3 +101,11 @@ Regra pedida pelo autor, a partir da sugestão de um jogador, e válida para tod
 Medido com 543 batalhas reais de robô: vitórias de 96,0% para 95,0% no tutorial e 75,7% nos dois casos na Guerra dos Goblins, sem batalha travada. A regra muda o andamento das batalhas, por isso a referência de `testes/igual.js` foi regravada.
 
 Estudado e deixado para depois: voadores com 20% menos dano de corpo a corpo e 50% mais de tiros. A versão rígida (só tiro e voador acertam) derruba a vitória contra Ghondalaath de 100% para 9%.
+
+## Ataque de Oportunidade (31/12/2026)
+Pedido do autor, válido para todas as campanhas: tropa inimiga passava na frente da linha, ou saía do lado dela, sem custo.
+- Quem anda no chão e sai de uma casa encostada num inimigo leva um golpe dele antes de sair, com `REGRAS.oportunidade` (0,5) do dano. Vale para fugir e para passar na frente.
+- Um por esquadrão por rodada (`s.op`), à parte do revide e da Parede de Lanças. Atirador e estátua não fazem; quem voa não sofre. Dar a volta no mesmo inimigo sem sair do lado dele não custa.
+- Entre caminhos do mesmo tamanho, o motor escolhe o que provoca menos golpes. A inteligência desconta o custo de cada ataque. A prévia mostra quem golpeia e quanto custa, também ao só mover.
+- Medido com 48 campanhas do robô calmo no Veterano: 75% de vitórias antes, 79% depois. Goblins, 40 partidas por nível: Recruta 33, Veterano 35, Implacável 19.
+- `testes/referencia-marcha.json` regravada por causa desta regra. Provas em `testes/motor.js`.

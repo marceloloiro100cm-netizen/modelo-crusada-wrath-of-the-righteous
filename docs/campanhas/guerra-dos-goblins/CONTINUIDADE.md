@@ -96,3 +96,7 @@ Provas em `testes/caderno.js`.
 - Toda opção tem resposta, menos o ponto final do rei (`desfecho`).
 
 Roteiro das partidas com gente: `PARTIDAS-DE-TESTE.md`.
+
+**Taverna (decisão do autor):** chama-se **Tábua de Carvalho**, por causa do balcão que Brisa salvou, e volta para **Redspring**. Só vai para Arabel se Redspring caiu ou foi esvaziada. "A Última Carroça" é só o nome do ato I e da primeira carta. A marca antiga `taverna-arabel` quer dizer "a taverna abriu"; `taverna-redspring` diz onde.
+
+**Regra de texto:** toda escolha que ergue obra diz o lugar na nota da opção, e o lugar tem de combinar com a cena. `testes/caderno.js` confere.

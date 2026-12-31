@@ -34,7 +34,7 @@ Primeiras sementes:
 
 | Planta | Brota | Colhe |
 |---|---|---|
-| Taverna em Arabel | vira ponto de recrutas e de boatos; durante o cerco, de motim ou de coragem | "A Última Carroça", a taverna que guarda os nomes; ou o balcão onde se combinou a rendição |
+| Taverna em Arabel | vira ponto de recrutas e de boatos; durante o cerco, de motim ou de coragem | "Tábua de Carvalho", a taverna que guarda os nomes; ou o balcão onde se combinou a rendição |
 | Ficar com a menina no acampamento, no templo ou com uma família | ela reconhece o selo de um oficial de Grodd | quem ela se torna |
 | Enterrar os goblins mortos ou queimá-los | Grodd sabe; muda a primeira conversa | abre ou fecha a Paz dos Inimigos |
 | Sino de Border Outpost | toca a tempo, uma vez | o sino é pedido por outra cidade |
