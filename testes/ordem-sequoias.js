@@ -13,8 +13,11 @@ for(let i=primeira;i<quantidade;i+=passo){
     aoDecidir(c,k){
       if(!k.opcoes.length)return;
       const antes=id=>assert(vistas.has(id), (9700+i)+' · '+id+' deve vir antes de '+k.id);
+      if(k.id==='bosque5')antes('bosque4');
+      if(k.id==='bosque11')antes('bosque10');
       if(k.id==='bosque6')antes('bosque5');
       if(k.id==='bosque12')antes('dragao');
+      if(k.id==='dragao')antes('bosque11');
       if(k.id==='bosque22')antes('conselho-final');
       if(k.id==='cacada'){
         antes('bosque22');

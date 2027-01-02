@@ -68,3 +68,36 @@ assert(D.CARTAS.cacada.opcoes.some(o=>o.id==='conter'));
 assert.equal(F.CAPITULOS.length,8);
 assert.equal(new Set(F.CAPITULOS.flatMap(c=>c.slice(1))).size,24);
 console.log('Partidas antigas, relatos de Grodd, Diário, Hall e preparação na clareira conferidos.');
+
+const {C}=require('../js/jogo').abrir('guerra-dos-goblins');
+for(const g of Object.keys(F.REACOES_RITUAL)){
+  const c=nova();c.ato=3;c.diaAto=17;c.dia=85;c.fila=[{carta:'bosque12'}];
+  c.generais[g]=c.generais.aldren;c.exercitos[0].general=g;
+  assert(X.lerCarta(c).texto.includes(F.REACOES_RITUAL[g]));
+  c.generais[g].ferido=1;
+  assert(!X.lerCarta(c).texto.includes(F.REACOES_RITUAL[g]));
+}
+for(const reparada of [false,true]){
+  const c=nova();c.ato=5;c.dia=130;c.diaAto=15;
+  Object.assign(c.marcas,{'levou-pedra':23,'viu-ritual':85,'dragoa-venceu':126});
+  if(reparada)c.marcas['deixou-flores']=127;
+  c.fila=[{carta:'cacada-volta'}];
+  assert.equal(X.lerCarta(c).texto.includes('cova aberta'),!reparada);
+  c.fim={rota:'vitoria',dia:130};
+  const e=X.epilogo(c);
+  assert.equal(e.texto.includes('em volta da pedra'),reparada);
+  assert.equal(e.texto.includes('cova vazia'),!reparada);
+  assert(e.despedida.texto);
+  for(const k of ['op-nome','op-prisao','op-dragoa']){
+    c.marcas[k]=129;assert.equal(X.epilogo(c).despedida,null);delete c.marcas[k];
+  }
+}
+{
+  const c=nova();c.ato=5;c.dia=130;c.diaAto=15;
+  Object.assign(c.marcas,{'arquivo:resumo':99,'arquivo:guardar':125,'cacada:ouvir':120,'cacada2:reparar':122,'cacada2:nome':129});
+  const salvas=C.resumoFinal(X.restaurar(JSON.parse(JSON.stringify(c)))).decisoes;
+  for(const k of ['arquivo.resumo','arquivo2.guardar','cacada.ouvir','cacada2.reparar','cacada3.nome'])assert(salvas.includes(k),k);
+  c.visitasCacada=['reparar','aguardar','aguardar','aguardar','nome'];
+  assert.deepEqual(C.resumoFinal(c).decisoes.filter(k=>k.startsWith('cacada')),['cacada.ouvir','cacada2.reparar','cacada3.aguardar','cacada4.aguardar','cacadaSeguinte.nome']);
+}
+console.log('Reações, memorial, despedida, retornos e segunda pesquisa conferidos.');
