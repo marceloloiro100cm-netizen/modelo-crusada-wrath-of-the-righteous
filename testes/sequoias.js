@@ -6,7 +6,7 @@ const nova=()=>X.novo({general:'aldren',semente:32});
 assert.equal(F.SEQUOIAS.length,24);
 for(const id of F.SEQUOIAS)for(const i of [0,1]){
   const c=nova(), q=F.CARTAS[id].quando;
-  c.ato=q.ato;c.diaAto=q.diaAto;c.dia=140;
+  c.ato=[].concat(q.ato)[0];c.diaAto=q.diaAto;c.dia=140;
   c.ouro=100;c.arcano=70;c.remedio=20;
   for(const m of [].concat(q.todas||q.marca||[]))c.marcas[m]=1;
   c.fila=[{carta:id}];
@@ -37,3 +37,34 @@ for(const carta of ['cacada','cacada2']){
   assert.equal(X.epilogo(c).id,'retirada');
 }
 console.log('Sequoias: 48 escolhas, restauração, duas caçadas, custo, tratado e finais conferidos.');
+
+// As cartas já abertas em versões anteriores também precisam reconhecer o que se sabe.
+{
+  const c=nova(); c.ato=3;c.diaAto=19;c.marcas['viu-ritual']=1;c.fila=[{carta:'dragao'}];
+  assert.match(X.lerCarta(c).opcoes[0].rotulo,/Lorelei/);
+  c.lugares.arabel.dono=1;
+  assert.match(X.lerCarta(c).opcoes[0].rotulo,/Lorelei/);
+}
+for(const marca of ['espelho-irta','hask-vivo',null]){
+  const c=nova();c.ato=4;c.diaAto=17;c.fila=[{carta:'bosque19'}];
+  if(marca)c.marcas[marca]=1;
+  const texto=X.lerCarta(c).texto;
+  assert.match(texto,marca==='espelho-irta'?/Irta/:marca?/Hask/:/família de Grodd/);
+  assert(X.decidir(c,0));
+  const salvo=X.restaurar(JSON.parse(JSON.stringify(c)));
+  assert.equal(salvo.memoriaSequoias.bosque19,texto);
+}
+{
+  const c=nova();c.ato=5;c.diaAto=2;c.dia=115;c.exercitos[0].em='sequoias';
+  c.fila=[{carta:'cacada',em:'sequoias',ex:c.exercitos[0].id}];
+  c.marcas['circulo-elfo']=1;c.marcas['limite-plano']=2;
+  const preparar=()=>X.lerCarta(c).opcoes.find(o=>o.rotulo.includes('Aguardar os magos'));
+  c.marcas['recusou-selo']=3;assert(!preparar());
+  delete c.marcas['recusou-selo'];
+  assert(X.decidir(c,preparar().i));assert(c.marcas['selo-pronto']);
+  assert(c.agenda.some(a=>a.carta==='cacada2'&&a.dia===117));
+}
+assert(D.CARTAS.cacada.opcoes.some(o=>o.id==='conter'));
+assert.equal(F.CAPITULOS.length,8);
+assert.equal(new Set(F.CAPITULOS.flatMap(c=>c.slice(1))).size,24);
+console.log('Partidas antigas, relatos de Grodd, Diário, Hall e preparação na clareira conferidos.');

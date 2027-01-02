@@ -248,7 +248,7 @@
   }
   window.MESAFRENTE = { pintar: () => pintar(), ver: k => { sel = k; aba = 'resumo'; pintar(); centrar(k); }, leis: () => telaLeis(), conselho: c => conselho(c), pista: NOMEP, icone: ICR, ordem: ordemTxt, ficha: fichaDe, tropaEl, formar: formarLista, grade: obras, textoObra: id => textoObra(id), iconeObra: o => ICO[F.OBRAS[o].icone] };
   // A reprodução só controla a ilustração. A carta continua aberta até a decisão.
-  const imagemBosque = n => 'assets/helmlands/lorelei-' + n + '.webp';
+  const imagemBosque = n => `assets/helmlands/lorelei-${n}.webp`;
   const arteFrente = id => /^helmlands\/lorelei-\d+$/.test(id) ? 'assets/'+id+'.webp' : arte(id);
   function ritual() {
     if(typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal)return;
@@ -261,18 +261,18 @@
       [11,'Quando tentou respirar, as asas se abriram. As copas das Sequoias se curvaram.'],
       [12,'A aliança caiu. Lorelei tentou apanhá-la. As garras de Nalavara eram grandes demais.']
     ];
-    const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const quieto=UI.reduzido();
     let pos=0, timer, auto=!quieto;
-    const palco=h('div',{style:{position:'relative',height:'min(53dvh,55vw)',background:'#100e0b'}});
-    const legenda=h('p',{'aria-live':'polite',style:{margin:'12px 18px',font:'18px/1.4 Georgia,serif'}});
+    const palco=h('div',{style:{position:'relative',height:'min(49vh,60vw)',background:'#100e0b'}});
+    const legenda=h('p',{'aria-live':'polite',style:{margin:'12px 18px',font:'clamp(16px,2vw,19px)/1.4 Georgia,serif'}});
     const bot=(texto,onclick)=>h('button',{type:'button',onclick,style:{padding:'10px',background:'#30251e',color:'#ffe5b4',border:'1px solid #886e46',cursor:'pointer'}},texto);
     const sair=()=>{clearTimeout(timer);d.close();d.remove();};
     const ant=bot('Voltar',()=>{auto=false;mostrar(pos-1);});
     const pausa=bot('',()=>{auto=!auto;mostrar(pos===cenas.length-1?0:pos);});
     const prox=bot('Avançar',()=>{auto=false;pos===cenas.length-1?sair():mostrar(pos+1);});
     const pular=bot('Pular',sair);
-    const d=h('dialog',{'aria-label':'O último dia de Lorelei',style:{width:'min(92vw,850px)',maxHeight:'94dvh',margin:'auto',padding:'0',background:'#17130f',color:'#fff3d6',border:'1px solid #977645',overflow:'auto'}},
-      palco,legenda,h('div',{style:{display:'flex',flexWrap:'wrap',justifyContent:'center',gap:'6px',padding:'10px'}},ant,pausa,prox,pular));
+    const d=h('dialog',{'aria-label':'O último dia de Lorelei',style:{width:'min(92vw,850px)',maxHeight:'94vh',margin:'auto',padding:'0',background:'#17130f',color:'#fff3d6',border:'1px solid #977645',overflow:'auto'}},
+      palco,legenda,h('div',{style:{display:'flex',flexWrap:'wrap',justifyContent:'center',gap:'6px',padding:'10px',position:'sticky',bottom:'0',background:'#17130f'}},ant,pausa,prox,pular));
     function mostrar(i) {
       clearTimeout(timer);
       pos=i;
@@ -281,7 +281,7 @@
         const foto=h('img',{src:imagemBosque(n),alt:'','data-quadro':n,style:{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'contain',background:'#100e0b'}});
         if(palco.children.length>1)palco.firstChild.remove();
         palco.append(foto);
-        if(!quieto)foto.animate?.([{opacity:0},{opacity:1}],{duration:850, easing:'ease-out'});
+        if(!quieto)foto.addEventListener('load',()=>foto.animate?.([{opacity:0},{opacity:1}],{duration:850, easing:'ease-out'}),{once:true});
         if(cenas[i+1])new Image().src=imagemBosque(cenas[i+1][0]);
       }
       legenda.textContent=(i+1)+' / '+cenas.length+'   ·   '+t;
@@ -292,6 +292,9 @@
       pular.hidden=i===cenas.length-1;
       if(auto)timer=setTimeout(()=>{if(d.open)mostrar(i+1);},6200);
     }
+    const ocultou=()=>{if(document.hidden && auto){auto=false;mostrar(pos);}};
+    document.addEventListener('visibilitychange',ocultou);
+    d.addEventListener('close',()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',ocultou);},{once:true});
     d.oncancel=e=>{e.preventDefault();sair();};
     d.onkeydown=e=>e.stopPropagation();
     document.body.append(d);
@@ -302,19 +305,34 @@
   function memorias(c) {
     if(!F.SEQUOIAS)return null;
     const m=c.marcas, sabe=m['viu-ritual']||c.ato>=4;
-    const capitulos=[
-      ['A floresta', [1,2,3]],['Os prometidos',[4,5]],['A caçada',[6,7]],['O juramento',[8,9]],
-      ['A transformação',[10,11,12,13]],['O cárcere',[16,20,24]],['Grodd',[14,17,18,19]],['A Coroa',[15,21,22,23]]
-    ];
+    const capitulos=F.CAPITULOS;
+    const requisitos=[];
+    if(sabe && !m['op-nome']&&!m['op-dragoa']&&!m['op-prisao']){
+      const linha=(ok,t)=>h('li',{},(ok?'✓ ':'○ ')+t);
+      requisitos.push(h('h3',{},'Ouvir Lorelei nas Sequoias'),h('ul',{},
+        linha(m['guardou-pagina'],m['queimou-pagina']?'A página foi queimada. A reconciliação ficou indisponível.':'Guardar ou publicar a página de Tanalasta'),
+        linha(m['deixou-flores'],'Preservar ou restaurar o memorial'),
+        linha(m['perguntou-nome'],'Ouvir Lorelei em Arabel ou na clareira')));
+      if(m['circulo-elfo']||m['limite-plano']||m['selo-pronto']){
+        requisitos.push(h('h3',{},'A segunda prisão'),m['recusou-selo']?h('p',{},'Os magos foram dispensados.'):h('ul',{},
+          linha(m['circulo-elfo'],'Obter o desenho do círculo com os magos ou em Grodd'),
+          linha(m['limite-plano'],'Estudar os limites da prisão em Mil anos de silêncio'),
+          linha(m['selo-pronto'],'Preparar o selo com os magos ou na Caçada'),
+          linha(c.arcano>=35,'Reservar 35 de arcano. Disponível agora: '+Math.floor(c.arcano))));
+      }
+    }
     return h('details',{style:{margin:'1em'}},h('summary',{style:{cursor:'pointer',fontWeight:'bold'}},sabe?'A memória de Lorelei':'As Sequoias'),
       sabe&&typeof HTMLDialogElement!=='undefined'&&HTMLDialogElement.prototype.showModal?botao({texto:'Rever a transformação',icone:'livro',acao:ritual}):null,
-      capitulos.map(([nome,ids],i)=>{
+      requisitos,
+      capitulos.map(([nome,central,...extras],i)=>{
+        const ids=[central,...extras].sort((a,b)=>a-b);
         const lidas=ids.map(n=>'bosque'+n).filter(id=>m[id+':buscar']||m[id+':seguir']);
-        if(!lidas.length)return h('p',{},(i+1)+' · Sem registro');
-        return h('details',{},h('summary',{style:{cursor:'pointer',padding:'6px'}},(i+1)+' · '+nome+' · '+(lidas.length===ids.length?'Documentado':'Parcial')),
+        const comprovado=lidas.includes('bosque'+central);
+        if(!lidas.length)return h('p',{},(i+1)+' · Desconhecido');
+        return h('details',{},h('summary',{style:{cursor:'pointer',padding:'6px'}},(i+1)+' · '+nome+' · '+(lidas.length===ids.length?'Arquivo completo':comprovado?'Documentado':lidas.length>1?'Investigado':'Rumor')),
           lidas.map(id=>{
             const k=F.CARTAS[id], o=k.opcoes.find(o=>m[id+':'+o.id]);
-            return h('article',{},h('h3',{},k.titulo),h('img',{loading:'lazy',src:arteFrente(k.arte),alt:'',style:{width:'100%'}}),h('p',{},k.texto),h('strong',{},o.rotulo),h('p',{},o.texto));
+            return h('article',{},h('h3',{},k.titulo),h('img',{loading:'lazy',src:arteFrente(k.arte),alt:'',style:{width:'100%'}}),h('p',{},c.memoriaSequoias?.[id]||k.texto),h('strong',{},o.rotulo),h('p',{},o.texto));
           }));
       }));
   }
